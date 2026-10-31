@@ -106,7 +106,7 @@ Verboten:
 Leitplanken:
 
 - nichts erfinden, nur was direkt aus dem Detail folgt (nie „deine Patienten lieben das“, nie „alle positiv“);
-- keine inhaltsleere Formel, keine Seltenheit und kein Superlativ ohne das Detail („finde ich stark/spannend/bemerkenswert“, „Hammer“, „beeindruckend“, „hängen geblieben“ in jeder Form, „das sieht man selten“, „das sieht man nicht immer“, „hat man nicht alle Tage“, „das spricht für sich“);
+- keine inhaltsleere Formel, keine Seltenheit und kein Superlativ ohne das Detail („finde ich stark/spannend/bemerkenswert“, „Hammer“, „beeindruckend“, „hängen geblieben“ in jeder Form, „spannend“ und „interessant“ als Reaktion in jeder Zeitform („das fand ich richtig spannend“, „das fand ich echt interessant“), „das sieht man selten“, „das sieht man nicht immer“, „hat man nicht alle Tage“, „das spricht für sich“);
 - Abgrenzung: „das fand ich richtig schön“ ist eine Reaktion auf ein benanntes Detail und erlaubt, „so eine Nachsorge ist mir noch nicht begegnet“ eine Würdigung mit dem Detail; „finde ich stark“ ist eine Formel, ein gegenwärtiges Urteil ohne Inhalt, und verboten;
 - keine feste Wendung: jeden Schluss aus dem konkreten Detail bilden, nie aus Beispielen übernehmen; die Reaktion schlägt der Server je Lead aus einer festen Liste vor, Wiederholungen über eine Kampagne sind deshalb erwartet, derselbe Satz in fast allen Mails nicht; gleich lautende Würdigungen über mehrere Leads und jeder Mechanik-Nutzen (etwa „Interessierte können sich vorab orientieren“ hinter Bewertungszahlen) sind ein systematischer Befund;
 - eine Bewertungszahl ohne Worte zum Inhalt bekommt einen Schluss, und zwar eine Reaktion; mit Worten zum Inhalt keinen; insgesamt weiter höchstens 2 Sätze, etwa 30 Wörter, ohne Gedankenstrich (Komma statt Strich);
@@ -135,7 +135,7 @@ Gegenbeispiel Folgerung im Gutachten-Ton: „du betreibst ein Herren-Kosmetikstu
 
 Entscheidung Giuliano 31.10.2026 (zweite Fassung):
 
-1. Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt der Bewertungen: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5), und nur, wenn die Recherche ein Lob mit Inhalt belegt. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die echte ist: „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63; ab 100 auf die erste Stelle, „über 200“ bei 237), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Die Worte zum Inhalt nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“ oder „kompetent“), im Plural nur bei mindestens 2 Bewertungen mit genau diesem Lob; mit ihnen kein Schluss. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
+1. Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt der Bewertungen: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5), und nur, wenn die Recherche ein Lob mit Inhalt belegt. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die echte ist: „80 Bewertungen“ bei genau 80; unter 1.000 auf die Zehnerstelle darunter, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“; ab 1.000 auf die Hunderterstelle darunter, „über 1.200“ bei 1.234), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Die Worte zum Inhalt nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“ oder „kompetent“), im Plural nur bei mindestens 2 Bewertungen mit genau diesem Lob; mit ihnen kein Schluss. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
 2. Lob aus Bewertungstexten (Kundenstimme; Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen).
 3. Abhebendes Detail: Besonderheit, Projekt, Auszeichnung oder Geschichte, untereinander gleichrangig; auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb.
 4. Anzahl und Schnitt allein, ohne Worte zum Inhalt (ab 30 Bewertungen und 4,5), mit einer Reaktion. Sterne ohne Inhalt landen damit meist in einer zweiten Variante oder gar nicht.
@@ -297,8 +297,7 @@ ANKER-REIHENFOLGE (nimm den ersten, der den Austauschtest besteht):
 1. Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt,
    nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5 und nur, wenn
    die Recherche ein Lob mit Inhalt belegt: Zahl genau oder abgerundet, nie
-   zu hoch ("80 Bewertungen" bei genau 80, "über 60" bei 63, "über 200" bei
-   237), Schnitt mit Komma ("4,8"), ohne Schluss. Werte aus dem Import
+   zu hoch ("80 Bewertungen" bei genau 80, "über 60" bei 63, "über 230" bei 237), Schnitt mit Komma ("4,8"), ohne Schluss. Werte aus dem Import
    (Google-Profil) gelten als Quelle; widersprechen sich Quellen, nimm den
    kleineren Wert.
 2. Lob aus Bewertungstexten: eine konkrete Paraphrase, was genau gelobt

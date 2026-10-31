@@ -143,8 +143,7 @@ gelten immer.
     Bewertungstexten, sonst nächster Anker.
   - Sterne: Anzahl und Schnitt nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5, Zahl
     genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die echte ist:
-    „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63; ab 100 auf die
-    erste Stelle, „über 200“ bei 237), Schnitt mit Komma („4,8“), bei widersprüchlichen Quellen der kleinere Wert.
+    „80 Bewertungen“ bei genau 80; unter 1.000 auf die Zehnerstelle darunter, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“; ab 1.000 auf die Hunderterstelle darunter, „über 1.200“ bei 1.234), Schnitt mit Komma („4,8“), bei widersprüchlichen Quellen der kleinere Wert.
     Der Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, …“). Dazu ein
     oder zwei Worte zum Inhalt der Bewertungen, wenn die Recherche ein Lob-Thema mit Inhalt belegt
     („und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht“; Plural nur bei mindestens zwei
@@ -194,8 +193,8 @@ gelten immer.
   desselben Typs, ist die Variante ein Rückfall, Wert
   `""` und `<name>__anker: "rueckfall"`; der Server setzt dann wörtlich das Intro aus A ein. `intro` ist nie
   ein Rückfall (ohne Anker: Fallback-Satz). Jede Variante steht für sich in ihrer Mail.
-- Chance-Winkel: ein Anker unter vielen, frei wählbar, wenn er zum Gefundenen und zum Angebot passt
-  (Gedächtnisstütze: Skill `outreach:outreach-copy`, Abschnitt „Chance-Winkel“). Lob für eine belegte Stärke plus
+- Chance-Winkel: ein Anker unter vielen, frei wählbar, wenn er zum Gefundenen passt (Gedächtnisstütze: Skill
+  `outreach:outreach-copy`, Abschnitt „Chance-Winkel“). Chance gibt es nur, wenn das Angebot der Kampagne (Block KAMPAGNE, Zeile Angebot, und der feste Mailtext) die beobachtete Sache betrifft: die Website, die Sichtbarkeit der Bewertungen oder die Online-Buchung. Bei einem anderen Angebot (Kundenliste, Anzeigen, Personal) ist Chance kein Anker, auch mit beiden Belegen. In einer weiteren Variante nimmt Chance nie dieselbe Stärke wie A: Trägt A die Sterne, stützt sich Chance nicht noch einmal auf die Sterne. Lob für eine belegte Stärke plus
   genau EINE Beobachtung, die so im Abschnitt `WEBSITE-BEFUND` der Recherche steht (Bewertungen oder
   Kundenstimmen auf der Website „nein“, Online-Buchung oder Terminbuchung „nur Anfrageformular“ oder „nur
   Telefon oder Mail“); ohne Schluss, höchstens 2 Sätze und 35 Wörter, nie „Problem“, „leider“, „schade“,

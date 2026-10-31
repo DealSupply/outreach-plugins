@@ -61,7 +61,7 @@ ihm mit `art` und `grund`, was zu tun ist.
   - Positiver Schluss (Rangfolge: kein Schluss, wenn das Detail selbst ein Lob ist oder der feste
     Folgesatz lobt; sonst eine kurze Reaktion am Detail; eine Würdigung nur ausnahmsweise mit
     etwas Neuem und Konkretem). Verstoß ist ein Schluss, der eine Floskel oder ein Superlativ ohne Detail
-    ist („finde ich stark“, „Hammer“, „hängen geblieben“ in jeder Form, „das sieht man selten“, „hat man nicht alle Tage“, „beeindruckend“,
+    ist („finde ich stark“, „Hammer“, „hängen geblieben“ in jeder Form, „spannend“ und „interessant“ als Reaktion in jeder Zeitform („das fand ich richtig spannend“), „das sieht man selten“, „hat man nicht alle Tage“, „beeindruckend“,
     „das spricht für sich“), eine Würdigung im Gutachten-Ton oder als Folgerung über Ausrichtung,
     Erfahrung oder Qualität („das zeigt, wie klar der Betrieb auf seine Kundschaft ausgerichtet ist“,
     „seit 2004 in der Branche, das spricht für viel Branchenerfahrung“, „macht das Angebot schön
@@ -95,7 +95,8 @@ ihm mit `art` und `grund`, was zu tun ist.
     systematischen Befund.
   - Sterne: Anzahl oder Schnitt bei weniger als 30 Bewertungen oder einem Schnitt unter 4,5,
     eine zu hohe Zahl („über 80“ bei genau 80, „über“ bei der echten Zahl), zu grob abgerundet („über 50“ bei 63
-    statt „über 60“), ungerundete Zahl über 100, Schnitt ohne Komma, der größere von zwei widersprüchlichen Werten, Worte zum Inhalt
+    statt „über 60“, „über 200“ bei 237 statt „über 230“; unter 1.000 auf die Zehnerstelle darunter, ab 1.000 auf die
+    Hunderterstelle), Schnitt ohne Komma, der größere von zwei widersprüchlichen Werten, Worte zum Inhalt
     der Bewertungen, die die Recherche nicht belegt (Plural nur bei mindestens zwei Rezensionen mit genau
     diesem Lob), oder ein Schluss hinter solchen Worten. Seit 31.10.2026 stehen Anzahl und Schnitt (ab 30
     und 4,5) mit belegten Worten zum Inhalt vorn; Anzahl und Schnitt allein kommen erst nach Bewertungslob
@@ -151,7 +152,10 @@ ihm mit `art` und `grund`, was zu tun ist.
     oder Konjunktiv-Wunsch, als Vorwurf („obwohl“, „du zeigst sie nicht“), mit Folge oder Vermutung über
     Interna („dadurch gehen Buchungen an Booking“), mit unwahrer Nähe („ich verfolge euch schon länger“),
     mit Erwähnung einer Agentur, mit Schluss oder Reaktion dahinter, oder mehr als eine Beobachtung;
-  - eine Beobachtung zur Website in einem Intro, das nicht als `chance` getaggt ist.
+  - eine Beobachtung zur Website in einem Intro, das nicht als `chance` getaggt ist;
+  - ein Chance-Intro bei einem Angebot, das weder die Website noch die Sichtbarkeit der Bewertungen noch die
+    Online-Buchung betrifft (etwa eine Kundenliste), oder ein Chance-Intro in B, das sich auf dieselbe Stärke
+    stützt wie A (etwa noch einmal die Sterne aus A).
   Nenne in `grund` die Tags jedes Intros (`tags=intro:bewertungszahl/kein_abschluss,intro_b:chance/kein_abschluss`).
 - **Technik:** Jede Variable hat Status `success` und ist nicht leer.
 - **Versand:** Ist die Versandadresse oder die gespeicherte `bestEmail` laut Recherche ungültig oder

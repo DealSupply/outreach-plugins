@@ -352,8 +352,7 @@ Entscheidung 31.10.2026 (zweite Fassung):
 1. **Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt der Bewertungen**:
    erst ab mindestens 30 Bewertungen und einem Schnitt ab 4,5 und nur, wenn die Recherche ein Lob mit
    Inhalt belegt. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die
-   echte ist: „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63;
-   ab 100 auf die erste Stelle, „über 200“ bei 237), Schnitt
+   echte ist: „80 Bewertungen“ bei genau 80; unter 1.000 auf die Zehnerstelle darunter, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“; ab 1.000 auf die Hunderterstelle darunter, „über 1.200“ bei 1.234), Schnitt
    mit Komma („4,8“). Widersprechen sich Quellen, gilt der kleinere Wert. Darunter keine
    Bewertungszahlen. Die Worte zum Inhalt nur, wenn sie den Austauschtest bestehen (nie
    „freundlich“ oder „kompetent“), im Plural nur, wenn mindestens zwei Bewertungen genau das sagen.
@@ -462,8 +461,9 @@ Verboten im Schluss:
 - Selbstvorstellung oder Pitch („Wir sind …“, „Mein Name ist …“, „Wir helfen …“)
 - Floskeln: „Ich bin auf deine Webseite gestoßen“, „Tolle Webseite“, „das spricht für sich“, „das
   sieht man selten“, „hat man nicht alle Tage“, „finde ich stark“, „finde ich spannend“, „finde ich
-  bemerkenswert“, „Hammer“, „beeindruckend“ ohne Detail, und „hängen geblieben“ in jeder Form
-  („das ist mir direkt hängen geblieben“). Auch nicht als Beispiel in Vorlagen:
+  bemerkenswert“, „Hammer“, „beeindruckend“ ohne Detail, „hängen geblieben“ in jeder Form
+  („das ist mir direkt hängen geblieben“) und „spannend“ oder „interessant“ als Reaktion in jeder Zeitform
+  („das fand ich richtig spannend“, „das fand ich echt interessant“). Auch nicht als Beispiel in Vorlagen:
   Beispiele werden kopiert
 - erfundene Fakten, Personen, Rollen oder Zahlen; Kunden-, Projekt- oder Ergebniszahlen, die nur
   als Selbstangabe auf der Website stehen. Gründungsjahr mit seinem Ereignis und Teamgröße sind

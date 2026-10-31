@@ -250,8 +250,8 @@ MUSS:
   Vorschlag nicht („schön“ oder „sympathisch“ hinter einer Bewertungszahl oder einem technischen
   Detail), eine eigene im Ton der Liste bilden. „das ist mir direkt aufgefallen“ ist erlaubt, aber die
   schwächste Wahl: nur, wenn keine andere passt, nie als Standard-Ausweichformel; wird eine Reaktion zur
-  immer gleichen Ausweichformel, lieber kein Schluss. Der Block nennt, welche Form zu welcher Anker-Art
-  passt. Fehlt der Block
+  immer gleichen Ausweichformel, lieber kein Schluss. Der Block nennt je Anker-Art zwei passende Formen,
+  rotiert je Lead und Intro-Variante. Fehlt der Block
   (älterer Server), die Reaktion je Lead selbst variieren. Hinter einer Bewertungszahl ohne Worte zum
   Inhalt steht die Reaktion, außer der Satz ist schon lang. Mehrere Intro-Varianten bekommen je einen
   eigenen Vorschlag und enden nie wortgleich.
@@ -282,7 +282,8 @@ MUSS:
   Bewertungsfloskeln und Superlative wie „das spricht für sich“, „das sieht man selten“, „das sieht
   man nicht immer“, „hat man nicht alle Tage“, „finde ich stark“, „finde ich spannend“, „finde ich
   bemerkenswert“, „Hammer“, „beeindruckend“, „hängen geblieben“ in jeder Form („das ist mir direkt
-  hängen geblieben“, Entscheidung Giuliano 31.10.2026). Abgrenzung: „finde ich stark“ ist eine Formel, ein
+  hängen geblieben“, Entscheidung Giuliano 31.10.2026), „spannend“ und „interessant“ als Reaktion in jeder
+  Zeitform („das fand ich richtig spannend“, „das fand ich echt interessant“). Abgrenzung: „finde ich stark“ ist eine Formel, ein
   gegenwärtiges Urteil ohne Inhalt; eine Würdigung oder Reaktion am benannten Detail ist erlaubt,
   Seltenheit und Superlativ nur mit dem Detail („so eine Nachsorge ist mir noch nicht begegnet“), nie allein
   („das sieht man selten“, „beeindruckend“) (siehe Positiver Schluss). Die Formeln machen alle Opener gleich (ListM8-Regel, gilt
@@ -293,7 +294,7 @@ MUSS:
   und einem Schnitt ab 4,5 und nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“
   oder „kompetent“; Plural „mehrere loben …“ nur, wenn mindestens 2 Bewertungen genau das sagen).
   Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem
-  Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl genau oder abgerundet, nie zu hoch: „über“ nur, wenn die genannte Zahl kleiner als die echte ist („80 Bewertungen“ bei genau 80, nie „über 80“), unter 100 auf die Zehnerstelle darunter („über 60“ bei 63, nicht „über 50“), ab 100 auf die erste Stelle („über 200“ bei 237), Schnitt mit Komma („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle,
+  Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl genau oder abgerundet, nie zu hoch: „über“ nur, wenn die genannte Zahl kleiner als die echte ist („80 Bewertungen“ bei genau 80, nie „über 80“), unter 1.000 auf die Zehnerstelle darunter („über 60“ bei 63, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“), ab 1.000 auf die Hunderterstelle darunter („über 1.200“ bei 1.234), Schnitt mit Komma („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle,
   bei widersprüchlichen Quellen der kleinere Wert. Mit Worten zum Inhalt kein Schluss. Unter 30
   Bewertungen oder unter 4,5 keine Bewertungszahlen 2) Lob aus Bewertungstexten (Kundenstimme;
   Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen) 3) abhebendes
@@ -425,7 +426,9 @@ Beide Seiten brauchen einen Beleg aus der Recherche:
   „Bewertungen oder Kundenstimmen auf der Website: nein“ (nur zusammen mit einer Stärke aus
   Bewertungen; eine Auszeichnung nur, wenn der Befund ausdrücklich sagt, dass die Website sie nicht
   nennt) oder als „Online-Buchung oder Terminbuchung: nur Anfrageformular“ bzw. „nur Telefon oder
-  Mail“ (passt zu jeder belegten Stärke). Sie muss zum Angebot der Kampagne passen; sind beide belegt, genau eine.
+  Mail“ (passt zu jeder belegten Stärke). Sind beide belegt, genau eine.
+
+Chance gibt es nur, wenn das Angebot der Kampagne (Block KAMPAGNE, Zeile Angebot, und der feste Mailtext) die beobachtete Sache betrifft: die Website, die Sichtbarkeit der Bewertungen oder die Online-Buchung. Bei einem anderen Angebot (Kundenliste, Anzeigen, Personal) ist Chance kein Anker, auch mit beiden Belegen. In einer weiteren Variante nimmt Chance nie dieselbe Stärke wie A: Trägt A die Sterne, stützt sich Chance nicht noch einmal auf die Sterne.
 
 **Ohne Beleg kein Chance-Winkel (Pflicht):** Fehlt einer der beiden Belege, ist Chance kein Anker:
 das Intro nimmt einen anderen nach den Intro-Regeln oben, eine Variable mit Winkel `chance` ist ein

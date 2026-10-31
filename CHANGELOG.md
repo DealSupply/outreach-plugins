@@ -14,6 +14,7 @@ Passt zu ListM8 mit Intro-Varianten und Tags (Plan „Intro-Varianten mit Tags�
 - „hängen geblieben“ in jeder Form verboten (Entscheidung Giuliano 31.10.2026): aus den Reaktionsformen gestrichen, auf der Floskelliste, Beispiele ersetzt.
 - Rangfolge der Anker, zweite Fassung (Entscheidung Giuliano 31.10.2026, ersetzt „Sterne zuerst“): 1) Sterne mit ein, zwei Worten zum Inhalt (nur ab 30 und 4,5 und nur mit belegtem Lob, ohne Schluss), 2) Lob aus Bewertungen, 3) Besonderheit, Projekt, Auszeichnung, Geschichte, 4) Sterne allein mit Reaktion, 5) Ersatzsatz.
 - Reaktionsformen: die vier aus den Prod-Daten plus „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“, „das hat mich echt gefreut“, „das fand ich richtig gut gemacht“ als Richtung, mit Hinweis, welche Form hinter welche Anker-Art passt. „das ist mir direkt aufgefallen“ bleibt die schwächste Wahl.
+- Korrekturen nach Testlauf 2 (01.11.2026): Chance nur, wenn das Angebot Website, Sichtbarkeit der Bewertungen oder Online-Buchung betrifft, und in B nie mit derselben Stärke wie A; je Anker-Art zwei passende Reaktionsformen, rotiert; „spannend“ und „interessant“ als Reaktion verboten; Bewertungszahl unter 1.000 auf die Zehnerstelle darunter („über 230“ bei 237), ab 1.000 auf die Hunderterstelle.
 
 ## 2026-10-31 – outreach 0.4.4
 
