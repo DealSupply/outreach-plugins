@@ -1,6 +1,6 @@
 ---
 name: outreach-copy
-description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, Feinheiten-Satz, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln mit Rangfolge Sterne zuerst, Intro-Varianten und Tags, Chance-Winkel, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
+description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, Feinheiten-Satz, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln mit Anker-Rangfolge, Intro-Varianten und Tags, Chance-Winkel, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
 ---
 
 # Outreach Copy — die Cold-Mail-Regeln für Kampagnen
@@ -242,14 +242,16 @@ MUSS:
   Detail schon lang ist (Entscheidung 31.10.2026).
   2) Sonst, bei einem neutralen Faktum (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer
   Bewertungszahl ohne Worte zum Inhalt, eine kurze persönliche Reaktion direkt hinter dem benannten Detail, in der
-  Vergangenheit erzählt wie unter Kollegen, im Ton der vier Formen mit den besten Antwortquoten
-  (Prod-Dump 23.10.2026; „hängen geblieben“ ist seit 31.10.2026 in jeder Form verboten): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“; „richtig“ ist erlaubt, Übertreibung („total begeistert“)
+  Vergangenheit erzählt wie unter Kollegen, im Ton der Liste (Entscheidung Giuliano 31.10.2026; die
+  ersten vier aus dem Prod-Dump 23.10.2026; „hängen geblieben“ ist in jeder Form verboten): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“, dazu als Richtung „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“ (hinter einem Lob aus Bewertungen), „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut gemacht“ (hinter einer Besonderheit); „das ist mir direkt aufgefallen“ ist erlaubt, aber die schwächste Wahl; „richtig“ ist erlaubt, Übertreibung („total begeistert“)
   und Floskeln nicht; am Detail und nie ohne es. Sie wechselt von Lead zu Lead, nie steht in allen Mails
   derselbe Satz: Der Block `SCHLUSS DES OPENERS` im System-Prompt (`emailGeneration.systemPrompt`)
-  schlägt je Lead eine Form vor, als Richtung und Tonlage, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs Wörter, keine Floskel; passt der
+  schlägt je Lead eine Form vor, als Richtung und Tonlage, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da kamen direkt Erinnerungen hoch“), höchstens etwa sechs Wörter, keine Floskel; passt der
   Vorschlag nicht („schön“ oder „sympathisch“ hinter einer Bewertungszahl oder einem technischen
-  Detail), eine eigene im Ton der Liste bilden; wird daraus in jeder Mail dieselbe Ausweichformel (etwa
-  „das ist mir direkt aufgefallen“), ist sie eine Floskel, dann lieber kein Schluss. Fehlt der Block
+  Detail), eine eigene im Ton der Liste bilden. „das ist mir direkt aufgefallen“ ist erlaubt, aber die
+  schwächste Wahl: nur, wenn keine andere passt, nie als Standard-Ausweichformel; wird eine Reaktion zur
+  immer gleichen Ausweichformel, lieber kein Schluss. Der Block nennt, welche Form zu welcher Anker-Art
+  passt. Fehlt der Block
   (älterer Server), die Reaktion je Lead selbst variieren. Hinter einer Bewertungszahl ohne Worte zum
   Inhalt steht die Reaktion, außer der Satz ist schon lang. Mehrere Intro-Varianten bekommen je einen
   eigenen Vorschlag und enden nie wortgleich.
@@ -286,18 +288,20 @@ MUSS:
   („das sieht man selten“, „beeindruckend“) (siehe Positiver Schluss). Die Formeln machen alle Opener gleich (ListM8-Regel, gilt
   zusätzlich zu den Akquise-Regeln). Auch in Beispielen und Prompts nie als Muster stehen lassen:
   Modelle kopieren Beispiele.
-- Anker-Rangfolge (Sterne zuerst, Entscheidung Giuliano 31.10.2026): 1) Anzahl und Schnitt der
-  Bewertungen, nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5, dazu ein oder zwei Worte
-  zum Inhalt der Bewertungen, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“
+- Anker-Rangfolge (zweite Entscheidung Giuliano 31.10.2026): 1) Anzahl und Schnitt der
+  Bewertungen mit ein oder zwei Worten zum Inhalt der Bewertungen, nur bei mindestens 30 Bewertungen
+  und einem Schnitt ab 4,5 und nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“
   oder „kompetent“; Plural „mehrere loben …“ nur, wenn mindestens 2 Bewertungen genau das sagen).
   Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem
   Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl genau oder abgerundet, nie zu hoch: „über“ nur, wenn die genannte Zahl kleiner als die echte ist („80 Bewertungen“ bei genau 80, nie „über 80“), unter 100 auf die Zehnerstelle darunter („über 60“ bei 63, nicht „über 50“), ab 100 auf die erste Stelle („über 200“ bei 237), Schnitt mit Komma („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle,
-  bei widersprüchlichen Quellen der kleinere Wert. Mit Worten zum Inhalt kein Schluss; ohne sie die
-  Reaktion (außer der Satz ist schon lang), nie „so können sich Interessierte vorab orientieren“. Unter 30 Bewertungen oder unter
-  4,5 keine Bewertungszahlen 2) Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“
-  nur, wenn mindestens 2 Bewertungen es tragen) 3) abhebendes Detail von der Website, auch Wachstum
-  oder Stellenanzeige als Erkenntnis 4) Fallback der Kampagne. Die Reihenfolge der Kampagne hat
-  Vorrang, wo sie etwas anderes festlegt.
+  bei widersprüchlichen Quellen der kleinere Wert. Mit Worten zum Inhalt kein Schluss. Unter 30
+  Bewertungen oder unter 4,5 keine Bewertungszahlen 2) Lob aus Bewertungstexten (Kundenstimme;
+  Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen) 3) abhebendes
+  Detail: Besonderheit, Projekt, Auszeichnung oder Geschichte, untereinander gleichrangig, auch
+  Wachstum oder Stellenanzeige als Erkenntnis 4) Anzahl und Schnitt allein, ohne Worte zum Inhalt (ab
+  30 und 4,5), mit der Reaktion (außer der Satz ist schon lang), nie „so können sich Interessierte
+  vorab orientieren“ 5) Fallback der Kampagne. Sterne ohne Inhalt landen damit meist in Variante B
+  oder gar nicht. Die Reihenfolge der Kampagne hat Vorrang, wo sie etwas anderes festlegt.
 - Länge: höchstens zwei Sätze, drei nur im absoluten Ausnahmefall, zusammen höchstens 30 Wörter.
 - Einstiege abwechseln, keiner ist Standard: nach der letzten Ziffer der Lead-ID 0-2 „mir ist
   aufgefallen, dass …“, 3-5 „ich hab mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“,

@@ -8,10 +8,11 @@
 Maßgeblich ist der Abschnitt „Abhebung und Austauschtest“ in `outreach-copy` →
 `references/copy-lehre.md`. Für die Recherche heißt das:
 
-Seit 31.10.2026 stehen die Sterne vorn (Entscheidung Giuliano):
+Rangfolge seit 31.10.2026 (Entscheidung Giuliano, zweite Fassung):
 
-1. **Anzahl und Schnitt der Bewertungen** (bester Anker, immer zuerst recherchieren), nur bei mindestens
-   30 Bewertungen und einem Schnitt ab 4,5; darunter trägt die Zahl keinen Anker. Werte aus dem Import
+1. **Anzahl und Schnitt der Bewertungen mit Lob-Thema** (bester Anker, immer zuerst recherchieren), nur
+   bei mindestens 30 Bewertungen und einem Schnitt ab 4,5 und nur, wenn gelesene Rezensionen ein Lob mit
+   Inhalt belegen; darunter trägt die Zahl keinen Anker. Werte aus dem Import
    (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, den kleineren
    Wert notieren. Dazu das Lob-Thema, das die meisten gelesenen Rezensionen tragen, in ein oder zwei
    Worten mit Zählung („ruhiger Umgang mit Angstpatienten (3 Rezensionen)“).
@@ -19,10 +20,11 @@ Seit 31.10.2026 stehen die Sterne vorn (Entscheidung Giuliano):
    Shops, Shop-Bewertungen. Konkrete paraphrasierbare Aussagen über DIESEN Betrieb (was genau gelobt
    wird, wie viele Bewertungen dieses Lob tragen).
 3. **Abhebendes Detail von der Website**: eigener Name oder eigenes Konzept, ungewöhnliche Zeit oder
-   Zahl, eigenes Verfahren, seltene Spezialisierung, Auszeichnung. Auch Stellenanzeigen/Wachstum:
-   festhalten, was die Anzeige über den Betrieb verrät (Wachstum, Spezialisierung, Projekt), nicht
-   nur dass gesucht wird.
-4. **Fallback der Kampagne** (Branche/Region): steht im `intro`-Prompt, nicht in der Recherche.
+   Zahl, eigenes Verfahren, seltene Spezialisierung, Projekt, Auszeichnung, Geschichte. Auch
+   Stellenanzeigen/Wachstum: festhalten, was die Anzeige über den Betrieb verrät (Wachstum,
+   Spezialisierung, Projekt), nicht nur dass gesucht wird.
+4. **Anzahl und Schnitt allein**, ohne belegtes Lob-Thema (ab 30 Bewertungen und 4,5).
+5. **Fallback der Kampagne** (Branche/Region): steht im `intro`-Prompt, nicht in der Recherche.
 
 **Austauschtest:** Ein Fund, der auf zehn andere Betriebe derselben Branche in der Stadt passt, ist
 kein Anker, auch nicht mit Nutzen („digital scannen, hilft bei Würgereiz“).

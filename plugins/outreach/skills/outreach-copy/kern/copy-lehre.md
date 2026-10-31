@@ -347,10 +347,11 @@ Prophylaxe/Dentalhygiene, digitaler Scan/Abdruck, Implantate allgemein.
 
 ## Rangfolge der Anker
 
-Entscheidung 31.10.2026: Sterne zuerst.
+Entscheidung 31.10.2026 (zweite Fassung):
 
-1. **Anzahl und Schnitt der Bewertungen**, dazu ein oder zwei Worte zum Inhalt der Bewertungen:
-   erst ab mindestens 30 Bewertungen und einem Schnitt ab 4,5. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die
+1. **Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt der Bewertungen**:
+   erst ab mindestens 30 Bewertungen und einem Schnitt ab 4,5 und nur, wenn die Recherche ein Lob mit
+   Inhalt belegt. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die
    echte ist: „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63;
    ab 100 auf die erste Stelle, „über 200“ bei 237), Schnitt
    mit Komma („4,8“). Widersprechen sich Quellen, gilt der kleinere Wert. Darunter keine
@@ -360,10 +361,12 @@ Entscheidung 31.10.2026: Sterne zuerst.
 2. **Lob aus Bewertungstexten** (Paraphrase). Plural oder „immer wieder“ nur, wenn mindestens zwei
    Bewertungen das Lob tragen. Der Einstieg nennt die Quelle („ich hab mir deine Bewertungen
    angeschaut, und …“); ein nacktes „jemand schreibt, dass …“ wirkt wie aus dem Nichts.
-3. **Abhebendes Detail von der Website**, auch Wachstum oder eine Stellenanzeige als Erkenntnis über
-   den Betrieb (Wachstum, Spezialisierung, Projekt). Nie „ich hab gesehen, dass du gerade …
-   suchst“, nie „du stellst ein“.
-4. **Fallback der Kampagne.**
+3. **Abhebendes Detail**: Besonderheit, Projekt, Auszeichnung oder Geschichte, untereinander
+   gleichrangig, auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb (Wachstum,
+   Spezialisierung, Projekt). Nie „ich hab gesehen, dass du gerade … suchst“, nie „du stellst ein“.
+4. **Anzahl und Schnitt allein**, ohne Worte zum Inhalt: ab 30 Bewertungen und 4,5, mit einer
+   Reaktion. Sterne ohne Inhalt landen damit meist in einer zweiten Variante oder gar nicht.
+5. **Fallback der Kampagne.**
 
 Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall. Wird der Satz lang, kommt kein
 Schluss.
@@ -396,9 +399,12 @@ Schluss):
    (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer Bewertungszahl ohne Worte zum Inhalt. In der
    Vergangenheit erzählt, wie unter Kollegen. Richtung und Tonlage aus den Antwortdaten (725
    kontaktierte Intros, Antwortquote 13,0 bis 6,1 %): „das fand ich richtig schön“, „das hat mir
-   gut gefallen“, „das fand ich richtig sympathisch“, „das
-   hat mich angesprochen“. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton bilden
-   (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs
+   gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“; dazu als Richtung
+   (31.10.2026) „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“ (hinter einem Lob
+   aus Bewertungen), „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut
+   gemacht“ (hinter einer Besonderheit). „das ist mir direkt aufgefallen“ ist erlaubt, aber die
+   schwächste Wahl, nur wenn keine andere passt. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton bilden
+   (bei einer historischen Kegelbahn etwa „da kamen direkt Erinnerungen hoch“), höchstens etwa sechs
    Wörter. „richtig“ ist erlaubt, Übertreibung („total begeistert“) nicht. Die Reaktion wechselt
    von Lead zu Lead, nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl ohne Worte zum
    Inhalt steht eine Reaktion.

@@ -75,9 +75,10 @@ ihm mit `art` und `grund`, was zu tun ist.
     hält man nur, wenn die Arbeit stimmt“, „da machst du vieles richtig“, „zeigt, dass die Behandlung
     ankommt“), eine Reaktion, vor der im selben Satz kein Detail steht, oder eine Behauptung, die nicht
     direkt aus dem Detail folgt („deine Patienten lieben das“). Kein Befund: ein fehlender Schluss; eine
-    kurze Reaktion in der Vergangenheit am Detail („das fand ich richtig schön“, „das hat mir gut
-    gefallen“; „richtig“ ist keine Übertreibung), auch eine eigene kurze Reaktion im selben Ton statt der
-    vorgeschlagenen Form („da musste ich direkt schmunzeln“), solange sie zum Anker passt und keine
+    kurze Reaktion in der Vergangenheit am Detail („das fand ich richtig schön“, „das hab ich richtig
+    gern gelesen“, „das fand ich richtig gut gemacht“; „richtig“ ist keine Übertreibung; „das ist mir direkt aufgefallen“
+    nur als schwächste Wahl, wenn keine andere passt), auch eine eigene kurze Reaktion im selben Ton statt der
+    vorgeschlagenen Form („da kamen direkt Erinnerungen hoch“), solange sie zum Anker passt und keine
     Floskel ist; eine Würdigung mit konkretem neuem Inhalt („da steckt
     richtig viel Handarbeit drin“). Ein Schluss hinter einem Lob aus Bewertungstexten, einer
     Auszeichnung oder neben einem lobenden festen Folgesatz lobt doppelt: Hinweis (`text`). Eine
@@ -97,8 +98,9 @@ ihm mit `art` und `grund`, was zu tun ist.
     statt „über 60“), ungerundete Zahl über 100, Schnitt ohne Komma, der größere von zwei widersprüchlichen Werten, Worte zum Inhalt
     der Bewertungen, die die Recherche nicht belegt (Plural nur bei mindestens zwei Rezensionen mit genau
     diesem Lob), oder ein Schluss hinter solchen Worten. Seit 31.10.2026 stehen Anzahl und Schnitt (ab 30
-    und 4,5) in der Rangfolge vorn: Ein Intro mit Bewertungszahl ist kein Befund, nur weil die Recherche
-    auch ein Lob oder ein Website-Detail belegt.
+    und 4,5) mit belegten Worten zum Inhalt vorn; Anzahl und Schnitt allein kommen erst nach Bewertungslob
+    und abhebendem Detail. Ein Befund ist ein Intro mit Zahl allein, obwohl die Recherche ein Lob, ein
+    abhebendes Detail oder ein Lob-Thema zur Zahl belegt.
   Verstoß: `ablehnen`, `art=text`.
 - **Copy:** Intro höchstens zwei Sätze (drei nur im absoluten Ausnahmefall), zusammen höchstens 30 Wörter (Chance-Intro mit Beobachtung: 35), EIN Detail (gestapelte Lobpunkte,
   Projekte oder Titel und mehr als 32 Wörter sind ein Verstoß), beginnt klein, nur positiv, keine

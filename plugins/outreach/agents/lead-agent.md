@@ -132,9 +132,10 @@ gelten immer.
   keine Floskel, kein Pitch, keine erfundene Zahl, keine Gedankenstriche; keine internen Scores.
   Anführungszeichen nur als „…“, geschlossen mit “, nie mit dem geraden Zeichen (").
 - Intro-Gegenprobe vor dem Speichern, Punkt für Punkt:
-  - Rangfolge: zuerst Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt der
-    Bewertungen (nur ab 30 Bewertungen und 4,5), dann Lob aus Bewertungstexten, dann abhebendes Detail
-    von der Website (auch Wachstum oder Stellenanzeige als Erkenntnis), dann der Fallback der Kampagne.
+  - Rangfolge: 1) Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt (nur ab 30
+    Bewertungen und 4,5 und nur, wenn die Recherche ein Lob mit Inhalt belegt; ohne Schluss), 2) Lob aus
+    Bewertungstexten, 3) abhebendes Detail (Besonderheit, Projekt, Auszeichnung, Geschichte, auch Wachstum
+    oder Stellenanzeige als Erkenntnis), 4) Anzahl und Schnitt allein mit Reaktion, 5) der Fallback der Kampagne.
     Legt die Kampagne eine andere Reihenfolge fest, gilt ihre.
   - Austauschtest: Passt der Satz auf zehn andere Betriebe derselben Branche in der Stadt, ist er kein
     Aufhänger: nächster Anker, zuletzt der Fallback. Ein Nutzen rettet keine Standardleistung.
@@ -153,10 +154,10 @@ gelten immer.
     Pflicht. Rangfolge: 1) Kein Schluss, wenn das Detail schon selbst ein Lob ist (was Kunden in
     Bewertungen schreiben, eine Auszeichnung, ein Preis) oder der erste Satz des festen Mailtexts selbst
     lobt, oder wenn der Satz schon lang ist. 2) Sonst, bei einem neutralen Faktum oder einer Bewertungszahl ohne Worte zum Inhalt, eine kurze persönliche Reaktion
-    direkt hinter dem benannten Detail, in der Vergangenheit, im Ton der erprobten Formen „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“
+    direkt hinter dem benannten Detail, in der Vergangenheit, im Ton der Formen „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“, dazu als Richtung „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“ (hinter einem Lob aus Bewertungen), „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut gemacht“ (hinter einer Besonderheit); „das ist mir direkt aufgefallen“ ist erlaubt, aber die schwächste Wahl
     („richtig“ ist erlaubt, Übertreibung nicht); sie muss das Detail
     nicht wiederholen und wechselt von Lead zu Lead. Eine Form schlägt der Block `SCHLUSS DES OPENERS`
-    des System-Prompts vor, als Richtung, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs Wörter, keine Floskel;
+    des System-Prompts vor, als Richtung, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da kamen direkt Erinnerungen hoch“), höchstens etwa sechs Wörter, keine Floskel;
     passt der Vorschlag nicht (etwa „schön“ hinter einer Bewertungszahl), eine eigene bilden. Fehlt der
     Block (älterer Server), variiere sie selbst; nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl ohne Worte zum Inhalt steht die Reaktion.
     3) Eine Würdigung nur ausnahmsweise, wenn sie etwas Neues und Konkretes über den Betrieb sagt, das

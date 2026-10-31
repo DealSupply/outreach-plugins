@@ -92,7 +92,7 @@ Gegensatzpaare (die Spalte „besteht“ zeigt den Fund, nicht den fertigen Satz
 Das Intro besteht aus Einstieg, Anker und Abschluss; der Abschluss ist keine Pflicht. Rangfolge (Entscheidung 23.10.2026 nach Blindtests: Würdigungen gerieten in 18 von 77 Mails zum Gutachten oder wiederholten das Detail, Reaktionen wurden kaum bemängelt; bei Kampagne 301 kamen alle Interessenten aus Intros ohne Schluss):
 
 1. **Kein Schluss**, wenn das Detail schon selbst ein Lob ist (was Kunden in Bewertungen schreiben, eine Auszeichnung, ein Preis) oder der erste Satz des festen Mailtexts selbst lobt: nie zweimal loben.
-2. **Sonst eine kurze persönliche Reaktion** direkt hinter dem benannten Detail, bei einem neutralen Faktum (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer Bewertungszahl, in der Vergangenheit erzählt wie unter Kollegen. Die Formen stammen aus den Antwortdaten (Prod-Dump 23.10.2026, 725 kontaktierte Intros, Antwortquote 13,0 bis 6,1 %): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“. Sie sind Richtung und Tonlage, keine Pflicht: Der Server schlägt je Lead eine vor. Passt eine eigene kurze Reaktion besser zum Detail, formuliert das Modell sie im selben Ton (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs Wörter, keine Floskel (Entscheidung 23.10.2026, Mittelweg). „richtig“ ist erlaubt, Übertreibung („total begeistert“) und Floskeln nicht. Sie sagt nur, dass es aufgefallen ist oder gefallen hat, muss das Detail nicht wiederholen, steht nie allein und wechselt von Lead zu Lead: nie derselbe Satz in allen Mails einer Kampagne.
+2. **Sonst eine kurze persönliche Reaktion** direkt hinter dem benannten Detail, bei einem neutralen Faktum (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer Bewertungszahl, in der Vergangenheit erzählt wie unter Kollegen. Die Formen stammen aus den Antwortdaten (Prod-Dump 23.10.2026, 725 kontaktierte Intros, Antwortquote 13,0 bis 6,1 %): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“; dazu als Richtung (Entscheidung Giuliano 31.10.2026) „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“ (hinter einem Lob aus Bewertungen), „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut gemacht“ (hinter einer Besonderheit). „das ist mir direkt aufgefallen“ ist erlaubt, aber die schwächste Wahl, nur wenn keine andere passt. Sie sind Richtung und Tonlage, keine Pflicht: Der Server schlägt je Lead und Intro-Variante eine vor und nennt, welche Form wohinter passt. Passt eine eigene kurze Reaktion besser zum Detail, formuliert das Modell sie im selben Ton (bei einer historischen Kegelbahn etwa „da kamen direkt Erinnerungen hoch“), höchstens etwa sechs Wörter, keine Floskel (Entscheidung 23.10.2026, Mittelweg). „richtig“ ist erlaubt, Übertreibung („total begeistert“) und Floskeln nicht. Sie sagt nur, dass es aufgefallen ist oder gefallen hat, muss das Detail nicht wiederholen, steht nie allein und wechselt von Lead zu Lead: nie derselbe Satz in allen Mails einer Kampagne.
 3. **Eine Würdigung nur ausnahmsweise**, wenn sie etwas Neues und Konkretes über den Betrieb sagt, das nicht schon im Detail steht: Anerkennung mit Inhalt („da steckt richtig viel Handarbeit drin“), Seltenheit als eigene Erfahrung („so eine Nachsorge ist mir noch nicht begegnet“), ein Superlativ am Detail nur bei wirklich beeindruckendem Anker. Nie Gutachten-Ton, nie „das zeigt, wie …“, „das zeigt, dass …“ oder „das spricht für …“ über Ausrichtung, Erfahrung oder Qualität. Im Zweifel die Reaktion; klingt auch sie nicht, bleibt das Faktum ohne Schluss. Nie Würdigung und Reaktion hintereinander.
 
 Verboten:
@@ -133,12 +133,13 @@ Gegenbeispiel Folgerung im Gutachten-Ton: „du betreibst ein Herren-Kosmetikstu
 
 ### Bewertungen: Rangfolge der Anker
 
-Entscheidung Giuliano 31.10.2026: Sterne zuerst.
+Entscheidung Giuliano 31.10.2026 (zweite Fassung):
 
-1. Anzahl und Schnitt der Bewertungen, dazu ein oder zwei Worte zum Inhalt der Bewertungen: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5). Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die echte ist: „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63; ab 100 auf die erste Stelle, „über 200“ bei 237), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Die Worte zum Inhalt nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“ oder „kompetent“), im Plural nur bei mindestens 2 Bewertungen mit genau diesem Lob; mit ihnen kein Schluss. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
-2. Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen).
-3. Abhebendes Detail von der Website, auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb.
-4. Fallback der Kampagne.
+1. Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt der Bewertungen: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5), und nur, wenn die Recherche ein Lob mit Inhalt belegt. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die echte ist: „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63; ab 100 auf die erste Stelle, „über 200“ bei 237), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Die Worte zum Inhalt nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“ oder „kompetent“), im Plural nur bei mindestens 2 Bewertungen mit genau diesem Lob; mit ihnen kein Schluss. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
+2. Lob aus Bewertungstexten (Kundenstimme; Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen).
+3. Abhebendes Detail: Besonderheit, Projekt, Auszeichnung oder Geschichte, untereinander gleichrangig; auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb.
+4. Anzahl und Schnitt allein, ohne Worte zum Inhalt (ab 30 Bewertungen und 4,5), mit einer Reaktion. Sterne ohne Inhalt landen damit meist in einer zweiten Variante oder gar nicht.
+5. Fallback der Kampagne.
 
 Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall. Wird der Satz lang, kommt kein Schluss.
 
@@ -169,7 +170,7 @@ Keine Mustersätze je Branche. Beispiele in Prompts stehen nur strukturell oder 
 
 ## Angle-Hierarchie (in dieser Reihenfolge versuchen)
 
-Die Rangfolge aus „Bewertungen: Rangfolge der Anker“ im Detail; seit 31.10.2026 kommt Angle 3 (Anzahl und Schnitt) zuerst, die Nummern unten sind geblieben. Jeder Angle muss den Austauschtest bestehen, sonst gilt der nächste. Die Vorlagen zeigen den Aufbau, die Beispiele einen fertigen Opener mit positivem Schluss; beides nicht wörtlich übernehmen.
+Die Rangfolge aus „Bewertungen: Rangfolge der Anker“ im Detail; seit 31.10.2026 kommt Angle 3 (Anzahl und Schnitt) mit belegten Worten zum Inhalt zuerst, ohne solche Worte nach Angle 1 und 2; die Nummern unten sind geblieben. Jeder Angle muss den Austauschtest bestehen, sonst gilt der nächste. Die Vorlagen zeigen den Aufbau, die Beispiele einen fertigen Opener mit positivem Schluss; beides nicht wörtlich übernehmen.
 
 ### Angle 1: Lob aus Bewertungstexten (bester Angle)
 
@@ -199,7 +200,7 @@ Die Rangfolge aus „Bewertungen: Rangfolge der Anker“ im Detail; seit 31.10.2
 
 ### Angle 3: Anzahl und Schnitt der Bewertungen
 
-**Wann:** Seit 31.10.2026 der erste Anker, sobald mindestens 30 Bewertungen mit einem Schnitt ab 4,5 vorliegen. Unter 30 Bewertungen oder unter 4,5 keine Bewertungszahlen.
+**Wann:** Seit 31.10.2026 der erste Anker, sobald mindestens 30 Bewertungen mit einem Schnitt ab 4,5 vorliegen und die Recherche ein Lob mit Inhalt belegt; ohne solches Lob erst nach Bewertungslob und abhebendem Detail. Unter 30 Bewertungen oder unter 4,5 keine Bewertungszahlen.
 **Anker:** Zahl gerundet, Schnitt mit Komma, Quelle im Einstieg, dazu ein oder zwei Worte zum Inhalt der Bewertungen, wenn belegt (dann ohne Schluss). Werte aus dem Import (Google-Profil) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert.
 
 | Vorlage | Echtes Beispiel |
@@ -234,7 +235,7 @@ Einstiege: keiner ist Standard. Die letzte Ziffer der Lead-ID entscheidet, ein B
 - Abhebung statt Leistungsnennung: Der Opener besteht den Austauschtest und nennt kein Thema von der Sperrliste der Kampagne (außer als Lob aus Bewertungstexten). Ein Nutzen rettet keine Standardleistung
 - Nach einem neutralen Faktum oder einer Bewertungszahl ein kurzer positiver Schluss aus dem konkreten Detail (ein Lob aus Bewertungstexten oder eine Auszeichnung trägt sich selbst, nie zweimal loben): eine kurze, schlichte Reaktion am benannten Detail, je Lead wechselnd, eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem; nie „das zeigt, wie …“, nie ein Mechanik-Nutzen und nie ein leeres Prüfer-Urteil (Rangfolge und Leitplanken unter „Positiver Schluss“); der Fallback-Satz bleibt ohne Schluss
 - Ausschließlich positiv: echtes Lob oder anerkennende Beobachtung, getragen vom konkreten Detail. Austauschbare Bewertungsfloskeln und Superlative ohne Detail („das spricht für sich", „das sieht man selten", „das sieht man nicht immer", „hat man nicht alle Tage", „finde ich stark", „finde ich spannend", „Hammer", „beeindruckend", auch umgestellt wie „ich finde spannend, dass …") sind verboten (ListM8-Regel), und zwar auch als Beispielsatz: Modelle kopieren Beispiele
-- Anker in der Rangfolge (seit 31.10.2026): zuerst Anzahl und Schnitt mit ein oder zwei Worten zum Inhalt (nur ab 30 Bewertungen und 4,5, Zahl gerundet, Schnitt mit Komma, bei widersprüchlichen Quellen der kleinere Wert; mit Worten zum Inhalt kein Schluss), dann Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder" nur, wenn mindestens 2 Bewertungen dieses Lob tragen), dann abhebendes Website-Detail, zuletzt der Fallback
+- Anker in der Rangfolge (seit 31.10.2026): zuerst Anzahl und Schnitt mit ein oder zwei Worten zum Inhalt (nur ab 30 Bewertungen und 4,5 und nur mit belegtem Lob, genau oder abgerundet und nie zu hoch, Schnitt mit Komma, bei widersprüchlichen Quellen der kleinere Wert; ohne Schluss), dann Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder" nur, wenn mindestens 2 Bewertungen dieses Lob tragen), dann abhebendes Detail (Besonderheit, Projekt, Auszeichnung, Geschichte), dann Anzahl und Schnitt allein mit Reaktion, zuletzt der Fallback
 - Stellenanzeige: die Erkenntnis über den Betrieb nutzen (Wachstum, Spezialisierung, Projekt), ohne anzukündigen, dass der Betrieb sucht oder einstellt
 - Ein zweiter Satz ist konkret und wiederholt oder nimmt nicht vorweg, was der feste Text danach sagt. Beginnt der feste Text mit „Das hat mich neugierig gemacht.", darf kein Intro-Satz mit dieser Aussage davor stehen
 - Zuschreibung stimmt: Der angeschriebenen Person nie etwas zuschreiben, das einer anderen gehört (etwa den Podcast der Inhaberin in einer Mail an eine Mitarbeiterin). Die Person beim Namen nennen oder einen Anker wählen, der zur angeschriebenen Person gehört
@@ -293,21 +294,23 @@ nur als Lob aus Bewertungstexten):
 [SPERRLISTE DER KAMPAGNE, meist 6-10 Begriffe aus Branche und Zielgruppe]
 
 ANKER-REIHENFOLGE (nimm den ersten, der den Austauschtest besteht):
-1. Anzahl und Schnitt der Bewertungen, nur bei mindestens 30 Bewertungen
-   und einem Schnitt ab 4,5: Zahl genau oder abgerundet, nie zu hoch
-   ("80 Bewertungen" bei genau 80, "über 60" bei 63, "über 200" bei 237), Schnitt mit Komma
-   ("4,8"), dazu ein oder zwei Worte zum Inhalt der Bewertungen, wenn
-   belegt (dann ohne Schluss). Werte aus dem Import (Google-Profil) gelten
-   als Quelle; widersprechen sich Quellen, nimm den kleineren Wert. Unter
-   30 Bewertungen oder unter 4,5 keine Bewertungszahlen.
+1. Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt,
+   nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5 und nur, wenn
+   die Recherche ein Lob mit Inhalt belegt: Zahl genau oder abgerundet, nie
+   zu hoch ("80 Bewertungen" bei genau 80, "über 60" bei 63, "über 200" bei
+   237), Schnitt mit Komma ("4,8"), ohne Schluss. Werte aus dem Import
+   (Google-Profil) gelten als Quelle; widersprechen sich Quellen, nimm den
+   kleineren Wert.
 2. Lob aus Bewertungstexten: eine konkrete Paraphrase, was genau gelobt
    wird. Plural oder "immer wieder" nur, wenn mindestens 2 Bewertungen
    dieses Lob tragen.
-3. Abhebendes Detail von der Website, auch Wachstum oder eine
-   Stellenanzeige als Erkenntnis über den Betrieb (Wachstum,
-   Spezialisierung, Projekt). Kündige nie an, dass der Betrieb sucht oder
-   einstellt.
-4. FALLBACK.
+3. Abhebendes Detail: Besonderheit, Projekt, Auszeichnung oder Geschichte,
+   auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb.
+   Kündige nie an, dass der Betrieb sucht oder einstellt.
+4. Anzahl und Schnitt allein, ohne Worte zum Inhalt (ab 30 Bewertungen
+   und 4,5), mit einer Reaktion. Unter 30 Bewertungen oder unter 4,5 keine
+   Bewertungszahlen.
+5. FALLBACK.
 
 POSITIVER SCHLUSS: Kein Schluss, wenn das Detail schon selbst ein Lob ist
 (ein Lob aus Bewertungstexten, eine Auszeichnung) oder der feste Folgesatz
@@ -316,7 +319,8 @@ Worte zum Inhalt, eine
 kurze persönliche Reaktion direkt hinter dem benannten Detail (muss es
 nicht wiederholen), in der Vergangenheit erzählt, kurz und ohne
 Übertreibung (Muster: "das fand ich richtig schön", "das hat mir gut
-gefallen", "das hat mich angesprochen"; oder eine eigene kurze Reaktion
+gefallen", "das hat mich angesprochen", "das fand ich richtig gut
+gemacht"; oder eine eigene kurze Reaktion
 im selben Ton, höchstens etwa sechs Wörter; nie allein, nie als feste
 Wendung, von Lead zu Lead wechselnd). Eine Würdigung nur ausnahmsweise,
 wenn sie etwas Neues und Konkretes über den Betrieb sagt, das nicht schon

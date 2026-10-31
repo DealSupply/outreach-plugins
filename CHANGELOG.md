@@ -5,13 +5,15 @@
 Passt zu ListM8 mit Intro-Varianten und Tags (Plan „Intro-Varianten mit Tags“, 31.10.2026). Ältere Server liefern kein `introVariables` und verlangen bei Chance-Variablen noch `angles`; dann gelten die Hinweise für ältere Server in den Agents.
 
 **outreach**
-- `outreach-copy`, Copy-Kern, `lead-agent`, `verify-agent`, `outreach-generate`, `outreach-verify`, `outreach-campaign`, `outreach-research` → Rangfolge der Anker mit Sterne zuerst: Anzahl und Schnitt der Bewertungen (ab 30 und 4,5) mit ein oder zwei Worten zum Inhalt, dann ohne Schluss; danach Lob aus Bewertungstexten, Website-Detail, Fallback. Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall; wird der Satz lang, kein Schluss.
+- `outreach-copy`, Copy-Kern, `lead-agent`, `verify-agent`, `outreach-generate`, `outreach-verify`, `outreach-campaign`, `outreach-research` → neue Rangfolge der Anker (siehe unten, zweite Fassung). Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall; wird der Satz lang, kein Schluss.
 - `outreach-copy`, `lead-agent`, `outreach-generate` → Intro-Varianten: `intro` das beste Intro, `intro_b` das zweitbeste mit einem anderen Anker-Typ; ohne zweiten guten Anker ein Rückfall (Wert leer, Anker `rueckfall`), der Server setzt das Intro aus A ein. Standard bleibt ein Intro; den Test schaltet der Kunde in der App ein.
 - Tags je Intro als Schlüssel im JSON der Variablen: `<name>__anker` und `<name>__schluss`. `angles` braucht es nicht mehr; der Winkel einer Chance-Variable folgt dem Anker-Tag. `verify-agent` prüft Rangfolge, Tags und Rückfall.
 - Chance-Winkel ist ein Anker unter vielen, frei wählbar, auch in englischen Kampagnen; eine Chance-Variable älterer Kampagnen fällt ohne Beleg auf das Intro aus A zurück statt auf ein eigenes Lob.
 - `outreach-copy`, Copy-Kern, Beispiel-Blueprint, `outreach-campaign` → Mail 3: Die Schlussfrage nennt das Geschenk aus Mail 1 konkret, was es ist und für wen.
 - Korrekturen nach dem Testlauf (31.10.2026): Bewertungszahl genau oder abgerundet, nie zu hoch („80 Bewertungen“ bei genau 80, „über 60“ bei 63); A behält bei belegtem Lob die Sterne mit den Worten zum Inhalt, B wiederholt dieses Lob nie; vor dem Rückfall nimmt B einen zweiten guten Anker desselben Typs; A und B enden nie wortgleich, der Server schlägt je Intro-Variable eine eigene Reaktion vor; ein Lob aus einem Bewertungs-Widget nennt die Plattform als Quelle, nie die Website.
 - „hängen geblieben“ in jeder Form verboten (Entscheidung Giuliano 31.10.2026): aus den Reaktionsformen gestrichen, auf der Floskelliste, Beispiele ersetzt.
+- Rangfolge der Anker, zweite Fassung (Entscheidung Giuliano 31.10.2026, ersetzt „Sterne zuerst“): 1) Sterne mit ein, zwei Worten zum Inhalt (nur ab 30 und 4,5 und nur mit belegtem Lob, ohne Schluss), 2) Lob aus Bewertungen, 3) Besonderheit, Projekt, Auszeichnung, Geschichte, 4) Sterne allein mit Reaktion, 5) Ersatzsatz.
+- Reaktionsformen: die vier aus den Prod-Daten plus „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“, „das hat mich echt gefreut“, „das fand ich richtig gut gemacht“ als Richtung, mit Hinweis, welche Form hinter welche Anker-Art passt. „das ist mir direkt aufgefallen“ bleibt die schwächste Wahl.
 
 ## 2026-10-31 – outreach 0.4.4
 
