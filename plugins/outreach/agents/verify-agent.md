@@ -61,7 +61,7 @@ ihm mit `art` und `grund`, was zu tun ist.
   - Positiver Schluss (Rangfolge: kein Schluss, wenn das Detail selbst ein Lob ist oder der feste
     Folgesatz lobt; sonst eine kurze Reaktion am Detail; eine Würdigung nur ausnahmsweise mit
     etwas Neuem und Konkretem). Verstoß ist ein Schluss, der eine Floskel oder ein Superlativ ohne Detail
-    ist („finde ich stark“, „Hammer“, „das sieht man selten“, „hat man nicht alle Tage“, „beeindruckend“,
+    ist („finde ich stark“, „Hammer“, „hängen geblieben“ in jeder Form, „das sieht man selten“, „hat man nicht alle Tage“, „beeindruckend“,
     „das spricht für sich“), eine Würdigung im Gutachten-Ton oder als Folgerung über Ausrichtung,
     Erfahrung oder Qualität („das zeigt, wie klar der Betrieb auf seine Kundschaft ausgerichtet ist“,
     „seit 2004 in der Branche, das spricht für viel Branchenerfahrung“, „macht das Angebot schön
@@ -75,8 +75,8 @@ ihm mit `art` und `grund`, was zu tun ist.
     hält man nur, wenn die Arbeit stimmt“, „da machst du vieles richtig“, „zeigt, dass die Behandlung
     ankommt“), eine Reaktion, vor der im selben Satz kein Detail steht, oder eine Behauptung, die nicht
     direkt aus dem Detail folgt („deine Patienten lieben das“). Kein Befund: ein fehlender Schluss; eine
-    kurze Reaktion in der Vergangenheit am Detail („das fand ich richtig schön“, „das ist mir direkt
-    hängen geblieben“; „richtig“ ist keine Übertreibung), auch eine eigene kurze Reaktion im selben Ton statt der
+    kurze Reaktion in der Vergangenheit am Detail („das fand ich richtig schön“, „das hat mir gut
+    gefallen“; „richtig“ ist keine Übertreibung), auch eine eigene kurze Reaktion im selben Ton statt der
     vorgeschlagenen Form („da musste ich direkt schmunzeln“), solange sie zum Anker passt und keine
     Floskel ist; eine Würdigung mit konkretem neuem Inhalt („da steckt
     richtig viel Handarbeit drin“). Ein Schluss hinter einem Lob aus Bewertungstexten, einer

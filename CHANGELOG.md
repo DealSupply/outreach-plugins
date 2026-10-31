@@ -11,6 +11,7 @@ Passt zu ListM8 mit Intro-Varianten und Tags (Plan „Intro-Varianten mit Tags�
 - Chance-Winkel ist ein Anker unter vielen, frei wählbar, auch in englischen Kampagnen; eine Chance-Variable älterer Kampagnen fällt ohne Beleg auf das Intro aus A zurück statt auf ein eigenes Lob.
 - `outreach-copy`, Copy-Kern, Beispiel-Blueprint, `outreach-campaign` → Mail 3: Die Schlussfrage nennt das Geschenk aus Mail 1 konkret, was es ist und für wen.
 - Korrekturen nach dem Testlauf (31.10.2026): Bewertungszahl genau oder abgerundet, nie zu hoch („80 Bewertungen“ bei genau 80, „über 60“ bei 63); A behält bei belegtem Lob die Sterne mit den Worten zum Inhalt, B wiederholt dieses Lob nie; vor dem Rückfall nimmt B einen zweiten guten Anker desselben Typs; A und B enden nie wortgleich, der Server schlägt je Intro-Variable eine eigene Reaktion vor; ein Lob aus einem Bewertungs-Widget nennt die Plattform als Quelle, nie die Website.
+- „hängen geblieben“ in jeder Form verboten (Entscheidung Giuliano 31.10.2026): aus den Reaktionsformen gestrichen, auf der Floskelliste, Beispiele ersetzt.
 
 ## 2026-10-31 – outreach 0.4.4
 
