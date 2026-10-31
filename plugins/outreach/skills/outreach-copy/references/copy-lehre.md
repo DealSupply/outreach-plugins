@@ -714,14 +714,15 @@ Das ist der Slot, den die meisten verschenken. In der Entry Mail wirkt Proof wie
 
 ## FUP3: Abschied mit Routing-Hinweis (Step 4, 40-60 Wörter, `delayDays` 7)
 
-**Aufgabe:** Tür offen lassen, ohne Druck, und mit einem Satz klären, ob jemand anderes der bessere Ansprechpartner ist. Betreff leer, die Mail läuft im Thread von Mail 3.
+**Aufgabe:** Tür offen lassen, ohne Druck, und mit einem Satz klären, ob jemand anderes der bessere Ansprechpartner ist. Betreff leer, die Mail läuft im Thread von Mail 3. Aufbau: Anrede, fester Abschiedssatz, dann der Routing-Absatz aus der AI-Variable `routing` (Standard in jeder Sequenz, Prompt in `routing-baustein.md`). Je Lead entsteht einer von drei Fällen:
 
-| Variante | Text |
+| Fall | Text des Abschieds |
 |:---------|:-----|
-| **Verständnisvoll mit Routing** | „Hallo Max, da ich bisher nichts gehört habe, gehe ich davon aus, dass es gerade nicht passt. Das ist absolut in Ordnung. Sag mir gern kurz Bescheid, falls ich mich damit besser bei jemand anderem im Team melden sollte. Alles Gute!" |
-| **Mit belegten Namen** (Variable `routing`) | „Hallo Max, ich bin mir nicht sicher, ob ich damit bei dir richtig bin oder eher bei Anna oder Tom. Gib mir gern kurz Bescheid." |
+| **A: belegte Namen** | „Hallo Max, da ich bisher nichts gehört habe, gehe ich davon aus, dass es gerade nicht passt. Das ist absolut in Ordnung. Ich bin mir nicht sicher, ob ich damit bei dir richtig bin oder eher bei Anna oder Tom. Gib mir gern kurz Bescheid." |
+| **B: Zuständigkeit unklar** | „Hallo Max, da ich bisher nichts gehört habe, gehe ich davon aus, dass es gerade nicht passt. Das ist absolut in Ordnung. Sag mir gern kurz Bescheid, falls ich mich damit besser bei jemand anderem im Team melden sollte." |
+| **C: Einzelbetrieb oder klar zuständig** | „Hallo Max, da ich bisher nichts gehört habe, gehe ich davon aus, dass es gerade nicht passt. Das ist absolut in Ordnung. Falls du dir den Entwurf später doch ansehen möchtest, gib mir einfach kurz Bescheid." |
 
-Kein Vorwurf, keine letzte Chance, keine Schuldzuweisung, keine künstliche Knappheit. Der Abschied bringt erfahrungsgemäß mehr Antworten als eine Dringlichkeits-Mail, genau weil er nichts will und eine leichte Antwort erlaubt („schreib Anna“). Die zweite Variante braucht ein Recherche-Ziel und die AI-Variable `routing`, siehe `routing-baustein.md`.
+Kein Vorwurf, keine letzte Chance, keine Schuldzuweisung, keine künstliche Knappheit, in Fall C kein neues Angebot. Der Abschied bringt erfahrungsgemäß mehr Antworten als eine Dringlichkeits-Mail, genau weil er nichts will und eine leichte Antwort erlaubt („schreib Anna“). Namen nur aus der Recherche mit belegter aktueller Zugehörigkeit, nie aus E-Mail-Adressen.
 
 ## Optional: Dringlichkeit als zusätzlicher Step
 

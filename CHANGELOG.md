@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-10-31 – outreach 0.4.4
+
+Passt zu ListM8 mit Routing als Standard im Abschied (31.10.2026); ältere Server legen `routing` bei neuen Kampagnen nicht selbst an, die Skills schreiben sie dann über den Blueprint.
+
+**outreach**
+- `outreach-copy`, `outreach-campaign` → der Abschied jeder neuen Sequenz trägt die AI-Variable `routing` als eigenen Absatz nach dem Abschiedssatz, statt des festen Satzes „sag mir gern kurz Bescheid, falls ich mich damit besser bei jemand anderem im Team melden sollte“ (der ist jetzt Fall B). `references/routing-baustein.md` ist vom Ausbau zum Standard geworden und trägt den Prompt wortgleich mit ListM8 in Du, Sie und Englisch: Fall A belegte Namen, Fall B der Team-Satz, Fall C eine weiche Nachfrage zum Angebot der ersten Mail ohne neues Angebot.
+- Kein eigenes Recherche-Ziel mehr nötig: Die Recherche nennt weitere aktuelle Ansprechpartner angebotsneutral unter „### Weitere Ansprechpartner“ oder vermerkt „Routing nicht sinnvoll“.
+- Beispiel-Blueprint, Copy-Lehre und Copy-Kern zeigen den Abschied mit den drei Fällen.
+
 ## 2026-10-27 – outreach 0.4.2
 
 Fasst die Arbeitsstände 0.3.43 bis 0.3.45 auf der Linie 0.4.x zusammen.

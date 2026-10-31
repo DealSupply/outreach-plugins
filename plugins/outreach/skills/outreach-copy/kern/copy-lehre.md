@@ -615,9 +615,13 @@ bessere Ansprechpartner ist. Läuft im Thread von Step 3, Betreff leer.
 passt. Das ist absolut in Ordnung. Sag mir gern kurz Bescheid, falls ich mich damit besser bei
 jemand anderem im Team melden sollte. Alles Gute!“
 
-Kennt die Recherche die richtigen Ansprechpartner namentlich, geht auch: „Hallo {{Vorname}}, ich
-bin mir nicht sicher, ob ich damit bei dir richtig bin oder eher bei Anna oder Tom. Gib mir gern
-kurz Bescheid.“ Nur mit belegten Namen.
+Der Routing-Satz wird je Empfänger geschrieben, nicht fest: Kennt die Recherche weitere aktuelle
+Ansprechpartner namentlich, heißt er „ich bin mir nicht sicher, ob ich damit bei dir richtig bin
+oder eher bei Anna oder Tom. Gib mir gern kurz Bescheid.“ (nur mit belegten Namen, nie aus
+E-Mail-Adressen geraten). Ohne belegte Namen bleibt der Team-Satz oben. Bei einem Einzelbetrieb
+oder einem eindeutig zuständigen Empfänger fällt die Frage nach der richtigen Person weg; dann
+eine weiche Nachfrage zum Angebot der ersten Mail („Falls du dir den Entwurf später doch ansehen
+möchtest, gib mir einfach kurz Bescheid.“), ohne neues Angebot.
 
 Kein Vorwurf, keine letzte Chance, keine künstliche Knappheit. Der Abschied bringt erfahrungsgemäß
 mehr Antworten als eine Dringlichkeits-Mail, gerade weil er nichts will und eine leichte Antwort

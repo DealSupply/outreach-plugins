@@ -504,7 +504,7 @@ bleibt er leer.
 | 1 | Entry Mail | 0 | 120 (Ziel 50-90) | eigener, neuer Thread | `{{ai.hallo}}` + `{{ai.intro}}` + feste Überleitung mit Offer + Feinheiten-Satz als eigener Absatz (A/C) + EIN CTA + Signatur |
 | 2 | Erinnerung | 3 | 50 | leer, Thread von Mail 1 | `{{ai.hallo}}` + nur nachhaken, weich wie eine schnell getippte Nachricht („du hast sicher viel um die Ohren, ich wollte nur sichergehen, dass meine Mail angekommen ist“). Kein Doppelpunkt-Opener, kein Offer, kein neuer Aspekt, kein `{{ai.intro}}` |
 | 3 | Neuer Winkel (Mehrwert + Social Proof) | 5 | 80 | eigener kurzer Betreff, NEUER Thread (z. B. „kurzes Update“) | `{{ai.hallo}}` + EIN Beleg: eine Case Story, eine Zahl, ein Ergebnis. HIER steht der Social Proof. Die Mail muss ohne den Verlauf von Mail 1 verständlich sein: höchstens ein Halbsatz Bezug auf das Angebot, kein neues Offer, kein `{{ai.intro}}` |
-| 4 | Abschied mit Routing-Hinweis | 7 | 60 | leer, Thread von Mail 3 | `{{ai.hallo}}` + Tür offen lassen, ohne Druck und ohne Vorwurf + Routing-Hinweis („sag mir gern kurz Bescheid, falls ich mich damit besser bei jemand anderem im Team melden sollte“). Kein Offer |
+| 4 | Abschied mit Routing | 7 | 60 | leer, Thread von Mail 3 | `{{ai.hallo}}` + Tür offen lassen, ohne Druck und ohne Vorwurf („da ich bisher nichts gehört habe, gehe ich davon aus, dass es gerade nicht passt. Das ist absolut in Ordnung.“) + `{{ai.routing}}` als eigener Absatz. Kein Offer |
 
 - Gezählt wird der Body ohne Betreff und ohne Signatur, den Bezug aus `{{ai.intro}}` (bis zu
   2 Sätzen) eingerechnet. Die Limits sind Obergrenzen: kürzer ist erlaubt und meist besser.
@@ -519,10 +519,13 @@ bleibt er leer.
   (dann 5 Steps, `delayDays` 0/3/5/7/7; Wortlimit 60; leerer Betreff, Thread von Mail 3). Ohne
   echten Grund entfällt sie, nichts Erfundenes und keine künstliche Knappheit.
 - Fehlt dem Nutzer ein echter Beleg für Step 3: nachfragen, nicht erfinden.
-- Der Routing-Hinweis in Step 4 steht als fester Satz im Body. Hat die Kampagne ein
-  Recherche-Ziel für Ansprechpartner, ersetzt die AI-Variable `routing` ihn durch eine Version mit
-  belegten Namen („bin ich bei dir richtig oder eher bei Anna oder Tom?“); Vorlage und Regeln in
-  `references/routing-baustein.md`.
+- Der Routing-Hinweis im Abschied ist Standard und steht immer als AI-Variable `routing`, nie als
+  fester Satz im Body. Sie schreibt je Lead einen von drei Fällen: belegte Namen aus der Recherche
+  („ich bin mir nicht sicher, ob ich damit bei dir richtig bin oder eher bei Anna oder Tom“), ohne
+  belegte Namen der Team-Satz („sag mir gern kurz Bescheid, falls ich mich damit besser bei jemand
+  anderem im Team melden sollte“), bei Einzelbetrieb oder eindeutig zuständigem Empfänger eine
+  weiche Nachfrage zum Angebot der ersten Mail, ohne neues Offer. Prompt (Du, Sie, Englisch) und
+  Regeln in `references/routing-baustein.md`; die Personen liefert die Recherche angebotsneutral.
 
 ## Betreffzeilen
 
