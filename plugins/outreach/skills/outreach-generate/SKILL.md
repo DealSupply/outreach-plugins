@@ -132,16 +132,18 @@ LEAD: {lead.company} (ID: {lead.id})
    - Kein harscher Deficit-Sprech? (ausbaufähig, nicht erreichbar, fehlerhaft, unzureichend, kaum nutzbar, schwach, schlecht)
    - Anrede gemäß emailGeneration.salutationRule und konsistent über alle Variablen? (nie gemischt)
    - hallo: nur die Begrüßungszeile mit Komma? Du-Form „Hallo Vorname,“ (Person der Versandadresse, bei generischen Adressen der Entscheider aus der Recherche), Fallback „Hallo,“ (dann Text im Singular, „dein Team“); Sie-Form „Hallo Frau/Herr Nachname,“ bzw. „Guten Tag,“; nie „Hallo Herr/Frau …“ bei Du-Form, kein erfundener Name oder Titel?
-   - intro: max. 2 Sätze (zusammen höchstens 30 Wörter, EIN Detail statt gestapelter Lobpunkte), erster Buchstabe klein, weitere Sätze groß, ausschließlich positiv, über den Empfänger, belegter Anker nach Rangfolge (Lob aus Bewertungstexten > abhebendes Website-Detail, auch Stellenanzeige als Erkenntnis statt „du suchst“ > Anzahl und Schnitt nur ab 30 Bewertungen und 4,5, gerundet, mit Komma > Fallback-Satz aus dem Prompt)? Besteht er den Austauschtest (passt nicht auf zehn andere Betriebe derselben Branche in der Stadt) und steht nicht auf der Sperrliste der Kampagne (außer als Bewertungslob)? Stimmt der Schluss (kein Schluss hinter Kundenlob, Auszeichnung oder lobendem festem Folgesatz; sonst eine kurze, schlichte Reaktion am benannten Detail, je Lead wechselnd; eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem, nie „das zeigt, wie …“ oder Gutachten-Ton, Seltenheit nie als Vergleich mit anderen Betrieben, im Zweifel Reaktion oder kein Schluss; nie ein Mechanik-Nutzen, der erklärt, was man dank des Details tun kann, nie ein leeres Prüfer-Urteil über die Qualität der Arbeit), ohne Floskel und nichts erfunden (nicht beim Fallback)? Einstieg nach der letzten Ziffer der Lead-ID, bei Bewertungen mit Quelle? Nichts einer anderen Person Gehörendes zugeschrieben?
+   - intro: max. 2 Sätze (zusammen höchstens 30 Wörter, EIN Detail statt gestapelter Lobpunkte), erster Buchstabe klein, weitere Sätze groß, ausschließlich positiv, über den Empfänger, belegter Anker nach Rangfolge (seit 31.10.2026: Anzahl und Schnitt nur ab 30 Bewertungen und 4,5, gerundet, mit Komma, mit ein oder zwei Worten zum Inhalt der Bewertungen und dann ohne Schluss > Lob aus Bewertungstexten > abhebendes Website-Detail, auch Stellenanzeige als Erkenntnis statt „du suchst“ > Fallback-Satz aus dem Prompt)? Besteht er den Austauschtest (passt nicht auf zehn andere Betriebe derselben Branche in der Stadt) und steht nicht auf der Sperrliste der Kampagne (außer als Bewertungslob)? Stimmt der Schluss (kein Schluss hinter Kundenlob, Auszeichnung oder lobendem festem Folgesatz; sonst eine kurze, schlichte Reaktion am benannten Detail, je Lead wechselnd; eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem, nie „das zeigt, wie …“ oder Gutachten-Ton, Seltenheit nie als Vergleich mit anderen Betrieben, im Zweifel Reaktion oder kein Schluss; nie ein Mechanik-Nutzen, der erklärt, was man dank des Details tun kann, nie ein leeres Prüfer-Urteil über die Qualität der Arbeit), ohne Floskel und nichts erfunden (nicht beim Fallback)? Einstieg nach der letzten Ziffer der Lead-ID, bei Bewertungen mit Quelle? Nichts einer anderen Person Gehörendes zugeschrieben?
    - intro ohne Verbotenes? (Kritik, „Lücke“, „Problem“, „noch nicht“, „fehlt“, „veraltet“, Konjunktiv-Wunsch, Ratschlag, Selbstvorstellung/Pitch, Floskel, erfundene Zahl, Frage, Link, Platzhalter in Klammern, Gedankenstrich als Trenner)
    - Schließt der feste Folgesatz der Entry-Mail flüssig an das intro an?
+   - Mehrere Intros (emailGeneration.introVariables, etwa intro und intro_b): A das beste, B das zweitbeste mit einem anderen Anker-Typ, wenn es einen anderen guten gibt? Ohne zweiten guten Anker ein Rückfall (Wert "" und intro_b__anker "rueckfall"), nie ein erzwungener schwacher Anker? Chance (Stärke plus genau eine Beobachtung aus WEBSITE-BEFUND) nur mit Beleg für beide Seiten?
+   - Tags: Für jede Intro-Variable <name>__anker und <name>__schluss gesetzt, ehrlich zum Text (siehe outreach-copy, „Intro-Varianten und Tags“)?
    - Kein "vorallem"? (korrekt: "vor allem")
    - Keine Leerzeilen am Anfang oder Ende einer Variable?
    - Jede Variable unter 10.000 Zeichen?
    Falls ein Kriterium verletzt: Korrigiere die Variable und prüfe erneut.
 7. Speichere via save_lead_variables(campaign_id={campaign.id}, lead_id={lead.id}, variables=JSON-String)
 
-WICHTIG: variables ist ein JSON-STRING. ALLE Variablen aus emailGeneration.expectedOutput müssen enthalten sein.
+WICHTIG: variables ist ein JSON-STRING. ALLE Schlüssel aus emailGeneration.expectedOutput müssen enthalten sein, auch die Tag-Schlüssel <name>__anker und <name>__schluss je Intro-Variable (sie werden nicht als Variable gespeichert). Eine Variante mit Anker "rueckfall" darf leer sein, der Server setzt das Intro aus A ein.
 
 # Copy-Regeln (aus dem Skill outreach-copy)
 
@@ -239,7 +241,8 @@ Gibt vollen Generierungs-Context zurück. Bei bereits kontaktierten Leads (Konta
 - `emailGeneration.systemPrompt` — Der aufgelöste System-Prompt
 - `emailGeneration.salutation` / `salutationRule` / `campaignContext` — Ansprache und Kampagnenkontext
 - `emailGeneration.variables[]` — Variablen mit aufgelösten Prompts
-- `emailGeneration.expectedOutput` — JSON-Schema der erwarteten Ausgabe (Variablen-Namen)
+- `emailGeneration.expectedOutput`: JSON-Schema der erwarteten Ausgabe (Variablen-Namen und die Tag-Schlüssel je Intro mit ihren erlaubten Werten)
+- `emailGeneration.introVariables`: die Intros in Rangfolge (intro = Variante A, intro_b = Variante B …)
 
 ### save_lead_variables
 
@@ -249,7 +252,9 @@ Gibt vollen Generierungs-Context zurück. Bei bereits kontaktierten Leads (Konta
 | `lead_id` | int | **required** | Lead-ID |
 | `variables` | string | **required** | JSON-String mit generierten Werten |
 
-**variables-Format:** `"{\"hallo\": \"...\", \"intro\": \"...\"}"`
+**variables-Format:** `"{\"hallo\": \"...\", \"intro\": \"...\", \"intro__anker\": \"bewertungszahl\", \"intro__schluss\": \"kein_abschluss\"}"`
+
+Mit Intro-Test zusätzlich `intro_b` mit `intro_b__anker`/`intro_b__schluss`; ohne zweiten guten Anker `"intro_b": ""` und `"intro_b__anker": "rueckfall"`. Die Antwort nennt `tags_written` und `fallbacks`.
 
 Verhalten: Persistiert eine neue `LeadAIVariableValue`-Version pro Variable (vorherige Versionen bleiben als Historie erhalten). Setzt `LeadCampaignStatus.status = pending_review`. Berührt KEINE Email-Steps (Body/Subject werden beim CSV-Export live aus den Variablen gerendert).
 

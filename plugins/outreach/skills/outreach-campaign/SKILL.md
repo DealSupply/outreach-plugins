@@ -30,8 +30,9 @@ Mindestens klären (fehlendes nachfragen, AskUserQuestion):
 3. **CTA/Offer**: Was ist der konkrete nächste Schritt (z.B. "Website-Vorschau schicken")?
 4. **Qualifizierung**: Wer ist ideal, was disqualifiziert?
 5. **Research-Fokus**: Wonach soll die Recherche suchen (Aufhänger-Prioritäten — steuert die Recherche-Agenten der Kampagne)? Dazu die Sperrliste: welche Leistungen bietet in dieser Branche fast jeder an (Vorschlag aus Branche und Zielgruppe machen, Nutzer ergänzt)?
+5a. **Intro-Test** (optional, aus ab Werk): Standard ist ein Intro je Lead, das beste. Will der Nutzer testen, bekommt Mail 1 nach dem Anlegen in der App eine Intro-Variante („+ Intro-Variante“ im Reiter Sequenzen; Variante B mit `{{ai.intro_b}}`, die KI schreibt das zweitbeste Intro, ohne zweiten guten Anker wörtlich das aus A). Im Blueprint selbst nichts dafür anlegen.
 6. **Sequenz**: Standard sind 4 Steps mit `delayDays` 0/3/5/7 (Entry, Erinnerung, neuer Winkel in neuem Thread, Abschied mit der AI-Variable `routing`; Rollen und Wortlimits: Skill `outreach-copy`). Eine Dringlichkeits-Mail gibt es nur als zusätzlichen Step, wenn der Nutzer einen echten Grund nennt.
-7. **Absender und Belege**: Name, Rolle und Firma für die Signatur; ein echter Beleg für Step 3 (Case, Zahl, Ergebnis); nur wenn der Nutzer eine Dringlichkeits-Mail will, zusätzlich ein echter Kapazitäts- oder Zeitgrund. Nichts davon erfinden.
+7. **Absender und Belege**: Name, Rolle und Firma für die Signatur; ein echter Beleg für Step 3 (Case, Zahl, Ergebnis), dessen Schlussfrage das Geschenk aus Mail 1 konkret nennt (was es ist und für wen); nur wenn der Nutzer eine Dringlichkeits-Mail will, zusätzlich ein echter Kapazitäts- oder Zeitgrund. Nichts davon erfinden.
 
 ## Phase 1b: Qualität nach SOP (Pflicht, bevor eine Zeile Blueprint entsteht)
 

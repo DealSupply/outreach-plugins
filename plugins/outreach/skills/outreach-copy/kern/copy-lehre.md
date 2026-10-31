@@ -347,17 +347,24 @@ Prophylaxe/Dentalhygiene, digitaler Scan/Abdruck, Implantate allgemein.
 
 ## Rangfolge der Anker
 
-1. **Lob aus Bewertungstexten** (Paraphrase). Plural oder „immer wieder“ nur, wenn mindestens zwei
+Entscheidung 31.10.2026: Sterne zuerst.
+
+1. **Anzahl und Schnitt der Bewertungen**, dazu ein oder zwei Worte zum Inhalt der Bewertungen:
+   erst ab mindestens 30 Bewertungen und einem Schnitt ab 4,5. Zahl gerundet („über 200“), Schnitt
+   mit Komma („4,8“). Widersprechen sich Quellen, gilt der kleinere Wert. Darunter keine
+   Bewertungszahlen. Die Worte zum Inhalt nur, wenn sie den Austauschtest bestehen (nie
+   „freundlich“ oder „kompetent“), im Plural nur, wenn mindestens zwei Bewertungen genau das sagen.
+   Mit ihnen kein Schluss, weil sie selbst ein Lob sind.
+2. **Lob aus Bewertungstexten** (Paraphrase). Plural oder „immer wieder“ nur, wenn mindestens zwei
    Bewertungen das Lob tragen. Der Einstieg nennt die Quelle („ich hab mir deine Bewertungen
    angeschaut, und …“); ein nacktes „jemand schreibt, dass …“ wirkt wie aus dem Nichts.
-2. **Abhebendes Detail von der Website**, auch Wachstum oder eine Stellenanzeige als Erkenntnis über
+3. **Abhebendes Detail von der Website**, auch Wachstum oder eine Stellenanzeige als Erkenntnis über
    den Betrieb (Wachstum, Spezialisierung, Projekt). Nie „ich hab gesehen, dass du gerade …
    suchst“, nie „du stellst ein“.
-3. **Anzahl und Schnitt der Bewertungen** als eigener Anker: erst ab mindestens 30 Bewertungen und
-   einem Schnitt ab 4,5. Zahl gerundet („über 200“), Schnitt mit Komma („4,8“). Widersprechen sich
-   Quellen, gilt der kleinere Wert. Darunter keine Bewertungszahlen. Die Zahl kommt erst, wenn
-   weder Bewertungslob noch ein abhebendes Website-Detail besteht.
 4. **Fallback der Kampagne.**
+
+Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall. Wird der Satz lang, kommt kein
+Schluss.
 
 Bewertungen werden deshalb zuerst recherchiert, nicht erst, wenn die Website wenig hergibt. Jeder
 Anker muss den Austauschtest bestehen, sonst gilt der nächste.
@@ -381,18 +388,18 @@ Reaktionen kaum; in einer der stärksten Kampagnen kamen alle Interessenten aus 
 Schluss):
 
 1. **Kein Schluss**, wenn das Detail schon selbst ein Lob ist (was Kunden in Bewertungen schreiben,
-   eine Auszeichnung, ein Preis) oder der erste Satz des festen Texts selbst lobt. Nie zweimal
-   loben.
+   auch die Worte zum Inhalt hinter einer Bewertungszahl, eine Auszeichnung, ein Preis), der Satz
+   schon lang ist oder der erste Satz des festen Texts selbst lobt. Nie zweimal loben.
 2. **Sonst eine kurze persönliche Reaktion** direkt hinter dem Detail, bei einem neutralen Faktum
-   (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer Bewertungszahl. In der
+   (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer Bewertungszahl ohne Worte zum Inhalt. In der
    Vergangenheit erzählt, wie unter Kollegen. Richtung und Tonlage aus den Antwortdaten (725
    kontaktierte Intros, Antwortquote 13,0 bis 6,1 %): „das fand ich richtig schön“, „das ist mir
    direkt hängen geblieben“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das
    hat mich angesprochen“. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton bilden
    (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs
    Wörter. „richtig“ ist erlaubt, Übertreibung („total begeistert“) nicht. Die Reaktion wechselt
-   von Lead zu Lead, nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl steht immer eine
-   Reaktion.
+   von Lead zu Lead, nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl ohne Worte zum
+   Inhalt steht eine Reaktion.
 3. **Eine Würdigung nur ausnahmsweise**, wenn sie etwas Neues und Konkretes sagt, das nicht schon im
    Detail steht: Anerkennung mit Inhalt („da steckt richtig viel Handarbeit drin“), Seltenheit als
    eigene Erfahrung („so eine Nachsorge ist mir noch nicht begegnet“), ein Superlativ am Detail nur
@@ -469,6 +476,7 @@ Verboten im Schluss:
 | Auszeichnung (Handwerk), ohne Schluss | „ich hab mir deine Website angeschaut und den Handwerkspreis für deine Fachwerksanierung entdeckt.“ |
 | Lob aus Bewertungen (Dental), ohne Schluss | „ich hab mir deine Bewertungen angeschaut, und mehrere Patienten schreiben, dass du jeden Schritt vorher erklärst.“ |
 | Lob aus Bewertungen (Shop), ohne Schluss | „ich hab mir deine Bewertungen angeschaut, und ein Kunde schreibt, dass deine Lieferung schneller war als bei Amazon.“ |
+| Bewertungszahl mit Inhalt (Dental), ohne Schluss | „ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“ |
 | Bewertungszahl, Reaktion | „ich hab mir deine Bewertungen angeschaut: über 200 Rezensionen mit einem Schnitt von 4,8, das hat mir gut gefallen.“ |
 | Stellenanzeige als Erkenntnis, Reaktion | „mir ist aufgefallen, dass du künftig deutlich mehr Eigenmarken ins Sortiment nimmst, das fand ich richtig sympathisch.“ |
 | Eigenes Konzept (Dental), Würdigung als Ausnahme | „beim Stöbern auf deiner Website hab ich dein Kronen-Konzept entdeckt, die Krone am selben Termin. Respekt, dass du das an einem Tag hinbekommst.“ |
@@ -594,12 +602,17 @@ wie ein Pitch, hier wie ein Beleg.
 Neuer Thread mit eigenem kurzem Betreff (z. B. „kurzes Update“). Die Mail muss ohne den Verlauf
 von Mail 1 verständlich sein: höchstens ein Halbsatz Bezug auf das Angebot, kein neues Offer, kein
 Pitch. Wer Mail 1 nie geöffnet hat, sieht eine frische Nachricht statt einer dritten Erinnerung.
+Deshalb nennt die Schlussfrage das Geschenk aus Mail 1 konkret, was es ist und für wen („Falls du den
+fertigen Webseitenentwurf mit Online-Buchung für deine Praxis sehen willst, schick ich ihn dir
+gern.“), nicht nur „den Entwurf“ (Entscheidung 31.10.2026). Das ist der erlaubte Halbsatz Bezug, kein
+neues Angebot. Ohne Geschenk in Mail 1 (Angebot entsteht erst nach der Antwort) nennt sie das Angebot
+konkret.
 
 | Variante | Text |
 |:---------|:-----|
-| Case Study | „Hallo {{Vorname}}, letzte Woche hatte ich einen Händler im Gespräch, der zwei Jahre lang gekämpft hat, seinen Amazon-Account wieder freizuschalten. Am Ende hat ihn eine falsche Handynummer endgültig rausgeworfen. Genau solche Geschichten zeigen, warum ein starker eigener Shop so wichtig ist. Falls das Thema für dich relevant ist, melde dich gerne.“ |
-| Konkretes Ergebnis | „Hallo {{Vorname}}, wir haben gerade ein Pilotprojekt mit einem Handwerksbetrieb abgeschlossen. Der Betrieb spart jetzt über 15 Stunden pro Woche, weil die Auftragsabwicklung automatisiert läuft. Falls das auch für dich spannend klingt, melde dich gerne.“ |
-| Relevanter Fakt | „Hallo {{Vorname}}, bei Unternehmen mit bis zu 49 Mitarbeitern liegt die Förderquote aktuell bei bis zu 100 % der Weiterbildungskosten. Dein Team lernt neue Skills und der Staat zahlt den größten Teil. Falls das für dich relevant ist, melde dich gerne.“ |
+| Case Study | „Hallo {{Vorname}}, letzte Woche hatte ich einen Händler im Gespräch, der zwei Jahre lang gekämpft hat, seinen Amazon-Account wieder freizuschalten. Am Ende hat ihn eine falsche Handynummer endgültig rausgeworfen. Genau solche Geschichten zeigen, warum ein starker eigener Shop so wichtig ist. Falls du den fertigen Shop-Entwurf für deine Marke sehen willst, schick ich ihn dir gern.“ |
+| Konkretes Ergebnis | „Hallo {{Vorname}}, wir haben gerade ein Pilotprojekt mit einem Handwerksbetrieb abgeschlossen. Der Betrieb spart jetzt über 15 Stunden pro Woche, weil die Auftragsabwicklung automatisiert läuft. Falls du den fertigen Ablaufplan für deinen Betrieb sehen willst, schick ich ihn dir gern.“ |
+| Relevanter Fakt | „Hallo {{Vorname}}, bei Unternehmen mit bis zu 49 Mitarbeitern liegt die Förderquote aktuell bei bis zu 100 % der Weiterbildungskosten. Dein Team lernt neue Skills und der Staat zahlt den größten Teil. Falls du die fertige Förder-Übersicht für dein Team sehen willst, schick ich sie dir gern.“ |
 
 - Eine Geschichte, eine Zahl, ein Ergebnis. Keine Kundenliste, keine Logo-Parade.
 - Nur Belege, die der Absender angegeben hat. Fehlt ein Beleg: nachfragen, nicht erfinden.

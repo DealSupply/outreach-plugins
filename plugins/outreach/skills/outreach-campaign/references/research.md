@@ -8,17 +8,20 @@
 Maßgeblich ist der Abschnitt „Abhebung und Austauschtest“ in `outreach-copy` →
 `references/copy-lehre.md`. Für die Recherche heißt das:
 
-1. **Lob aus Bewertungstexten** (bester Anker, immer zuerst recherchieren): Google-Bewertungen über
-   Bewertungsportale und Verzeichnisse, Trusted Shops, Shop-Bewertungen. Konkrete paraphrasierbare
-   Aussagen über DIESEN Betrieb (was genau gelobt wird, wie viele Bewertungen dieses Lob tragen).
-2. **Abhebendes Detail von der Website**: eigener Name oder eigenes Konzept, ungewöhnliche Zeit oder
+Seit 31.10.2026 stehen die Sterne vorn (Entscheidung Giuliano):
+
+1. **Anzahl und Schnitt der Bewertungen** (bester Anker, immer zuerst recherchieren), nur bei mindestens
+   30 Bewertungen und einem Schnitt ab 4,5; darunter trägt die Zahl keinen Anker. Werte aus dem Import
+   (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, den kleineren
+   Wert notieren. Dazu das Lob-Thema, das die meisten gelesenen Rezensionen tragen, in ein oder zwei
+   Worten mit Zählung („ruhiger Umgang mit Angstpatienten (3 Rezensionen)“).
+2. **Lob aus Bewertungstexten**: Google-Bewertungen über Bewertungsportale und Verzeichnisse, Trusted
+   Shops, Shop-Bewertungen. Konkrete paraphrasierbare Aussagen über DIESEN Betrieb (was genau gelobt
+   wird, wie viele Bewertungen dieses Lob tragen).
+3. **Abhebendes Detail von der Website**: eigener Name oder eigenes Konzept, ungewöhnliche Zeit oder
    Zahl, eigenes Verfahren, seltene Spezialisierung, Auszeichnung. Auch Stellenanzeigen/Wachstum:
    festhalten, was die Anzeige über den Betrieb verrät (Wachstum, Spezialisierung, Projekt), nicht
    nur dass gesucht wird.
-3. **Anzahl und Schnitt der Bewertungen** als eigener Anker, nur bei mindestens 30 Bewertungen und
-   einem Schnitt ab 4,5; darunter trägt die Zahl keinen Anker. Werte aus
-   dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen,
-   den kleineren Wert notieren.
 4. **Fallback der Kampagne** (Branche/Region): steht im `intro`-Prompt, nicht in der Recherche.
 
 **Austauschtest:** Ein Fund, der auf zehn andere Betriebe derselben Branche in der Stadt passt, ist
@@ -41,9 +44,10 @@ Konkret aufs Angebot gemünzt, 3–5 Punkte. Beispiel (Webdesign/SEO an Handwerk
 
 ```
 Pro Lead herausfinden:
-1. Zuerst die Bewertungen: ein zitierfähiges Kundenlob über DIESEN Betrieb und wie viele Bewertungen
-   es tragen (Treffer von Bewertungsportalen öffnen); dazu Anzahl und Schnitt mit Quelle,
-   Import-Werte aus den Lead-Attributen gelten. Bester Opener-Anker.
+1. Zuerst die Bewertungen: Anzahl und Schnitt mit Quelle (Import-Werte aus den Lead-Attributen gelten),
+   dazu ein zitierfähiges Kundenlob über DIESEN Betrieb und wie viele Bewertungen es tragen (Treffer
+   von Bewertungsportalen öffnen). Bester Opener-Anker: ab 30 Bewertungen und 4,5 die Zahl mit dem
+   häufigsten Lob-Thema.
 2. Was den Betrieb von anderen seiner Branche abhebt (eigenes Verfahren wie ein 3D-Rundgang vor der
    Badsanierung, ungewöhnliche Zeiten, seltene Spezialisierung, Auszeichnung). Austauschtest: passt
    der Fund auf zehn andere Betriebe der Stadt, ist er kein Anker.

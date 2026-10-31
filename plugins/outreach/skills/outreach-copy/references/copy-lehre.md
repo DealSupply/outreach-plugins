@@ -109,7 +109,7 @@ Leitplanken:
 - keine inhaltsleere Formel, keine Seltenheit und kein Superlativ ohne das Detail („finde ich stark/spannend/bemerkenswert“, „Hammer“, „beeindruckend“, „das sieht man selten“, „das sieht man nicht immer“, „hat man nicht alle Tage“, „das spricht für sich“);
 - Abgrenzung: „das fand ich richtig schön“ ist eine Reaktion auf ein benanntes Detail und erlaubt, „so eine Nachsorge ist mir noch nicht begegnet“ eine Würdigung mit dem Detail; „finde ich stark“ ist eine Formel, ein gegenwärtiges Urteil ohne Inhalt, und verboten;
 - keine feste Wendung: jeden Schluss aus dem konkreten Detail bilden, nie aus Beispielen übernehmen; die Reaktion schlägt der Server je Lead aus einer festen Liste vor, Wiederholungen über eine Kampagne sind deshalb erwartet, derselbe Satz in fast allen Mails nicht; gleich lautende Würdigungen über mehrere Leads und jeder Mechanik-Nutzen (etwa „Interessierte können sich vorab orientieren“ hinter Bewertungszahlen) sind ein systematischer Befund;
-- eine Bewertungszahl bekommt immer einen Schluss, und zwar eine Reaktion; insgesamt weiter höchstens 2 Sätze, etwa 30 Wörter, ohne Gedankenstrich (Komma statt Strich);
+- eine Bewertungszahl ohne Worte zum Inhalt bekommt einen Schluss, und zwar eine Reaktion; mit Worten zum Inhalt keinen; insgesamt weiter höchstens 2 Sätze, etwa 30 Wörter, ohne Gedankenstrich (Komma statt Strich);
 - der Fallback-Satz der Kampagne bleibt wörtlich, ohne angehängten Schluss.
 
 **Beispiele, nicht wörtlich übernehmen.** Die meisten enden ohne Schluss oder mit einer Reaktion, eine Würdigung steht nur als Ausnahme. Wer einen davon in einen Prompt kopiert, macht alle Opener gleich.
@@ -133,10 +133,14 @@ Gegenbeispiel Folgerung im Gutachten-Ton: „du betreibst ein Herren-Kosmetikstu
 
 ### Bewertungen: Rangfolge der Anker
 
-1. Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen).
-2. Abhebendes Detail von der Website, auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb.
-3. Anzahl und Schnitt der Bewertungen als eigener Anker: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5). Zahl gerundet („über 200“), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
+Entscheidung Giuliano 31.10.2026: Sterne zuerst.
+
+1. Anzahl und Schnitt der Bewertungen, dazu ein oder zwei Worte zum Inhalt der Bewertungen: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5). Zahl gerundet („über 200“), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Die Worte zum Inhalt nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“ oder „kompetent“), im Plural nur bei mindestens 2 Bewertungen mit genau diesem Lob; mit ihnen kein Schluss. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
+2. Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen).
+3. Abhebendes Detail von der Website, auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb.
 4. Fallback der Kampagne.
+
+Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall. Wird der Satz lang, kommt kein Schluss.
 
 Die Reihenfolge der Kampagne hat Vorrang, wo eine Kampagne etwas anderes festlegt. Jeder Anker muss den Austauschtest bestehen, sonst gilt der nächste. Bewertungen werden deshalb zuerst recherchiert, nicht erst, wenn die Website wenig hergibt.
 
@@ -165,7 +169,7 @@ Keine Mustersätze je Branche. Beispiele in Prompts stehen nur strukturell oder 
 
 ## Angle-Hierarchie (in dieser Reihenfolge versuchen)
 
-Die Rangfolge aus „Bewertungen: Rangfolge der Anker“ im Detail. Jeder Angle muss den Austauschtest bestehen, sonst gilt der nächste. Die Vorlagen zeigen den Aufbau, die Beispiele einen fertigen Opener mit positivem Schluss; beides nicht wörtlich übernehmen.
+Die Rangfolge aus „Bewertungen: Rangfolge der Anker“ im Detail; seit 31.10.2026 kommt Angle 3 (Anzahl und Schnitt) zuerst, die Nummern unten sind geblieben. Jeder Angle muss den Austauschtest bestehen, sonst gilt der nächste. Die Vorlagen zeigen den Aufbau, die Beispiele einen fertigen Opener mit positivem Schluss; beides nicht wörtlich übernehmen.
 
 ### Angle 1: Lob aus Bewertungstexten (bester Angle)
 
@@ -195,12 +199,13 @@ Die Rangfolge aus „Bewertungen: Rangfolge der Anker“ im Detail. Jeder Angle 
 
 ### Angle 3: Anzahl und Schnitt der Bewertungen
 
-**Wann:** Kein Lob aus Bewertungstexten und kein abhebendes Website-Detail, aber mindestens 30 Bewertungen mit einem Schnitt ab 4,5. Unter 30 Bewertungen oder unter 4,5 keine Bewertungszahlen.
-**Anker:** Zahl gerundet, Schnitt mit Komma, Quelle im Einstieg. Werte aus dem Import (Google-Profil) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert.
+**Wann:** Seit 31.10.2026 der erste Anker, sobald mindestens 30 Bewertungen mit einem Schnitt ab 4,5 vorliegen. Unter 30 Bewertungen oder unter 4,5 keine Bewertungszahlen.
+**Anker:** Zahl gerundet, Schnitt mit Komma, Quelle im Einstieg, dazu ein oder zwei Worte zum Inhalt der Bewertungen, wenn belegt (dann ohne Schluss). Werte aus dem Import (Google-Profil) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert.
 
 | Vorlage | Echtes Beispiel |
 |:--------|:---------------|
-| „ich hab mir deine Bewertungen angeschaut: [über N] Rezensionen mit einem Schnitt von [X,Y]. [Kurzer positiver Schluss]" | „ich hab mir deine Bewertungen angeschaut: über 200 Rezensionen mit einem Schnitt von 4,8, das hat mir gut gefallen." |
+| „ich hab mir deine Bewertungen bei Google angeschaut, [über N] mit einem Schnitt von [X,Y], und [mehrere loben / jemand schreibt] [Inhalt]." | „ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht." |
+| „ich hab mir deine Bewertungen angeschaut: [über N] Rezensionen mit einem Schnitt von [X,Y]. [Kurzer positiver Schluss]" (ohne belegten Inhalt) | „ich hab mir deine Bewertungen angeschaut: über 200 Rezensionen mit einem Schnitt von 4,8, das hat mir gut gefallen." |
 
 ### Angle 4: Fallback der Kampagne (Branchen-/Regional-Bezug)
 
@@ -229,7 +234,7 @@ Einstiege: keiner ist Standard. Die letzte Ziffer der Lead-ID entscheidet, ein B
 - Abhebung statt Leistungsnennung: Der Opener besteht den Austauschtest und nennt kein Thema von der Sperrliste der Kampagne (außer als Lob aus Bewertungstexten). Ein Nutzen rettet keine Standardleistung
 - Nach einem neutralen Faktum oder einer Bewertungszahl ein kurzer positiver Schluss aus dem konkreten Detail (ein Lob aus Bewertungstexten oder eine Auszeichnung trägt sich selbst, nie zweimal loben): eine kurze, schlichte Reaktion am benannten Detail, je Lead wechselnd, eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem; nie „das zeigt, wie …“, nie ein Mechanik-Nutzen und nie ein leeres Prüfer-Urteil (Rangfolge und Leitplanken unter „Positiver Schluss“); der Fallback-Satz bleibt ohne Schluss
 - Ausschließlich positiv: echtes Lob oder anerkennende Beobachtung, getragen vom konkreten Detail. Austauschbare Bewertungsfloskeln und Superlative ohne Detail („das spricht für sich", „das sieht man selten", „das sieht man nicht immer", „hat man nicht alle Tage", „finde ich stark", „finde ich spannend", „Hammer", „beeindruckend", auch umgestellt wie „ich finde spannend, dass …") sind verboten (ListM8-Regel), und zwar auch als Beispielsatz: Modelle kopieren Beispiele
-- Anker in der Rangfolge: Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder" nur, wenn mindestens 2 Bewertungen dieses Lob tragen), dann abhebendes Website-Detail, dann Anzahl und Schnitt als eigener Anker (nur ab 30 Bewertungen und 4,5, Zahl gerundet, Schnitt mit Komma, bei widersprüchlichen Quellen der kleinere Wert), dann der Fallback
+- Anker in der Rangfolge (seit 31.10.2026): zuerst Anzahl und Schnitt mit ein oder zwei Worten zum Inhalt (nur ab 30 Bewertungen und 4,5, Zahl gerundet, Schnitt mit Komma, bei widersprüchlichen Quellen der kleinere Wert; mit Worten zum Inhalt kein Schluss), dann Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder" nur, wenn mindestens 2 Bewertungen dieses Lob tragen), dann abhebendes Website-Detail, zuletzt der Fallback
 - Stellenanzeige: die Erkenntnis über den Betrieb nutzen (Wachstum, Spezialisierung, Projekt), ohne anzukündigen, dass der Betrieb sucht oder einstellt
 - Ein zweiter Satz ist konkret und wiederholt oder nimmt nicht vorweg, was der feste Text danach sagt. Beginnt der feste Text mit „Das hat mich neugierig gemacht.", darf kein Intro-Satz mit dieser Aussage davor stehen
 - Zuschreibung stimmt: Der angeschriebenen Person nie etwas zuschreiben, das einer anderen gehört (etwa den Podcast der Inhaberin in einer Mail an eine Mitarbeiterin). Die Person beim Namen nennen oder einen Anker wählen, der zur angeschriebenen Person gehört
@@ -288,24 +293,25 @@ nur als Lob aus Bewertungstexten):
 [SPERRLISTE DER KAMPAGNE, meist 6-10 Begriffe aus Branche und Zielgruppe]
 
 ANKER-REIHENFOLGE (nimm den ersten, der den Austauschtest besteht):
-1. Lob aus Bewertungstexten: eine konkrete Paraphrase, was genau gelobt
+1. Anzahl und Schnitt der Bewertungen, nur bei mindestens 30 Bewertungen
+   und einem Schnitt ab 4,5: Zahl gerundet ("über 200"), Schnitt mit Komma
+   ("4,8"), dazu ein oder zwei Worte zum Inhalt der Bewertungen, wenn
+   belegt (dann ohne Schluss). Werte aus dem Import (Google-Profil) gelten
+   als Quelle; widersprechen sich Quellen, nimm den kleineren Wert. Unter
+   30 Bewertungen oder unter 4,5 keine Bewertungszahlen.
+2. Lob aus Bewertungstexten: eine konkrete Paraphrase, was genau gelobt
    wird. Plural oder "immer wieder" nur, wenn mindestens 2 Bewertungen
    dieses Lob tragen.
-2. Abhebendes Detail von der Website, auch Wachstum oder eine
+3. Abhebendes Detail von der Website, auch Wachstum oder eine
    Stellenanzeige als Erkenntnis über den Betrieb (Wachstum,
    Spezialisierung, Projekt). Kündige nie an, dass der Betrieb sucht oder
    einstellt.
-3. Anzahl und Schnitt der Bewertungen als eigener Anker, nur bei
-   mindestens 30 Bewertungen und einem Schnitt ab 4,5: Zahl gerundet
-   ("über 200"), Schnitt mit Komma ("4,8"). Werte aus dem Import
-   (Google-Profil) gelten als Quelle; widersprechen sich Quellen, nimm den
-   kleineren Wert. Unter 30 Bewertungen oder unter 4,5 keine
-   Bewertungszahlen.
 4. FALLBACK.
 
 POSITIVER SCHLUSS: Kein Schluss, wenn das Detail schon selbst ein Lob ist
 (ein Lob aus Bewertungstexten, eine Auszeichnung) oder der feste Folgesatz
-lobt. Sonst, nach einem neutralen Faktum oder einer Bewertungszahl, eine
+lobt. Sonst, nach einem neutralen Faktum oder einer Bewertungszahl ohne
+Worte zum Inhalt, eine
 kurze persönliche Reaktion direkt hinter dem benannten Detail (muss es
 nicht wiederholen), in der Vergangenheit erzählt, kurz und ohne
 Übertreibung (Muster: "das fand ich richtig schön", "das hat mir gut
@@ -698,7 +704,7 @@ Das ist alles. FUP1 ist die kürzeste Mail der Sequenz und darf sich anfühlen w
 
 **Aufgabe:** EIN neuer Aspekt. **HIER gehört der Social Proof hin - nicht in die Entry Mail.**
 
-**Neuer Thread:** Diese Mail bekommt einen eigenen kurzen Betreff (z. B. „kurzes Update“) und steht ohne den Verlauf von Mail 1. Sie muss für sich verständlich sein: höchstens ein Halbsatz Bezug auf das Angebot, kein neues Offer, kein Pitch. Wer Mail 1 nie geöffnet hat, sieht so eine frische Nachricht statt einer dritten Erinnerung im selben Faden.
+**Neuer Thread:** Diese Mail bekommt einen eigenen kurzen Betreff (z. B. „kurzes Update“) und steht ohne den Verlauf von Mail 1. Sie muss für sich verständlich sein: höchstens ein Halbsatz Bezug auf das Angebot, kein neues Offer, kein Pitch. Wer Mail 1 nie geöffnet hat, sieht so eine frische Nachricht statt einer dritten Erinnerung im selben Faden. Deshalb nennt die Schlussfrage das Geschenk aus Mail 1 konkret, was es ist und für wen („Falls du den fertigen Webseitenentwurf mit Online-Buchung für deine Praxis sehen willst, schick ich ihn dir gern.“), nicht nur „den Entwurf“ (Entscheidung 31.10.2026); das ist der erlaubte Bezug, kein neues Angebot.
 
 Das ist der Slot, den die meisten verschenken. In der Entry Mail wirkt Proof wie ein Pitch. Hier, nach zwei Kontakten ohne Verkaufsdruck, wirkt er wie ein Beleg.
 

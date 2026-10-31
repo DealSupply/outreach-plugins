@@ -88,7 +88,7 @@ Hallo {{Vorname}},
 
 bei einer Zahnarztpraxis in Stuttgart haben sich die Online-Terminanfragen nach dem Relaunch in vier Monaten verdreifacht. Der größte Hebel war, dass Terminwünsche nicht mehr nur mitten in der Sprechstunde am Telefon landen.
 
-Falls das für deine Praxis auch ein Thema ist, melde dich gerne.
+Falls du den fertigen Startseiten-Entwurf mit Online-Terminbuchung für deine Praxis sehen willst, schick ich ihn dir gern.
 
 Viele Grüße
 Jonas Weber

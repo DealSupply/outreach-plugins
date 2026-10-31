@@ -1,6 +1,6 @@
 ---
 name: outreach-copy
-description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, Feinheiten-Satz, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
+description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, Feinheiten-Satz, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln mit Rangfolge Sterne zuerst, Intro-Varianten und Tags, Chance-Winkel, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
 ---
 
 # Outreach Copy — die Cold-Mail-Regeln für Kampagnen
@@ -214,7 +214,7 @@ Versandtool zusätzlich.
 Das Intro ist Lob oder eine anerkennende Beobachtung: ein positiver Bezug auf den Lead, der
 beweist, dass jemand hingeschaut hat, getragen von einem konkreten Detail. Es ist KEINE Kritik
 und KEIN Verbesserungsvorschlag. Das Problem sind leere Lobadjektive ohne Inhalt, nicht das Lob.
-Einzige Ausnahme sind KI-Variablen mit Winkel `chance` (Abschnitt „Chance-Winkel“ unten).
+Einzige Ausnahme ist der Chance-Winkel, ein Anker unter vielen (Abschnitt „Chance-Winkel“ unten).
 Gründe, Gegensatzpaare und Beispiele: `references/copy-lehre.md`, Abschnitt „Abhebung und
 Austauschtest“.
 
@@ -237,17 +237,18 @@ MUSS:
   Mails zum Gutachten oder wiederholten das Detail, Reaktionen kaum; bei Kampagne 301 kamen alle
   Interessenten aus Intros ohne Schluss):
   1) Kein Schluss, wenn das Detail schon selbst ein Lob ist (was Kunden in Bewertungen schreiben,
-  eine Auszeichnung, ein Preis) oder der erste Satz des festen Mailtexts selbst lobt: nie zweimal
-  loben.
+  auch die Worte zum Inhalt hinter einer Bewertungszahl, eine Auszeichnung, ein Preis) oder der erste
+  Satz des festen Mailtexts selbst lobt: nie zweimal loben. Kein Schluss auch, wenn der Satz mit dem
+  Detail schon lang ist (Entscheidung 31.10.2026).
   2) Sonst, bei einem neutralen Faktum (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer
-  Bewertungszahl, eine kurze persönliche Reaktion direkt hinter dem benannten Detail, in der
+  Bewertungszahl ohne Worte zum Inhalt, eine kurze persönliche Reaktion direkt hinter dem benannten Detail, in der
   Vergangenheit erzählt wie unter Kollegen, im Ton der fünf Formen mit den besten Antwortquoten
   (Prod-Dump 23.10.2026): „das fand ich richtig schön“, „das ist mir direkt hängen geblieben“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“; „richtig“ ist erlaubt, Übertreibung („total begeistert“)
   und Floskeln nicht; am Detail und nie ohne es. Sie wechselt von Lead zu Lead, nie steht in allen Mails
   derselbe Satz: Der Block `SCHLUSS DES OPENERS` im System-Prompt (`emailGeneration.systemPrompt`)
   schlägt je Lead eine Form vor, als Richtung und Tonlage, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs Wörter, keine Floskel; passt der
   Vorschlag nicht („schön“ oder „sympathisch“ hinter einer Bewertungszahl oder einem technischen
-  Detail), eine eigene bilden. Fehlt der Block (älterer Server), die Reaktion je Lead selbst variieren. Hinter einer Bewertungszahl steht immer die Reaktion.
+  Detail), eine eigene bilden. Fehlt der Block (älterer Server), die Reaktion je Lead selbst variieren. Hinter einer Bewertungszahl ohne Worte zum Inhalt steht die Reaktion.
   3) Eine Würdigung nur ausnahmsweise, wenn sie etwas Neues und Konkretes über den Betrieb sagt,
   das nicht schon im Detail steht (Anerkennung mit Inhalt „da steckt richtig viel Handarbeit drin“,
   Seltenheit als eigene Erfahrung „so eine Nachsorge ist mir noch nicht begegnet“; ebenso ein
@@ -280,16 +281,20 @@ MUSS:
   („das sieht man selten“, „beeindruckend“) (siehe Positiver Schluss). Die Formeln machen alle Opener gleich (ListM8-Regel, gilt
   zusätzlich zu den Akquise-Regeln). Auch in Beispielen und Prompts nie als Muster stehen lassen:
   Modelle kopieren Beispiele.
-- Anker-Rangfolge: 1) Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“ nur, wenn
-  mindestens 2 Bewertungen es tragen) 2) abhebendes Detail von der Website, auch Wachstum oder
-  Stellenanzeige als Erkenntnis 3) Anzahl und Schnitt der Bewertungen als eigener Anker, nur bei
-  mindestens 30 Bewertungen und einem Schnitt ab 4,5; Zahl gerundet („über 200“), Schnitt mit Komma
-  („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle, bei widersprüchlichen Quellen
-  der kleinere Wert; unter 30 Bewertungen oder unter 4,5 keine Bewertungszahlen; die Zahl kommt erst,
-  wenn weder Bewertungslob noch ein abhebendes Website-Detail besteht (eine hohe Zahl überholt keine
-  eigene Akademie und kein eigenes Verfahren), und schließt mit der Reaktion, nie mit „so können sich
-  Interessierte vorab orientieren“ 4) Fallback der Kampagne. Die Reihenfolge
-  der Kampagne hat Vorrang, wo sie etwas anderes festlegt.
+- Anker-Rangfolge (Sterne zuerst, Entscheidung Giuliano 31.10.2026): 1) Anzahl und Schnitt der
+  Bewertungen, nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5, dazu ein oder zwei Worte
+  zum Inhalt der Bewertungen, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“
+  oder „kompetent“; Plural „mehrere loben …“ nur, wenn mindestens 2 Bewertungen genau das sagen).
+  Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem
+  Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl gerundet
+  („über 200“), Schnitt mit Komma („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle,
+  bei widersprüchlichen Quellen der kleinere Wert. Mit Worten zum Inhalt kein Schluss; ohne sie die
+  Reaktion, nie „so können sich Interessierte vorab orientieren“. Unter 30 Bewertungen oder unter
+  4,5 keine Bewertungszahlen 2) Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“
+  nur, wenn mindestens 2 Bewertungen es tragen) 3) abhebendes Detail von der Website, auch Wachstum
+  oder Stellenanzeige als Erkenntnis 4) Fallback der Kampagne. Die Reihenfolge der Kampagne hat
+  Vorrang, wo sie etwas anderes festlegt.
+- Länge: höchstens zwei Sätze, drei nur im absoluten Ausnahmefall, zusammen höchstens 30 Wörter.
 - Einstiege abwechseln, keiner ist Standard: nach der letzten Ziffer der Lead-ID 0-2 „mir ist
   aufgefallen, dass …“, 3-5 „ich hab mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“,
   8-9 direkt mit dem Detail. Ausnahme: Ein Bewertungsanker nennt im Einstieg die Quelle (siehe
@@ -354,17 +359,41 @@ einer Bewertungsfloskel abzuschließen). Gründungsjahr mit seinem Ereignis und 
 Tatsachen und erlaubt. Sie
 verschärfen die Regeln oben und gelten mit.
 
-## Chance-Winkel (nur KI-Variablen mit Winkel `chance`)
+## Intro-Varianten und Tags (Entscheidung Giuliano 31.10.2026)
 
-Gilt NUR für KI-Variablen, die `get_lead_data` mit `angle` = `chance` nennt (etwa `intro_chance`).
-So läuft ein A/B-Test der Intros: Mail 1 hat in Instantly mehrere Varianten, Variante A nutzt
-`{{ai.intro}}`, Variante B die Chance-Variable; Instantly verteilt die Varianten beim Versand.
-Jeder Lead bekommt alle Variablen. Alle anderen Variablen, auch das normale `intro`, folgen allein
-den Intro-Regeln oben. Maßgeblich ist der Server: Hat die Kampagne eine Chance-Variable, enthält
-`emailGeneration.systemPrompt` den Block „CHANCE-WINKEL (nur für KI-Variablen mit Winkel chance)“;
-dieser Abschnitt ist die Gedächtnisstütze dazu. Die Chance-Variable steht in ihrer Variante
-anstelle des normalen Intros direkt vor dem festen Folgesatz: für sich allein schreiben, ohne
-Bezug auf `intro`.
+Standard ist ein Intro je Lead, das beste nach der Anker-Rangfolge oben. Optional schaltet der Kunde
+den Intro-Test ein (Assistent der neuen Kampagne oder „+ Intro-Variante“ im Reiter Sequenzen): Mail 1
+bekommt Variante B mit `{{ai.intro_b}}` statt `{{ai.intro}}`, auf Wunsch C mit `{{ai.intro_c}}` und
+mehr. Instantly verteilt die Varianten beim Versand, jeder Lead bekommt alle Variablen. Maßgeblich ist
+der Server: `get_lead_data` nennt die Intros in Rangfolge (`emailGeneration.introVariables`), der
+System-Prompt trägt den Block „INTRO-VARIANTEN UND TAGS“; dieser Abschnitt ist die Gedächtnisstütze.
+
+- Die Intros eines Leads gemeinsam schreiben: `intro` (A) das beste, die zweite Variable (B) das
+  zweitbeste, jede weitere das nächstbeste, jede mit einem anderen Anker-Typ als die vorigen, wenn es
+  einen anderen guten gibt (belegt, besteht den Austauschtest). Der Chance-Winkel zählt als eigener Typ.
+- Nichts erzwingen. Gibt es keinen weiteren guten Anker, ist die Variante ein Rückfall: Wert `""`,
+  Anker `rueckfall`. Der Server setzt dann wörtlich das Intro aus A ein. Ein schwacher Anker oder der
+  Fallback-Satz, nur damit B anders klingt, ist falsch. `intro` ist nie ein Rückfall.
+- Jede Variante steht für sich in ihrer Mail, keine verweist auf eine andere.
+- Ältere Kampagnen mit `intro_chance` (Winkel `chance`) laufen weiter: Diese Variable schreibt nur den
+  Chance-Winkel, ohne Beleg ist sie ein Rückfall wie oben (früher ein eigenes Lob).
+
+**Tags (Pflicht je Intro, auch ohne Test):** zwei Zusatzschlüssel im JSON der Variablen, nie in der Mail.
+
+| Schlüssel | Werte |
+|---|---|
+| `<name>__anker` | `bewertungszahl` (Anzahl und Schnitt, auch mit Worten zum Inhalt), `kundenstimme` (Lob aus Bewertungstexten), `besonderheit` (Konzept, Verfahren, Spezialisierung, ungewöhnliche Zeit oder Zahl, Lage, Ausstattung, Wachstum), `projekt` (Projekt oder Referenz), `auszeichnung`, `geschichte` (Firmengeschichte mit Ereignis), `chance`, `ersatzsatz`, `rueckfall` (nur weitere Variante, Wert leer), `sonstiges` |
+| `<name>__schluss` | `reaktion`, `kein_abschluss` (auch Ersatzsatz und Chance), `wuerdigung`; beim Rückfall der Schluss von A |
+
+Ändert jemand ein Intro von Hand, bleiben die Tags stehen, der Wert bekommt `editedByHandAt`.
+
+## Chance-Winkel (ein Anker unter vielen)
+
+Chance ist ein Anker unter vielen, den die KI frei wählt, wenn er zum Gefundenen und zum Angebot
+passt; eine Erlaubnis des Kunden braucht es nicht. Er gilt in deutschen und englischen Kampagnen
+gleich (wie jede Copy-Regel dieses Skills: Englisch folgt denselben Regeln, mit eigenen Formulierungen
+aus den englischen Cold-Mail-Quellen, nie wörtlich übersetzt). Maßgeblich ist der Block „CHANCE-WINKEL“ des System-Prompts; ein Chance-Intro trägt den Tag
+`chance`.
 
 Chance heißt: Lob für eine belegte Stärke plus genau EINE eigene, belegte Beobachtung zur
 Website. Die Stärke ist dort kaum oder nicht zu sehen, oder Buchen (außerhalb der Hotellerie:
@@ -382,14 +411,13 @@ Beide Seiten brauchen einen Beleg aus der Recherche:
   nennt) oder als „Online-Buchung oder Terminbuchung: nur Anfrageformular“ bzw. „nur Telefon oder
   Mail“ (passt zu jeder belegten Stärke). Sie muss zum Angebot der Kampagne passen; sind beide belegt, genau eine.
 
-**Rückfall auf Lob (Pflicht):** Fehlt einer der beiden Belege, entsteht ein Lob-Intro genau nach
-den Intro-Regeln oben. Das gilt bei fehlendem `WEBSITE-BEFUND`, bei „unklar“, wenn die Website die
-Stärke schon zeigt („ja“), wenn kein Anker trägt (dann der Fallback-Satz) und wenn die Beobachtung
-nicht zum Angebot passt. Aus dem Schweigen eines Berichts wird nie ein „nein“. Der Wert bleibt in
-der Chance-Variable und geht in Variante B hinaus; Instantly wertet nach Variante aus, ListM8 zeigt
-den Anteil der Rückfälle.
+**Ohne Beleg kein Chance-Winkel (Pflicht):** Fehlt einer der beiden Belege, ist Chance kein Anker:
+das Intro nimmt einen anderen nach den Intro-Regeln oben, eine Variable mit Winkel `chance` ist ein
+Rückfall (Wert leer, Anker `rueckfall`). Das gilt bei fehlendem `WEBSITE-BEFUND`, bei „unklar“, wenn die
+Website die Stärke schon zeigt („ja“), wenn kein Anker trägt und wenn die Beobachtung nicht zum Angebot
+passt. Aus dem Schweigen eines Berichts wird nie ein „nein“.
 
-Was bei einer Chance-Variable von den Intro-Regeln oben abweicht (nur für ein belegtes Chance-Intro):
+Was bei einem Chance-Intro von den Intro-Regeln oben abweicht (nur für ein belegtes Chance-Intro):
 
 - Kein Schluss, keine Reaktion, keine Würdigung: Das Intro endet mit der Beobachtung.
 - Genau eine beobachtende Aussage zur Website ist erlaubt, als eigene Wahrnehmung oder schlichte
@@ -418,10 +446,15 @@ Beispiele (erfunden, nur Struktur, nie wörtlich übernehmen):
 - falsch: „die Gäste lieben das Haus, leider fehlt auf der Website eine Online-Buchung, da wird viel
   Potenzial verschenkt.“ (Lob ohne Inhalt, Defizit-Wörter, Urteil)
 
-**Speichern:** `save_lead_variables` nimmt für jede Chance-Variable den geschriebenen Winkel in
-`angles` an (Pflicht), z. B. `angles: {"intro_chance": "chance"}`: `"chance"` nur für ein Intro
-mit Stärke und Beobachtung, jeden Rückfall als `"lob"`. Der Winkel ist keine Variable und steht
-nie im JSON der Variablen.
+- en, hotel with a team: “I was reading your Google reviews, over 300 with a 4.8 average, but I
+  didn't come across any of them on your website.”
+- en, physical therapist on their own: “I was reading your reviews, and one patient wrote that you take
+  a full hour for every session, and so far appointments with you only work by phone.”
+
+**Speichern:** `save_lead_variables` nimmt die Tags je Intro als Schlüssel im JSON der Variablen an
+(`"intro__anker": "bewertungszahl"`, `"intro__schluss": "kein_abschluss"`, beim Rückfall
+`"intro_b": ""` und `"intro_b__anker": "rueckfall"`). Der Winkel einer Chance-Variable folgt ihrem
+Anker-Tag; `angles` braucht es nicht mehr (ältere Aufrufe damit gelten weiter).
 
 ## Prompts der AI-Variablen `hallo` und `intro`
 
@@ -503,7 +536,7 @@ bleibt er leer.
 |---|---|---|---|---|---|
 | 1 | Entry Mail | 0 | 120 (Ziel 50-90) | eigener, neuer Thread | `{{ai.hallo}}` + `{{ai.intro}}` + feste Überleitung mit Offer + Feinheiten-Satz als eigener Absatz (A/C) + EIN CTA + Signatur |
 | 2 | Erinnerung | 3 | 50 | leer, Thread von Mail 1 | `{{ai.hallo}}` + nur nachhaken, weich wie eine schnell getippte Nachricht („du hast sicher viel um die Ohren, ich wollte nur sichergehen, dass meine Mail angekommen ist“). Kein Doppelpunkt-Opener, kein Offer, kein neuer Aspekt, kein `{{ai.intro}}` |
-| 3 | Neuer Winkel (Mehrwert + Social Proof) | 5 | 80 | eigener kurzer Betreff, NEUER Thread (z. B. „kurzes Update“) | `{{ai.hallo}}` + EIN Beleg: eine Case Story, eine Zahl, ein Ergebnis. HIER steht der Social Proof. Die Mail muss ohne den Verlauf von Mail 1 verständlich sein: höchstens ein Halbsatz Bezug auf das Angebot, kein neues Offer, kein `{{ai.intro}}` |
+| 3 | Neuer Winkel (Mehrwert + Social Proof) | 5 | 80 | eigener kurzer Betreff, NEUER Thread (z. B. „kurzes Update“) | `{{ai.hallo}}` + EIN Beleg: eine Case Story, eine Zahl, ein Ergebnis. HIER steht der Social Proof. Die Mail muss ohne den Verlauf von Mail 1 verständlich sein: höchstens ein Halbsatz Bezug auf das Angebot, kein neues Offer, kein `{{ai.intro}}`. Die Schlussfrage nennt das Geschenk aus Mail 1 konkret, was es ist und für wen („Falls du den fertigen Webseitenentwurf mit Online-Buchung für deine Praxis sehen willst, schick ich ihn dir gern.“), nicht nur „den Entwurf“ (Entscheidung 31.10.2026) |
 | 4 | Abschied mit Routing | 7 | 60 | leer, Thread von Mail 3 | `{{ai.hallo}}` + Tür offen lassen, ohne Druck und ohne Vorwurf („da ich bisher nichts gehört habe, gehe ich davon aus, dass es gerade nicht passt. Das ist absolut in Ordnung.“) + `{{ai.routing}}` als eigener Absatz. Kein Offer |
 
 - Gezählt wird der Body ohne Betreff und ohne Signatur, den Bezug aus `{{ai.intro}}` (bis zu
@@ -606,7 +639,8 @@ oder Werte speicherst. Nach jeder Korrektur von vorne beginnen: Kürzungen erzeu
 2. Pitch-Scan: kommt „wir helfen“, „wir sind“, „wir machen“, „seit … Jahren“, „als … Partner“
    vor? Jeder Treffer fliegt raus.
 3. CTA zählen: genau einer pro Mail?
-4. Steht das Offer nur in Step 1 (in Step 3 höchstens ein Halbsatz Bezug)?
+4. Steht das Offer nur in Step 1 (in Step 3 höchstens ein Halbsatz Bezug)? Nennt die Schlussfrage von
+   Step 3 das Geschenk konkret, was es ist und für wen?
 5. Steht `{{ai.intro}}` nur in Step 1?
 6. Steht der Social Proof in Step 3 und nicht früher?
 7. Zeichen-Scan: M-Striche, Emojis, Bold, Bulletpoints, Links in Step 1?

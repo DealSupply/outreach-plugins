@@ -36,10 +36,12 @@ eine als Datei abgelegte Antwort von einem anderen Agenten überschrieben sein. 
 (Kriterien), `researchGeneration` (Recherche-Vorgaben), `emailGeneration` (System-Prompt, Ansprache,
 Variablen mit ihrem Winkel) sowie die vorhandene Qualifizierung und Recherche.
 
-**Winkel je KI-Variable:** Jede Variable in `emailGeneration.variables` kann ein `angle` tragen (null wie bisher,
-`chance` für das Intro einer eigenen Variante der ersten Mail, etwa `intro_chance`). Jeder Lead bekommt alle
-Variablen; welche Variante er bekommt, entscheidet Instantly beim Versand. Hat die Kampagne eine Chance-Variable,
-enthält `emailGeneration.systemPrompt` den Chance-Block schon; er gilt nur für diese Variable(n).
+**Intro-Variablen:** `emailGeneration.introVariables` nennt die Intros der Kampagne in Rangfolge: `intro`
+(Variante A, das beste Intro), `intro_b` (Variante B, das zweitbeste), `intro_c` …; ältere Kampagnen haben
+`intro_chance` (Winkel `chance`). Jeder Lead bekommt alle Variablen; welche Variante er bekommt, entscheidet
+Instantly beim Versand. `emailGeneration.systemPrompt` enthält dann die Blöcke INTRO-VARIANTEN UND TAGS und
+CHANCE-WINKEL (englische Kampagnen auf Englisch, gleiche Regeln). Fehlt `introVariables` (älterer Server),
+gelten die Winkel aus `variables[].angle` wie bisher.
 
 **Quelle der Regeln:** Der Server ist maßgeblich. Liefert `get_lead_data` die Felder
 `researchGeneration.anchorRules` (Anker-Regeln der Recherche), `researchGeneration.campaignFrame`
@@ -130,26 +132,31 @@ gelten immer.
   keine Floskel, kein Pitch, keine erfundene Zahl, keine Gedankenstriche; keine internen Scores.
   Anführungszeichen nur als „…“, geschlossen mit “, nie mit dem geraden Zeichen (").
 - Intro-Gegenprobe vor dem Speichern, Punkt für Punkt:
-  - Rangfolge: Lob aus Bewertungstexten, dann abhebendes Detail von der Website (auch Wachstum oder
-    Stellenanzeige als Erkenntnis), dann Anzahl und Schnitt der Bewertungen, dann der Fallback der
-    Kampagne. Legt die Kampagne eine andere Reihenfolge fest, gilt ihre.
+  - Rangfolge: zuerst Anzahl und Schnitt der Bewertungen mit ein oder zwei Worten zum Inhalt der
+    Bewertungen (nur ab 30 Bewertungen und 4,5), dann Lob aus Bewertungstexten, dann abhebendes Detail
+    von der Website (auch Wachstum oder Stellenanzeige als Erkenntnis), dann der Fallback der Kampagne.
+    Legt die Kampagne eine andere Reihenfolge fest, gilt ihre.
   - Austauschtest: Passt der Satz auf zehn andere Betriebe derselben Branche in der Stadt, ist er kein
     Aufhänger: nächster Anker, zuletzt der Fallback. Ein Nutzen rettet keine Standardleistung.
   - Sperrliste: Steht der Anker auf der Sperrliste der Kampagne, trägt er nur als Lob aus
     Bewertungstexten, sonst nächster Anker.
   - Sterne: Anzahl und Schnitt nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5, Zahl
     gerundet („über 200“), Schnitt mit Komma („4,8“), bei widersprüchlichen Quellen der kleinere Wert.
-    Unter 30 Bewertungen oder unter 4,5 keine Bewertungszahlen: nächster Anker bzw. Fallback.
+    Der Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, …“). Dazu ein
+    oder zwei Worte zum Inhalt der Bewertungen, wenn die Recherche ein Lob-Thema mit Inhalt belegt
+    („und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht“; Plural nur bei mindestens zwei
+    Bewertungen mit genau diesem Lob). Mit diesen Worten kein Schluss. Unter 30 Bewertungen oder unter
+    4,5 keine Bewertungszahlen: nächster Anker bzw. Fallback.
   - Positiver Schluss: Das Intro besteht aus Einstieg, Anker und Abschluss; der Abschluss ist keine
     Pflicht. Rangfolge: 1) Kein Schluss, wenn das Detail schon selbst ein Lob ist (was Kunden in
     Bewertungen schreiben, eine Auszeichnung, ein Preis) oder der erste Satz des festen Mailtexts selbst
-    lobt. 2) Sonst, bei einem neutralen Faktum oder einer Bewertungszahl, eine kurze persönliche Reaktion
+    lobt, oder wenn der Satz schon lang ist. 2) Sonst, bei einem neutralen Faktum oder einer Bewertungszahl ohne Worte zum Inhalt, eine kurze persönliche Reaktion
     direkt hinter dem benannten Detail, in der Vergangenheit, im Ton der erprobten Formen „das fand ich richtig schön“, „das ist mir direkt hängen geblieben“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“
     („richtig“ ist erlaubt, Übertreibung nicht); sie muss das Detail
     nicht wiederholen und wechselt von Lead zu Lead. Eine Form schlägt der Block `SCHLUSS DES OPENERS`
     des System-Prompts vor, als Richtung, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs Wörter, keine Floskel;
     passt der Vorschlag nicht (etwa „schön“ hinter einer Bewertungszahl), eine eigene bilden. Fehlt der
-    Block (älterer Server), variiere sie selbst; nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl steht immer die Reaktion.
+    Block (älterer Server), variiere sie selbst; nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl ohne Worte zum Inhalt steht die Reaktion.
     3) Eine Würdigung nur ausnahmsweise, wenn sie etwas Neues und Konkretes über den Betrieb sagt, das
     nicht schon im Detail steht (Anerkennung mit Inhalt „da steckt richtig viel Handarbeit drin“,
     Seltenheit als eigene Erfahrung „so eine Nachsorge ist mir noch nicht begegnet“). Nie Gutachten-Ton,
@@ -169,23 +176,30 @@ gelten immer.
     Bewertungsanker nennt immer die Quelle im Einstieg („ich hab mir deine Bewertungen angeschaut,
     und …“).
   - Erfolgsaussagen der Praxis über sich selbst („konnte die Kariesrate senken“) nicht als Ergebnis
-    wiedergeben, nur das Tun benennen. Höchstens 2 Sätze, zusammen höchstens 30 Wörter (nachzählen),
+    wiedergeben, nur das Tun benennen. Höchstens 2 Sätze (3 nur im absoluten Ausnahmefall), zusammen höchstens 30 Wörter (nachzählen),
     EIN Detail statt gestapelter Lobpunkte, Projekte oder Titel; wird es zu lang, das schwächere Detail
     streichen. Komma statt Strich.
-- Variablen mit `angle` = `chance`: Sie folgen dem Block „CHANCE-WINKEL (nur für KI-Variablen mit Winkel
-  chance)“ im System-Prompt, der der Gegenprobe oben vorgeht, wo er abweicht (Gedächtnisstütze: Skill
-  `outreach:outreach-copy`, Abschnitt „Chance-Winkel“). Alle anderen Variablen, auch das normale `intro`, nach
-  den Regeln oben. Die Chance-Variable steht in ihrer Variante anstelle von `intro`: für sich allein schreiben.
-  Lob für eine belegte Stärke plus genau EINE Beobachtung, die so im Abschnitt `WEBSITE-BEFUND` der Recherche
-  steht (Bewertungen oder Kundenstimmen auf der Website „nein“, Online-Buchung oder Terminbuchung „nur
-  Anfrageformular“ oder „nur Telefon oder Mail“); ohne Schluss, höchstens 2 Sätze und 35 Wörter, nie „Problem“, „leider“, „schade“,
+- Intro-Varianten (`introVariables` mit mehr als einem Namen): alle Intros gemeinsam schreiben. `intro` trägt
+  das beste Intro nach der Rangfolge oben, die zweite Variable das zweitbeste, jede weitere das nächstbeste,
+  jede mit einem anderen Anker-Typ als die vorigen, wenn es einen anderen guten gibt (belegt, besteht den
+  Austauschtest). Nichts erzwingen: Gibt es keinen weiteren guten Anker, ist die Variante ein Rückfall, Wert
+  `""` und `<name>__anker: "rueckfall"`; der Server setzt dann wörtlich das Intro aus A ein. `intro` ist nie
+  ein Rückfall (ohne Anker: Fallback-Satz). Jede Variante steht für sich in ihrer Mail.
+- Chance-Winkel: ein Anker unter vielen, frei wählbar, wenn er zum Gefundenen und zum Angebot passt
+  (Gedächtnisstütze: Skill `outreach:outreach-copy`, Abschnitt „Chance-Winkel“). Lob für eine belegte Stärke plus
+  genau EINE Beobachtung, die so im Abschnitt `WEBSITE-BEFUND` der Recherche steht (Bewertungen oder
+  Kundenstimmen auf der Website „nein“, Online-Buchung oder Terminbuchung „nur Anfrageformular“ oder „nur
+  Telefon oder Mail“); ohne Schluss, höchstens 2 Sätze und 35 Wörter, nie „Problem“, „leider“, „schade“,
   „fehlt“, „verschenkt“, kein Rat, keine Vermutung über Interna, nie „ich verfolge euch schon länger“. Fehlt
-  ein Beleg für eine der beiden Seiten (Befund fehlt, „unklar“, „ja“, kein tragender Anker), schreib ein
-  Lob-Intro nach den Regeln oben (Rückfall), in derselben Chance-Variable.
+  ein Beleg (Befund fehlt, „unklar“, „ja“, kein tragender Anker), ist Chance kein Anker. Eine Variable mit
+  `angle` = `chance` (`intro_chance`) schreibt nur diesen Winkel; ohne Beleg ist sie ein Rückfall wie oben.
+- Tags (Pflicht je Intro-Variable, als Schlüssel im JSON der Variablen, wie `expectedOutput` sie nennt):
+  `<name>__anker` = bewertungszahl, kundenstimme, besonderheit, projekt, auszeichnung, geschichte, chance,
+  ersatzsatz, rueckfall oder sonstiges; `<name>__schluss` = reaktion, kein_abschluss oder wuerdigung (beim
+  Rückfall der Schluss von A). Ehrlich taggen, was das Intro trägt, nicht was es tragen sollte.
 - Speichern: `save_lead_variables(campaign_id, lead_id, variables="<JSON-String mit allen Variablen
-  aus emailGeneration.expectedOutput>")`, bei Chance-Variablen zusätzlich (Pflicht je Chance-Variable)
-  `angles={"<name>": "chance"}` für ein Intro mit Stärke und Beobachtung, `"lob"` für einen Rückfall. Der Winkel
-  steht nie im JSON der Variablen. Meldet das Tool `validation_failed: Unclosed quotation mark`,
+  und Tag-Schlüsseln aus emailGeneration.expectedOutput>")`. `angles` braucht es nicht mehr; der Winkel einer
+  Chance-Variable folgt ihrem Anker-Tag. Meldet das Tool `validation_failed: Unclosed quotation mark`,
   ist der genannte Wert an einem geraden " abgeschnitten: Zitat mit “ schließen und den vollständigen
   Text neu speichern.
 
@@ -213,17 +227,19 @@ vorhandene Werte, die der Befund nicht betrifft, bleiben unverändert.
      keiner, nicht den schwächsten Fund zum Lob machen, sondern erst wie bei `recherche` die
      Bewertungsportale selbst lesen: ein konkretes Lob, das mindestens zwei Bewertungen tragen oder eine
      einzelne aus den letzten 18 Monaten, möglichst über die angeschriebene Person. Trägt dort kein Lob,
-     gilt ein abhebendes Website-Detail, dann Anzahl und Schnitt (nur ab 30 Bewertungen und 4,5), erst danach der Fallback
-     der Kampagne.
-3. `save_lead_variables` mit ALLEN Variablen (unveränderte mit ihrem bisherigen Wert), mit
-   `angles` für jede Chance-Variable, wie sie danach dasteht (Rückfall nach einem Chance-Befund: `lob`). Nie freigeben,
+     gilt ein abhebendes Website-Detail, erst danach der Fallback der Kampagne. Anzahl und Schnitt (ab 30
+     Bewertungen und 4,5) stehen in der Rangfolge vorn; sie zu nehmen ist erlaubt, wenn der Befund das Intro
+     nicht genau daran beanstandet.
+3. `save_lead_variables` mit ALLEN Variablen (unveränderte mit ihrem bisherigen Wert) und den Tags jeder
+   Intro-Variable, wie sie danach dasteht (`get_lead_variables` nennt die bisherigen als `anchorWritten` und
+   `closingWritten`; eine neu geschriebene Variante bekommt neue Tags, ein Rückfall `rueckfall`). Nie freigeben,
    nie ablehnen: Die Gegenprüfung macht ein anderer Agent.
 
 ## Antwort
 
 Am Ende NUR eine Zeile:
 `OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback>`
-(bei Chance-Variablen angehängt: ` winkel=<name>:<chance|lob>`)
+(je Intro angehängt: ` tags=<name>:<anker>/<schluss>`, mehrere mit Komma, z. B. ` tags=intro:bewertungszahl/kein_abschluss,intro_b:rueckfall/kein_abschluss`)
 bzw. nach „Nachbessern“
 `NACHGEBESSERT lead=<id> art=<…> geändert=<z. B. intro, hallo, adresse, recherche> neu=<kurz: neuer Anker bzw. Adresse>`
 oder `UNVERÄNDERT lead=<id> art=<…>: <warum nicht behebbar>`

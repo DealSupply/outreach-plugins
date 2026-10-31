@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-10-31 – outreach 0.4.5
+
+Passt zu ListM8 mit Intro-Varianten und Tags (Plan „Intro-Varianten mit Tags“, 31.10.2026). Ältere Server liefern kein `introVariables` und verlangen bei Chance-Variablen noch `angles`; dann gelten die Hinweise für ältere Server in den Agents.
+
+**outreach**
+- `outreach-copy`, Copy-Kern, `lead-agent`, `verify-agent`, `outreach-generate`, `outreach-verify`, `outreach-campaign`, `outreach-research` → Rangfolge der Anker mit Sterne zuerst: Anzahl und Schnitt der Bewertungen (ab 30 und 4,5) mit ein oder zwei Worten zum Inhalt, dann ohne Schluss; danach Lob aus Bewertungstexten, Website-Detail, Fallback. Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall; wird der Satz lang, kein Schluss.
+- `outreach-copy`, `lead-agent`, `outreach-generate` → Intro-Varianten: `intro` das beste Intro, `intro_b` das zweitbeste mit einem anderen Anker-Typ; ohne zweiten guten Anker ein Rückfall (Wert leer, Anker `rueckfall`), der Server setzt das Intro aus A ein. Standard bleibt ein Intro; den Test schaltet der Kunde in der App ein.
+- Tags je Intro als Schlüssel im JSON der Variablen: `<name>__anker` und `<name>__schluss`. `angles` braucht es nicht mehr; der Winkel einer Chance-Variable folgt dem Anker-Tag. `verify-agent` prüft Rangfolge, Tags und Rückfall.
+- Chance-Winkel ist ein Anker unter vielen, frei wählbar, auch in englischen Kampagnen; eine Chance-Variable älterer Kampagnen fällt ohne Beleg auf das Intro aus A zurück statt auf ein eigenes Lob.
+- `outreach-copy`, Copy-Kern, Beispiel-Blueprint, `outreach-campaign` → Mail 3: Die Schlussfrage nennt das Geschenk aus Mail 1 konkret, was es ist und für wen.
+
 ## 2026-10-31 – outreach 0.4.4
 
 Passt zu ListM8 mit Routing als Standard im Abschied (31.10.2026); ältere Server legen `routing` bei neuen Kampagnen nicht selbst an, die Skills schreiben sie dann über den Blueprint.
