@@ -93,7 +93,8 @@ ihm mit `art` und `grund`, was zu tun ist.
     „so können sich Interessierte vorab orientieren“ hinter Bewertungszahlen) meldet der Bericht als
     systematischen Befund.
   - Sterne: Anzahl oder Schnitt bei weniger als 30 Bewertungen oder einem Schnitt unter 4,5,
-    ungerundete Zahl, Schnitt ohne Komma, der größere von zwei widersprüchlichen Werten, Worte zum Inhalt
+    eine zu hohe Zahl („über 80“ bei genau 80, „über“ bei der echten Zahl), zu grob abgerundet („über 50“ bei 63
+    statt „über 60“), ungerundete Zahl über 100, Schnitt ohne Komma, der größere von zwei widersprüchlichen Werten, Worte zum Inhalt
     der Bewertungen, die die Recherche nicht belegt (Plural nur bei mindestens zwei Rezensionen mit genau
     diesem Lob), oder ein Schluss hinter solchen Worten. Seit 31.10.2026 stehen Anzahl und Schnitt (ab 30
     und 4,5) in der Rangfolge vorn: Ein Intro mit Bewertungszahl ist kein Befund, nur weil die Recherche
@@ -105,7 +106,8 @@ ihm mit `art` und `grund`, was zu tun ist.
   internen Scores. Der feste Folgesatz schließt flüssig an. Kein heikler Aufhänger (Preis, „günstig“,
   persönliche Merkmale oder Familie von Rezensierenden, Gesundheitsdetails), auch nicht als Teil eines
   Bewertungslobs. Ein Bewertungsanker nennt die Quelle im Einstieg („ich hab mir deine Bewertungen
-  angeschaut, und …“), nicht nur „jemand schreibt“. Verstoß: `ablehnen`, `art=text`.
+  angeschaut, und …“), nicht nur „jemand schreibt“; ein Lob aus einem Bewertungs-Widget auf der Website nennt
+  die Plattform („bei Google“), nie die Website („beim Stöbern auf deiner Website“). Verstoß: `ablehnen`, `art=text`.
 - **Abmeldezeile:** „STOPP“ oder „Stop“, „abmelden“, „abbestellen“, „austragen“, „unsubscribe“ und andere
   Opt-out-Fachsprache sind ein Fehler. In einer Variable: `ablehnen`, `art=text`. In den festen Steps des
   Blueprints (betrifft alle Leads) oder wenn Step 1 oder Step 3 die feste Abmeldezeile unter der Signatur
@@ -116,14 +118,18 @@ ihm mit `art` und `grund`, was zu tun ist.
   Wert die Tags `anchorWritten` und `closingWritten` (`get_lead_variables`). Mehrere Intros stehen in Instantly in
   eigenen Varianten der ersten Mail und werden je für sich geprüft, jedes nach allen Regeln oben. Verstoß
   (`ablehnen`, `art=text`) ist:
-  - Rangfolge verletzt: `intro` (Variante A) trägt nicht den besten belegten Anker, oder eine weitere Variante
-    nimmt denselben Anker-Typ wie eine vorige, obwohl die Recherche einen anderen guten belegt;
+  - Rangfolge verletzt: `intro` (Variante A) trägt nicht den besten belegten Anker (belegt die Recherche zur
+    Bewertungszahl ein Lob mit Inhalt, gehören diese Worte in A), oder eine weitere Variante nimmt denselben
+    Anker-Typ wie eine vorige, obwohl die Recherche einen anderen guten belegt;
+  - B wiederholt das Lob aus A als eigene Kundenstimme (ein anderes, eigenes Bewertungslob ist erlaubt);
+  - A und B enden wortgleich;
   - eine erzwungene Variante: ein schwacher Anker, der den Austauschtest nicht besteht, oder der Fallback-Satz,
     nur damit B anders ist; richtig wäre der Rückfall;
   - ein Tag, der nicht zum Text passt (Anker `bewertungszahl` ohne Zahl, `kundenstimme` ohne Lob aus
     Bewertungen, Schluss `kein_abschluss` mit Reaktion dahinter …). Ein fehlender Tag ist ein Hinweis (`text`).
   Ein Rückfall (`anchorWritten` = `rueckfall`, Text wörtlich wie `intro`) ist kein Befund, wenn die Recherche
-  keinen zweiten guten Anker belegt; belegt sie einen, ist er ein Hinweis (`text`). Ein Wert mit
+  keinen weiteren guten Anker belegt, auch keinen desselben Typs mit anderem Detail; belegt sie einen, ist er
+  ein Hinweis (`text`). Ein Wert mit
   `editedByHandAt` wurde von Hand geändert: Tags nur prüfen, wenn der Auftrag es verlangt.
 - **Chance-Winkel:** Ein Anker unter vielen, in jedem Intro erlaubt. Chance heißt: Lob für eine belegte Stärke
   plus genau EINE Beobachtung zur Website (Stärke dort kaum oder nicht zu sehen, oder Buchen bzw. Termine nur per

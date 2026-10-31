@@ -350,7 +350,9 @@ Prophylaxe/Dentalhygiene, digitaler Scan/Abdruck, Implantate allgemein.
 Entscheidung 31.10.2026: Sterne zuerst.
 
 1. **Anzahl und Schnitt der Bewertungen**, dazu ein oder zwei Worte zum Inhalt der Bewertungen:
-   erst ab mindestens 30 Bewertungen und einem Schnitt ab 4,5. Zahl gerundet („über 200“), Schnitt
+   erst ab mindestens 30 Bewertungen und einem Schnitt ab 4,5. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die
+   echte ist: „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63;
+   ab 100 auf die erste Stelle, „über 200“ bei 237), Schnitt
    mit Komma („4,8“). Widersprechen sich Quellen, gilt der kleinere Wert. Darunter keine
    Bewertungszahlen. Die Worte zum Inhalt nur, wenn sie den Austauschtest bestehen (nie
    „freundlich“ oder „kompetent“), im Plural nur, wenn mindestens zwei Bewertungen genau das sagen.

@@ -248,7 +248,11 @@ MUSS:
   derselbe Satz: Der Block `SCHLUSS DES OPENERS` im System-Prompt (`emailGeneration.systemPrompt`)
   schlägt je Lead eine Form vor, als Richtung und Tonlage, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs Wörter, keine Floskel; passt der
   Vorschlag nicht („schön“ oder „sympathisch“ hinter einer Bewertungszahl oder einem technischen
-  Detail), eine eigene bilden. Fehlt der Block (älterer Server), die Reaktion je Lead selbst variieren. Hinter einer Bewertungszahl ohne Worte zum Inhalt steht die Reaktion.
+  Detail), eine eigene im Ton der Liste bilden; wird daraus in jeder Mail dieselbe Ausweichformel (etwa
+  „das ist mir direkt aufgefallen“), ist sie eine Floskel, dann lieber kein Schluss. Fehlt der Block
+  (älterer Server), die Reaktion je Lead selbst variieren. Hinter einer Bewertungszahl ohne Worte zum
+  Inhalt steht die Reaktion, außer der Satz ist schon lang. Mehrere Intro-Varianten bekommen je einen
+  eigenen Vorschlag und enden nie wortgleich.
   3) Eine Würdigung nur ausnahmsweise, wenn sie etwas Neues und Konkretes über den Betrieb sagt,
   das nicht schon im Detail steht (Anerkennung mit Inhalt „da steckt richtig viel Handarbeit drin“,
   Seltenheit als eigene Erfahrung „so eine Nachsorge ist mir noch nicht begegnet“; ebenso ein
@@ -286,10 +290,9 @@ MUSS:
   zum Inhalt der Bewertungen, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“
   oder „kompetent“; Plural „mehrere loben …“ nur, wenn mindestens 2 Bewertungen genau das sagen).
   Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem
-  Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl gerundet
-  („über 200“), Schnitt mit Komma („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle,
+  Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl genau oder abgerundet, nie zu hoch: „über“ nur, wenn die genannte Zahl kleiner als die echte ist („80 Bewertungen“ bei genau 80, nie „über 80“), unter 100 auf die Zehnerstelle darunter („über 60“ bei 63, nicht „über 50“), ab 100 auf die erste Stelle („über 200“ bei 237), Schnitt mit Komma („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle,
   bei widersprüchlichen Quellen der kleinere Wert. Mit Worten zum Inhalt kein Schluss; ohne sie die
-  Reaktion, nie „so können sich Interessierte vorab orientieren“. Unter 30 Bewertungen oder unter
+  Reaktion (außer der Satz ist schon lang), nie „so können sich Interessierte vorab orientieren“. Unter 30 Bewertungen oder unter
   4,5 keine Bewertungszahlen 2) Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“
   nur, wenn mindestens 2 Bewertungen es tragen) 3) abhebendes Detail von der Website, auch Wachstum
   oder Stellenanzeige als Erkenntnis 4) Fallback der Kampagne. Die Reihenfolge der Kampagne hat
@@ -298,7 +301,9 @@ MUSS:
 - Einstiege abwechseln, keiner ist Standard: nach der letzten Ziffer der Lead-ID 0-2 „mir ist
   aufgefallen, dass …“, 3-5 „ich hab mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“,
   8-9 direkt mit dem Detail. Ausnahme: Ein Bewertungsanker nennt im Einstieg die Quelle (siehe
-  unten). Beginnt mehr als ein Drittel einer Kampagne gleich, ist das ein systematischer Befund.
+  unten). Ein Lob aus einem Bewertungs-Widget auf der Website nennt die Plattform als Quelle („bei
+  Google“), nie die Website („beim Stöbern auf deiner Website“). Beginnt mehr als ein Drittel einer
+  Kampagne gleich, ist das ein systematischer Befund.
 - Auch ein Projekt, eine Referenz, die Firmengeschichte oder das Gründungsjahr (mit seinem
   Ereignis), Auszeichnungen und Siegel (ohne Altersgrenze), Lage und Ausstattung können tragen,
   jeweils mit EINEM konkreten Detail und nur, wenn sie den Austauschtest bestehen.
@@ -371,7 +376,13 @@ System-Prompt trägt den Block „INTRO-VARIANTEN UND TAGS“; dieser Abschnitt 
 - Die Intros eines Leads gemeinsam schreiben: `intro` (A) das beste, die zweite Variable (B) das
   zweitbeste, jede weitere das nächstbeste, jede mit einem anderen Anker-Typ als die vorigen, wenn es
   einen anderen guten gibt (belegt, besteht den Austauschtest). Der Chance-Winkel zählt als eigener Typ.
-- Nichts erzwingen. Gibt es keinen weiteren guten Anker, ist die Variante ein Rückfall: Wert `""`,
+- Belegt die Recherche zur Bewertungszahl ein Lob mit Inhalt, behält A die Sterne mit diesen Worten,
+  ohne Schluss; B nimmt den nächsten anderen Typ. Das Lob aus A wiederholt B nie als eigene
+  Kundenstimme; ein anderes, eigenes Bewertungslob darf B als Kundenstimme nehmen.
+- Gibt es keinen anderen guten Typ, aber einen zweiten guten, belegten Anker desselben Typs mit anderem
+  Detail, nimmt B diesen.
+- A und B enden nie wortgleich: Der Block `SCHLUSS DES OPENERS` schlägt je Intro-Variable eine eigene Form vor.
+- Nichts erzwingen. Gibt es keinen weiteren guten Anker, auch keinen desselben Typs, ist die Variante ein Rückfall: Wert `""`,
   Anker `rueckfall`. Der Server setzt dann wörtlich das Intro aus A ein. Ein schwacher Anker oder der
   Fallback-Satz, nur damit B anders klingt, ist falsch. `intro` ist nie ein Rückfall.
 - Jede Variante steht für sich in ihrer Mail, keine verweist auf eine andere.

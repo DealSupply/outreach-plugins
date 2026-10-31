@@ -135,7 +135,7 @@ Gegenbeispiel Folgerung im Gutachten-Ton: „du betreibst ein Herren-Kosmetikstu
 
 Entscheidung Giuliano 31.10.2026: Sterne zuerst.
 
-1. Anzahl und Schnitt der Bewertungen, dazu ein oder zwei Worte zum Inhalt der Bewertungen: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5). Zahl gerundet („über 200“), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Die Worte zum Inhalt nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“ oder „kompetent“), im Plural nur bei mindestens 2 Bewertungen mit genau diesem Lob; mit ihnen kein Schluss. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
+1. Anzahl und Schnitt der Bewertungen, dazu ein oder zwei Worte zum Inhalt der Bewertungen: erst ab mindestens 30 Bewertungen und nur bei gutem Schnitt (ab 4,5). Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die echte ist: „80 Bewertungen“ bei genau 80; unter 100 auf die Zehnerstelle darunter, „über 60“ bei 63; ab 100 auf die erste Stelle, „über 200“ bei 237), Schnitt mit Komma („4,8“). Werte aus dem Import (Google-Profil in den Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, gilt der kleinere Wert. Die Worte zum Inhalt nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“ oder „kompetent“), im Plural nur bei mindestens 2 Bewertungen mit genau diesem Lob; mit ihnen kein Schluss. Unter 30 Bewertungen oder unter 4,5 nennt der Opener keine Bewertungszahlen; dann gilt der nächste Anker bzw. der Fallback (Messrunde 08.10.2026: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht).
 2. Lob aus Bewertungstexten (Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen).
 3. Abhebendes Detail von der Website, auch Wachstum oder eine Stellenanzeige als Erkenntnis über den Betrieb.
 4. Fallback der Kampagne.
@@ -294,7 +294,8 @@ nur als Lob aus Bewertungstexten):
 
 ANKER-REIHENFOLGE (nimm den ersten, der den Austauschtest besteht):
 1. Anzahl und Schnitt der Bewertungen, nur bei mindestens 30 Bewertungen
-   und einem Schnitt ab 4,5: Zahl gerundet ("über 200"), Schnitt mit Komma
+   und einem Schnitt ab 4,5: Zahl genau oder abgerundet, nie zu hoch
+   ("80 Bewertungen" bei genau 80, "über 60" bei 63, "über 200" bei 237), Schnitt mit Komma
    ("4,8"), dazu ein oder zwei Worte zum Inhalt der Bewertungen, wenn
    belegt (dann ohne Schluss). Werte aus dem Import (Google-Profil) gelten
    als Quelle; widersprechen sich Quellen, nimm den kleineren Wert. Unter
