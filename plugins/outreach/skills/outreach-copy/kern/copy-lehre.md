@@ -399,8 +399,7 @@ Schluss):
    Vergangenheit erzählt, wie unter Kollegen. Richtung und Tonlage aus den Antwortdaten (725
    kontaktierte Intros, Antwortquote 13,0 bis 6,1 %): „das fand ich richtig schön“, „das hat mir
    gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“; dazu als Richtung
-   (31.10.2026) „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“ (hinter einem Lob
-   aus Bewertungen), „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut
+   (31.10.2026) „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“, „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut
    gemacht“ (hinter einer Besonderheit). „das ist mir direkt aufgefallen“ ist erlaubt, aber die
    schwächste Wahl, nur wenn keine andere passt. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton bilden
    (bei einer historischen Kegelbahn etwa „da kamen direkt Erinnerungen hoch“), höchstens etwa sechs

@@ -243,7 +243,7 @@ MUSS:
   2) Sonst, bei einem neutralen Faktum (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer
   Bewertungszahl ohne Worte zum Inhalt, eine kurze persönliche Reaktion direkt hinter dem benannten Detail, in der
   Vergangenheit erzählt wie unter Kollegen, im Ton der Liste (Entscheidung Giuliano 31.10.2026; die
-  ersten vier aus dem Prod-Dump 23.10.2026; „hängen geblieben“ ist in jeder Form verboten): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“, dazu als Richtung „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“ (hinter einem Lob aus Bewertungen), „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut gemacht“ (hinter einer Besonderheit); „das ist mir direkt aufgefallen“ ist erlaubt, aber die schwächste Wahl; „richtig“ ist erlaubt, Übertreibung („total begeistert“)
+  ersten vier aus dem Prod-Dump 23.10.2026; „hängen geblieben“ ist in jeder Form verboten): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“, dazu als Richtung „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“, „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut gemacht“ (hinter einer Besonderheit); „das ist mir direkt aufgefallen“ ist erlaubt, aber die schwächste Wahl; „richtig“ ist erlaubt, Übertreibung („total begeistert“)
   und Floskeln nicht; am Detail und nie ohne es. Sie wechselt von Lead zu Lead, nie steht in allen Mails
   derselbe Satz: Der Block `SCHLUSS DES OPENERS` im System-Prompt (`emailGeneration.systemPrompt`)
   schlägt je Lead eine Form vor, als Richtung und Tonlage, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da kamen direkt Erinnerungen hoch“), höchstens etwa sechs Wörter, keine Floskel; passt der
@@ -251,7 +251,8 @@ MUSS:
   Detail), eine eigene im Ton der Liste bilden. „das ist mir direkt aufgefallen“ ist erlaubt, aber die
   schwächste Wahl: nur, wenn keine andere passt, nie als Standard-Ausweichformel; wird eine Reaktion zur
   immer gleichen Ausweichformel, lieber kein Schluss. Der Block nennt je Anker-Art zwei passende Formen,
-  rotiert je Lead und Intro-Variante. Fehlt der Block
+  rotiert je Lead und Intro-Variante; hinter einem Lob aus Bewertungen und hinter Sternen mit Worten zum
+  Inhalt steht kein Schluss (Entscheidung Giuliano 01.11.2026). Fehlt der Block
   (älterer Server), die Reaktion je Lead selbst variieren. Hinter einer Bewertungszahl ohne Worte zum
   Inhalt steht die Reaktion, außer der Satz ist schon lang. Mehrere Intro-Varianten bekommen je einen
   eigenen Vorschlag und enden nie wortgleich.
