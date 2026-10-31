@@ -143,7 +143,7 @@ Entscheidung Giuliano 31.10.2026 (zweite Fassung):
 
 Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall. Wird der Satz lang, kommt kein Schluss.
 
-Die Reihenfolge der Kampagne hat Vorrang, wo eine Kampagne etwas anderes festlegt. Jeder Anker muss den Austauschtest bestehen, sonst gilt der nächste. Bewertungen werden deshalb zuerst recherchiert, nicht erst, wenn die Website wenig hergibt.
+Die Reihenfolge der Kampagne hat Vorrang, wo eine Kampagne etwas anderes festlegt. Ausnahme (Entscheidung Giuliano 01.11.2026): Anzahl und Schnitt allein, ohne belegtes Lob, stehen nie vor einer Kundenstimme oder einer Besonderheit, einem Projekt, einer Auszeichnung oder der Geschichte, auch wenn die Kampagne Bewertungen zuerst nennt; Sterne mit belegtem Lob dürfen dort vorn stehen. Jeder Anker muss den Austauschtest bestehen, sonst gilt der nächste. Bewertungen werden deshalb zuerst recherchiert, nicht erst, wenn die Website wenig hergibt.
 
 ### Einstiege abwechseln
 

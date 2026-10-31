@@ -303,7 +303,7 @@ MUSS:
   Wachstum oder Stellenanzeige als Erkenntnis 4) Anzahl und Schnitt allein, ohne Worte zum Inhalt (ab
   30 und 4,5), mit der Reaktion (außer der Satz ist schon lang), nie „so können sich Interessierte
   vorab orientieren“ 5) Fallback der Kampagne. Sterne ohne Inhalt landen damit meist in Variante B
-  oder gar nicht. Die Reihenfolge der Kampagne hat Vorrang, wo sie etwas anderes festlegt.
+  oder gar nicht. Die Reihenfolge der Kampagne hat Vorrang, wo sie etwas anderes festlegt. Ausnahme (Entscheidung Giuliano 01.11.2026): Anzahl und Schnitt allein, ohne belegtes Lob, stehen nie vor einer Kundenstimme oder einer Besonderheit, einem Projekt, einer Auszeichnung oder der Geschichte, auch wenn die Kampagne Bewertungen zuerst nennt; Sterne mit belegtem Lob dürfen dort vorn stehen.
 - Länge: höchstens zwei Sätze, drei nur im absoluten Ausnahmefall, zusammen höchstens 30 Wörter.
 - Einstiege abwechseln, keiner ist Standard: nach der letzten Ziffer der Lead-ID 0-2 „mir ist
   aufgefallen, dass …“, 3-5 „ich hab mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“,

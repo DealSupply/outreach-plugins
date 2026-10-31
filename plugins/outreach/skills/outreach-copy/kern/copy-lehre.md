@@ -367,6 +367,9 @@ Entscheidung 31.10.2026 (zweite Fassung):
    Reaktion. Sterne ohne Inhalt landen damit meist in einer zweiten Variante oder gar nicht.
 5. **Fallback der Kampagne.**
 
+Legt eine Kampagne eine eigene Reihenfolge fest, gilt sie. Ausnahme (01.11.2026): Anzahl und Schnitt allein
+stehen nie vor einer Kundenstimme oder einem abhebenden Detail, auch wenn die Kampagne Bewertungen zuerst nennt.
+
 Ein Intro hat höchstens zwei Sätze, drei nur im absoluten Ausnahmefall. Wird der Satz lang, kommt kein
 Schluss.
 

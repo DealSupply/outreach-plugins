@@ -136,7 +136,7 @@ gelten immer.
     Bewertungen und 4,5 und nur, wenn die Recherche ein Lob mit Inhalt belegt; ohne Schluss), 2) Lob aus
     Bewertungstexten, 3) abhebendes Detail (Besonderheit, Projekt, Auszeichnung, Geschichte, auch Wachstum
     oder Stellenanzeige als Erkenntnis), 4) Anzahl und Schnitt allein mit Reaktion, 5) der Fallback der Kampagne.
-    Legt die Kampagne eine andere Reihenfolge fest, gilt ihre.
+    Legt die Kampagne eine andere Reihenfolge fest, gilt ihre. Ausnahme (Entscheidung Giuliano 01.11.2026): Anzahl und Schnitt allein, ohne belegtes Lob, stehen nie vor einer Kundenstimme oder einer Besonderheit, einem Projekt, einer Auszeichnung oder der Geschichte, auch wenn die Kampagne Bewertungen zuerst nennt; Sterne mit belegtem Lob dürfen dort vorn stehen.
   - Austauschtest: Passt der Satz auf zehn andere Betriebe derselben Branche in der Stadt, ist er kein
     Aufhänger: nächster Anker, zuletzt der Fallback. Ein Nutzen rettet keine Standardleistung.
   - Sperrliste: Steht der Anker auf der Sperrliste der Kampagne, trägt er nur als Lob aus

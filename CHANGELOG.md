@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-01 – outreach 0.4.6
+
+**outreach**
+- `outreach-copy`, Copy-Kern, `outreach-generate`, `outreach-verify`, `lead-agent`, `verify-agent` → Kampagnen-Rangfolge (Entscheidung Giuliano 01.11.2026): Die Anker-Reihenfolge einer Kampagne gilt weiter, aber Anzahl und Schnitt allein, ohne belegtes Lob, stehen nie vor einer Kundenstimme oder einem abhebenden Detail. Sterne mit belegtem Lob dürfen vorn stehen. `verify-agent` beanstandet ein Intro mit Sternen allein, wenn die Recherche eine Kundenstimme oder ein abhebendes Detail belegt.
+
 ## 2026-10-31 – outreach 0.4.5
 
 Passt zu ListM8 mit Intro-Varianten und Tags (Plan „Intro-Varianten mit Tags“, 31.10.2026). Ältere Server liefern kein `introVariables` und verlangen bei Chance-Variablen noch `angles`; dann gelten die Hinweise für ältere Server in den Agents.

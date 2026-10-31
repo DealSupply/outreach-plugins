@@ -101,7 +101,9 @@ ihm mit `art` und `grund`, was zu tun ist.
     diesem Lob), oder ein Schluss hinter solchen Worten. Seit 31.10.2026 stehen Anzahl und Schnitt (ab 30
     und 4,5) mit belegten Worten zum Inhalt vorn; Anzahl und Schnitt allein kommen erst nach Bewertungslob
     und abhebendem Detail. Ein Befund ist ein Intro mit Zahl allein, obwohl die Recherche ein Lob, ein
-    abhebendes Detail oder ein Lob-Thema zur Zahl belegt.
+    abhebendes Detail oder ein Lob-Thema zur Zahl belegt, auch wenn die Anker-Reihenfolge der Kampagne
+    Bewertungen zuerst nennt (Entscheidung Giuliano 01.11.2026; nur Sterne mit belegtem Lob dürfen dort vorn
+    stehen).
   Verstoß: `ablehnen`, `art=text`.
 - **Copy:** Intro höchstens zwei Sätze (drei nur im absoluten Ausnahmefall), zusammen höchstens 30 Wörter (Chance-Intro mit Beobachtung: 35), EIN Detail (gestapelte Lobpunkte,
   Projekte oder Titel und mehr als 32 Wörter sind ein Verstoß), beginnt klein, nur positiv, keine
