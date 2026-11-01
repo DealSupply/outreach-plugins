@@ -396,6 +396,8 @@ System-Prompt trägt den Block „INTRO-VARIANTEN UND TAGS“; dieser Abschnitt 
   Hygieneverfahren der Branche (Autoklav, Zentrifuge, übliche Behandlungen) bestehen den Austauschtest
   nicht und tragen auch B nicht: dann Rückfall.
 - A und B enden nie wortgleich: Der Block `SCHLUSS DES OPENERS` schlägt je Intro-Variable eine eigene Form vor.
+  Der Server prüft es am letzten Teil nach dem letzten Komma oder Satzende: Die Generierung versucht es dann ein
+  zweites Mal, `save_lead_variables` lehnt ab (seit 01.11.2026, Deutsch und Englisch; ein Rückfall zählt nicht).
 - Nichts erzwingen. Gibt es keinen weiteren guten Anker, auch keinen desselben Typs, ist die Variante ein Rückfall: Wert `""`,
   Anker `rueckfall`. Der Server setzt dann wörtlich das Intro aus A ein. Ein schwacher Anker oder der
   Fallback-Satz, nur damit B anders klingt, ist falsch. `intro` ist nie ein Rückfall.

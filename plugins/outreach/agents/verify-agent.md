@@ -130,7 +130,8 @@ ihm mit `art` und `grund`, was zu tun ist.
     Bewertungszahl ein Lob mit Inhalt, gehören diese Worte in A), oder eine weitere Variante nimmt denselben
     Anker-Typ wie eine vorige, obwohl die Recherche einen anderen guten belegt;
   - B wiederholt das Lob aus A als eigene Kundenstimme (ein anderes, eigenes Bewertungslob ist erlaubt);
-  - A und B enden wortgleich;
+  - A und B enden wortgleich, also mit demselben letzten Teil nach dem letzten Komma oder Satzende (Groß- und
+    Kleinschreibung und Satzzeichen zählen nicht; in englischen Kampagnen ebenso), außer B ist ein Rückfall;
   - eine erzwungene Variante: ein schwacher Anker, der den Austauschtest nicht besteht, oder der Fallback-Satz,
     nur damit B anders ist; richtig wäre der Rückfall;
   - ein Tag, der nicht zum Text passt (Anker `bewertungszahl` ohne Zahl, `kundenstimme` ohne Lob aus

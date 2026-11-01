@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-01 – outreach 0.4.9
+
+**outreach**
+- `lead-agent`, `verify-agent`, `outreach-copy` → Intro-Varianten eines Leads enden nie mit demselben letzten Teil (nach dem letzten Komma oder Satzende), in deutschen wie englischen Kampagnen; ein Rückfall zählt nicht. `save_lead_variables` lehnt zwei gleiche Schlüsse ab, die Server-Generierung versucht es ein zweites Mal (Testlauf 3, 01.11.2026).
+
 ## 2026-11-01 – outreach 0.4.8
 
 **outreach**

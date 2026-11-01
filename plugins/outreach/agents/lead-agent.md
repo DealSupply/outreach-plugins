@@ -189,7 +189,10 @@ gelten immer.
   Worten (ohne Schluss); B nimmt den nächsten anderen Typ und wiederholt das Lob aus A nie als Kundenstimme (ein
   anderes, eigenes Bewertungslob darf es sein). Gibt es keinen anderen Typ, aber einen zweiten guten Anker
   desselben Typs mit anderem Detail, nimmt B diesen. A und B enden nie wortgleich (je Variante ein eigener
-  Vorschlag im Block `SCHLUSS DES OPENERS`). Nichts erzwingen: Gibt es keinen weiteren guten Anker, auch keinen
+  Vorschlag im Block `SCHLUSS DES OPENERS`): Der letzte Teil nach dem letzten Komma oder Satzende ist in jeder
+  Variante ein anderer, in deutschen wie englischen Kampagnen („das hat mich angesprochen“ nie zweimal, „I really
+  liked that.“ nie zweimal); `save_lead_variables` lehnt zwei gleiche Schlüsse mit `validation_failed` ab, ein
+  Rückfall zählt dabei nicht. Nichts erzwingen: Gibt es keinen weiteren guten Anker, auch keinen
   desselben Typs, ist die Variante ein Rückfall, Wert
   `""` und `<name>__anker: "rueckfall"`; der Server setzt dann wörtlich das Intro aus A ein. `intro` ist nie
   ein Rückfall (ohne Anker: Fallback-Satz). Jede Variante steht für sich in ihrer Mail.
