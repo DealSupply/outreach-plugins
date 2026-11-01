@@ -174,7 +174,7 @@ gelten immer.
     richtig“); Lob ohne Detail („finde ich stark“, „hat man nicht alle Tage“); doppeltes Lob. Nichts
     erfinden, keine Wendung aus Beispielen. Der Fallback-Satz bleibt wörtlich und ohne Schluss.
   - Einstieg: wie im Block `EINSTIEG DES OPENERS` des System-Prompts; fehlt er, nach der letzten Ziffer deiner Lead-ID: 0-2 „mir ist aufgefallen, dass …“, 3-5 „ich hab
-    mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“, 8-9 direkt mit dem Detail. Ein
+    mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“, 8-9 direkt mit dem Detail, aber mit kleinem ersten Wort („deine …“, „bei dir …“, nie ein Substantiv vorn). Ein
     Bewertungsanker nennt immer die Quelle im Einstieg („ich hab mir deine Bewertungen angeschaut,
     und …“). Ein Lob aus einem Bewertungs-Widget auf der Website nennt die Plattform („bei Google“), nie die
     Website („beim Stöbern auf deiner Website“).

@@ -443,7 +443,9 @@ Verboten im Schluss:
 - höchstens 2 Sätze und zusammen höchstens 30 Wörter; meist ist es ein Satz, und der Schluss hängt
   mit einem Komma am Detail
 - beginnt mit Kleinbuchstaben, weil es direkt auf „Hallo …,“ folgt; nur der erste Buchstabe ist
-  klein, Substantive und Namen bleiben groß („Kunden loben …“)
+  klein, Substantive und Namen bleiben groß („Kunden loben …“), deshalb ist das erste Wort nie ein
+  Substantiv oder Name („deine Eigenfetttransplantationen …“, „in deiner Praxis …“, nie
+  „Eigenfetttransplantationen sind …“ oder „In deiner Praxis …“)
 - schreibt über den Empfänger, nie über den Absender
 - Zuschreibung stimmt: der angeschriebenen Person nie etwas zuschreiben, das einer anderen gehört
   (der Podcast der Inhaberin in einer Mail an eine Mitarbeiterin). Meint eine Bewertung jemanden

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-01 – outreach 0.4.7
+
+**outreach**
+- `outreach-copy`, Copy-Kern, `lead-agent` → Intro-Test nachträglich (Entscheidung Giuliano 01.11.2026): Kommt der Test oder eine weitere Variante zu fertigen Leads, setzt der Server den Text von A als Rückfall ein (`rueckfall`, Schluss von A); Neu generieren schreibt ein eigenes Intro. Versand und Export setzen A ein, wo eine Variante keinen Wert hat. Eine Handkorrektur von A zieht den Rückfall mit.
+- `outreach-copy`, Copy-Kern, `lead-agent` → Das erste Wort eines deutschen Intros ist nie ein Substantiv oder Name, auch beim Einstieg direkt mit dem Detail („deine …“, „in deiner Praxis …“). `save_lead_variables` schreibt ein Funktionswort am Anfang („In deiner …“) selbst klein.
+
 ## 2026-11-01 – outreach 0.4.6
 
 **outreach**

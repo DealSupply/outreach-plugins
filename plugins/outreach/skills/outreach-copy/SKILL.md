@@ -307,7 +307,7 @@ MUSS:
 - Länge: höchstens zwei Sätze, drei nur im absoluten Ausnahmefall, zusammen höchstens 30 Wörter.
 - Einstiege abwechseln, keiner ist Standard: nach der letzten Ziffer der Lead-ID 0-2 „mir ist
   aufgefallen, dass …“, 3-5 „ich hab mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“,
-  8-9 direkt mit dem Detail. Ausnahme: Ein Bewertungsanker nennt im Einstieg die Quelle (siehe
+  8-9 direkt mit dem Detail (mit kleinem ersten Wort wie „deine …“, „bei dir …“). Ausnahme: Ein Bewertungsanker nennt im Einstieg die Quelle (siehe
   unten). Ein Lob aus einem Bewertungs-Widget auf der Website nennt die Plattform als Quelle („bei
   Google“), nie die Website („beim Stöbern auf deiner Website“). Beginnt mehr als ein Drittel einer
   Kampagne gleich, ist das ein systematischer Befund.
@@ -334,8 +334,10 @@ MUSS:
   ist es ein Satz, und der Schluss hängt mit einem Komma am Detail; einen zweiten Satz gibt es nur,
   wenn der Schluss als eigener kurzer Satz besser klingt, und er trägt dann nur den Schluss.
 - Beginnt mit Kleinbuchstaben (folgt direkt auf „Hallo …,“). Nur der erste Buchstabe ist klein,
-  jeder weitere Satz beginnt groß. Substantive und Namen bleiben auch am Anfang groß („Kunden
-  loben …“, nie „kunden loben …“).
+  jeder weitere Satz beginnt groß. Das erste Wort ist deshalb nie ein Substantiv oder Name, denn die
+  bleiben groß („Kunden loben …“, nie „kunden loben …“): Steht das Detail vorn, kommt ein kleines Wort
+  davor („deine Eigenfetttransplantationen …“, „bei dir …“, „in deiner Praxis …“, nie
+  „Eigenfetttransplantationen sind …“ oder „In deiner Praxis …“), oder ein Einstieg wie „ich hab mir …“.
 - Inhaltlich über den EMPFÄNGER schreiben, nie über den Absender. Einstiegsrahmen wie „ich hab
   mir … angeschaut“ oder „mir ist aufgefallen“ sind erlaubt und keine Selbstvorstellung.
 - Locker und authentisch, Ton wie eine kurze Nachricht an einen Bekannten.
@@ -404,6 +406,13 @@ System-Prompt trägt den Block „INTRO-VARIANTEN UND TAGS“; dieser Abschnitt 
 | `<name>__schluss` | `reaktion`, `kein_abschluss` (auch Ersatzsatz und Chance), `wuerdigung`; beim Rückfall der Schluss von A |
 
 Ändert jemand ein Intro von Hand, bleiben die Tags stehen, der Wert bekommt `editedByHandAt`.
+
+**Nachträglich eingeschaltet (Entscheidung Giuliano 01.11.2026):** Kommt der Intro-Test oder eine
+weitere Variante zu Leads, deren Mails schon fertig sind, bekommt jeder Lead mit Intro sofort den Text
+von A als Rückfall (`rueckfall`, Schluss von A). Neu generieren schreibt dann ein eigenes Intro. Beim
+Versand nach Instantly und im CSV-Export steht A, wo eine Variante noch keinen Wert hat; eine leere
+Variante geht nie raus. Wird A von Hand korrigiert, zieht ein Rückfall mit. Ein Rückfall ist kein
+Befund und kein fehlender Wert.
 
 ## Chance-Winkel (ein Anker unter vielen)
 

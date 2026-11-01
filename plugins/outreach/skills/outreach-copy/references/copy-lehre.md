@@ -241,7 +241,7 @@ Einstiege: keiner ist Standard. Die letzte Ziffer der Lead-ID entscheidet, ein B
 - Zuschreibung stimmt: Der angeschriebenen Person nie etwas zuschreiben, das einer anderen gehört (etwa den Podcast der Inhaberin in einer Mail an eine Mitarbeiterin). Die Person beim Namen nennen oder einen Anker wählen, der zur angeschriebenen Person gehört
 - Konkreter, verifizierbarer Bezug, den man nur kennt, wenn man wirklich auf Website/Shop/Bewertungen war
 - Maximal 2 Sätze, zusammen höchstens 30 Wörter, EIN Detail statt gestapelter Lobpunkte
-- Beginnt mit Kleinbuchstaben (folgt direkt auf „Hallo …,"); nur der erste Buchstabe ist klein, jeder weitere Satz beginnt groß. Substantive und Namen bleiben auch am Anfang groß („Kunden loben …“, nie „kunden loben …“)
+- Beginnt mit Kleinbuchstaben (folgt direkt auf „Hallo …,"); nur der erste Buchstabe ist klein, jeder weitere Satz beginnt groß. Das erste Wort ist deshalb nie ein Substantiv oder Name, denn die bleiben groß („Kunden loben …“, nie „kunden loben …“): Steht das Detail vorn, kommt ein kleines Wort davor („deine Eigenfetttransplantationen …“, „in deiner Praxis …“, nie „Eigenfetttransplantationen sind …“ oder „In deiner Praxis …“)
 - Inhaltlich über den EMPFÄNGER schreiben, nie über den Absender; Einstiegsrahmen wie „ich hab mir … angeschaut“ oder „mir ist aufgefallen“ sind erlaubt und keine Selbstvorstellung
 - Locker und authentisch, Ton wie eine kurze Nachricht an einen Bekannten
 - Muss nahtlos in die feste Überleitung übergehen, ohne ein Problem zu benennen
@@ -359,7 +359,8 @@ REGELN:
 - Locker und authentisch, NICHT werblich
 - Beginne mit Kleinbuchstabe (wird nach "Hallo ...," eingefügt); nur der
   erste Buchstabe ist klein, jeder weitere Satz beginnt groß; Substantive
-  und Namen bleiben auch am Anfang groß ("Kunden loben ...")
+  und Namen bleiben auch am Anfang groß ("Kunden loben ..."), deshalb ist
+  das erste Wort nie ein Substantiv oder Name ("deine ...", "in deiner ...")
 - Beziehe dich auf etwas Konkretes, das man nur sehen kann wenn man
   wirklich auf der Website war
 - Ausschließlich positiv: kein Mangel, keine Kritik, kein Verbesserungsvorschlag
