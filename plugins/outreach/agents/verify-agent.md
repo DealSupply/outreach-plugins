@@ -96,12 +96,15 @@ ihm mit `art` und `grund`, was zu tun ist.
   - Sterne: Anzahl oder Schnitt bei weniger als 30 Bewertungen oder einem Schnitt unter 4,5,
     eine zu hohe Zahl („über 80“ bei genau 80, „über“ bei der echten Zahl), zu grob abgerundet („über 50“ bei 63
     statt „über 60“, „über 200“ bei 237 statt „über 230“; unter 1.000 auf die Zehnerstelle darunter, ab 1.000 auf die
-    Hunderterstelle), Schnitt ohne Komma, der größere von zwei widersprüchlichen Werten, Worte zum Inhalt
+    Hunderterstelle), Schnitt ohne Komma oder als „5 von 5 Sternen“ statt „5,0“, Sterne eines anderen Portals, obwohl Google reicht,
+    oder eines anderen Portals ohne seinen Namen im Satz (ein anderes Portal ist erlaubt, wenn Google nicht reicht, mit
+    denselben Schwellen; Entscheidung Giuliano 01.11.2026), der größere von zwei widersprüchlichen Werten, Worte zum Inhalt
     der Bewertungen, die die Recherche nicht belegt (Plural nur bei mindestens zwei Rezensionen mit genau
     diesem Lob), oder ein Schluss hinter solchen Worten. Seit 31.10.2026 stehen Anzahl und Schnitt (ab 30
     und 4,5) mit belegten Worten zum Inhalt vorn; Anzahl und Schnitt allein kommen erst nach Bewertungslob
-    und abhebendem Detail. Ein Befund ist ein Intro mit Zahl allein, obwohl die Recherche ein Lob, ein
-    abhebendes Detail oder ein Lob-Thema zur Zahl belegt, auch wenn die Anker-Reihenfolge der Kampagne
+    und abhebendem Detail. Ein Befund ist ein Intro mit Zahl allein in Variante A, obwohl die Recherche ein
+    Lob, ein abhebendes Detail oder ein Lob-Thema zur Zahl belegt, oder in einer weiteren Variante, obwohl ein von
+    den vorigen nicht genutzter Anker aus Rang 2 oder 3 belegt ist, auch wenn die Anker-Reihenfolge der Kampagne
     Bewertungen zuerst nennt (Entscheidung Giuliano 01.11.2026; nur Sterne mit belegtem Lob dürfen dort vorn
     stehen).
   Verstoß: `ablehnen`, `art=text`.
@@ -134,7 +137,9 @@ ihm mit `art` und `grund`, was zu tun ist.
     Bewertungen, Schluss `kein_abschluss` mit Reaktion dahinter …). Ein fehlender Tag ist ein Hinweis (`text`).
   Ein Rückfall (`anchorWritten` = `rueckfall`, Text wörtlich wie `intro`) ist kein Befund, wenn die Recherche
   keinen weiteren guten Anker belegt, auch keinen desselben Typs mit anderem Detail; belegt sie einen, ist er
-  ein Hinweis (`text`). Ein Wert mit
+  ein Hinweis (`text`). Eine Zeile mit `"notStored": true` ist eine weitere Intro-Variante ohne eigene Zeile, die
+  `get_lead_variables` als Rückfall zeigt, weil Versand und Export dort den Text von A senden (seit 01.11.2026):
+  kein fehlender Wert und kein Grund, abzulehnen oder neu zu generieren. Ein Wert mit
   `editedByHandAt` wurde von Hand geändert: Tags nur prüfen, wenn der Auftrag es verlangt.
 - **Chance-Winkel:** Ein Anker unter vielen, in jedem Intro erlaubt. Chance heißt: Lob für eine belegte Stärke
   plus genau EINE Beobachtung zur Website (Stärke dort kaum oder nicht zu sehen, oder Buchen bzw. Termine nur per
@@ -147,7 +152,8 @@ ihm mit `art` und `grund`, was zu tun ist.
   `art=text`) ist:
   - ein Chance-Intro ohne Beleg für beide Seiten: `WEBSITE-BEFUND` fehlt, meldet „unklar“ oder „ja“, die
     Beobachtung ist nur daraus geschlossen, dass der Bericht nichts erwähnt, oder die Stärke trägt nicht;
-    Nachbessern nimmt dann einen anderen Anker, eine Variable mit Winkel `chance` (`intro_chance`) den Rückfall.
+    Nachbessern nimmt dann einen anderen Anker, auch eine Variable mit Winkel `chance` (`intro_chance`, seit 01.11.2026
+    eine weitere Variante wie `intro_b`); den Rückfall nur ohne weiteren guten Anker.
     Ist nur die Website-Frage offen und lässt sie sich nachlesen, stattdessen `art=recherche` mit genau dieser
     Frage;
   - eine Beobachtung mit „Problem“, „Lücke“, „leider“, „schade“, „fehlt“, „verschenkt“, „Potenzial“, mit Rat

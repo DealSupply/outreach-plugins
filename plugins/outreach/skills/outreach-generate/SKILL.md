@@ -284,7 +284,9 @@ Das Tool liefert nur den Text `<lowercase_code>: <message>` und keine strukturie
 
 Die folgenden Tools werden im Verification-Workflow verwendet, NICHT in der Generierung:
 
-- **get_lead_variables** — lädt aktuelle Variablen-Werte (Name, Wert, Status, generatedAt) zur Prüfung
+- **get_lead_variables** — lädt aktuelle Variablen-Werte (Name, Wert, Status, generatedAt) zur Prüfung; eine weitere
+  Intro-Variante ohne eigene Zeile steht als Rückfall mit dem Text von `intro` und `"notStored": true` darin (so senden
+  Versand und Export sie), sie fehlt nicht
 - **approve_lead_variables** — gibt Variablen frei (`LeadCampaignStatus = approved`, ready für CSV-Export)
 - **reject_lead_variables** — lehnt Variablen ab mit `reason` (`LeadCampaignStatus = rejected`; NICHT final: der Lead zählt wieder als generierungsbedürftig und wird beim nächsten Generate/Run neu erzeugt. Dauerhaft raus = aus Kampagne entfernen oder `mark_leads_contacted(emails, status="do_not_contact")`)
 

@@ -205,7 +205,7 @@ Die Rangfolge aus „Bewertungen: Rangfolge der Anker“ im Detail; seit 31.10.2
 
 | Vorlage | Echtes Beispiel |
 |:--------|:---------------|
-| „ich hab mir deine Bewertungen bei Google angeschaut, [über N] mit einem Schnitt von [X,Y], und [mehrere loben / jemand schreibt] [Inhalt]." | „ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht." |
+| „ich hab mir deine Bewertungen bei Google angeschaut, [über N] mit einem Schnitt von [X,Y], und [mehrere loben / jemand schreibt] [Inhalt]." | „ich hab mir deine Bewertungen bei Google angeschaut, 240 Bewertungen mit einem Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht." |
 | „ich hab mir deine Bewertungen angeschaut: [über N] Rezensionen mit einem Schnitt von [X,Y]. [Kurzer positiver Schluss]" (ohne belegten Inhalt) | „ich hab mir deine Bewertungen angeschaut: über 200 Rezensionen mit einem Schnitt von 4,8, das hat mir gut gefallen." |
 
 ### Angle 4: Fallback der Kampagne (Branchen-/Regional-Bezug)

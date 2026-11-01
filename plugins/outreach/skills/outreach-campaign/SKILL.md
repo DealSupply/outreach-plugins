@@ -91,7 +91,7 @@ Struktur (Schema v1 — die vollständige Referenz liefert der MCP-Prompt `campa
   },
   "aiVariables": [
     {"name": "hallo", "prompt": "<Anrede-Anweisung, min 10 Zeichen>", "sortOrder": 1},
-    {"name": "intro", "prompt": "<Opener-Anweisung mit Austauschtest, Sperrliste, Anker-Rangfolge, positivem Schluss, Einstiegswechsel>", "sortOrder": 2}
+    {"name": "intro", "prompt": "<Opener-Anweisung mit Austauschtest, Sperrliste, positivem Schluss, Einstiegswechsel; die Anker-Rangfolge bringt der Server mit>", "sortOrder": 2}
   ],
   "sequence": { "steps": [ {"stepNumber": 1, "subject": "kurze Frage", "body": "{{ai.hallo}}\n\n{{ai.intro}}\n\n...", "delayDays": 0, "delayUnit": "days"} ] }
 }

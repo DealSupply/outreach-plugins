@@ -353,8 +353,8 @@ Entscheidung 31.10.2026 (zweite Fassung):
    erst ab mindestens 30 Bewertungen und einem Schnitt ab 4,5 und nur, wenn die Recherche ein Lob mit
    Inhalt belegt. Zahl genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die
    echte ist: „80 Bewertungen“ bei genau 80; unter 1.000 auf die Zehnerstelle darunter, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“; ab 1.000 auf die Hunderterstelle darunter, „über 1.200“ bei 1.234), Schnitt
-   mit Komma („4,8“). Widersprechen sich Quellen, gilt der kleinere Wert. Darunter keine
-   Bewertungszahlen. Die Worte zum Inhalt nur, wenn sie den Austauschtest bestehen (nie
+   als Zahl mit Komma („4,8“, auch „5,0“, nie „5 von 5 Sternen“). Widersprechen sich Quellen, gilt der kleinere Wert. Darunter keine
+   Bewertungszahlen. Reicht Google nicht (unter 30 oder unter 4,5), dürfen Anzahl und Schnitt eines anderen Bewertungsportals stehen, mit denselben Schwellen auf diesem Portal und mit dem Portal im Satz („bei Treatwell“, „bei Jameda“); reichen beide, hat Google Vorrang (Entscheidung Giuliano 01.11.2026). Die Worte zum Inhalt nur, wenn sie den Austauschtest bestehen (nie
    „freundlich“ oder „kompetent“), im Plural nur, wenn mindestens zwei Bewertungen genau das sagen.
    Mit ihnen kein Schluss, weil sie selbst ein Lob sind.
 2. **Lob aus Bewertungstexten** (Paraphrase). Plural oder „immer wieder“ nur, wenn mindestens zwei
@@ -489,7 +489,7 @@ Verboten im Schluss:
 | Auszeichnung (Handwerk), ohne Schluss | „ich hab mir deine Website angeschaut und den Handwerkspreis für deine Fachwerksanierung entdeckt.“ |
 | Lob aus Bewertungen (Dental), ohne Schluss | „ich hab mir deine Bewertungen angeschaut, und mehrere Patienten schreiben, dass du jeden Schritt vorher erklärst.“ |
 | Lob aus Bewertungen (Shop), ohne Schluss | „ich hab mir deine Bewertungen angeschaut, und ein Kunde schreibt, dass deine Lieferung schneller war als bei Amazon.“ |
-| Bewertungszahl mit Inhalt (Dental), ohne Schluss | „ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“ |
+| Bewertungszahl mit Inhalt (Dental), ohne Schluss | „ich hab mir deine Bewertungen bei Google angeschaut, 240 Bewertungen mit einem Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“ |
 | Bewertungszahl, Reaktion | „ich hab mir deine Bewertungen angeschaut: über 200 Rezensionen mit einem Schnitt von 4,8, das hat mir gut gefallen.“ |
 | Stellenanzeige als Erkenntnis, Reaktion | „mir ist aufgefallen, dass du künftig deutlich mehr Eigenmarken ins Sortiment nimmst, das fand ich richtig sympathisch.“ |
 | Eigenes Konzept (Dental), Würdigung als Ausnahme | „beim Stöbern auf deiner Website hab ich dein Kronen-Konzept entdeckt, die Krone am selben Termin. Respekt, dass du das an einem Tag hinbekommst.“ |

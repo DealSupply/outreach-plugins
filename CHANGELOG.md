@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-01 – outreach 0.4.8
+
+**outreach**
+- `outreach-copy`, Beispiel-Blueprint, `outreach-campaign` → Der `intro`-Prompt einer Kampagne schreibt keine eigene Anker-Rangfolge mehr; Rangfolge, Sterne-Regel und Abrundung bringt der Server mit, wie in seinen Vorlagen. Braucht eine Kampagne doch eine, gilt nur die gültige Reihenfolge samt Ausnahme und Abrundung. Der Beispiel-Blueprint hat keine eigene Recherche-Reihenfolge und keine `researchPriorities` mehr.
+- `outreach-copy` → Trägt A Anzahl und Schnitt allein und B einen Anker aus Rang 2 oder 3, wird getauscht. Gründungsjahr ohne Ereignis, Standort und Standard- oder Hygieneverfahren tragen auch B nicht, dann Rückfall.
+- `outreach-copy`, Copy-Kern, `lead-agent` → Schnitt immer als Zahl („5,0“, nie „5 von 5 Sternen“); Rundungsbeispiele mit genauer Zahl („240 Bewertungen“).
+- `lead-agent` → Anzahl und Schnitt stehen nur mit belegtem Lob-Thema vorn. `verify-agent` → Sterne allein in einer weiteren Variante sind nur ein Befund, wenn ein von den vorigen nicht genutzter Anker aus Rang 2 oder 3 belegt ist.
+- `outreach-copy`, Copy-Kern, `lead-agent`, `verify-agent` → Sterne eines anderen Bewertungsportals sind erlaubt, wenn Google nicht reicht: dieselben Schwellen (ab 30, Schnitt ab 4,5) auf diesem Portal, das Portal steht im Satz („bei Treatwell“), Google hat Vorrang, wenn beide reichen (Entscheidung Giuliano 01.11.2026).
+- `outreach-copy` → englische Reaktionsformen in derselben Reihenfolge wie die deutschen, mit „Loved seeing that.“ und „That was really well done.“; „That caught my eye.“ und „That stood out to me.“ sind die schwächste Wahl.
+- `outreach-copy`, `lead-agent`, `verify-agent` → `intro_chance` ist eine weitere Variante wie `intro_b`: das nächstbeste Intro mit eigenem Anker, Chance keine Pflicht, Rückfall nur ohne weiteren guten Anker (Entscheidung Giuliano 01.11.2026).
+- `verify-agent`, `outreach-generate` → `get_lead_variables` zeigt eine weitere Intro-Variante ohne eigene Zeile als Rückfall mit `"notStored": true`; das ist kein fehlender Wert.
+- `outreach-launch` → `update_ai_variable` auf `intro` zieht weitere Intro-Varianten mit, solange sie noch den alten Prompt tragen.
+
 ## 2026-11-01 – outreach 0.4.7
 
 **outreach**

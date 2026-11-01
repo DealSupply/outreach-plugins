@@ -243,7 +243,7 @@ MUSS:
   2) Sonst, bei einem neutralen Faktum (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer
   Bewertungszahl ohne Worte zum Inhalt, eine kurze persönliche Reaktion direkt hinter dem benannten Detail, in der
   Vergangenheit erzählt wie unter Kollegen, im Ton der Liste (Entscheidung Giuliano 31.10.2026; die
-  ersten vier aus dem Prod-Dump 23.10.2026; „hängen geblieben“ ist in jeder Form verboten): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“, dazu als Richtung „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“, „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut gemacht“ (hinter einer Besonderheit); „das ist mir direkt aufgefallen“ ist erlaubt, aber die schwächste Wahl; „richtig“ ist erlaubt, Übertreibung („total begeistert“)
+  ersten vier aus dem Prod-Dump 23.10.2026; „hängen geblieben“ ist in jeder Form verboten): „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“, dazu als Richtung „da musste ich direkt schmunzeln“, „das hab ich richtig gern gelesen“, „das hat mich echt gefreut“ (hinter Sternen ohne Inhalt), „das fand ich richtig gut gemacht“ (hinter einer Besonderheit); „das ist mir direkt aufgefallen“ ist erlaubt, aber die schwächste Wahl. Englisch in derselben Reihenfolge (Entscheidung Giuliano 01.11.2026): „I really liked that.“, „That was great to see.“, „That felt really personal.“, „That really spoke to me.“, „That one made me smile.“, „That was really nice to read.“, „Loved seeing that.“, „That was really well done.“; „That caught my eye.“ und „That stood out to me.“ sind die schwächste Wahl und nie das Beispiel für den Schluss; „richtig“ ist erlaubt, Übertreibung („total begeistert“)
   und Floskeln nicht; am Detail und nie ohne es. Sie wechselt von Lead zu Lead, nie steht in allen Mails
   derselbe Satz: Der Block `SCHLUSS DES OPENERS` im System-Prompt (`emailGeneration.systemPrompt`)
   schlägt je Lead eine Form vor, als Richtung und Tonlage, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da kamen direkt Erinnerungen hoch“), höchstens etwa sechs Wörter, keine Floskel; passt der
@@ -294,10 +294,10 @@ MUSS:
   Bewertungen mit ein oder zwei Worten zum Inhalt der Bewertungen, nur bei mindestens 30 Bewertungen
   und einem Schnitt ab 4,5 und nur, wenn die Recherche ein Lob-Thema mit Inhalt belegt (nie „freundlich“
   oder „kompetent“; Plural „mehrere loben …“ nur, wenn mindestens 2 Bewertungen genau das sagen).
-  Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, über 200 mit einem
-  Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl genau oder abgerundet, nie zu hoch: „über“ nur, wenn die genannte Zahl kleiner als die echte ist („80 Bewertungen“ bei genau 80, nie „über 80“), unter 1.000 auf die Zehnerstelle darunter („über 60“ bei 63, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“), ab 1.000 auf die Hunderterstelle darunter („über 1.200“ bei 1.234), Schnitt mit Komma („4,8“); Werte aus dem Import (Google-Profil) gelten als Quelle,
+  Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, 240 Bewertungen mit einem
+  Schnitt von 4,9, und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht.“). Zahl genau oder abgerundet, nie zu hoch: „über“ nur, wenn die genannte Zahl kleiner als die echte ist („80 Bewertungen“ bei genau 80, nie „über 80“), unter 1.000 auf die Zehnerstelle darunter („über 60“ bei 63, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“), ab 1.000 auf die Hunderterstelle darunter („über 1.200“ bei 1.234), Schnitt als Zahl mit Komma („4,8“, auch „5,0“, nie „5 von 5 Sternen“); Werte aus dem Import (Google-Profil) gelten als Quelle,
   bei widersprüchlichen Quellen der kleinere Wert. Mit Worten zum Inhalt kein Schluss. Unter 30
-  Bewertungen oder unter 4,5 keine Bewertungszahlen 2) Lob aus Bewertungstexten (Kundenstimme;
+  Bewertungen oder unter 4,5 keine Bewertungszahlen. Reicht Google nicht (unter 30 oder unter 4,5), dürfen Anzahl und Schnitt eines anderen Bewertungsportals stehen, mit denselben Schwellen auf diesem Portal und mit dem Portal im Satz („bei Treatwell“, „bei Jameda“); reichen beide, hat Google Vorrang (Entscheidung Giuliano 01.11.2026). 2) Lob aus Bewertungstexten (Kundenstimme;
   Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens 2 Bewertungen es tragen) 3) abhebendes
   Detail: Besonderheit, Projekt, Auszeichnung oder Geschichte, untereinander gleichrangig, auch
   Wachstum oder Stellenanzeige als Erkenntnis 4) Anzahl und Schnitt allein, ohne Worte zum Inhalt (ab
@@ -390,13 +390,20 @@ System-Prompt trägt den Block „INTRO-VARIANTEN UND TAGS“; dieser Abschnitt 
   Kundenstimme; ein anderes, eigenes Bewertungslob darf B als Kundenstimme nehmen.
 - Gibt es keinen anderen guten Typ, aber einen zweiten guten, belegten Anker desselben Typs mit anderem
   Detail, nimmt B diesen.
+- Trägt A Anzahl und Schnitt allein und B einen Anker aus Rang 2 oder 3 (Kundenstimme, Besonderheit,
+  Projekt, Auszeichnung, Geschichte), ist die Reihenfolge falsch: tauschen.
+- Gründungs- oder Eröffnungsjahr ohne Ereignis („seit 2006“), der Standort und Standard- oder
+  Hygieneverfahren der Branche (Autoklav, Zentrifuge, übliche Behandlungen) bestehen den Austauschtest
+  nicht und tragen auch B nicht: dann Rückfall.
 - A und B enden nie wortgleich: Der Block `SCHLUSS DES OPENERS` schlägt je Intro-Variable eine eigene Form vor.
 - Nichts erzwingen. Gibt es keinen weiteren guten Anker, auch keinen desselben Typs, ist die Variante ein Rückfall: Wert `""`,
   Anker `rueckfall`. Der Server setzt dann wörtlich das Intro aus A ein. Ein schwacher Anker oder der
   Fallback-Satz, nur damit B anders klingt, ist falsch. `intro` ist nie ein Rückfall.
 - Jede Variante steht für sich in ihrer Mail, keine verweist auf eine andere.
-- Ältere Kampagnen mit `intro_chance` (Winkel `chance`) laufen weiter: Diese Variable schreibt nur den
-  Chance-Winkel, ohne Beleg ist sie ein Rückfall wie oben (früher ein eigenes Lob).
+- Ältere Kampagnen mit `intro_chance` (Winkel `chance`) laufen weiter: Seit 01.11.2026 (Entscheidung Giuliano)
+  ist diese Variable eine weitere Variante wie `intro_b`, das nächstbeste Intro mit eigenem Anker; Chance ist dort
+  ein Anker unter vielen, keine Pflicht. Ein Rückfall nur ohne weiteren guten Anker. Der Versand-Bericht zählt
+  Werte von vorher getrennt.
 
 **Tags (Pflicht je Intro, auch ohne Test):** zwei Zusatzschlüssel im JSON der Variablen, nie in der Mail.
 
@@ -441,8 +448,7 @@ Beide Seiten brauchen einen Beleg aus der Recherche:
 Chance gibt es nur, wenn das Angebot der Kampagne (Block KAMPAGNE, Zeile Angebot, und der feste Mailtext) die beobachtete Sache betrifft: die Website, die Sichtbarkeit der Bewertungen oder die Online-Buchung. Bei einem anderen Angebot (Kundenliste, Anzeigen, Personal) ist Chance kein Anker, auch mit beiden Belegen. In einer weiteren Variante nimmt Chance nie dieselbe Stärke wie A: Trägt A die Sterne, stützt sich Chance nicht noch einmal auf die Sterne.
 
 **Ohne Beleg kein Chance-Winkel (Pflicht):** Fehlt einer der beiden Belege, ist Chance kein Anker:
-das Intro nimmt einen anderen nach den Intro-Regeln oben, eine Variable mit Winkel `chance` ist ein
-Rückfall (Wert leer, Anker `rueckfall`). Das gilt bei fehlendem `WEBSITE-BEFUND`, bei „unklar“, wenn die
+das Intro nimmt einen anderen nach den Intro-Regeln oben, auch eine Variable mit Winkel `chance`. Das gilt bei fehlendem `WEBSITE-BEFUND`, bei „unklar“, wenn die
 Website die Stärke schon zeigt („ja“), wenn kein Anker trägt und wenn die Beobachtung nicht zum Angebot
 passt. Aus dem Schweigen eines Berichts wird nie ein „nein“.
 
@@ -516,10 +522,17 @@ Der `intro`-Prompt MUSS enthalten:
   ein Nutzen rettet keine Standardleistung), höchstens ein Gegensatzpaar aus der Branche als
   Fund, nie als fertiger Satz;
 - die Sperrliste der Kampagne (dieselbe wie in `researchAgentConfig.additionalPrompt`);
-- die Anker-Rangfolge (Lob aus Bewertungstexten > abhebendes Website-Detail, auch Stellenanzeige
-  als Erkenntnis statt „du suchst“ > Anzahl und Schnitt > Fallback) samt Sterne-Regel: Zahlen
-  nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5, gerundet, mit Komma, Import-Werte
-  als Quelle, bei Widerspruch der kleinere Wert;
+- KEINE eigene Anker-Rangfolge (Entscheidung Giuliano 01.11.2026): Rangfolge, Sterne-Regel und
+  Abrundung bringt der Server zur Laufzeit mit, wie in seinen Vorlagen („Die allgemeinen
+  Opener-Regeln (Abhebung, Austauschtest, Anker-Reihenfolge, positiver Schluss, Einstieg, Anrede)
+  bekommst du zur Laufzeit. Hier steht nur, was für diese Kampagne gilt.“). Braucht eine Kampagne
+  trotzdem eine eigene Reihenfolge, dann nur die gültige: 1) Anzahl und Schnitt mit ein, zwei
+  Worten zum belegten Lob (ab 30 Bewertungen und 4,5, ohne Schluss), 2) Lob aus Bewertungstexten,
+  3) Besonderheit, Projekt, Auszeichnung, Geschichte, 4) Anzahl und Schnitt allein mit Reaktion,
+  5) Fallback; Anzahl und Schnitt allein stehen nie vor einer Kundenstimme oder einem Detail.
+  Zahlen nie zu hoch: unter 1.000 auf die Zehnerstelle darunter („über 230“ bei 237), ab 1.000 auf
+  die Hunderterstelle („über 1.200“ bei 1.234), eine genaue Zahl bleibt genau, Schnitt mit Komma
+  („5,0“, nie „5 von 5 Sternen“), Import-Werte als Quelle, bei Widerspruch der kleinere Wert;
 - den positiven Schluss mit der Rangfolge (kein Schluss, wenn das Detail selbst ein Lob ist,
   Kundenstimme oder Auszeichnung; sonst eine kurze Reaktion am Detail, je Lead wechselnd;
   eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem, nie „das zeigt, wie …“; nie ein
@@ -679,9 +692,10 @@ oder Werte speicherst. Nach jeder Korrektur von vorne beginnen: Kürzungen erzeu
 10. Betreff von Step 1 und Step 3: 2-5 Wörter, kein Spam-Wort, keine Großschreibung, keine
     Ankündigung, Firmenname nur über `{{ai.firma}}`, Step 3 nicht gleich Step 1? Step 2 und Step 4
     ohne Betreff?
-11. Enthält der `intro`-Prompt Austauschtest, Sperrliste der Kampagne, Anker-Rangfolge mit
-    Sterne-Regel, positiven Schluss, Einstiegswechsel, die Verbote UND einen Fallback-Satz, der
-    keine unbelegte Tatsache behauptet? Steht dieselbe Sperrliste in den Research-Vorgaben?
+11. Enthält der `intro`-Prompt Austauschtest, Sperrliste der Kampagne, positiven Schluss,
+    Einstiegswechsel, die Verbote UND einen Fallback-Satz, der keine unbelegte Tatsache behauptet,
+    aber keine eigene Anker-Rangfolge (oder nur die gültige samt Ausnahme und Abrundung)? Steht
+    dieselbe Sperrliste in den Research-Vorgaben?
 12. Passen `salutation`, `hallo`-Prompt und die Pronomen des festen Texts zusammen (kein
     „Hallo Herr/Frau …“, „… Team,“ oder „Hallo zusammen,“ mit Du-Text, kein du/ihr-Wechsel in einem Satz und keine Anrede mit ihr/euch, auch
     nicht ohne Ansprechpartner: „Hallo,“ und „dein Team“)?

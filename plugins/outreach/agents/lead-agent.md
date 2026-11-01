@@ -143,7 +143,7 @@ gelten immer.
     Bewertungstexten, sonst nächster Anker.
   - Sterne: Anzahl und Schnitt nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5, Zahl
     genau oder abgerundet, nie zu hoch („über“ nur, wenn die genannte Zahl kleiner als die echte ist:
-    „80 Bewertungen“ bei genau 80; unter 1.000 auf die Zehnerstelle darunter, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“; ab 1.000 auf die Hunderterstelle darunter, „über 1.200“ bei 1.234), Schnitt mit Komma („4,8“), bei widersprüchlichen Quellen der kleinere Wert.
+    „80 Bewertungen“ bei genau 80; unter 1.000 auf die Zehnerstelle darunter, „über 160“ bei 166, „über 230“ bei 237, genau 40 bleibt „40“; ab 1.000 auf die Hunderterstelle darunter, „über 1.200“ bei 1.234), Schnitt als Zahl mit Komma („4,8“, auch „5,0“, nie „5 von 5 Sternen“), bei widersprüchlichen Quellen der kleinere Wert. Reicht Google nicht (unter 30 oder unter 4,5), dürfen Anzahl und Schnitt eines anderen Bewertungsportals stehen, mit denselben Schwellen auf diesem Portal und mit dem Portal im Satz („bei Treatwell“, „bei Jameda“); reichen beide, hat Google Vorrang (Entscheidung Giuliano 01.11.2026).
     Der Einstieg nennt die Quelle („ich hab mir deine Bewertungen bei Google angeschaut, …“). Dazu ein
     oder zwei Worte zum Inhalt der Bewertungen, wenn die Recherche ein Lob-Thema mit Inhalt belegt
     („und mehrere loben, wie ruhig ihr mit Angstpatienten umgeht“; Plural nur bei mindestens zwei
@@ -200,7 +200,8 @@ gelten immer.
   Telefon oder Mail“); ohne Schluss, höchstens 2 Sätze und 35 Wörter, nie „Problem“, „leider“, „schade“,
   „fehlt“, „verschenkt“, kein Rat, keine Vermutung über Interna, nie „ich verfolge euch schon länger“. Fehlt
   ein Beleg (Befund fehlt, „unklar“, „ja“, kein tragender Anker), ist Chance kein Anker. Eine Variable mit
-  `angle` = `chance` (`intro_chance`) schreibt nur diesen Winkel; ohne Beleg ist sie ein Rückfall wie oben.
+  `angle` = `chance` (`intro_chance`) ist seit 01.11.2026 eine weitere Variante wie `intro_b`: das nächstbeste Intro
+  mit eigenem Anker, Chance ist dort keine Pflicht; ein Rückfall nur ohne weiteren guten Anker.
 - Tags (Pflicht je Intro-Variable, als Schlüssel im JSON der Variablen, wie `expectedOutput` sie nennt):
   `<name>__anker` = bewertungszahl, kundenstimme, besonderheit, projekt, auszeichnung, geschichte, chance,
   ersatzsatz, rueckfall oder sonstiges; `<name>__schluss` = reaktion, kein_abschluss oder wuerdigung (beim
@@ -236,8 +237,8 @@ vorhandene Werte, die der Befund nicht betrifft, bleiben unverändert.
      Bewertungsportale selbst lesen: ein konkretes Lob, das mindestens zwei Bewertungen tragen oder eine
      einzelne aus den letzten 18 Monaten, möglichst über die angeschriebene Person. Trägt dort kein Lob,
      gilt ein abhebendes Website-Detail, erst danach der Fallback der Kampagne. Anzahl und Schnitt (ab 30
-     Bewertungen und 4,5) stehen in der Rangfolge vorn; sie zu nehmen ist erlaubt, wenn der Befund das Intro
-     nicht genau daran beanstandet.
+     Bewertungen und 4,5) mit belegtem Lob-Thema stehen vorn; allein erst nach Kundenstimme und abhebendem
+     Detail. Sie zu nehmen ist erlaubt, wenn der Befund das Intro nicht genau daran beanstandet.
 3. `save_lead_variables` mit ALLEN Variablen (unveränderte mit ihrem bisherigen Wert) und den Tags jeder
    Intro-Variable, wie sie danach dasteht (`get_lead_variables` nennt die bisherigen als `anchorWritten` und
    `closingWritten`; eine neu geschriebene Variante bekommt neue Tags, ein Rückfall `rueckfall`). Nie freigeben,
