@@ -128,7 +128,7 @@ lässt dort prüfen und überspringt den Verifier; sonst den Verifier hier. Adre
 `kontaktseiten-fallback` sind ungeprüft und müssen durch eine der beiden Prüfungen.
 
 Im kostenlosen Apify-Plan kostet der Verifier 0,10 $ je Adresse statt 0,0006 $ (200 Adressen 20 $
-statt 0,12 $). Dort den Preis nennen und nur die riskanten Gruppen prüfen: geratene Adressen,
+statt 0,12 $ im höchsten Tarif). Dort den Preis nennen und nur die riskanten Gruppen prüfen: geratene Adressen,
 fremde Domains, Adressen aus Datenbanken, Funde von Kontaktseiten. Von den Maps-Adressen waren im
 Test nur 7 % unzustellbar. Für laufende Beschaffung einen bezahlten Apify-Plan empfehlen
 (`datenbeschaffung-setup`).

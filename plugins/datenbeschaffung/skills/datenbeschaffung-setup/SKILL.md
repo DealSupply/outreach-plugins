@@ -67,7 +67,8 @@ das in eigenen Worten sagen (Zahlen aus `../datenbeschaffung-referenzen/referenc
 „Preisfalle“, und `apify-actors.md`):
 
 > Nimm für die Datenbeschaffung nicht den kostenlosen Apify-Plan. Dort kostet das Prüfen einer
-> Adresse 0,10 $ statt 0,0006 $: 200 Adressen kosten 20 $ statt 12 Cent. Auch Google Maps kostet
+> Adresse 0,10 $ statt 0,0006 $ im höchsten Tarif: 200 Adressen kosten 20 $ statt 12 Cent (in
+> kleineren bezahlten Tarifen teils 20 bis 50 % mehr). Auch Google Maps kostet
 > dort etwa das Doppelte, und Zusätze wie die Prüfung im Maps-Actor 0,10 $ je Treffer. Die 5 $
 > Startguthaben reichen für einen ersten Test; für die laufende Beschaffung brauchst du einen
 > bezahlten Plan (Starter rund 39 $ im Monat). Deine Preisstufe steht in der Apify-Konsole unter
