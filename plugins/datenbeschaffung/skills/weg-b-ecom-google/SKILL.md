@@ -129,7 +129,7 @@ eine komplette DACH-Suche rund 1,60 $, **500 Shops mit Impressum-Daten insgesamt
 Im Kurs fand eine Nische zwischen 200 und über 2.600 eigenständige Shops. Für die Freigabe mit
 `kosten.md` und dem Actor-Preis rechnen.
 
-## Schritt 5 — Kontaktdaten holen (mit DealSupply optional, ohne Pflicht)
+## Schritt 5 — Kontaktdaten holen (mit DealSupply optional, ohne DealSupply Pflicht)
 
 Die Shop-Domains an `impressum-enrichment` geben (Actor, Betriebsregeln und Kosten stehen dort).
 Shops sind impressumspflichtig und liefern hier überdurchschnittlich gut (Kurs: 80 bis 90 % mit
