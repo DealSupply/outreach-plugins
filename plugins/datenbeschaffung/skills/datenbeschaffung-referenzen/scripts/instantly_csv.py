@@ -10,7 +10,9 @@ Spaltennamen beginnen mit einem Großbuchstaben, höchstens 20 Zeichen, keine So
 Wahrheitswerte (true/false); eine Zusatzspalte wird zur eigenen Variable `{{Spaltenname}}`.
 
 - Die Kernspalten heißen wie die festen Felder von Instantly (Email, FirstName, LastName,
-  CompanyName, Website, Phone, JobTitle, LinkedIn); beim Import ordnet man sie diesen Feldern zu.
+  CompanyName, Website, Phone); beim Import ordnet man sie diesen Feldern zu. Rolle und
+  LinkedIn-Profil werden eigene Variablen (JobTitle, LinkedIn), weil für sie kein festes Feld in
+  Instantly belegt ist.
 - Alle übrigen Spalten mit Einstieg werden eigene Variablen mit deutschem Namen (Firma, Stadt,
   GoogleBewertung, Rezensionstexte, Plattform, Follower …). Interne Spalten (quelle, hinweis,
   place_id, inhaber_rolle, connections, link_typ, gefunden_via_hashtag) fallen weg.
@@ -28,8 +30,9 @@ import re
 import sys
 
 CORE = {"email": "Email", "firstName": "FirstName", "lastName": "LastName", "company": "CompanyName",
-        "website": "Website", "phoneNumber": "Phone", "position": "JobTitle", "linkedin_url": "LinkedIn"}
-CUSTOM = {"companyClean": "Firma", "city": "Stadt", "kategorie": "Kategorie", "inhaber": "Inhaber",
+        "website": "Website", "phoneNumber": "Phone"}
+CUSTOM = {"position": "JobTitle", "linkedin_url": "LinkedIn", "companyClean": "Firma", "city": "Stadt",
+          "kategorie": "Kategorie", "inhaber": "Inhaber",
           "rating": "GoogleBewertung", "reviews_count": "GoogleRezensionen",
           "reviews_tags": "RezensionStichworte", "google_rezensionstexte": "Rezensionstexte",
           "headline": "Headline", "mitarbeiter": "Mitarbeiter", "instagram_url": "Instagram",
@@ -40,8 +43,7 @@ DROP = {"quelle", "hinweis", "place_id", "inhaber_rolle", "connections", "link_t
         "gefunden_via_hashtag"}
 # Was Instantly beim Import dafür anbietet (Feldnamen aus der Hilfe von Instantly).
 TARGET = {"Email": "Email", "FirstName": "First name", "LastName": "Last name",
-          "CompanyName": "Company name", "Website": "Website", "Phone": "Phone",
-          "JobTitle": "Job title", "LinkedIn": "LinkedIn"}
+          "CompanyName": "Company name", "Website": "Website", "Phone": "Phone"}
 TITLE_WORDS = {"dr", "prof", "mag", "ing", "msc", "bsc", "mba", "herr", "frau", "med", "rer", "nat",
                "phil", "jur", "oec", "hc"}
 LEGAL = {"gmbh", "ag", "kg", "ug", "ohg", "gbr", "mbh", "co", "ek", "e.k.", "se", "ltd", "inc", "llc"}

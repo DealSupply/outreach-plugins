@@ -118,6 +118,21 @@ class InstantlyCsvTest(unittest.TestCase):
         self.assertIn("Firma → Custom variable", report)
         self.assertIn("CompanyName → Company name", report)
 
+    def test_role_and_linkedin_are_custom_variables(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src, out = Path(tmp) / "in.csv", Path(tmp) / "out.csv"
+            write(src, ["email", "firstName", "lastName", "company", "position", "linkedin_url", "quelle"], [
+                {"email": "anna@firma.de", "firstName": "Anna", "lastName": "Beispiel", "company": "Firma GmbH",
+                 "position": "Geschäftsführerin", "linkedin_url": "https://www.linkedin.com/in/anna-beispiel",
+                 "quelle": "apify:x 2026-12-01"}])
+            report = run("instantly_csv.py", "--in", str(src), "--out", str(out))
+            rows = read(out)
+        self.assertEqual(rows[0]["JobTitle"], "Geschäftsführerin")
+        self.assertEqual(rows[0]["LinkedIn"], "https://www.linkedin.com/in/anna-beispiel")
+        self.assertIn("JobTitle → Custom variable", report)
+        self.assertIn("LinkedIn → Custom variable", report)
+        self.assertNotIn("Job title", report)
+
     def test_owner_becomes_first_name_only_when_unambiguous(self) -> None:
         owners = {"a@a.de": "Dr. Hans-Peter Müller", "b@b.de": "Anna Beispiel und Paul Beispiel",
                   "c@c.de": "Muster GmbH", "d@d.de": "Karl von Stein", "e@e.de": "Dipl.-Ing. Eva Lang",

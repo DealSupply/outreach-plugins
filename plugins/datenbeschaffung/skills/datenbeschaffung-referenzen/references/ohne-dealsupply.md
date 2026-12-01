@@ -87,8 +87,8 @@ python3 ../datenbeschaffung-referenzen/scripts/instantly_csv.py --in leads-final
 Das Skript hält die Regeln von Instantly ein (UTF-8, E-Mail Pflicht, Spaltennamen mit
 Großbuchstaben vorn, höchstens 20 Zeichen, keine Sonderzeichen, keine Wahrheitswerte) und nennt
 die Zuordnung für den Import. Die Kernspalten heißen wie die festen Felder von Instantly (`Email`,
-`FirstName`, `LastName`, `CompanyName`, `Website`, `Phone`, `JobTitle`, `LinkedIn`); alles andere mit
-Einstieg wird eine eigene Variable (`Firma`, `Stadt`, `Inhaber`, `GoogleBewertung`,
+`FirstName`, `LastName`, `CompanyName`, `Website`, `Phone`); alles andere mit
+Einstieg wird eine eigene Variable (`JobTitle`, `LinkedIn`, `Firma`, `Stadt`, `Inhaber`, `GoogleBewertung`,
 `Rezensionstexte`, `Plattform`, `Follower` …). Interne Spalten (`quelle`, `hinweis`, `place_id`)
 bleiben in der eigenen CSV.
 

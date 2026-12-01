@@ -66,6 +66,6 @@ wenn sie einen Einstieg tragen (`datenumfang.md`).
 ## Datei für Instantly (ohne DealSupply)
 
 Für den Import in Instantly übersetzt `instantly_csv.py` dieses Format in die Spaltennamen, die
-Instantly verlangt (`Email`, `FirstName`, `LastName`, `CompanyName`, `Website`, `Phone`, `JobTitle`,
-`LinkedIn`, dazu eigene Variablen wie `Firma`, `Stadt`, `Inhaber`, `GoogleBewertung`). `quelle`,
+Instantly verlangt (`Email`, `FirstName`, `LastName`, `CompanyName`, `Website`, `Phone`, dazu
+eigene Variablen wie `JobTitle`, `LinkedIn`, `Firma`, `Stadt`, `Inhaber`, `GoogleBewertung`). `quelle`,
 `hinweis` und `place_id` bleiben in der eigenen CSV. Regeln und Import: `ohne-dealsupply.md`.
