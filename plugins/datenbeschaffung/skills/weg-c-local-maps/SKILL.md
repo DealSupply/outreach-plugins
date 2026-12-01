@@ -132,8 +132,9 @@ günstigsten passenden Actor (Entscheidungstabelle: `datenumfang.md`, „Die Kon
 Leads mit `keine-website` oder nur einem Profil-Link (Facebook, Instagram, Portal) kann niemand
 recherchieren: ohne Adresse fallen sie bei der Übergabe heraus. Auf älteren Servern braucht der
 Import eine Adresse je Lead (info@ reicht). Keine Entscheider-, Register- oder
-Mobilnummern-Daten dazukaufen: Den Ansprechpartner und seine persönliche Adresse sucht die
-Recherche der Plattform.
+Mobilnummern-Daten dazukaufen: Den Ansprechpartner und seine persönliche Adresse sucht mit
+DealSupply die Recherche der Plattform (ohne DealSupply: Inhaber aus dem Impressum,
+`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
 **Personalisierungs-Hebel** (Kurshandbuch Kap. 6): die eigene Google-Bewertung und eine Rezension
 zitieren, der regionale Bezug (Stadtteil) und die Aktualität („seit 2022 zertifiziert“). Die
