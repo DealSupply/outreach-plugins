@@ -101,8 +101,6 @@ Die positiven Antworten zählen als Anteil der Antworten, nicht der verschickten
 
 Wer unter 5 % Reply Rate oder über 3 % Bounce Rate liegt, prüft Liste und Erstansprache, bevor er weiter skaliert. Die Grenzen zum Handeln stehen unten bei den Sofort-Stopp-Schwellen und in der Diagnose.
 
-**Referenzwert:** eine Förder-Kampagne (4.473 Sequences): 82 % Open Rate, 3,15 % Reply Rate, 55 % Open Rate auf die Entry Mail
-
 Review-Rhythmus: 30 Minuten pro Woche, ab Woche 4. Einzelne Tage sagen nichts - Reply Rates schwanken stark, Antworten kommen verzögert, und Follow-Ups tragen einen großen Teil der Ergebnisse. Bewertet wird pro Woche.
 
 Die Zahlen kommen aus Instantly. Mit verbundener Instantly-Integration zeigt DealSupply zusätzlich Kontaktiert, Antworten und Opportunities aus dem Kontaktstatus-Sync; diese Werte zählen pro Lead global (ein Lead in mehreren Kampagnen zählt in jeder), für den Wochen-Review gilt deshalb die Instantly-Statistik.
