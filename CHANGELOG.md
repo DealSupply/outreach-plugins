@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 – outreach 0.14.1 (Launch-Skill ohne den Referenzwert von 3,15 % Antwortquote)
+
+DS-349, Entscheidung von Giuliano vom 07.12.2026 nach dem Hinweis aus dem Review von PR 40.
+
+**outreach**
+- `outreach-launch` (`references/launch-und-optimierung.md`, Abschnitt „KPI-Benchmarks“): Der „Referenzwert“ einer einzelnen Kampagne mit 3,15 % Reply Rate ist gestrichen. Er stand direkt unter den Richtwerten vom 17.11.2026 (Antwortrate ab 5 % gut, Ziel 10 bis 20 %, davon mindestens 10 % positiv), lag unter deren Grenze für „gut“ und las sich wie ein Vorbild. Es gelten nur noch die Richtwerte.
+
 ## 2026-11-27 – datenbeschaffung 0.6.1 (DealSupply ist der Standardweg, externe Quellen die Ausnahme)
 
 DS-398, Ergänzung von Giuliano vom 26.11.2026: Die Skills lasen sich, als bräuchten Kunden standardmäßig einen Apify-Zugang.
