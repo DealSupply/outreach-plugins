@@ -47,7 +47,9 @@ Qualitäts-Check, Datenqualität vor dem Import, zentrale Sperrliste, Volumenpla
 
 Die Liste muss NICHT perfekt sein. Jede Stufe filtert für die nächste: Der Scrape darf Beifang
 enthalten, die Qualifizierung in der App arbeitet bewusst offen (im Zweifel qualifiziert, Research
-klärt), erst Review und 20er-Sample sind streng. Investiert wird in gute Filter und gute Prompts —
+klärt), erst das Review der Mails ist streng (ohne DealSupply zusätzlich das 20er-Sample).
+Merkmale, die sich nicht suchen lassen (etwa „inhabergeführt“), gehören als Kriterium in die
+Qualifizierung, nicht in die Suche. Investiert wird in gute Filter und gute Prompts —
 nicht in stundenlanges Handpolieren der Rohliste. Einzige harte Grenze: `do_not_contact`-Leads
 werden auf keiner Stufe angefasst.
 

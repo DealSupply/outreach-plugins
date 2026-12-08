@@ -1,6 +1,6 @@
 ---
 name: kontaktseiten-fallback
-description: Fallback-Baustein des Datenbeschaffungs-Pakets: fills the remaining email and phone gaps by crawling contact pages (/kontakt, /contact, /impressum, /pages/kontakt …) for rows an Impressum run could not resolve; typical cases are non-DACH domains and modern onepagers. With DealSupply optional since MCP 4.0.0 (leads with an own website may be imported without email and the platform's research looks for the address); without DealSupply the last way to give a row an address. Invoked by weg-* skills or after impressum-enrichment; never triggered directly by the user.
+description: Fallback-Baustein des Datenbeschaffungs-Pakets: fills the remaining email and phone gaps by crawling contact pages (/kontakt, /contact, /impressum, /pages/kontakt …) for rows an Impressum run could not resolve; typical cases are non-DACH domains and modern onepagers. Without DealSupply the last way to give a row an address. With DealSupply an exception, not the default, since MCP 4.0.0 (leads with an own website are imported without email and DealSupply looks for contact person and address itself). Invoked by weg-* skills or after impressum-enrichment; never triggered directly by the user.
 ---
 
 # Kontaktseiten-Fallback — die zweite Runde
@@ -29,11 +29,11 @@ Die wichtigste Regel steht am Anfang, weil sie am häufigsten verletzt wird:
 - **Nicht bei kleinen Restmengen.** Bleiben nach dem Impressum-Lauf nur eine Handvoll Zeilen
   offen, ist ein Apify-Lauf zu teuer: mit DealSupply die Lücke akzeptieren (Trichter-Prinzip), ohne
   DealSupply die Seiten kostenlos selbst öffnen (Schritt 1).
-- **Mit DealSupply meist nicht nötig ab MCP 4.0.0, wenn die Liste klein ist:** Zeilen mit eigener
-  Website dürfen ohne E-Mail importiert werden, die Recherche liest dann selbst Kontakt- und
-  Impressumsseite. Entscheidung nach `../datenbeschaffung-referenzen/references/datenumfang.md`,
-  Abschnitt „Die Kontaktlücke“. Ohne DealSupply gibt es diese Recherche nicht: Was hier keine
-  Adresse bekommt, fällt aus der Liste.
+- **Mit DealSupply ab MCP 4.0.0 nicht von sich aus anbieten:** Zeilen mit eigener Website werden
+  ohne E-Mail importiert, die Recherche liest dann selbst Kontakt- und Impressumsseite. Nur in den
+  Ausnahmen aus `../datenbeschaffung-referenzen/references/datenumfang.md`, Abschnitt „Die
+  Kontaktlücke“ (vor allem auf ausdrücklichen Wunsch). Ohne DealSupply gibt es diese Recherche
+  nicht: Was hier keine Adresse bekommt, fällt aus der Liste.
 
 Passend ist er genau dann: **Nicht-DACH-Domains** (`.com`, `.co.uk`, `.nl` — kein Impressum
 vorhanden; Erwartung und Grenzen in `../datenbeschaffung-referenzen/references/ausserhalb-dach.md`),

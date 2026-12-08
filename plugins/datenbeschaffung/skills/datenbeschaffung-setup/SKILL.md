@@ -14,7 +14,8 @@ Die Details zu Konto, Token und Zugriffswegen stehen in
 die Prüfung, er wiederholt sie nicht.
 
 **Standard ist DealSupply selbst:** Mit verbundenem DealSupply findet der Nutzer lokale Betriebe,
-Entscheider und ähnliche Firmen ohne eigenes Apify-Konto (`outreach-leads-finden`,
+Entscheider, Firmen nach Beschreibung (ab MCP 4.51.0, etwa Onlineshops, Coaches und Berater mit
+Firma, Software-Firmen) und ähnliche Firmen ohne eigenes Apify-Konto (`outreach-leads-finden`,
 `outreach-personensuche`, `outreach-aehnliche-firmen`). Apify und Outscraper werden nur
 eingerichtet, wenn ein externer Weg gebraucht wird (Weiche im Einstieg `datenbeschaffung`,
 Phase 0) oder kein DealSupply-Konto da ist.
@@ -57,25 +58,29 @@ Lauf mit einer Datei für Instantly und einer eigenen Sperrliste
 ## 3. Apify-Zugang prüfen (nur für den externen Weg)
 
 Nur, wenn der Nutzer kein DealSupply-Konto hat, sein Konto mit eigenem KI-Schlüssel rechnet oder
-er eine Zielgruppe sucht, die DealSupply nicht abdeckt (Onlineshops ohne Maps-Eintrag, B2C-Coaches
-auf Instagram, Händler auf Amazon, Etsy, eBay, Ziele außerhalb von Deutschland, Österreich und der
-Schweiz). Sonst diesen Schritt und Schritt 4 überspringen und sagen, dass Apify erst gebraucht
-wird, wenn ein externer Weg dazukommt.
+er eine Zielgruppe sucht, die DealSupply nicht abdeckt (vor allem Personenmarken auf Instagram und
+Händler auf Amazon, Etsy, eBay; dazu Ziele außerhalb von Deutschland, Österreich und der Schweiz,
+sehr große Mengen, oder DealSupply bringt auch mit anderen Filtern zu wenig). Onlineshops, Coaches
+und Berater mit Firma und Software-Firmen findet DealSupply ab MCP 4.51.0 selbst (Firmen nach
+Beschreibung); nur auf älteren Servern gehören Onlineshops ohne Maps-Eintrag noch hierher. Sonst
+diesen Schritt und Schritt 4 überspringen und sagen, dass Apify erst gebraucht wird, wenn ein
+externer Weg dazukommt.
 
 **Zuerst die Preisfalle im kostenlosen Apify-Plan.** Bevor Apify eingerichtet wird, dem Nutzer
 das in eigenen Worten sagen (Zahlen aus `../datenbeschaffung-referenzen/references/kosten.md`,
-„Preisfalle“, und `apify-actors.md`):
+„Preisfalle“, und `apify-actors.md`). Mit DealSupply-Konto:
 
-> Nimm für die Datenbeschaffung nicht den kostenlosen Apify-Plan. Dort kostet das Prüfen einer
-> Adresse 0,10 $ statt 0,0006 $ im höchsten Tarif: 200 Adressen kosten 20 $ statt 12 Cent (in
-> kleineren bezahlten Tarifen teils 20 bis 50 % mehr). Auch Google Maps kostet
-> dort etwa das Doppelte, und Zusätze wie die Prüfung im Maps-Actor 0,10 $ je Treffer. Die 5 $
-> Startguthaben reichen für einen ersten Test; für die laufende Beschaffung brauchst du einen
-> bezahlten Plan (Starter rund 39 $ im Monat). Deine Preisstufe steht in der Apify-Konsole unter
-> Billing.
+> Nimm für die Datenbeschaffung nicht den kostenlosen Apify-Plan. Dort kann ein Abruf teurer sein
+> als in einem bezahlten: Google Maps kostet dort etwa das Doppelte des höchsten Tarifs, und
+> Zusätze wie die Prüfung im Maps-Actor 0,10 $ je Treffer. Die 5 $ Startguthaben reichen für einen
+> ersten Test; für die laufende Beschaffung brauchst du einen bezahlten Plan (Starter rund 39 $ im
+> Monat). Deine Preisstufe steht in der Apify-Konsole unter Billing.
 
-Steht der Nutzer noch im kostenlosen Plan, das im Abschluss festhalten; `listen-qualitaet` prüft
-dort dann nur die riskanten Adressen.
+Ohne DealSupply-Konto prüft der Nutzer die Adressen selbst; dann zusätzlich sagen: Das Prüfen
+einer Adresse kostet im kostenlosen Plan 0,10 $ statt 0,0006 $ im höchsten Tarif, 200 Adressen also
+20 $ statt 12 Cent (in kleineren bezahlten Tarifen teils 20 bis 50 % mehr). Steht er noch im
+kostenlosen Plan, das im Abschluss festhalten; `listen-qualitaet` prüft dort dann nur die riskanten
+Adressen.
 
 Dann den ersten verfügbaren Weg nehmen (Reihenfolge und Aufrufe: `zugriff.md`):
 
@@ -90,8 +95,8 @@ Nichts davon: Den Nutzer durch `setup.md` führen (Konto anlegen, Token unter
 https://console.apify.com/settings/integrations kopieren, Apify-Connector verbinden bzw. Token als
 Umgebungsvariable setzen). Danach erneut prüfen.
 
-Der E-Mail-Verifier für `listen-qualitaet` ist ebenfalls ein Apify-Actor; ein eigener Zugang ist
-nicht nötig. Nach dem Selbsttest den Nutzer fragen, in welchem Apify-Plan er ist (Konsole →
+Der E-Mail-Verifier für `listen-qualitaet` (ohne DealSupply-Konto, mit DealSupply nur in Ausnahmen) ist ebenfalls ein
+Apify-Actor; ein eigener Zugang ist nicht nötig. Nach dem Selbsttest den Nutzer fragen, in welchem Apify-Plan er ist (Konsole →
 Billing), und bei „kostenlos“ die Preisfalle oben noch einmal kurz nennen.
 
 ## 4. Outscraper (optional, nur für den externen Weg)

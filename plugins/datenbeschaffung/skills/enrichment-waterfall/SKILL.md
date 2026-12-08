@@ -22,7 +22,8 @@ Kurshandbuch Kap. 10: erst sammeln, dann das Impressum, erst danach der Premium-
    die eigene Website →
 2. Import und Recherche in der Plattform: Sie liest das Impressum, findet den Ansprechpartner und
    ersetzt die Rollen-Adresse durch die persönliche, wenn sie eine findet →
-3. dieser Skill, **optional**, nur für qualifizierte, wertvolle Leads, bei denen die Recherche einen
+3. dieser Skill, **optional** und nur auf ausdrücklichen Wunsch des Nutzers (nicht von sich aus
+   anbieten), nur für qualifizierte, wertvolle Leads, bei denen die Recherche einen
    Namen, aber keine persönliche Adresse gefunden hat. Ab MCP 4.0.0 auch für wertvolle
    Leads, die ohne E-Mail importiert wurden und mangels Adresse ausgeschieden sind
    (`contactEmailState: not_found`), sofern die Recherche einen Namen fand.

@@ -24,7 +24,8 @@ passenden Skill. Dazu hält er die Workspace-Regel und die Melde-Regel, auf die 
 | mit dem Start-Satz aus der App eine Kampagne einrichten („Richte mit outreach die Kampagne #123 ein.“) | `outreach-campaign`, Ablauf „Genannte leere Kampagne füllen“: genau diese Kampagne füllen, nie eine neue anlegen |
 | Cold-Mail-Copy schreiben oder prüfen, ein Marketing-Offer formulieren | `outreach-copy` (ab MCP 4.45.0 mit den Copy-Regeln der App aus `get_copy_rules`) |
 | neue lokale Betriebe als Leads finden, nach Branche und Gebiet über Google Maps („Leads finden“, „Friseure in Freiburg“) | `outreach-leads-finden` (ab MCP 4.16.0): Angebot zeigen, nach Zustimmung starten, Stand abfragen, an eine Kampagne übergeben |
-| Entscheider in Firmen finden, nach Rolle, Branche, Größe und Ort („Personensuche“, „Geschäftsführer finden“), und ihre E-Mail-Adressen suchen | `outreach-personensuche` (ab MCP 4.16.0): blättern kostet in der Regel nichts, Übernahme und E-Mail-Suche je nach Zustimmung zum Angebot |
+| Entscheider in Firmen finden, nach Rolle, Branche, Größe und Ort („Personensuche“, „Inhaber finden“, „Geschäftsführer finden“), und ihre E-Mail-Adressen suchen | `outreach-personensuche` (ab MCP 4.16.0): blättern kostet in der Regel nichts, Übernahme und E-Mail-Suche je nach Zustimmung zum Angebot |
+| Firmen nach Merkmalen finden: Shop-System, Branche, Größe, Land („Shopify-Shops in Deutschland mit bis zu zehn Leuten“, Business-Coaches mit Firma, kleine Software-Firmen), danach ihre Entscheider | `outreach-personensuche`, Abschnitt „Firmen nach Beschreibung als Start“ (ab MCP 4.51.0, `find_companies`; fehlt das Werkzeug, gilt der Weg im Skill). Handwerk und Praxen: `outreach-leads-finden` |
 | mehr Firmen wie die guten Leads einer Kampagne, wie ein einzelner Lead oder wie Beispiel-Websites („ähnliche Firmen“, „mehr Firmen wie diese“) | `outreach-aehnliche-firmen` (ab MCP 4.16.0): ansehen kostet nichts, übernommen wird nach Zustimmung zum Angebot. Nicht jedes Konto hat die Funktion schon; das zeigt erst der erste Aufruf (`feature_disabled`) |
 | Stand einer laufenden Suche nach neuen Leads, weitersuchen, abbrechen | `outreach-leads-finden` bzw. `outreach-personensuche` |
 | Leads importieren (CSV, Liste) | `outreach-import` |
@@ -38,7 +39,7 @@ passenden Skill. Dazu hält er die Workspace-Regel und die Melde-Regel, auf die 
 | einen Abo-Lauf direkt ausführen oder fortsetzen („Abo-Lauf“, „im Abo“, „ohne Server“, „als Workflow“) | `outreach-abo-lauf` |
 | Leads einer Kampagne als Excel oder CSV herunterladen (Freigaben, für Instantly, fürs CRM) | `outreach-export` |
 | Versand vorbereiten: Domains, Postfächer, Warm-up, Instantly, Auswertung | `outreach-launch` |
-| neue Leads mit eigenem Konto bei Apify oder Outscraper beschaffen | `datenbeschaffung` – gehört zum Plugin **datenbeschaffung**; ist es nicht installiert, auf `outreach-setup` verweisen |
+| neue Leads mit eigenem Konto bei Apify oder Outscraper beschaffen, vor allem Zielgruppen, die DealSupply nicht abdeckt (Personenmarken auf Instagram, Händler auf Amazon, Etsy, eBay) | `datenbeschaffung` – gehört zum Plugin **datenbeschaffung**; ist es nicht installiert, auf `outreach-setup` verweisen. Vorher prüfen, ob eine der Suchen oben die Zielgruppe abdeckt: Der externe Weg kostet zusätzlich beim Anbieter |
 | prüfen, welches Offer sich mit KI liefern lässt, oder für einen Lead, der geantwortet hat, die versprochene Demo bauen (Webseiten-Entwurf, SEO, Anzeigen, Leadliste, Muster-Kampagne) | `fulfillment` – gehört zum Plugin **fulfillment**; ist es nicht installiert: `/plugin install fulfillment@outreach-plugins` (Claude Code) bzw. im Marketplace installieren |
 | Guthaben, Credits, Preise, Limits, freie Plätze im Account, Nachkauf | kein eigener Skill: direkt `get_credit_balance` (nur lesend) aufrufen und erklären, siehe unten |
 | eine in der App eingerichtete Kampagne freigeben (`setup_state: open`, `start_lead_run` meldet `setup_open`) | `outreach-campaign`, Schritt „Freigeben“: `release_campaign` nur nach ausdrücklichem Ja (ab MCP 4.9.0) |
@@ -102,6 +103,11 @@ Stufe; beides gilt für alle Kampagnen.
   (`quote_lead_run`), Leads finden (`quote_prospect_search`), die Übernahme von Personen
   (`quote_people_import`), die E-Mail-Suche (`quote_people_email_search`) und die Übernahme ähnlicher
   Firmen (`quote_similar_companies_import`).
+- Suchen und Übernahmen über die eigene KI zahlt der Nutzer mit Credits in DealSupply, nicht über
+  seinen KI-Tarif. Credits kaufen und ein Abo wählen kann die KI nicht; fehlt etwas davon, in die App
+  verweisen (`purchase.app_url`).
+- Neue Leads dürfen auch in eine Kampagne gehen, die schon läuft. Bearbeitet werden sie erst mit
+  einem Lauf: den ersten nur für einen Teil starten und die Mails lesen, bevor der Rest drankommt.
 - Kennt der Nutzer sein Ziel nicht, zuerst eine Frage: „Willst du eine neue Kampagne aufsetzen,
   Leads verarbeiten oder neue Leads beschaffen?“
 
@@ -135,7 +141,7 @@ Workspace, auch der Bestand für den Dubletten-Abgleich.
    `filter` oder `view_id` der Lead-Datenbank statt über IDs wählt; mit `campaign_id` (Ort `campaign`
    oder `review`) entscheidet die Kampagne. Dasselbe gilt für `quote_prospect_search`, `start_prospect_search` ohne
    `search_id`, `list_prospect_searches` (auch mit `kind="people"`), `list_prospect_area_postal_codes`,
-   `create_people_search`, `find_similar_companies` und für `quote_similar_companies_import` und
+   `create_people_search`, `find_companies`, `find_similar_companies` und für `quote_similar_companies_import` und
    `import_similar_companies` mit `example_domains`; Werkzeuge mit `search_id` laufen im Workspace der
    Suche, die ähnlichen Firmen eines Leads oder einer Kampagne im Workspace des Objekts. Eine unbekannte uuid lehnt der Server mit `workspace_not_found` ab.
 3. **Aufrufe mit Objekt-ID** (`campaign_id`, `lead_id`, `lead_ids`, `list_id`, `lead_run_id`,

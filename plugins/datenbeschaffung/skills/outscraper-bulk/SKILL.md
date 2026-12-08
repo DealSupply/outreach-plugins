@@ -21,9 +21,10 @@ oder Region erst einen Tag und viel Geld später. Deshalb VOR dem großen Job:
 
 1. **Pilot über `weg-c-local-maps`** (Apify, Minuten statt Stunden) mit denselben Kategorien
    auf EINER repräsentativen Stadt der Zielfläche — 30–50 Places reichen.
-2. **~70 %-Schwelle:** Passen mindestens ~70 % der Pilot-Treffer zum ICP-Satz, ist die
-   Kategorien-Wahl bestätigt. Darunter: Kategorien nachschärfen und Pilot wiederholen —
-   NICHT den Flächenjob starten.
+2. **Prüfen:** Mit DealSupply genügt der grobe Blick, ob die Kategorien das Gewerk treffen
+   (aussortieren macht danach die Qualifizierung); ohne DealSupply müssen mindestens ~70 % der
+   Pilot-Treffer zum ICP-Satz passen. Trifft es nicht: Kategorien nachschärfen und Pilot
+   wiederholen — NICHT den Flächenjob starten.
 3. Erst danach den Outscraper-Job bauen (Schritt 2) — mit exakt den pilot-bestätigten Kategorien.
 
 ## Zugang (nicht Apify)

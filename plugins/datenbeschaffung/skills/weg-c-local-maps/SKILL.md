@@ -84,8 +84,10 @@ die Menge begrenzt `maxCrawledPlacesPerSearch`. Kosten vorher nennen (`kosten.md
 Rezensionen nur weglassen, wenn der Nutzer es ausdrücklich will oder ein Massenlauf über
 `outscraper-bulk` geplant ist. Dann im Bericht sagen, dass die Recherche Bewertungen selbst
 suchen muss (eine Websuche mehr je Lead, häufiger ein neutraler Ersatz-Einstieg).
-Auswertung: `categoryName` gegen den ICP halten — **ab ~70 % Fit skalieren**, darunter Kategorien
-schärfen und Pilot wiederholen. Nicht jede englische Kategorie trifft: `roofing contractor` lieferte
+Auswertung: `categoryName` ansehen. **Mit DealSupply** nur grob: Trifft die Kategorie das Gewerk?
+Dann skalieren, aussortieren macht die Qualifizierung. **Ohne DealSupply** gegen den ICP halten:
+ab ~70 % Fit skalieren. Trifft die Kategorie nicht bzw. liegt der Fit darunter, Kategorien schärfen
+und Pilot wiederholen. Nicht jede englische Kategorie trifft: `roofing contractor` lieferte
 in Freiburg 12 % Dachdecker und sonst Bau, Boden und Garten; das deutsche Suchwort `Dachdecker`
 57 %, mit `categoryFilterWords: ["roofing contractor"]` 86 % (Filter kostet je Place extra und
 liefert weniger Treffer). Bei schwachem Fit zuerst das deutsche Suchwort probieren

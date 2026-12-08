@@ -1,6 +1,6 @@
 ---
 name: weg-d-coaches-linkedin
-description: Weg D des Datenbeschaffungs-Pakets — B2B coaches, consultants and personal brands via LinkedIn profile search with structured filters (job title, location, headcount, seniority). No LinkedIn login and no cookies required, so the customer's own account is never at risk. Invoked by the datenbeschaffung master; never triggered directly by the user.
+description: Weg D des Datenbeschaffungs-Pakets — B2B coaches, consultants and personal brands via LinkedIn profile search with structured filters (job title, location, headcount, seniority). No LinkedIn login and no cookies required, so the customer's own LinkedIn account is not involved. Invoked by the datenbeschaffung master; never triggered directly by the user.
 ---
 
 # Weg D — Coaches über LinkedIn
@@ -10,7 +10,8 @@ tun das auf LinkedIn — mit Jobtitel, Firma, Standort und Werdegang. Das macht 
 als jede Website-Suche, denn gefiltert wird die Person, nicht die Domain.
 
 **Das Verkaufsargument:** Der gepinnte Actor arbeitet **ohne LinkedIn-Login und ohne Cookies**.
-Es wird kein Kundenkonto hinterlegt, also gibt es kein Sperr-Risiko — hartes Auswahlkriterium
+Es wird kein Kundenkonto hinterlegt, das eigene LinkedIn-Konto des Nutzers ist also nicht beteiligt.
+Garantien über das Verhalten von LinkedIn gibt das nicht. Hartes Auswahlkriterium
 aus `../datenbeschaffung-referenzen/references/apify-actors.md`.
 
 Voraussetzungen vom Master: bestätigter ICP-Satz, Zugriffsweg steht (`../datenbeschaffung-referenzen/references/zugriff.md`),
@@ -74,8 +75,10 @@ beurteilen, und deutlich billiger als das volle Profil.
 ```
 
 Kosten vorher nennen (Short-Preis je Profil: `kosten.md`), Deckel ≤ 0,50 $. Auswertung: Headline und
-Titel gegen den ICP halten — **ab ~70 % Fit skalieren**, darunter Titelvarianten schärfen oder
-`companyHeadcount` lockern und den Piloten wiederholen.
+Titel ansehen. **Mit DealSupply** nur grob prüfen, ob die richtige Art Personen kommt; passt das,
+skalieren, aussortieren macht die Qualifizierung. **Ohne DealSupply** gegen den ICP halten: ab
+~70 % Fit skalieren. Sonst Titelvarianten schärfen oder `companyHeadcount` lockern und den Piloten
+wiederholen.
 
 ## Schritt 3 — Skalierung
 

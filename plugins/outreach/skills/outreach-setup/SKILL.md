@@ -130,7 +130,10 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
   - ab 4.45.0 liefert `get_copy_rules` die Copy-Regeln der App ganz oder in Teilen (`outreach-copy`,
     „Die Regeln der App zuerst“); ab 4.45.1 meldet `find_similar_companies` eine Ablehnung der
     Datenquelle ohne Kosten als `rate_limited`; ab 4.46.0 tragen Telefonnummern ihre Art (`phoneType`,
-    `lead.phoneLines`: Mobil, Festnetz, Service oder ungeprüft).
+    `lead.phoneLines`: Mobil, Festnetz, Service oder ungeprüft);
+  - ab 4.51.0 findet `find_companies` Firmen nach Beschreibung (Shop-System, Branche, Größe, Land),
+    ihre Entscheider dann die Personensuche (`outreach-personensuche`). Fehlt das Werkzeug, gilt der
+    Weg ohne Firmensuche, den der Skill nennt.
 - `get_credit_balance`: Abrechnungsmodus und Konto. Bei `billing_mode: credits` die verfügbaren Credits
   (`available`) nennen; ein eigener OpenRouter-Key ist dann nicht nötig. Bei `billing_mode: byok`
   zahlt das Konto die KI mit dem eigenen OpenRouter-Key, der in der App hinterlegt sein muss (Seite

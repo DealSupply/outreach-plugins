@@ -102,7 +102,7 @@ Ziel ist eine Antwort, kein Klick und kein Termin in Mail 1.
 - Nur verwenden, was der Nutzer im Gespräch angegeben hat (Angebot, Zielgruppe, Absender, Belege,
   Kapazitäten) oder was die Recherche pro Lead liefert. Keine Zahlen, Namen, Referenzen oder
   Fristen erfinden. Wo Angaben fehlen, allgemeiner formulieren oder beim Nutzer nachfragen.
-- Der Marketing-Offer bestimmt 80 % der Reply Rate. Ohne konkretes Deliverable keine Copy:
+- Der Marketing-Offer entscheidet, ob jemand antwortet. Ohne konkretes Deliverable keine Copy:
   erst das Offer schärfen (siehe unten), dann schreiben.
 
 ## Tonalität und Formatierung

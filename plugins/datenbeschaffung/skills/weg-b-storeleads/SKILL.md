@@ -65,16 +65,17 @@ Anknüpfungspunkt aus Schritt 3, die später in eigene Kampagnen gehen.
 
 1. **Plattform-Migration** — über „Last Platform Change" Shops finden, die kürzlich gewechselt sind
    (etwa Magento → Shopify). Sie haben offene Baustellen und oft keinen Dienstleister mehr.
-2. **Competitor-Takedown** — nach der installierten Konkurrenztechnologie filtern und die eigene
-   Lösung dagegenstellen.
-3. **Review-Callout** — Shops mit einer Mindestzahl an Bewertungen filtern und die wiederkehrende
-   Schwachstelle (Lieferzeit, Retouren) als Aufhänger nutzen.
-4. **Tech-Use-Callout** — auf eine fehlende Technologie zielen, etwa Shops ohne TikTok-Ads in einer
-   Kategorie, in der alle anderen sie schalten.
+2. **Competitor-Takedown** — nach der installierten Konkurrenztechnologie filtern, um Shops zu
+   finden, für die die eigene Lösung passt.
+3. **Review-Callout** — Shops mit einer Mindestzahl an Bewertungen filtern.
+4. **Tech-Use-Callout** — Shops ohne eine bestimmte Technologie filtern, etwa ohne TikTok-Ads in
+   einer Kategorie, in der alle anderen sie schalten.
 
-Diese Signale sind hier zunächst **Filter**. Ob sie in der Mail auch genannt werden, entscheidet
-die Copy und nicht die Datenbeschaffung — `icp.md` warnt aus gutem Grund davor, Trigger unreflektiert
-im Text auszubreiten.
+Diese Signale sind **Filter**, kein Aufhänger für die Mail. Eine Schwachstelle des Shops (fehlende
+Technologie, Lieferzeit, Retouren aus den Bewertungen) oder die Technik eines Konkurrenten wird in
+der Mail nicht genannt: Kritik am Betrieb ist kein Türöffner, und die Copy-Regeln der App
+(`get_copy_rules`) gelten. Was in die Mail kommt, entscheidet die Copy, nicht die
+Datenbeschaffung (`icp.md`).
 
 ## Schritt 4 — Export
 
@@ -103,10 +104,10 @@ Tech-Use-Callout und die Plattform-Migration aus Schritt 3.
 
 **Personalisierungs-Hebel** (Kap. 5, Übersicht in
 `../datenbeschaffung-referenzen/references/personalisierung.md`): Sortiment („spezialisiert auf
-nachhaltige Hundesnacks“), Plattform („ihr seid auf Shopify“), fehlende Technologie („Google Ads,
-aber noch keine TikTok Ads“), eine Kundenbewertung zitieren und Saisonalität (vor Black Friday,
-Weihnachtsgeschäft, Sommersaison). Dem Nutzer sagen, welche davon als Spalte mitkommen und welche
-er beim Ansehen der Shops selbst notiert.
+nachhaltige Hundesnacks“), Plattform („ihr seid auf Shopify“), eine Kundenbewertung zitieren und
+Saisonalität (vor Black Friday, Weihnachtsgeschäft, Sommersaison). Eine fehlende Technologie ist
+ein Filter für die Liste, kein Satz in der Mail (Schritt 3). Dem Nutzer sagen, welche davon als
+Spalte mitkommen und welche er beim Ansehen der Shops selbst notiert.
 
 ## Schritt 6 — Anreicherung
 

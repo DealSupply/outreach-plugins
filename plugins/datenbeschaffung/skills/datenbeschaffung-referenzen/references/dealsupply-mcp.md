@@ -15,10 +15,11 @@ sobald eine Zeile ohne gültige E-Mail dabei ist. Welcher Kontrakt gilt, entsche
 
 ## Was DealSupply heute (nicht) kann
 
-- DealSupply findet ab MCP 4.16.0 selbst neue Leads: lokale Betriebe über Google Maps (Leads finden) und
-  Entscheider in Firmen (Personensuche). Beides führt das Plugin outreach (`outreach-leads-finden`,
-  `outreach-personensuche`); für diese Fälle zuerst dorthin verweisen. Diese Referenz deckt die beiden
-  Suchen nicht ab.
+- DealSupply findet ab MCP 4.16.0 selbst neue Leads: lokale Betriebe über Google Maps (Leads finden),
+  Entscheider in Firmen (Personensuche) und ähnliche Firmen, ab MCP 4.51.0 auch Firmen nach
+  Beschreibung (`find_companies`: Shop-System, Branche, Größe, Land). Das führt das Plugin outreach
+  (`outreach-leads-finden`, `outreach-personensuche`, `outreach-aehnliche-firmen`); für diese Fälle
+  zuerst dorthin verweisen. Diese Referenz deckt die Suchen nicht ab.
 - Für die Wege dieses Plugins gilt weiter: DealSupply führt keine Scrape-Läufe bei Apify oder Outscraper
   aus, hat dafür keinen Quellenkatalog und kein serverseitiges Impressum.
 - Der Kunde scrapt mit **eigenem Apify- oder Outscraper-Konto** außerhalb von DealSupply, bereinigt die

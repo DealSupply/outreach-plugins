@@ -8,15 +8,22 @@ description: Dieser Skill wird nach jedem Datenbeschaffungs-Lauf oder bei „Lis
 Nimmt die Roh-CSV eines Weg-Skills (Format: `../datenbeschaffung-referenzen/references/csv-spalten.md`) und macht daraus
 eine übergebene, rückverfolgbare Liste. Kein Weg endet ohne diesen Skill.
 
-Trichter-Prinzip beachten: Diese Stufe sortiert MECHANISCH (Duplikate, Sperren, kaputte Daten) und
-prüft per Stichprobe. Sie beurteilt NICHT die inhaltliche Passung einzelner Leads: das macht mit
-DealSupply die Qualifizierung in der App, und die arbeitet bewusst offen. Ohne DealSupply gibt es
-keine Qualifizierung; dann ist die 20er-Stichprobe die einzige inhaltliche Prüfung.
+Trichter-Prinzip beachten: Diese Stufe sortiert MECHANISCH (Duplikate, Sperren, kaputte Daten).
+Sie beurteilt NICHT die inhaltliche Passung einzelner Leads: das macht mit DealSupply die
+Qualifizierung in der App, und die arbeitet bewusst offen. Ohne DealSupply gibt es keine
+Qualifizierung; dann ist die 20er-Stichprobe die einzige inhaltliche Prüfung.
 
-**Was Handarbeit bleibt** (dem Nutzer so sagen, nicht „passiert von selbst“): Die 20 Leads der
-Stichprobe sieht der Nutzer selbst an, die KI legt sie ihm vor. Bestandskunden, die nie als Lead in
-DealSupply standen, kennt nur sein CRM: Den Export zieht er selbst. Alles andere (Format,
-Dubletten, Sperren, Prüfung der Adressen) macht die KI.
+**Mit DealSupply ist diese Stufe kurz:** Format (Schritt 1), Dubletten und Bestandsabgleich samt
+Kontakt-Gate (Schritt 2), Import (Schritt 5), Bericht (Schritt 6). Die eigene Prüfung der Adressen
+(Schritt 3) und die 20er-Stichprobe (Schritt 4) entfallen: Ansprechpartner und E-Mail-Adresse sucht
+DealSupply, ob ein Lead passt, prüft die Qualifizierung, und Adressen, die es nicht gibt, hält der
+E-Mail-Check der Kampagne zurück. Ausnahmen stehen in Schritt 3.
+
+**Was Handarbeit bleibt** (dem Nutzer so sagen, nicht „passiert von selbst“): Ohne DealSupply sieht
+der Nutzer die 20 Leads der Stichprobe selbst an, die KI legt sie ihm vor. Bestandskunden, die nie
+als Lead in DealSupply standen, kennt nur er: mit DealSupply nennt er ihre Websites als Ausschluss,
+ohne DealSupply zieht er den Export aus seinem CRM. Alles andere (Format, Dubletten, Sperren, ohne
+DealSupply auch die Prüfung der Adressen) macht die KI.
 
 **Modus:** Der Master gibt mit oder ohne DealSupply weiter (`ping`, sonst Nachfrage). Ohne
 DealSupply gelten die Abschnitte „Ohne DealSupply“ in den Schritten unten, und am Ende steht die
@@ -101,6 +108,13 @@ die nach der Anreicherung immer noch keine E-Mail haben, in `leads-…-ohne-emai
 
 ## Schritt 3: Verifizierung
 
+**Mit DealSupply entfällt dieser Schritt** in der Regel. Dem Nutzer stattdessen sagen: Schaltet er
+in der Kampagne den E-Mail-Check ein (Power-up, `list_power_ups`, im Credit-Modus), bleiben
+Adressen zurück, die es nicht gibt, auch die, die erst die Recherche findet. Eigene Prüfung hier nur:
+auf ausdrücklichen Wunsch, für geratene Adressen aus Datenbanken (Hinweis `geratene-adresse`, siehe
+Tabelle) oder wenn der E-Mail-Check im Konto nicht zur Verfügung steht. Dann gilt der Rest des
+Schritts.
+
 Verifizierung ist ein eigener Schritt mit dem gepinnten E-Mail-Verifier aus
 `../datenbeschaffung-referenzen/references/apify-actors.md` (Actor-ID und Preis NUR von dort,
 nie aus dem Gedächtnis): **außer** der Weg hat schon validiert (Impressum-Primär liefert
@@ -117,9 +131,9 @@ So wird das Ergebnis des Verifiers gelesen (Test vom 11.10.2026, 200 Adressen):
 | `risky` + `smtp_unreachable` | wie `bad` |
 | Hinweis `geratene-adresse` | nur `good` behalten (geratene Adressen: 23 von 51 unzustellbar) |
 
-Verifiziert werden nur importierte Adressen. Adressen, die erst die Recherche der Plattform
-findet, laufen nicht durch den Verifier: vor dem Versand die Verifizierung in Instantly einschalten
-oder diese Adressen nachträglich prüfen (`export_leads`, Spalte `email`).
+Verifiziert werden hier nur importierte Adressen. Adressen, die erst die Recherche der Plattform
+findet, laufen nicht durch den Verifier: Sie prüft der E-Mail-Check der Kampagne, sonst vor dem
+Versand die Verifizierung in Instantly.
 
 **Ohne DealSupply** gibt es eine zweite Möglichkeit: die Prüfung beim Import in Instantly
 („Verify leads“, laut Instantly 0,25 Credits je Lead, mit Catch-all-Erkennung; der alte Kurs
@@ -133,9 +147,15 @@ fremde Domains, Adressen aus Datenbanken, Funde von Kontaktseiten. Von den Maps-
 Test nur 7 % unzustellbar. Für laufende Beschaffung einen bezahlten Apify-Plan empfehlen
 (`datenbeschaffung-setup`).
 
-## Schritt 4: 20er-Sample (die eine strenge Prüfung)
+## Schritt 4: 20er-Sample (ohne DealSupply die eine strenge Prüfung)
 
-20 zufällige Leads von Hand prüfen: Website öffnen ist erlaubt und erwünscht. Je Lead eine Frage:
+**Mit DealSupply entfällt die Stichprobe.** Ob die richtige Art Firmen kommt, hat schon der kleine
+Test vor dem großen Lauf gezeigt; einzelne unpassende Leads sortiert die Qualifizierung aus. Statt
+der Stichprobe empfehlen, zuerst nur einen Teil der Liste bearbeiten zu lassen und die Mails zu
+lesen (`datenbeschaffung`, Phase 5). Sortiert die Qualifizierung die meisten aus, die Suche ändern,
+nicht die Mails. Weiter mit Schritt 5.
+
+**Ohne DealSupply:** 20 zufällige Leads von Hand prüfen: Website öffnen ist erlaubt und erwünscht. Je Lead eine Frage:
 **Ist das plausibel ein potenzieller Kunde laut ICP-Satz?**
 
 - **≥ 16 / 20 passen** → Liste ist gut. Weiter.
@@ -179,10 +199,11 @@ DealSupply den letzten Punkt:
 
 ## Schritt 6: Abschlussbericht
 
-Eine Tabelle: roh → nach Dedup/Bestand bzw. Sperrliste → nach Verifizierung → Sample-Quote →
-übergeben (davon ohne E-Mail, mit Website; ohne DealSupply: davon mit Vorname) → abgelehnt je Grund.
+Eine Tabelle: roh → nach Dedup/Bestand bzw. Sperrliste → (ohne DealSupply: nach Verifizierung →
+Sample-Quote) → übergeben (davon ohne E-Mail, mit Website; ohne DealSupply: davon mit Vorname) →
+abgelehnt je Grund.
 
-Zum Einordnen die Kaskade aus dem Kurshandbuch (Kap. 9, Richtwerte): Rohliste 100 %, nach
+Ohne DealSupply zum Einordnen die Kaskade aus dem Kurshandbuch (Kap. 9, Richtwerte): Rohliste 100 %, nach
 Bestandskunden und Blacklist etwa 92 %, nach Prüfung der Adressen etwa 78 %, nach der Stichprobe
 etwa 70 %, versandbereit etwa 55 %. Aus 5.500 Rohzeilen werden so rund 3.000 versandbereite Leads;
 das ist normal. Für den nächsten Lauf die Rohmenge danach planen.

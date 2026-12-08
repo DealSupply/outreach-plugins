@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-08 – outreach 0.15.0, datenbeschaffung 0.7.0, fulfillment 0.1.7 (Skills folgen den neuen Kursvideos und der Firmensuche ab MCP 4.51.0)
+
+DS-464. Abgleich mit den zehn neuen Kursvideos zu Leads und Türöffner und den Entscheidungen dazu (DealSupply macht die Feinarbeit, kleiner Test mit lockerer Prüfung, nach der Antwort zuerst anrufen). Was der Kurs nicht mehr zeigt, bleibt im Plugin, steht aber hinter DealSupply.
+
+**outreach**
+- `outreach-personensuche` → neuer Abschnitt „Firmen nach Beschreibung als Start“ (ab MCP 4.51.0, `find_companies`): Satz mit Land und Firmengröße (ohne Größe vor allem Konzerne), die verwendeten Filter zeigen, Verbände, Portale und Agenturen oben nicht selbst aussortieren (das macht die Qualifizierung), Firmen ohne persönliche Adresse nennen statt verwerfen, dann bis zu 50 Domains mit der Leitung als Filter der Personensuche. Handwerk und Praxen bleiben bei `outreach-leads-finden`. Fehlt das Werkzeug (älterer Server, auf Prod noch nicht überall) oder antwortet es mit `feature_disabled`, beginnt der Skill mit den Personenfiltern und verweist sonst auf `datenbeschaffung`. Neue Auslöser, auch „Inhaber finden“. Was sich nicht suchen lässt (etwa „inhabergeführt“), gehört als Kriterium in die Qualifizierung.
+- `outreach` → Zeile „Firmen nach Merkmalen“ im Wegweiser, `find_companies` in der Workspace-Regel; Suchen über die eigene KI zahlt der Nutzer mit Credits, nicht über seinen KI-Tarif; neue Leads dürfen in eine laufende Kampagne, der erste Lauf geht nur über einen Teil, danach die Mails lesen. `datenbeschaffung` steht für Zielgruppen, die DealSupply nicht abdeckt.
+- `outreach-leads-finden`, `outreach-personensuche` → Übergabe auch an eine laufende Kampagne, erster Lauf nur für einen Teil; Verweise auf die Firmensuche auch in `outreach-aehnliche-firmen`, `outreach-lists` und `outreach-setup`.
+- `outreach-copy` → Offer-Lehre ohne die unbelegten Zahlen „80 % der Reply Rate“ und „verdoppelt die Reply Rate“; „morgen“ steht nur in der Schlussfrage; „Das Offer schnell liefern“ nach der App (5 bis 10 Minuten eigener Arbeit mit KI, bis morgen, Vorlage je Branche, Tageslimit senken) und nach dem Grundkurs (erst anrufen, im Termin zeigen, nach zwei, drei vergeblichen Versuchen ein Loom-Video ohne Dateien).
+
+**datenbeschaffung**
+- `datenbeschaffung` → Weiche in Phase 0 mit der Firmensuche: Onlineshops, Coaches und Berater mit Firma und Software-Firmen zuerst in DealSupply; extern vor allem für Personenmarken auf Instagram und Händler auf Marktplätzen oder wenn DealSupply auch mit anderen Filtern zu wenig bringt („zahlt zusätzlich beim Anbieter“ statt „doppelt“). Weg ohne Firmensuche für ältere Server. Phase 1 fragt nach Kunden, die nie Lead waren, und schickt Merkmale, die sich nicht suchen lassen, in die Qualifizierung.
+- Kleiner Test mit lockerer Prüfung: Mit DealSupply prüft der Test nur grob, ob die richtige Art Firmen kommt (Signal je Weg: Warenkorb, Kategorie trifft das Gewerk, Zielland), dann breit statt eng; Quote „70 bis 80 %“, „16 von 20“ und die 20er-Stichprobe gelten nur noch ohne DealSupply. Betrifft den Einstieg, `listen-qualitaet`, alle Weg-Skills, `outscraper-bulk`, `zugriff.md`, `erfahrungswerte.md`, `listen-und-icp.md`, `icp.md`.
+- Mit DealSupply nichts extra holen: kein eigenes Anreichern als Standard (`impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall` nur in Ausnahmen oder auf Wunsch; ohne DealSupply bleiben sie Pflicht), keine eigene Prüfung der Adressen vor dem Import (der E-Mail-Check der Kampagne hält Adressen zurück, die es nicht gibt), „Impressum vorab ab etwa 50 Domains“ entfällt. Bei der Übergabe: Import kostet nichts und startet nichts, erst einen Teil bearbeiten lassen, ohne Adresse keine Mail, mehr Leads über eine neue Runde.
+- `weg-e-plattform` → mit DealSupply reicht die eigene Website des Händlers, ohne Vorauswahl nach Aktivität; der Test schaut grob auf Herkunft und Kontaktwege.
+- `weg-b-storeleads`, `weg-b-ecom-google`, `personalisierung.md` → eine fehlende Technologie, Schwachstellen aus Bewertungen und die Technik von Konkurrenten sind Filter, kein Aufhänger für die Mail.
+- `datenbeschaffung-setup` → Apify nur für Zielgruppen, die DealSupply nicht abdeckt; die Preisfalle mit DealSupply über Abrufe und Zusätze, die Prüfung der Adressen nur ohne DealSupply.
+- Kostenzeile des Hashtag-Wegs: 3 bis 5 $ je 1.000 Beiträge (daraus etwa 50 bis 150 Coaches), nicht je 1.000 Leads. Kein „Sperr-Risiko null“ mehr beim LinkedIn-Weg, nur noch: das eigene Konto ist nicht beteiligt. `datenumfang.md`: Google-Bewertungen holt die Recherche ab MCP 4.50.0 selbst.
+
+**fulfillment**
+- `demo-ausliefern`, `demo-link.md` → nach der Antwort nicht den Link schicken, sondern anrufen und die Demo im Termin gemeinsam ansehen (Gesprächshilfe aus dem Grundkurs); erst nach zwei, drei vergeblichen Versuchen eine kurze Mail mit Loom-Video und Terminlink, ohne Dateien. `fulfillment`, `demo-webseite`, `demo-seo`, `demo-anzeigen`, `demo-leadliste`, `demo-katalog.md` ziehen mit.
+
 ## 2026-11-27 – datenbeschaffung 0.6.1 (DealSupply ist der Standardweg, externe Quellen die Ausnahme)
 
 DS-398, Ergänzung von Giuliano vom 26.11.2026: Die Skills lasen sich, als bräuchten Kunden standardmäßig einen Apify-Zugang.

@@ -6,10 +6,10 @@ Cowork, Claude Code) und für ChatGPT Desktop und Codex.
 | Plugin | Inhalt | Für wen |
 |---|---|---|
 | **outreach** | Kampagnen anlegen und ändern, Cold-Mail-Copy nach SOP, Leads importieren, qualifizieren, recherchieren, Mails generieren und prüfen, Launch vorbereiten. Bringt die MCP-Verbindung `dealsupply` (`app.dealsupply.ai`) und in Claude Code die Live-Ansicht (Lead-Vorschau, Fortschritt der Läufe) mit. | alle |
-| **datenbeschaffung** | Leads beschaffen. Standard ist DealSupply selbst: Der Einstieg führt zuerst zu Leads finden, Personensuche und ähnlichen Firmen (Plugin `outreach`), ohne eigenes Apify-Konto. Externe Quellen mit eigenem Apify- oder Outscraper-Konto nur als Ausnahme (Shops, Coaches auf Instagram, Händler auf Marktplätzen, Ziele außerhalb DACH, schwacher Pilot in DealSupply): Liste prüfen, als CSV bzw. per `import_leads` übernehmen. Ohne DealSupply-Konto: Adresse und Geschäftsführer aus dem Impressum, Sperrliste aus dem eigenen CRM, Datei für Instantly. | wer Leads braucht, die DealSupply nicht selbst findet, auch ohne DealSupply |
+| **datenbeschaffung** | Leads beschaffen. Standard ist DealSupply selbst: Der Einstieg führt zuerst zu Leads finden, Personensuche, Firmen nach Beschreibung und ähnlichen Firmen (Plugin `outreach`), ohne eigenes Apify-Konto. Externe Quellen mit eigenem Apify- oder Outscraper-Konto nur als Ausnahme (vor allem Personenmarken auf Instagram und Händler auf Marktplätzen, dazu Ziele außerhalb DACH oder wenn DealSupply auch mit anderen Filtern zu wenig bringt): kleiner Test, grober Blick, Liste als CSV bzw. per `import_leads` übernehmen; die Feinarbeit macht DealSupply. Ohne DealSupply-Konto: Adresse und Geschäftsführer aus dem Impressum, Sperrliste aus dem eigenen CRM, Datei für Instantly. | wer Leads braucht, die DealSupply nicht selbst findet, auch ohne DealSupply |
 | **fulfillment** | Das Marketing-Offer liefern: prüfen, welches Offer sich mit KI liefern lässt, und für Leads, die geantwortet haben, die versprochene Demo bauen (Webseiten-Entwurf, SEO-Ergebnis, Anzeigen, Leadliste, Muster-Kampagne), nicht auffindbar bei Netlify veröffentlichen und den Link als `demo-url` am Lead speichern. Optional mit RankM8 für SEO-Daten. | wer Karte A oder C nutzt |
 
-Die Skills passen zum Outreach-MCP 4.46.0 mit **82 Tools** und **7 Prompts** (81 Tools, wo das Melden nicht eingerichtet ist; ältere Server ab 3.0.0 gehen auch, Neues nutzen die Skills nur, wo der Server es kennt). Ab MCP 4.16.0 führen sie Leads finden, die Personensuche und die ähnlichen Firmen; ab MCP 4.40.0 sagen sie vor weiteren Freigaben, wenn ungeprüfte Adressen an Instantly gehen, ab MCP 4.41.0 nennen sie bei Leads finden eine Spanne statt einer Zahl, ab MCP 4.44.0 jedes Gebiet mit seinem Land. Ab MCP 4.45.0 lesen sie die Copy-Regeln der Mails aus der App (`get_copy_rules`) statt aus einer eigenen Fassung. Fehler und Wünsche melden sie nach einer Rückfrage ab MCP 4.33.0 (`report_feedback`). Ab MCP 4.27.0 ändern sie eine einzelne Mail oder Einstellung einer Kampagne gezielt (`update_campaign_mail`, `update_campaign_setting`, `get_campaign_part`), ab MCP 4.32.0 zählen und filtern sie Leads mit dem Filter der App und kennen gespeicherte Ansichten (`describe_lead_filters`, `count_leads`, `list_lead_views`, `save_lead_view`, `delete_lead_view`), ab MCP 4.37.0 kennen sie Credit-Konten mit eigenem KI-Schlüssel (`own_ai_key`). Der MCP verarbeitet
+Die Skills passen zum Outreach-MCP 4.46.0 mit **82 Tools** und **7 Prompts** (81 Tools, wo das Melden nicht eingerichtet ist; ältere Server ab 3.0.0 gehen auch, Neues nutzen die Skills nur, wo der Server es kennt). Ab MCP 4.16.0 führen sie Leads finden, die Personensuche und die ähnlichen Firmen; ab MCP 4.40.0 sagen sie vor weiteren Freigaben, wenn ungeprüfte Adressen an Instantly gehen, ab MCP 4.41.0 nennen sie bei Leads finden eine Spanne statt einer Zahl, ab MCP 4.44.0 jedes Gebiet mit seinem Land, ab MCP 4.51.0 suchen sie Firmen nach Beschreibung (`find_companies`, fehlt das Werkzeug, gilt der Weg ohne). Ab MCP 4.45.0 lesen sie die Copy-Regeln der Mails aus der App (`get_copy_rules`) statt aus einer eigenen Fassung. Fehler und Wünsche melden sie nach einer Rückfrage ab MCP 4.33.0 (`report_feedback`). Ab MCP 4.27.0 ändern sie eine einzelne Mail oder Einstellung einer Kampagne gezielt (`update_campaign_mail`, `update_campaign_setting`, `get_campaign_part`), ab MCP 4.32.0 zählen und filtern sie Leads mit dem Filter der App und kennen gespeicherte Ansichten (`describe_lead_filters`, `count_leads`, `list_lead_views`, `save_lead_view`, `delete_lead_view`), ab MCP 4.37.0 kennen sie Credit-Konten mit eigenem KI-Schlüssel (`own_ai_key`). Der MCP verarbeitet
 Leads und verwaltet Kampagnen und Listen; er scrapt nicht. Versand läuft beim Kunden
 (Instantly o. Ä.), nicht in der Plattform.
 
@@ -92,7 +92,7 @@ plugins/
       outreach-campaign   Kampagne bauen und ändern nach der Cold-Mailing-SOP
       outreach-copy       Cold-Mail-Copy (verbindlich für campaign, generate, verify; ab MCP 4.45.0 mit den Regeln der App)
       outreach-leads-finden    neue lokale Betriebe über Google Maps finden (Angebot, Zustimmung, Start, Übergabe)
-      outreach-personensuche   Entscheider in Firmen finden, übernehmen, E-Mail-Adressen suchen
+      outreach-personensuche   Firmen nach Beschreibung und Entscheider in Firmen finden, übernehmen, E-Mail-Adressen suchen
       outreach-aehnliche-firmen  Firmen wie die guten Leads oder wie Beispiel-Websites ansehen und übernehmen
       outreach-import     Leads importieren
       outreach-lists      Listen verwalten, Leads filtern und zählen, Ansichten
@@ -113,7 +113,7 @@ plugins/
       weg-*               die Beschaffungswege (Google, Apollo, Maps, Instagram, Plattformen …)
       outscraper-bulk     sehr große Volumina
       impressum-enrichment  kontaktseiten-fallback  enrichment-waterfall
-      listen-qualitaet    Pflicht-Endstation: Dedup/Sperrliste → Verifizierung → Stichprobe → Import oder Datei für Instantly
+      listen-qualitaet    Pflicht-Endstation: Dedup/Sperrliste → Import; ohne DealSupply dazu Verifizierung und Stichprobe → Datei für Instantly
       datenbeschaffung-referenzen   geteilte Referenzen und Skripte
                                     (die Skills lesen über ../datenbeschaffung-referenzen/)
   fulfillment/
@@ -127,7 +127,7 @@ plugins/
       demo-anzeigen        Meta-/Google-Anzeigen, Stellenanzeige, Content-Plan
       demo-leadliste       Lead-System mit 30–50 passenden Wunschkunden (datenbeschaffung im Geschenk-Modus)
       demo-kampagne        Muster-Kampagne mit Sequenz und 3 Beispiel-Mails (nach outreach-copy)
-      demo-ausliefern      Netlify (Connector, CLI oder Drop), noindex, demo-url am Lead, Antwort-Text
+      demo-ausliefern      Netlify (Connector, CLI oder Drop), noindex, demo-url am Lead, anrufen statt schicken, Loom-Mail
       fulfillment-referenzen   Demo-Katalog, Lead-Kontext, Umgebungen, Netlify, Qualität, Recht, Webseiten-Bauplan
 ```
 

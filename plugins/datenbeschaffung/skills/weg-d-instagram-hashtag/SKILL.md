@@ -101,7 +101,9 @@ Followerzahl und ohne jedes Angebot sind Hobby-Accounts.
 
 **Orientierung für die Pilot-Entscheidung:** 20–40 % klare Treffer sind ausgezeichnet, 10–20 % solide,
 5–10 % mittelmäßig (engere Tags wählen), unter 5 % heißt: die Tags sind zu generisch, neu wählen und
-den Piloten wiederholen. Skaliert wird — wie überall — ab ~70 % ICP-Fit in der Treffergruppe. Die
+den Piloten wiederholen. Skaliert wird mit DealSupply, sobald die Treffergruppe grob die richtige
+Art Coaches zeigt (aussortieren macht die Qualifizierung), ohne DealSupply ab ~70 % ICP-Fit in der
+Treffergruppe. Die
 gemessene Quote je Tag-Typ gehört mit Datum nach `../datenbeschaffung-referenzen/references/erfahrungswerte.md`.
 
 ## Schritt 5 — Skalierung und Profil-Anreicherung

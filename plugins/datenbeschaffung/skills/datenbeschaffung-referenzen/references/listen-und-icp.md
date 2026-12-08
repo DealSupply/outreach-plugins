@@ -39,12 +39,12 @@ Apollo ist als Quelle in Europa DSGVO-verifiziert - bei Rückfragen ist „die D
 ## Listen-Qualitäts-Check
 
 - [ ] **Spalten vorhanden:** E-Mail oder eigene Website je Zeile (ab MCP 4.0.0; ältere Server: E-Mail), Firma, Website, Vorname, Nachname (optional: Branche, MA-Größe, Region); Format nach `csv-spalten.md`
-- [ ] **E-Mails verifiziert:** Verifier-Schritt in `listen-qualitaet` oder in Instantly (Bounce Rate unter 3 % halten). Adressen, die erst die Recherche der Plattform findet, laufen nicht durch den Verifier: vor dem Versand in Instantly prüfen
+- [ ] **E-Mails geprüft:** Mit DealSupply über den E-Mail-Check der Kampagne (hält Adressen zurück, die es nicht gibt, auch die aus der Recherche); ohne DealSupply Verifier-Schritt in `listen-qualitaet` oder in Instantly (Bounce Rate unter 3 % halten)
 - [ ] **Sperrliste abgeglichen:** Bestandskunden, bereits kontaktierte Leads, Wettbewerber entfernt
-- [ ] **ICP-Check:** Stichprobe von 20 Leads manuell prüfen - sind das wirklich potenzielle Kunden? (Schwelle: `listen-qualitaet`, Schritt 4)
+- [ ] **ICP-Check:** Mit DealSupply hat der kleine Test grob gezeigt, dass die richtige Art Firmen kommt; den Rest prüft die Qualifizierung, und der erste Lauf geht nur über einen Teil der Liste. Ohne DealSupply eine Stichprobe von 20 Leads manuell prüfen (Schwelle: `listen-qualitaet`, Schritt 4)
 - [ ] **Nur geschäftliche Adressen:** keine privaten Postfächer in der Liste
 
-Die Stichprobe ist der wichtigste Punkt. 20 Leads durchklicken kostet 10 Minuten und verhindert, dass 3.000 Mails an die falsche Zielgruppe gehen.
+Ohne DealSupply ist die Stichprobe der wichtigste Punkt: 20 Leads durchklicken kostet 10 Minuten und verhindert, dass 3.000 Mails an die falsche Zielgruppe gehen. Mit DealSupply übernimmt das die Qualifizierung; dort zeigt der erste Teil-Lauf, ob die Quelle passt.
 
 ## Datenqualität vor dem Import
 
@@ -76,7 +76,7 @@ In DealSupply ist das der globale Kontaktstatus: Abmeldungen als `do_not_contact
 
 ## Volumen richtig planen
 
-Aus 100 Rohzeilen bleiben nach Sperrliste, Prüfung der Adressen und Stichprobe etwa 55
+Ohne DealSupply bleiben aus 100 Rohzeilen nach Sperrliste, Prüfung der Adressen und Stichprobe etwa 55
 versandbereit (Kaskade aus dem Kurshandbuch, Kap. 9, in `listen-qualitaet`). Und keine Liste nutzen,
 die älter als sechs Monate ist (Kap. 2): Nachschub frisch beschaffen.
 

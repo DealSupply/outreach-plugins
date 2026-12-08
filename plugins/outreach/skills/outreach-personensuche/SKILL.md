@@ -1,11 +1,11 @@
 ---
 name: outreach-personensuche
-description: Use when user says "Personensuche", "Entscheider finden", "Ansprechpartner finden", "Geschäftsführer finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Personen als Leads übernehmen", "E-Mail-Adressen suchen", "E-Mail-Suche", "Adressen für die Personen finden", "Übernahme stoppen", or wants decision makers in companies as leads. Findet Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
+description: Use when user says "Personensuche", "Entscheider finden", "Inhaber finden", "Ansprechpartner finden", "Geschäftsführer finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Firmen finden", "Firmen nach Beschreibung", "Onlineshops finden", "Shopify-Shops finden", "Software-Firmen finden", "Business-Coaches finden", "Firmen nach Branche und Größe", "Personen als Leads übernehmen", "E-Mail-Adressen suchen", "E-Mail-Suche", "Adressen für die Personen finden", "Übernahme stoppen", or wants decision makers in companies or companies by their features as leads. Findet ab MCP 4.51.0 Firmen nach Beschreibung (find_companies) und Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
 ---
 
 # Personensuche: Entscheider in Firmen finden
 
-> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `create_people_search` und `list_prospect_searches` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alle Werkzeuge mit `search_id` laufen von selbst im Workspace der Suche.
+> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `find_companies`, `create_people_search` und `list_prospect_searches` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alle Werkzeuge mit `search_id` laufen von selbst im Workspace der Suche.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
@@ -18,6 +18,10 @@ Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröß
 | E-Mail-Adressen suchen | `quote_people_email_search`, dann `start_people_email_search` | Credits je bestätigter persönlicher Adresse |
 
 Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch keine E-Mail-Adresse. Anschreiben lässt er sich erst mit Adresse.
+
+Was hier kostet, zahlt der Nutzer mit Credits in DealSupply, nicht über seinen KI-Tarif (Claude- oder ChatGPT-Abo). Credits kaufen und ein Abo wählen geht nur in der App.
+
+Ist die Zielgruppe über Merkmale der Firma definiert (Shop-System, Art der Firma, Größe, Land), beginnt die Suche mit den Firmen: Abschnitt „Firmen nach Beschreibung als Start“ unten.
 
 ## Die eine Regel
 
@@ -36,9 +40,23 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 
 ## Voraussetzungen
 
-1. `ping`: Die Werkzeuge gibt es ab MCP 4.16.0. Meldet `ping` eine ältere Version oder fehlen die Werkzeuge in der Tool-Liste, dem Nutzer sagen, dass sein Server die Personensuche noch nicht kennt.
+1. `ping`: Die Werkzeuge gibt es ab MCP 4.16.0, `find_companies` ab MCP 4.51.0. Meldet `ping` eine ältere Version oder fehlen die Werkzeuge in der Tool-Liste, dem Nutzer sagen, dass sein Server die Personensuche noch nicht kennt.
 2. Workspace klären (Skill `outreach`).
 3. `get_credit_balance`: Bei `billing_mode: byok` geht die Personensuche nicht. Bei `account.subscription_required` zuerst einen Plan wählen lassen (ohne aktives Abo lehnt auch die E-Mail-Suche ab). `available` und `account.free_slots` merken.
+
+## Firmen nach Beschreibung als Start (ab MCP 4.51.0)
+
+Für Zielgruppen, die über Merkmale der Firma definiert sind und die die Personenfilter schlecht fassen: Shop-System oder andere Technik, Art der Firma (Onlineshops, Business-Coaches und Berater mit eigener Firma, kleine Software-Firmen), oder der Nutzer fragt nach Firmen statt nach Personen. Die Firmensuche ist ein Vorschritt der Personensuche: Aus den gefundenen Firmen wird der Firmenfilter, alles Weitere (Treffer, Angebot, Übernahme, E-Mail-Suche) ist der Ablauf unten.
+
+**Nicht für Handwerk und Praxen:** Firmendatenbanken sind dort dünn. Lokale Betriebe findet `outreach-leads-finden` über Google Maps.
+
+**Fehlt `find_companies`** in der Tool-Liste (älterer Server) oder antwortet es mit `feature_disabled`: diesen Abschnitt überspringen und mit den Personenfiltern beginnen (Branche, Größe, Stichworte, Ablauf unten). Fasst das die Zielgruppe nicht (etwa Onlineshops nach Shop-System), auf das Plugin `datenbeschaffung` verweisen. Nichts zusagen, wann die Firmensuche kommt.
+
+1. **Satz mit Land und Größe.** `find_companies(query)` mit der Art der Firma, dem Land und der Firmengröße, etwa „Shopify-Shops in Deutschland mit 1 bis 10 Leuten“. Ohne Größe kommen überwiegend Konzerne: Nennt der Nutzer keine, eine kleine passende setzen und das sagen. Statt oder zusätzlich zum Satz gehen Filter: `countries` (ISO-Codes des Firmensitzes, etwa `DE`), `headcounts` (`1-10`, `11-50`, `51-200` …), `industries` (englische Branchennamen der Quelle), `technologies` (Kürzel, etwa `shopify`). `workspace` nach der Workspace-Regel.
+2. **Antwort zeigen.** `total` (alle passenden Firmen), die Filter aus `filters` (was die Quelle aus dem Satz gemacht hat) und ein paar Firmen. Passt ein Filter nicht, mit geändertem Satz oder Filter neu suchen. Dazu sagen: Oben stehen oft Verbände, Portale oder Agenturen, weil die Liste nach bekannten Adressen sortiert ist; das ist normal, die Qualifizierung der Kampagne sortiert sie später aus. Nicht selbst aussortieren. Firmen mit `no_personal_address: true` nennen, nie verwerfen. Die nächste Seite ist derselbe Aufruf mit `offset` plus `count`.
+3. **Kosten.** Der Abruf bucht nichts und legt keinen Lead an; kostenpflichtig ist erst die Übernahme der Entscheider (Schritt 5 unten). Die Firmensuche trotzdem nicht als „kostenlos“ bewerben.
+4. **Entscheider dieser Firmen.** Bis zu 50 Domains (eine Seite mit `limit` 50) in `lists.domains.include` einer Personensuche setzen (`create_people_search` oder `update_prospect_search`), dazu die Leitung mit allen fünf `seniorities` (Schritt 1, Punkt 4). Dann weiter ab Schritt 3: Treffer zeigen, Angebot, Zustimmung, Übernahme, E-Mail-Suche. Nicht zu jeder Firma ist eine Person bekannt. Mehr als 50 Firmen gehen in Paketen zu 50. Der Weg zu den Menschen ist immer die Personensuche, nicht ein Import der Domains als Firmen-Leads.
+5. **Fehler der Firmensuche:** `rate_limited` (mit `retry_after`: so lange warten, nicht in einer Schleife wiederholen), `invalid_filter` (die Quelle kennt einen Wert nicht, etwa eine Branche: anderen Wert oder nur den Satz), `source_unavailable` (später erneut), `validation_failed` (weder Satz noch Filter), `feature_disabled` und `byok_account` (siehe oben bzw. Voraussetzungen).
 
 ## Ablauf
 
@@ -55,6 +73,7 @@ Fragen, was fehlt: welche Rolle (Jobtitel, Führungsebene, Abteilung), in welche
 5. **Funktion** (Vertriebsleiter, Head of Marketing): `job_titles` in beiden Sprachen. Ohne `exact_job_titles` kommen auch verwandte Titel mit (zu „Head of Marketing“ auch „Marketing Manager“). Zeigen die Beispiele das, `exact_job_titles: true` setzen und alle gewünschten Schreibweisen aufzählen, statt die Ausreißer einzeln abzuwählen.
 6. **Ort:** ein kleiner Ort findet wenige Personen. Eine Region sind mehrere Orte in einem `include`, jeder über die Ortssuche geholt (Schritt 2).
 7. **`business_models`** ist Freitext zum Geschäftsmodell der Firma. Welche Begriffe dort treffen, ist nicht dokumentiert: nur auf Wunsch des Nutzers nutzen und ihm offen sagen, dass das ein Versuch ist.
+8. **Was sich nicht suchen lässt** (etwa „inhabergeführt“ oder ein bestimmter Ruf), nicht über Stichworte erzwingen: Es gehört als Kriterium in die Qualifizierung der Kampagne (`outreach-campaign`). Die Liste muss nicht perfekt sein, die Qualifizierung prüft danach jeden Lead.
 
 ### 2. Filterwerte aus dem Katalog holen
 
@@ -152,7 +171,9 @@ Je Konto läuft eine E-Mail-Suche zur Zeit, über alle Suchen hinweg.
 
 ### 8. In die Kampagne
 
-Sind die Personen nicht schon mit der Übernahme in eine Kampagne gegangen: `outreach-lists` (Liste in eine Kampagne übernehmen), dann `outreach-pipeline`. Mehrere Personen derselben Firma sind getrennte Leads.
+Sind die Personen nicht schon mit der Übernahme in eine Kampagne gegangen: `outreach-lists` (Liste in eine Kampagne übernehmen), dann `outreach-pipeline`. Die Kampagne darf schon laufen. Mehrere Personen derselben Firma sind getrennte Leads.
+
+Bearbeitet werden die Leads erst, wenn der Nutzer den Lauf startet. Empfehlen: den ersten Lauf nur für einen Teil starten und die Mails lesen, bevor der Rest drankommt (`outreach-pipeline`). Sortiert die Qualifizierung die meisten aus, die Suche ändern, nicht die Mails.
 
 ### 9. Stoppen
 
@@ -188,7 +209,8 @@ Der Server antwortet mit `<code>: <Meldung>`.
 
 ## Verwandt
 
-- `outreach-leads-finden`: lokale Betriebe über Google Maps finden.
+- `outreach-leads-finden`: lokale Betriebe über Google Maps finden, auch Handwerk und Praxen.
 - `outreach-aehnliche-firmen`: Firmen finden, die guten Leads oder Beispiel-Websites ähneln.
 - `outreach-lists`, `outreach-pipeline`: Liste in eine Kampagne übernehmen und verarbeiten.
 - `outreach-campaign`: Kampagne einrichten.
+- `datenbeschaffung` (eigenes Plugin): Zielgruppen, die DealSupply nicht abdeckt, vor allem Personenmarken auf Instagram und Händler auf Marktplätzen, mit eigenem Apify-Konto.

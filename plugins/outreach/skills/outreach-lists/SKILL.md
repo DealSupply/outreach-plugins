@@ -11,7 +11,7 @@ description: Use when user says "outreach:lists", "Listen anzeigen", "Liste anle
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
-Verwaltet Lead-Listen: die benannten Gruppierungen zwischen Beschaffung und Kampagne. Eine Liste entsteht aus einem eigenen Import (`outreach-import`), aus einer Suche über Leads finden (`outreach-leads-finden`) oder aus einer Übernahme der Personensuche (`outreach-personensuche`); neue Leads sucht dieser Skill nicht selbst.
+Verwaltet Lead-Listen: die benannten Gruppierungen zwischen Beschaffung und Kampagne. Eine Liste entsteht aus einem eigenen Import (`outreach-import`), aus einer Suche über Leads finden (`outreach-leads-finden`), aus einer Übernahme der Personensuche (`outreach-personensuche`, ab MCP 4.51.0 auch nach einer Firmensuche) oder aus ähnlichen Firmen (`outreach-aehnliche-firmen`); neue Leads sucht dieser Skill nicht selbst.
 Leads bleiben dabei immer normale Leads im Bestand ihres Workspaces — eine Liste ist eine Klammer mit
 Herkunft, kein zweiter Datentopf. Bestand, Listen und Abgleich gelten je Workspace: Ein Index oder eine
 Prüfung aus einem anderen Workspace zählt nicht, und Liste und Kampagne müssen im selben liegen.

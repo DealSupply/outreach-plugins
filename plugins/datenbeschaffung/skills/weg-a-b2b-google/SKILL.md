@@ -73,8 +73,11 @@ harter Deckel ≤ 0,50 $ für den Piloten.
 python3 ../datenbeschaffung-referenzen/scripts/process_serp.py --in serp-pilot.json --out domains-pilot.csv --report
 ```
 
-Auswertung gegen den ICP: **ab ~70 % Fit skalieren.** Darunter erst Queries schärfen (spezifischer
-statt mehr Seiten) und Piloten wiederholen. Der `--report` nennt die häufigsten gefilterten
+Auswertung: **Mit DealSupply** nur grob prüfen, ob die richtige Art Firmen kommt (Dienstleister
+der Zielbranche statt Portale und Verzeichnisse); passt das, skalieren, aussortieren macht die
+Qualifizierung. **Ohne DealSupply** gegen den ICP: ab ~70 % Fit skalieren. Kommt die falsche Art
+bzw. liegt der Fit darunter, erst Queries schärfen (spezifischer statt mehr Seiten) und Piloten
+wiederholen. Der `--report` nennt die häufigsten gefilterten
 Domains — Portale, die durchgerutscht sind, gehören in `noise-domains.md`, bevor skaliert wird.
 
 Kein Lead ist, was zwar eine eigene Website hat, aber selbst kein Dienstleister ist: Verzeichnis
@@ -94,12 +97,13 @@ Deckel: kalkulierte Kosten + 50 %. Läuft ein Lauf länger als ein paar Minuten:
 ## Schritt 4 — Kontaktdaten holen (optional)
 
 Ab MCP 4.0.0 gibt es zwei Wege, Entscheidung nach `datenumfang.md`, „Die Kontaktlücke“
-(SERP-Domains haben keine Kontaktdaten, ab etwa 50 Domains ist der Impressum-Lauf meist billiger):
+(SERP-Domains haben keine Kontaktdaten):
 
+- **Ohne Anreicherung (mit DealSupply der Standard):** die Domain-CSV direkt in `build_csv.py`
+  geben (`--in domains.csv`, Schritt 5); die Recherche sucht die Adresse.
 - **Vorab anreichern:** die Domain-CSV aus Schritt 3 an `impressum-enrichment` geben (dort stehen
-  Actor, Betriebsregeln und Kosten). Auf älteren Servern der einzige Weg.
-- **Ohne Anreicherung:** die Domain-CSV direkt in `build_csv.py` geben (`--in domains.csv`,
-  Schritt 5); die Recherche sucht die Adresse.
+  Actor, Betriebsregeln und Kosten). Ohne DealSupply Pflicht, auf älteren Servern der einzige Weg,
+  mit DealSupply nur in den Ausnahmen aus `datenumfang.md`.
 
 Beim Anreichern: Wichtig: **Domain-Liste vorher gegen den Bestand abgleichen** (`check_leads_exist`
 mit `domains`, oder `dedup.py` gegen `export_leads(format="index")`) — bekannte Leads dürfen keine

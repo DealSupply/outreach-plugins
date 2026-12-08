@@ -9,7 +9,9 @@ description: Use when user says "Leads finden", "neue Leads suchen", "lokale Bet
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
-DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutschland, Österreich, Schweiz), legt sie als Leads in eine Liste und übergibt sie auf Wunsch an eine Kampagne. Der Nutzer braucht dafür kein eigenes Konto bei einem Datenanbieter. Bezahlt wird in Credits je gefundenem Eintrag, nie mehr als der Höchstbetrag des Angebots.
+DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutschland, Österreich, Schweiz), legt sie als Leads in eine Liste und übergibt sie auf Wunsch an eine Kampagne. Der Nutzer braucht dafür kein eigenes Konto bei einem Datenanbieter. Bezahlt wird in Credits je gefundenem Eintrag, nie mehr als der Höchstbetrag des Angebots; die Credits kommen aus DealSupply, nicht aus dem KI-Tarif des Nutzers.
+
+Firmen ohne Laden vor Ort, die über Merkmale definiert sind (Onlineshops nach Shop-System, Coaches und Berater mit Firma, Software-Firmen), findet nicht dieser Skill, sondern `outreach-personensuche` (Firmen nach Beschreibung, ab MCP 4.51.0).
 
 `search_leads` durchsucht nur Leads, die schon im Konto sind. Neue Betriebe findet nur dieser Ablauf.
 
@@ -135,12 +137,12 @@ Die einzelnen Einträge zeigt `list_prospect_entries(search_id, outcome?, reason
 Die Leads liegen in der Liste der Suche. Verarbeitet werden sie erst in einer Kampagne. Den Nutzer fragen, ob und wohin:
 
 - `get_prospect_search_status` nennt vorab `hand_over_leads` (so viele würde eine Übergabe nehmen) und `hand_over_held_back` (so viele bleiben draußen).
-- `hand_over_prospect_search(search_id, campaign_id)` für eine bestehende Kampagne (`list_campaigns`) oder `hand_over_prospect_search(search_id, new_campaign_name)` für eine neue. Genau eines von beiden. Kostet keine Credits.
+- `hand_over_prospect_search(search_id, campaign_id)` für eine bestehende Kampagne (`list_campaigns`, auch eine, die schon läuft) oder `hand_over_prospect_search(search_id, new_campaign_name)` für eine neue. Genau eines von beiden. Kostet keine Credits.
 - Übergeben werden nur Leads mit Kontaktstatus `not_contacted`, die in keiner anderen Kampagne stecken. Die übrigen zählt `held_back`: dem Nutzer nennen, damit niemand doppelt angeschrieben wird.
 - Eine neue Kampagne entsteht mit leerer Sequenz: weiter mit `outreach-campaign`. Ab MCP 4.18.0 nimmt sie den ersten Blueprint ohne `confirm_overwrite` an.
 - Leads späterer Läufe derselben Suche wandern nicht von selbst mit. `campaign_pending` im Status zeigt, wie viele noch fehlen; dann die Übergabe wiederholen. `hand_over_leads` zählt auch die Leads, die schon übergeben sind: Was nach einer Übergabe noch offen ist, nur nach `campaign_pending` sagen, nie nach `hand_over_leads`.
 
-Danach verarbeitet `outreach-pipeline` die Leads. Leads aus Leads finden haben eine Website, aber oft noch keine E-Mail-Adresse: Die Recherche sucht sie. Findet sie keine, bekommt der Lead keine Mail. Mitgekaufte Rezensionstexte liegen am Lead (Attribut „Rezensionstexte“) und kosten im Lauf nicht noch einmal, auch nicht mit eingeschaltetem Power-up Google-Bewertungen. Ab MCP 4.24.0 tragen Leads aus Leads finden außerdem, soweit bekannt, die Attribute `maps_claim_status` (`ja` oder `nein`: ob der Google-Eintrag vom Betrieb beansprucht ist) und `maps_star_scores` (die Verteilung der Sterne in einer Zeile). Fehlt ein Attribut, ist der Wert nicht bekannt, das heißt nicht „nein“. Beide sind reine Information: `search_leads(attribute_key="maps_claim_status", attribute_value="nein")` filtert auf den genauen Wert (Schlüssel und Wert immer zusammen), in ein Urteil oder eine Mail gehören sie nicht.
+Danach verarbeitet `outreach-pipeline` die Leads, erst wenn der Nutzer den Lauf startet. Empfehlen: den ersten Lauf nur für einen Teil starten und die Mails lesen, bevor der Rest drankommt. Leads aus Leads finden haben eine Website, aber oft noch keine E-Mail-Adresse: Die Recherche sucht sie. Findet sie keine, bekommt der Lead keine Mail. Mitgekaufte Rezensionstexte liegen am Lead (Attribut „Rezensionstexte“) und kosten im Lauf nicht noch einmal, auch nicht mit eingeschaltetem Power-up Google-Bewertungen. Ab MCP 4.24.0 tragen Leads aus Leads finden außerdem, soweit bekannt, die Attribute `maps_claim_status` (`ja` oder `nein`: ob der Google-Eintrag vom Betrieb beansprucht ist) und `maps_star_scores` (die Verteilung der Sterne in einer Zeile). Fehlt ein Attribut, ist der Wert nicht bekannt, das heißt nicht „nein“. Beide sind reine Information: `search_leads(attribute_key="maps_claim_status", attribute_value="nein")` filtert auf den genauen Wert (Schlüssel und Wert immer zusammen), in ein Urteil oder eine Mail gehören sie nicht.
 
 ### 8. Weitersuchen und weitere Gebiete
 
@@ -190,7 +192,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 
 ## Verwandt
 
-- `outreach-personensuche`: Entscheider in Firmen finden statt lokaler Betriebe.
+- `outreach-personensuche`: Entscheider in Firmen finden statt lokaler Betriebe, ab MCP 4.51.0 auch Firmen nach Beschreibung (Shop-System, Branche, Größe, Land).
 - `outreach-aehnliche-firmen`: Firmen finden, die guten Leads oder Beispiel-Websites ähneln.
 - `outreach-campaign`, `outreach-pipeline`: Kampagne einrichten und die Leads verarbeiten.
 - `outreach-lists`: die Liste der Suche ansehen oder in eine weitere Kampagne übernehmen.

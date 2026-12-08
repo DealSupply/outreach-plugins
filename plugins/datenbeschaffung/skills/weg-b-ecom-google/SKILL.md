@@ -82,7 +82,9 @@ Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`
 python3 ../datenbeschaffung-referenzen/scripts/process_serp.py --in serp-pilot.json --out shops-pilot.csv --report
 ```
 
-**Ab ~70 % Shop-Fit skalieren**, darunter Queries schärfen. Der `--report` zeigt, welche Portale
+**Mit DealSupply** nur grob prüfen, ob die richtige Art Firmen kommt (Signal: ein Warenkorb, also
+ein echter Shop); passt das, skalieren, aussortieren macht die Qualifizierung. **Ohne DealSupply ab
+~70 % Shop-Fit skalieren**, darunter Queries schärfen. Der `--report` zeigt, welche Portale
 durchgerutscht sind — die gehören in `noise-domains.md`, bevor skaliert wird. Genau daran wächst
 die Ausbeute dieses Wegs von Lauf zu Lauf.
 
@@ -139,8 +141,8 @@ E-Mail, 70 bis 80 % mit Geschäftsführer). `.com`-Marken ohne deutsches Impress
 geben (`--in domains.csv`), dann sucht die Recherche die Adresse. Ohne DealSupply ist dieser
 Schritt Pflicht, denn die Google-Suche liefert keine einzige Adresse.
 
-**Personalisierungs-Hebel** (Kap. 5): Sortiment, Plattform, fehlende Technologie, eine
-Kundenbewertung zitieren, Saisonalität. Dieser Weg liefert davon nur die Nische (`kategorie`) und,
+**Personalisierungs-Hebel** (Kap. 5): Sortiment, Plattform, eine Kundenbewertung zitieren,
+Saisonalität (eine fehlende Technologie ist höchstens ein Filter, nie Kritik in der Mail). Dieser Weg liefert davon nur die Nische (`kategorie`) und,
 aus der Stichprobe, die Plattform; den Rest notiert der Nutzer beim Ansehen der Shops
 (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 
