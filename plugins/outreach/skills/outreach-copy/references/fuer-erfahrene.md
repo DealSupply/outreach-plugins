@@ -5,6 +5,12 @@
 > Angebot für alle Leads und dem festen zweiten Satz ihrer Karte. Dieses Dokument beschreibt, was
 > das Plugin auf ausdrücklichen Wunsch zusätzlich anlegt, mit denselben Feldern, Vorlagen und
 > Namen wie die App.
+>
+> **Über die Einrichtung der App (ab MCP 4.61.0)** gilt dieses Dokument nicht: Dort werden keine
+> Tests abgefragt, und „Angebot je Lead“ entsteht als Antwort der Einrichtung (`offerPerLead`,
+> `offerCards` über `update_campaign_setup`), nicht im Blueprint. Ablauf und Form der Karten:
+> `outreach-campaign`, Abschnitt „Neue Kampagne über die Einrichtung der App“, Schritt 6. Welcher Weg
+> gilt, entscheidet die Weiche dort.
 
 Die Texte in „…“, die der Kunde zu sehen bekommt, sind die Texte der App bzw. die beim Bau
 abgenommenen Ergänzungen (Kundentexte Weg A, „Ergänzt beim Bau“, W18, W20). Wortgetreu übernehmen,

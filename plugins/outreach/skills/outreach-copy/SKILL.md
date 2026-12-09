@@ -11,7 +11,7 @@ Sequenz (Betreff und Body jedes Steps), die Prompts der AI-Variablen `hallo` und
 
 | Skill | Wann diesen Skill laden |
 |---|---|
-| `outreach-campaign` | bevor eine Zeile Sequenz oder Variablen-Prompt entsteht (`create_campaign`, `edit_campaign`) |
+| `outreach-campaign` | bevor eine Zeile Sequenz oder Variablen-Prompt entsteht (`create_campaign`, `edit_campaign`). Nicht auf dem Weg über die Einrichtung der App (ab MCP 4.61.0, Weiche in `outreach-campaign`): Dort schreibt das Modell keine Mail-Texte, die App setzt Mail 1 zusammen und erzeugt den Rest; für den Türöffner gilt dort nur `references/marketing-offer.md` |
 | `outreach-generate` | bevor `hallo`/`intro` für einen Lead geschrieben werden (`save_lead_variables`) |
 | `outreach-verify` | beim Prüfen der Werte (`get_lead_variables`) vor `approve_lead_variables`/`reject_lead_variables` |
 
