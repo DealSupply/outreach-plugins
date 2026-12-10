@@ -6,7 +6,7 @@
 > das Plugin auf ausdrücklichen Wunsch zusätzlich anlegt, mit denselben Feldern, Vorlagen und
 > Namen wie die App.
 >
-> **Über die Einrichtung der App (ab MCP 4.61.0)** gilt dieses Dokument nicht: Dort werden keine
+> **Über die Einrichtung der App (ab MCP 4.69.0)** gilt dieses Dokument nicht: Dort werden keine
 > Tests abgefragt, und „Angebot je Lead“ entsteht als Antwort der Einrichtung (`offerPerLead`,
 > `offerCards` über `update_campaign_setup`), nicht im Blueprint. Ablauf und Form der Karten:
 > `outreach-campaign`, Abschnitt „Neue Kampagne über die Einrichtung der App“, Schritt 6. Welcher Weg

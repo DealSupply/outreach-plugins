@@ -57,7 +57,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
 - `ping`: Server-Version. Diese Skills setzen MCP 3.0.0 voraus. Liegt die Version darunter, kennt der
   Server noch keine Credits; das dem Nutzer sagen, Server-Läufe rechnen dann über das eigene
   OpenRouter-Konto ab. Abgestimmt sind die Skills auf MCP 4.46.0, das Anlegen neuer Kampagnen zusätzlich
-  auf MCP 4.61.0. Was neuer ist als 3.0.0, nutzen sie nur, wenn der Server es kennt:
+  auf MCP 4.69.0. Was neuer ist als 3.0.0, nutzen sie nur, wenn der Server es kennt:
   - ab 4.0.0 Leads ohne E-Mail (E-Mail oder eigene Website je Lead), ab 4.4.0 der Kampagnen-Export als
     Datei, ab 4.5.0 Workspaces, ab 4.6.0 Power-ups, ab 4.7.0 englische Kampagnen (`campaign.language`;
     auf älteren Servern ist jede Kampagne deutsch);
@@ -131,7 +131,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
     „Die Regeln der App zuerst“); ab 4.45.1 meldet `find_similar_companies` eine Ablehnung der
     Datenquelle ohne Kosten als `rate_limited`; ab 4.46.0 tragen Telefonnummern ihre Art (`phoneType`,
     `lead.phoneLines`: Mobil, Festnetz, Service oder ungeprüft).
-  - ab 4.61.0 die Einrichtung der App über MCP: `start_campaign_setup`, `get_campaign_setup`,
+  - ab 4.69.0 die Einrichtung der App über MCP: `start_campaign_setup`, `get_campaign_setup`,
     `update_campaign_setup`, `read_setup_website`, `suggest_setup_openers` und `generate_campaign_setup`
     (`ping`: `features` nennt `campaign_setup`). Eine neue Kampagne entsteht dann aus Antworten, die App
     schreibt die Mails (`outreach-campaign`, Weiche „Einrichtung der App oder Blueprint“). Die Werkzeuge sind
@@ -197,7 +197,7 @@ In Claude Code sind Updates fremder Marketplaces standardmäßig aus. Empfehlen:
 
 - **Claude Code:** Die Live-Ansicht zeigt Lead-Vorschauen und laufende Lead-Runs über dem Prompt;
   `/outreach-status` holt alle laufenden Läufe ins Band (`zu`/`auf` klappt es ein und aus).
-- Weiter mit dem Einstieg `outreach` oder direkt mit `outreach-campaign` (eine neue Kampagne ab MCP 4.61.0
+- Weiter mit dem Einstieg `outreach` oder direkt mit `outreach-campaign` (eine neue Kampagne ab MCP 4.69.0
   über die Einrichtung der App: Der Nutzer beantwortet Fragen, die App schreibt die Mails).
 - Kam der Nutzer mit einem Start-Satz aus der App („Richte mit outreach die Kampagne #123 ein.“),
   nach der Einrichtung direkt damit weiter: `outreach-campaign`, Ablauf „Genannte leere Kampagne

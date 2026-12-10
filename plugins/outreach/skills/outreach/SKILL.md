@@ -19,7 +19,7 @@ passenden Skill. Dazu hält er die Workspace-Regel und die Melde-Regel, auf die 
 
 | Der Nutzer will … | Skill |
 |---|---|
-| eine neue Kampagne anlegen | `outreach-campaign`, Weiche „Einrichtung der App oder Blueprint“: ab MCP 4.61.0 über die Einrichtung der App (`start_campaign_setup`; der Nutzer beantwortet Fragen, die App schreibt die Mails), sonst über den Blueprint |
+| eine neue Kampagne anlegen | `outreach-campaign`, Weiche „Einrichtung der App oder Blueprint“: ab MCP 4.69.0 über die Einrichtung der App (`start_campaign_setup`; der Nutzer beantwortet Fragen, die App schreibt die Mails), sonst über den Blueprint |
 | eine bestehende Kampagne ändern | `outreach-campaign` |
 | an einer bestehenden Kampagne eine Mail (Betreff, Text, Wartezeit), eine Einstellung (Name, Sprache, Anrede, Recherche-Stufe, Kriterien) oder einen Variablen-Prompt ändern, oder nur einen Teil ansehen | `outreach-campaign`, Phase 3, „Gezielt ändern“ (ab MCP 4.27.0: `get_campaign_part`, `update_campaign_mail`, `update_campaign_setting`; die Kampagne wird dafür nicht ersetzt) |
 | mit dem Start-Satz aus der App eine Kampagne einrichten („Richte mit outreach die Kampagne #123 ein.“) | `outreach-campaign`, Ablauf „Genannte leere Kampagne füllen“: genau diese Kampagne füllen, nie eine neue anlegen |
@@ -43,7 +43,7 @@ passenden Skill. Dazu hält er die Workspace-Regel und die Melde-Regel, auf die 
 | prüfen, welches Offer sich mit KI liefern lässt, oder für einen Lead, der geantwortet hat, die versprochene Demo bauen (Webseiten-Entwurf, SEO, Anzeigen, Leadliste, Muster-Kampagne) | `fulfillment` – gehört zum Plugin **fulfillment**; ist es nicht installiert: `/plugin install fulfillment@outreach-plugins` (Claude Code) bzw. im Marketplace installieren |
 | Guthaben, Credits, Preise, Limits, freie Plätze im Account, Nachkauf | kein eigener Skill: direkt `get_credit_balance` (nur lesend) aufrufen und erklären, siehe unten |
 | eine in der App eingerichtete Kampagne freigeben (`setup_state: open`, `start_lead_run` meldet `setup_open`) | `outreach-campaign`, Schritt „Freigeben“: `release_campaign` nur nach ausdrücklichem Ja (ab MCP 4.9.0) |
-| eine in der App im Assistenten begonnene Kampagne hier weiterführen (`setup_path: assistant`) | `outreach-campaign`, Weiche: ab MCP 4.61.0 mit `get_campaign_setup` weiter |
+| eine in der App im Assistenten begonnene Kampagne hier weiterführen (`setup_path: assistant`) | `outreach-campaign`, Weiche: ab MCP 4.69.0 mit `get_campaign_setup` weiter |
 | Power-ups einer Kampagne ansehen oder schalten (E-Mail prüfen, Person finden) | kein eigener Skill: `list_power_ups(campaign_id)` (nur lesend); `set_power_up` nur auf ausdrücklichen Wunsch, Treffer kosten Credits (ab MCP 4.6.0) |
 | für einen Lead den Schwerpunkt des Angebots von Hand setzen („trotzdem mit Haupt-Offer schreiben“) | kein eigener Skill: `set_offer_focus(campaign_id, lead_id, rank)` nur auf ausdrücklichen Wunsch (ab MCP 4.11.0); überstimmt die Schwerpunkt-Prüfung, danach neu generieren |
 | Stand der Übertragung ins CRM Close, eine Kampagne nach Close an- oder ausschalten | kein eigener Skill: `get_close_status` (nur lesend) bzw. `set_close_sync`, siehe unten |
@@ -104,7 +104,7 @@ Stufe; beides gilt für alle Kampagnen.
   (`quote_lead_run`), Leads finden (`quote_prospect_search`), die Übernahme von Personen
   (`quote_people_import`), die E-Mail-Suche (`quote_people_email_search`) und die Übernahme ähnlicher
   Firmen (`quote_similar_companies_import`).
-- Die Schritte der Einrichtung einer Kampagne (ab MCP 4.61.0: Website lesen, Türöffner vorschlagen,
+- Die Schritte der Einrichtung einer Kampagne (ab MCP 4.69.0: Website lesen, Türöffner vorschlagen,
   Erzeugen) haben kein Angebot: vorher fragen, den Betrag erst danach aus `spent_credits` der Antwort
   nennen, nie aus dem Gedächtnis. Erzeugen und Freigeben nur nach einem eigenen Ja (`outreach-campaign`,
   „Neue Kampagne über die Einrichtung der App“).

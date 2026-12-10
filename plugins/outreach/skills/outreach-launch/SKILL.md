@@ -28,7 +28,7 @@ Referenzen und dieser SKILL.md gilt diese SKILL.md.
 | Schritt | Wo | Skill / Werkzeug |
 |---|---|---|
 | Leads beschaffen (eigenes Apify-/Outscraper-Konto), bereinigen, verifizieren, importieren | beim Kunden, Import in DealSupply | `datenbeschaffung`, `listen-qualitaet`, `import_leads` |
-| Kampagne mit Sequenz, Variablen-Prompts, Qualifizierung und Research anlegen | DealSupply | `outreach-campaign` (ab MCP 4.61.0 über die Einrichtung der App, sonst Blueprint mit `outreach-copy`) |
+| Kampagne mit Sequenz, Variablen-Prompts, Qualifizierung und Research anlegen | DealSupply | `outreach-campaign` (ab MCP 4.69.0 über die Einrichtung der App, sonst Blueprint mit `outreach-copy`) |
 | Qualifizieren, recherchieren, Variablen erzeugen | DealSupply | `outreach-pipeline` (`start_lead_run`) |
 | Review und Freigabe | DealSupply | `outreach-verify` (`approve_lead_variables`, `reject_lead_variables`) |
 | Übergabe an Instantly: Push (Verknüpfung, Variablen-Zuordnung, Sequenz-Übertragung, Lead-Push) oder CSV-Export | Push: DealSupply-Oberfläche, Reiter „Instantly" der Kampagne; CSV: Oberfläche oder MCP | Push: kein MCP-Tool; CSV: `outreach-export` (Zweck `sending`) |
