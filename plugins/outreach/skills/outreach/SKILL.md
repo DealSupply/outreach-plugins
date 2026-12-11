@@ -75,6 +75,15 @@ passenden Skill. Dazu hält er die Workspace-Regel und die Melde-Regel, auf die 
   selbst in der App. Sonst bleiben ein Planwechsel, eine geringere Denktiefe der Agents oder eine günstigere
   Recherche-Stufe (das KI-Modell wählt ab MCP 4.31.0 die App, nicht mehr der Nutzer), oder der Abo-Lauf, der
   keine Credits kostet.
+- **Ablehnung wegen Credits, gesperrtem Guthaben, Testphase oder Planlimit** (`credits_exhausted`,
+  `insufficient_credits`, `credit_wallet_blocked`, `limit_reached` eines Plans): Nennt `ping.features`
+  `purchase_hint` (ab MCP 4.72.0), trägt die Ablehnung selbst `purchase` wie oben; dann kein eigener Aufruf
+  von `get_credit_balance` nötig. Dem Nutzer in einem Satz sagen, was fehlt (Zahlen aus der Meldung), und:
+  bei `allowed: true` den Link `app_url` zum Nachkaufen nennen; sonst den `blocker` in Alltagssprache
+  erklären (`trial`: Abo jetzt starten, `not_payer`: wer im Workspace zahlt, kauft, `wallet_blocked`: in der
+  App unter Abrechnung klären, `byok_account`: das eigene KI-Konto aufladen) und den Link nur als Ort nennen.
+  Den Auftrag erst nach der Rückmeldung des Nutzers wiederholen, nie in einer Schleife. Ohne `purchase_hint`
+  wie bisher `get_credit_balance` lesen.
 
 Preise je Lead nie aus dem Gedächtnis nennen: Den verbindlichen Preis zeigt `quote_lead_run` vor einem
 Server-Lauf (`outreach-pipeline`). Wer ein Jahresabo hat, wechselt erst nach Ende der Laufzeit auf ein
@@ -130,7 +139,7 @@ Gilt für jeden Outreach-Skill. Viele Stellen sagen „ab MCP x“. So wird das 
 2. **Ein neues Werkzeug:** Steht es in der Tool-Liste deiner Umgebung, kennt der Server es; dafür braucht es kein `ping`. Fehlt es, gilt der Weg für ältere Server, den der Skill nennt.
 3. **Ein neuer Parameter oder ein neues Feld an einem alten Werkzeug** (etwa `filter` und `view_id`, `budget_credits`, `confirm_pushed_sequence_change`): Das zeigt die Tool-Liste nicht verlässlich. Hier entscheidet die Version aus `ping`. Einen Parameter, den die Version nicht kennt, nie mitschicken: Ältere Server übergehen ihn ohne Fehler.
 4. `list_campaigns` prüft nicht die Version, sondern nur, ob Kampagne und Workspace zum Auftrag passen.
-5. **Fähigkeiten (ab MCP 4.57.0):** `ping` nennt unter `features` die Wege, die der Server kennt (etwa `campaign_part_edit`, `change_preview`, `stale_leads`, `way_out`, `edit_lock`, `campaign_manage`, `lead_mails`, `variant_edit`, `sequence_edit`, `instantly_status`, `instantly_link`, `instantly_transfer`, `instantly_create`, `offer_per_lead_edit`, `offer_suggestions`, `offer_chosen`). Einen solchen Weg nur anbieten, wenn sein Name in `features` steht. Fehlt `features` oder der Name, gilt der bisherige Ablauf des Skills. Welcher Name welchen Weg freigibt, steht in `outreach-kampagne-aendern`, Schritt 0. Namen kommen dazu, keiner wird umbenannt.
+5. **Fähigkeiten (ab MCP 4.57.0):** `ping` nennt unter `features` die Wege, die der Server kennt (etwa `campaign_part_edit`, `change_preview`, `stale_leads`, `way_out`, `edit_lock`, `campaign_manage`, `lead_mails`, `variant_edit`, `sequence_edit`, `instantly_status`, `instantly_link`, `instantly_transfer`, `instantly_create`, `offer_per_lead_edit`, `offer_suggestions`, `offer_chosen`, `purchase_hint`). Einen solchen Weg nur anbieten, wenn sein Name in `features` steht. Fehlt `features` oder der Name, gilt der bisherige Ablauf des Skills. Welcher Name welchen Weg freigibt, steht in `outreach-kampagne-aendern`, Schritt 0. Namen kommen dazu, keiner wird umbenannt.
 
 ## Workspace-Regel
 
