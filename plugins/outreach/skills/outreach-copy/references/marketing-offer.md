@@ -2,7 +2,8 @@
 
 > Offer-Lehre zu `outreach-copy`. Bei einem Widerspruch gilt die `SKILL.md` des Skills.
 > Die Formulierungen sind deutsch. In englischen Kampagnen (`campaign.language` `en`) nicht übersetzen;
-> dort gelten die Regeln aus `outreach-copy`, Abschnitt „Kampagnensprache“.
+> dort gelten die englischen Copy-Regeln der App (`get_copy_rules` mit `language: "en"`) und die englischen
+> festen Sätze aus `outreach-copy`.
 > Betreffzeilen und CTAs sind auf die Platzhalter von DealSupply umgestellt; die Texte stehen in der
 > Du-Form (Standard), bei `emailAgentConfig.salutation` `sie` umschreiben. Der Betreff ist bei jeder
 > Karte „kurze Frage“ (seit 05.11.2026). Nur Step 1 trägt einen Betreff, Step 2 bis 4 laufen im
@@ -98,7 +99,7 @@ Beispiele:
 
 Die Überleitung ist statisch und für alle Leads gleich; sie folgt direkt auf den individuellen Bezug (`{{ai.intro}}`). Die Klammern füllst du beim Schreiben aus den Angaben des Nutzers, im fertigen Text steht keine Klammer mehr.
 
-Nach dem Angebotssatz folgt ein zweiter Satz zum Angebot, als eigener Absatz und passend zur Karte (Stand 10.11.2026, wie die App): bei A, B und C der feste Satz der Karte, für alle Leads gleich, bei D und E keiner. Angebotssatz, zweiter Satz und CTA stehen je in einem eigenen Absatz. Für Erfahrene gibt es bei A und C „Angebot je Lead“: Die KI wählt je Lead eines von bis zu vier Angeboten und schreibt den zweiten Satz (`fuer-erfahrene.md`, Teil 2). Regeln: `SKILL.md`, Abschnitt „Anatomie der Entry-Mail“.
+Nach dem Angebotssatz folgt ein zweiter Satz zum Angebot, als eigener Absatz und passend zur Karte (Stand 10.11.2026, wie die App): bei A, B und C der feste Satz der Karte, für alle Leads gleich, bei D und E keiner. Angebotssatz, zweiter Satz und CTA stehen je in einem eigenen Absatz. Für Erfahrene gibt es bei A und C „Angebot je Lead“: Die KI wählt je Lead eines von bis zu vier Angeboten und schreibt den zweiten Satz (`fuer-erfahrene.md`, Teil 2). Regeln: `SKILL.md`, Abschnitt „Feste Sätze je Karte in Mail 1“.
 
 ### Karte A: Kostenlose Teildienstleistung
 

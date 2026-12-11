@@ -6,8 +6,8 @@
 ## Die Anker-Hierarchie (Server kennt sie — dein Fokus verstärkt sie fürs Angebot)
 
 Maßgeblich ist die Anker-Reihenfolge des Servers (`lead.emailGeneration.systemPrompt`, Block
-ANKER-REIHENFOLGE); Hintergrund in `outreach-copy` → `references/copy-lehre.md`, „Abhebung und
-Austauschtest“. Für die Recherche heißt das:
+ANKER-REIHENFOLGE); die Regel selbst im Teil `intro`
+der Copy-Regeln der App (`get_copy_rules`). Für die Recherche heißt das:
 
 1. **Anzahl und Schnitt der Bewertungen mit Worten zum Inhalt:** nur bei mindestens 30 Bewertungen
    und einem Schnitt ab 4,5 und nur, wenn ein Lob mit Inhalt belegt ist. Deshalb Anzahl und Schnitt

@@ -1,11 +1,12 @@
 # Copy-Kern
 
-Die software-freien Cold-Mail-Copy-Regeln. Hier ist die eine Quelle der Wahrheit für Copy:
+Die software-freien Cold-Mail-Copy-Regeln für den Heartbeat-Skill ohne DealSupply:
 Anatomie, Intro, Offer, Follow-ups, Betreff, Verbote, Selbstprüfung.
 
-Für Kampagnen in DealSupply gilt ab MCP 4.45.0 der Wortlaut der App (`get_copy_rules`, siehe
-`outreach-copy`, Abschnitt „Die Regeln der App zuerst“). Dieser Kern bleibt die Quelle für den
-Heartbeat-Skill, der ohne DealSupply arbeitet.
+Für Kampagnen in DealSupply gilt allein der Wortlaut der App (`get_copy_rules`, siehe `outreach-copy`,
+Abschnitt „Die Regeln aus der App“); kein Outreach-Skill liest diesen Kern als Regelquelle. Er bleibt nur
+die Quelle für den Heartbeat-Skill, der ohne DealSupply arbeitet, und für das Prüfskript `check_copy.py`,
+das `outreach-copy` als mechanische Hilfe nutzt.
 
 | Datei | Inhalt |
 |---|---|
@@ -19,8 +20,9 @@ Heartbeat-Skill, der ohne DealSupply arbeitet.
 - **Heartbeat-Skill `cold-mail-copy`** (Repo heartbeat-skills, Plugin `cold-mail-copy`): bekommt den
   Kern per `scripts/export-copy-kern.sh` als generierte Kopie unter `references/kern/` und
   `scripts/check_copy.py`.
-- **`outreach-copy`** (dieser Skill): führt die ListM8-Umsetzung (Variablen, Blueprint, Server).
-  Noch nicht auf den Kern umgestellt, siehe unten.
+- **`outreach-copy`** (dieser Skill): nutzt aus dem Kern nur `check_copy.py`. Seine Copy-Regeln liest er
+  aus der App (`get_copy_rules`); `SKILL.md` und `references/copy-lehre.md` tragen keine eigene Fassung
+  mehr (DS-399).
 
 ## Regeln ändern
 
@@ -29,17 +31,6 @@ Heartbeat-Skill, der ohne DealSupply arbeitet.
 3. Export: `scripts/export-copy-kern.sh` (Ziel per `HEARTBEAT_SKILLS_PATH`, Standard
    `../heartbeat-skills`).
 4. Abweichungen prüfen: `scripts/export-copy-kern.sh --check` (Exit-Code 1 bei Drift).
-5. Betrifft die Änderung auch die Generierung in ListM8, Server-Regeln und `outreach-copy` nachziehen.
-
-## Offen: outreach-copy auf den Kern umstellen
-
-`outreach-copy/SKILL.md` und `references/copy-lehre.md` tragen dieselben Regeln heute noch einmal,
-mit ListM8-Begriffen. Ziel ist, dass `outreach-copy` nur noch die ListM8-Schicht enthält und für
-alle Copy-Regeln auf `kern/` verweist. Das berührt `lead-agent`, `verify-agent` und die anderen
-Skills, die `references/copy-lehre.md` laden, und wird deshalb als eigener Schritt mit Test gebaut.
-
-Bis dahin gilt: Eine Regeländerung in `outreach-copy` auch hier eintragen und umgekehrt.
-
-Im Kern bereits korrigiert gegenüber `outreach-copy/references/copy-lehre.md`: Beispiel-Intros mit
-Mechanik-Nutzen ersetzt, Karte E mit nur einem CTA, Betreff in Step 1 und 3 einheitlich, keine echten
-Kundennamen in Beispielen.
+5. Eine Regel für Kampagnen in DealSupply ändert sich nur in der App (`CopywritingGuidelines`, über
+   `get_copy_rules`), nicht hier und nicht in `outreach-copy`. Soll der Heartbeat-Skill dieselbe Änderung
+   bekommen, sie hier nachziehen.

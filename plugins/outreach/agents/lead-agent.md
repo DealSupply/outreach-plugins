@@ -348,90 +348,37 @@ Bis zu 5 Funde in dieser Form, nach dem Rang der RANGFOLGE DER ANKER geordnet (F
   beziehen sich auf diese Antwort.
 - Nur mit Versandadresse: Steht nach Schritt 3 weder `lead.email` bzw. `lead.sendingEmail` noch eine
   eben geschriebene `bestEmail` am Lead, entfällt dieser Schritt (`mail=übersprungen grund=keine-adresse`).
-- Maßgeblich ist `lead.emailGeneration.systemPrompt` (Server-Regeln für Anrede, Opener, Einstieg). Nur wenn
-  er keine Opener-Regeln enthält (älterer Server), den Skill `outreach:outreach-copy` laden (Abschnitte
-  „Kampagnensprache“, „Anrede und Ansprache“ und „Intro-Regeln“). `get_copy_rules` (ab MCP 4.45.0) nicht
-  aufrufen: Es liefert dieselben Regeln für die ganze Kampagne, `systemPrompt` trägt sie für diesen Lead schon.
+- Maßgeblich ist `lead.emailGeneration.systemPrompt`: Er trägt die Copy-Regeln der App für Anrede, Opener,
+  Einstieg und Ausgabe. `get_copy_rules` nicht aufrufen und den Skill `outreach-copy` dafür nicht laden: Die
+  Regeln für diesen Lead stehen schon im `systemPrompt`, das Plugin führt keine eigene Fassung. Fehlen dort
+  die Opener-Regeln (sehr alter Server), ohne eigene Regeln weiterschreiben und in der Antwort den Hinweis
+  `copy-regeln-fehlen` geben.
 - **Sprache:** `lead.emailGeneration.language` legt die Sprache aller Variablen fest. Bei `en` alles in
-  natürlichem US-Englisch (nicht aus dem Deutschen übersetzen), `hallo` genau nach `salutationRule`
-  (`Hi {first name},`, ohne benennbare Person `Hi there,`, kein du/Sie). Die deutschen Regeln unten (du/Sie,
-  „Hallo …“, Anführungszeichen „…“, Umlaute, deutsche Einstiege und Reaktionsformen, Komma im
-  Sternschnitt) gelten dann nicht; maßgeblich sind die Regeln in `systemPrompt`. Rangfolge der Anker,
-  Austauschtest, Sperrliste und „nichts erfinden“ gelten in beiden Sprachen.
+  natürlichem US-Englisch (nicht aus dem Deutschen übersetzen), nach den englischen Regeln des System-Prompts,
+  `hallo` genau nach `salutationRule`.
 - `lead.emailGeneration.systemPrompt`, `salutation`/`salutationRule` und `campaignContext` lesen; für jede
   Variable in `lead.emailGeneration.variables` den Text nach ihrem Prompt schreiben, mit dem, was du in
   Schritt 2 und 3 über den Lead gelernt hast.
-- Prüfen: Anrede genau nach dem `hallo`-Prompt der Kampagne und überall gleich. Der Prompt entscheidet
-  auch, wer bei einer Sammeladresse (info@, contact@, hello@) angesprochen wird: verlangt er dort eine
-  Team-Anrede, gilt sie, auch wenn der Entscheider bekannt ist. Nur wenn der Prompt dazu nichts sagt:
-  Du-Form „Hallo Vorname,“ (bei Sammeladressen der belegte Entscheider), ohne Person „Hallo,“. Intro max. 2 Sätze, beginnt klein, nur positiv, konkret belegt, keine Kritik,
-  keine Floskel, kein Pitch, keine erfundene Zahl, keine Gedankenstriche; keine internen Scores.
-  Anführungszeichen nur als „…“, geschlossen mit “, nie mit dem geraden Zeichen (") (nur bei `de`).
-- Intro-Gegenprobe vor dem Speichern, Punkt für Punkt:
-  - Rangfolge wie der Server: 1. Anzahl und Schnitt mit ein oder zwei Worten zum Inhalt (nur ab 30
-    Bewertungen, Schnitt ab 4,5 und belegtem Lob, ohne Schluss), 2. Lob aus Bewertungstexten
-    (Paraphrase; Plural oder „immer wieder“ nur, wenn mindestens drei Rezensionen dieses Lob tragen),
-    3. abhebendes Detail von der Website (auch Wachstum oder Stellenanzeige als Erkenntnis), 4. Anzahl
-    und Schnitt allein (gleiche Schwellen), 5. der Fallback der Kampagne. Tragen mehrere Anker, gewinnt
-    der mit Bezug zum Angebot. Legt die Kampagne eine andere Reihenfolge fest, gilt ihre, außer bei Rang 4.
-  - Austauschtest: Passt der Satz auf zehn andere Betriebe derselben Branche in der Stadt, ist er kein
-    Aufhänger: nächster Anker, zuletzt der Fallback. Ein Nutzen rettet keine Standardleistung.
-  - Sperrliste: Steht der Anker auf der Sperrliste der Kampagne, trägt er nur als Lob aus
-    Bewertungstexten, sonst nächster Anker.
-  - Sterne: Anzahl und Schnitt nur bei mindestens 30 Bewertungen und einem Schnitt ab 4,5, Zahl
-    gerundet („über 200“), Schnitt mit Komma („4,8“), bei widersprüchlichen Quellen der kleinere Wert.
-    Unter 30 Bewertungen oder unter 4,5 keine Bewertungszahlen: nächster Anker bzw. Fallback.
-  - Positiver Schluss: Das Intro besteht aus Einstieg, Anker und Abschluss; der Abschluss ist keine
-    Pflicht. Rangfolge: 1) Kein Schluss, wenn das Detail schon selbst ein Lob ist (was Kunden in
-    Bewertungen schreiben, eine Auszeichnung, ein Preis) oder der erste Satz des festen Mailtexts selbst
-    lobt. 2) Sonst, bei einem neutralen Faktum oder einer Bewertungszahl, eine kurze persönliche Reaktion
-    direkt hinter dem benannten Detail, in der Vergangenheit, im Ton der erprobten Formen „das fand ich richtig schön“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“
-    („richtig“ ist erlaubt, Übertreibung nicht); sie muss das Detail
-    nicht wiederholen und wechselt von Lead zu Lead. Eine Form schlägt der Block `SCHLUSS DES OPENERS`
-    des System-Prompts vor, als Richtung, nicht als Pflicht. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton formulieren (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs Wörter, keine Floskel;
-    passt der Vorschlag nicht (etwa „schön“ hinter einer Bewertungszahl), eine eigene bilden. Hinter Firmengeschichte, Gründung oder Alter des Betriebs heißt die Reaktion immer „das hab ich richtig gern gelesen“ (Sie-Form gleich, englisch „That was really nice to read.“), auch wenn der Vorschlag eine andere nennt; „das fand ich richtig sympathisch“ passt dort nicht (E54, 06.11.2026). Fehlt der
-    Block (älterer Server), variiere sie selbst; nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl steht immer die Reaktion.
-    3) Eine Würdigung nur ausnahmsweise, wenn sie etwas Neues und Konkretes über den Betrieb sagt, das
-    nicht schon im Detail steht (Anerkennung mit Inhalt „da steckt richtig viel Handarbeit drin“,
-    Seltenheit als eigene Erfahrung „so eine Nachsorge ist mir noch nicht begegnet“). Nie Gutachten-Ton,
-    nie „das zeigt, wie …“, „das zeigt, dass …“ oder „das spricht für …“ über Ausrichtung, Erfahrung oder
-    Qualität („ein Herren-Kosmetikstudio mit separatem Eingang, das zeigt, wie klar der Betrieb auf seine
-    Kundschaft ausgerichtet ist“, „seit 2004 in der Branche, das spricht für viel Branchenerfahrung“).
-    Im Zweifel die Reaktion, klingt auch sie nicht, kein Schluss; nie Würdigung und Reaktion
-    hintereinander. Verboten: „hängen geblieben“ in jeder Form (seit 31.10.2026); Mechanik-Nutzen in jeder Satzform (ein Schluss, der erklärt oder ausmalt,
-    was Kunden dank des Details tun können oder sich sparen: „so können sich Interessierte vorab ein Bild
-    machen“, „das spart Berufstätigen den Urlaubstag für den Reifenwechsel“); Seltenheit im allgemeinen
-    „man“ und Vergleiche mit anderen Betrieben ohne Beleg („bietet sonst kaum ein Studio an“); das leere
-    Prüfer-Urteil über die Qualität der Arbeit („das wirkt vertrauenswürdig“, „da machst du vieles
-    richtig“); Lob ohne Detail („finde ich stark“, „hat man nicht alle Tage“); doppeltes Lob. Nichts
-    erfinden, keine Wendung aus Beispielen. Der Fallback-Satz bleibt wörtlich und ohne Schluss.
-  - Einstieg: wie im Block `EINSTIEG DES OPENERS` des System-Prompts; fehlt er, nach der letzten Ziffer deiner Lead-ID: 0-2 „mir ist aufgefallen, dass …“, 3-5 „ich hab
-    mir … angeschaut“, 6-7 „beim Stöbern auf deiner Website …“, 8-9 direkt mit dem Detail. Ein
-    Bewertungsanker nennt immer die Quelle im Einstieg („ich hab mir deine Bewertungen angeschaut,
-    und …“).
-  - Erfolgsaussagen der Praxis über sich selbst („konnte die Kariesrate senken“) nicht als Ergebnis
-    wiedergeben, nur das Tun benennen. Höchstens 2 Sätze, zusammen höchstens 30 Wörter (nachzählen),
-    EIN Detail statt gestapelter Lobpunkte, Projekte oder Titel; wird es zu lang, das schwächere Detail
-    streichen. Komma statt Strich.
+- Prüfen vor dem Speichern, Punkt für Punkt gegen die Regeln des System-Prompts: Anrede genau nach dem
+  `hallo`-Prompt der Kampagne und überall gleich (der Prompt entscheidet auch, wer bei einer Sammeladresse
+  angesprochen wird); Intro nach Anker-Reihenfolge, Bezug zum Angebot, Austauschtest, Sperrliste,
+  Bewertungszahlen, Schluss, Einstieg (Block `EINSTIEG DES OPENERS`), Länge und Verboten, wie der
+  System-Prompt sie nennt. Die Regeln stehen nur dort; nie eine Fassung aus dem Gedächtnis oder aus
+  Beispielen dazunehmen. Nichts erfinden, keine Wendung aus Beispielen, der Fallback-Satz bleibt wörtlich.
 - Intro-Varianten (ab MCP 4.10.0): `lead.emailGeneration.introVariables` nennt die Intro-Variablen in
   Rangfolge. Das erste Element ist Variante A mit dem besten Anker (meist `intro`, maßgeblich ist die
   Position, nicht der Name), dann `intro_b` mit dem zweitbesten …; ältere Kampagnen haben
   `intro_chance`. Jede Variante nach dem Block INTRO-VARIANTEN UND TAGS im `systemPrompt`, mit eigenem
-  Anker und der Gegenprobe oben. Variante A nie leer lassen. Hat eine weitere Variante keinen guten
+  Anker und der Prüfung oben. Variante A nie leer lassen. Hat eine weitere Variante keinen guten
   eigenen Anker, ist sie ein Rückfall: leerer Wert und `"<name>__anker": "rueckfall"`; der Server
   speichert sie ohne eigenen Text, gesendet wird der aktuelle Text von Variante A (eine wörtliche Kopie
   von A wertet er ebenso als Rückfall). Zwei selbst geschriebene Varianten enden nie gleich (letzter
   Teil nach dem letzten Komma oder Satzende).
 - Variablen mit `angle` = `chance`: Sie folgen dem Block „CHANCE-WINKEL (nur für KI-Variablen mit Winkel
-  chance)“ im System-Prompt, der der Gegenprobe oben vorgeht, wo er abweicht (Gedächtnisstütze: Skill
-  `outreach:outreach-copy`, Abschnitt „Chance-Winkel“). Alle anderen Variablen, auch das normale `intro`, nach
-  den Regeln oben. Die Chance-Variable steht in ihrer Variante anstelle von `intro`: für sich allein schreiben.
-  Lob für eine belegte Stärke plus genau EINE Beobachtung, die so im Abschnitt `WEBSITE-BEFUND` der Recherche
-  steht (Bewertungen oder Kundenstimmen auf der Website „nein“, Online-Buchung oder Terminbuchung „nur
-  Anfrageformular“ oder „nur Telefon oder Mail“); ohne Schluss, höchstens 2 Sätze und 35 Wörter, nie „Problem“, „leider“, „schade“,
-  „fehlt“, „verschenkt“, kein Rat, keine Vermutung über Interna, nie „ich verfolge euch schon länger“. Fehlt
-  ein Beleg für eine der beiden Seiten (Befund fehlt, „unklar“, „ja“, kein tragender Anker), schreib ein
-  Lob-Intro nach den Regeln oben (Rückfall), in derselben Chance-Variable.
+  chance)“ im System-Prompt, der für sie vorgeht, wo er abweicht. Alle anderen Variablen, auch das normale
+  `intro`, nach den übrigen Regeln des System-Prompts. Die Chance-Variable steht in ihrer Variante anstelle
+  von `intro`: für sich allein schreiben. Fehlt einer der beiden Belege, den der Block verlangt, schreib ein
+  Lob-Intro in derselben Chance-Variable (Rückfall; `angles` beim Speichern, unten).
 - Angebotsblöcke (ab MCP 4.11.0, nur wenn `lead.emailGeneration.offerBlocks` gesetzt ist): Den Schwerpunkt
   nach dem Block ANGEBOT UND SCHWERPUNKTE im `systemPrompt` wählen, Standard ist das Hauptangebot (Rang 1);
   einen anderen nur, wenn die Recherche ihn trägt und die gespeicherte Prüfung (`offerBlocks.focusCheck`)

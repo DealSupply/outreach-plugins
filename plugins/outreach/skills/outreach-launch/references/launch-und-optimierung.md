@@ -41,10 +41,10 @@ Die Kampagne bekommt deshalb gleich 300 als Tageslimit; die Treppe macht Instant
 - [ ] Campaign slow ramp an allen Postfächern an, Daily campaign limit 30, Tracking aus
 - [ ] E-Mails verifiziert (Bounce Rate Prognose unter 3 %)
 - [ ] AI-Opener der ersten 40 Mails manuell geprüft (rund 20 Minuten Lesezeit; in DealSupply im Review bzw. mit `outreach-verify`)
-- [ ] Betreff nach `outreach-copy`: Step 1 mit 2-5 Wörtern, kein Spam-Wort, Firmenname nur als `{{ai.firma}}` (nie `{{lead.company}}`, nie `{{firstName}}`), Step 2, 3 und 4 ohne Betreff (Thread von Step 1)
+- [ ] Betreff nach den Copy-Regeln der App (`get_copy_rules(campaign_id, parts=["subject"])`, mit Prüfliste); Step 2, 3 und 4 ohne Betreff (Thread von Step 1)
 - [ ] Variablen korrekt gemappt (Variablen-Zuordnung im Reiter „Instantly" vollständig, sonst blockiert der Push; Vorschau mit einem freigegebenen Lead angesehen)
 - [ ] Sperrliste geladen: Kontaktstatus in DealSupply aktuell (`do_not_contact`, bereits Kontaktierte) und Blockliste in Instantly gepflegt
-- [ ] Feste Abmeldezeile unter der Signatur von Step 1 und 3 (Wortlaut in `outreach-copy`, Abschnitt „Anatomie der Entry-Mail“), kein „STOPP“ und keine Opt-out-Fachsprache, List-Unsubscribe-Header aktiv
+- [ ] Feste Abmeldezeile unter der Signatur von Step 1 und 3 und keine Opt-out-Fachsprache, nach dem Teil `formal` der Copy-Regeln der App (`get_copy_rules(campaign_id, parts=["formal"])`); List-Unsubscribe-Header aktiv
 
 Der wichtigste Punkt ist die Stichprobe der AI-Opener. Wenn dort mehr als 8 von 40 durchfallen, wird nicht gestartet, sondern der Prompt nachgeschärft: Ablehnungen mit Begründung (`reject_lead_variables`, dazu `set_lead_email_feedback`), Prompt-Änderung über `outreach-campaign` (`update_ai_variable`; erzeugte Werte bleiben stehen, die betroffenen Leads neu zu generieren kostet erneut und nur mit ausdrücklicher Zustimmung).
 
