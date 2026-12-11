@@ -88,7 +88,8 @@ Erwartete Tool-Fehler sind MCP-Tool-Results mit `isError: true`; ihr Text beginn
 | `validation_failed` zu `attribute_mappings` | Mapping nach dem Schema oben korrigieren |
 | `limit_reached` | Mehr als 10.000 Zeilen: Chunk verkleinern. Sonst Lead-Limit des Plans (der Text nennt belegte, erlaubte und freie Plätze) oder kein aktives Abo: Nutzer fragen, ob ein kleinerer Ausschnitt, ein Teilimport mit `allow_partial=true`, das Löschen nicht benötigter Leads (gibt Plätze sofort frei) oder ein Planwechsel gewünscht ist. Nie ungefragt mit `allow_partial` wiederholen |
 | `campaign_not_found` / `list_not_found` | IDs prüfen (`list_campaigns` / `list_lists`) |
-| `import_failed` | Meldung berichten, Import nicht blind wiederholen |
+| `internal_error` | Der Import ist im Server gescheitert: Meldung berichten, Import nicht blind wiederholen (erst mit `list_leads` prüfen, was angekommen ist), dann Melde-Regel |
+| `import_failed` | Der Server hat den Import ohne eigenen Code abgelehnt: Meldung berichten, Import nicht blind wiederholen |
 | `insufficient_scope` / `access_denied` | Token mit Scope `leads:write` verwenden |
 | Job `failed` in `get_job_status` | Fehlertext aus dem Job-Result berichten; Import NICHT blind wiederholen (Teilzustand prüfen via `list_leads`) |
 

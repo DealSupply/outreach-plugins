@@ -109,16 +109,19 @@ und der Schlussfrage.
 
 - Nur Karte A und C (W1). Bei B, D und E gibt es die Option nicht.
 - Beim Anlegen einer neuen Kampagne (`create_campaign`) oder beim Füllen einer genannten leeren
-  Kampagne. Eine bestehende Kampagne nur auf ausdrücklichen Wunsch und nur, solange noch kein Lead
-  Mails hat (`list_leads` mit `campaign_status` `"pending_review"`, `"approved"` und `"rejected"` leer;
-  auch ein abgelehnter Lead hat Werte): dann per
-  `edit_campaign` (Vollersatz aus dem Export) genauso gebaut wie beim Anlegen. Haben Leads schon
-  Mails, ginge das über den Blueprint nicht: Diese Leads zeigten „[NOT GENERATED]“. Dann geht es nur
-  gezielt, so wie das Angebots-Blatt der App (dort trägt DealSupply die bisherigen Absätze als Werte
-  ein): Nennt `ping.features` `offer_per_lead_edit` (ab MCP 4.70.0), mit `update_campaign_offer` und
-  `change_offer_card` (Skill `outreach-kampagne-aendern`), sonst in der App (Angebots-Blatt, Schalter
-  „Angebot je Lead“). Beides gibt es nur, wenn die Kampagne eine Station trägt (im Export steht
-  `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so sagen.
+  Kampagne. Eine bestehende Kampagne nur auf ausdrücklichen Wunsch, und dann gezielt, so wie das
+  Angebots-Blatt der App (dort trägt DealSupply die bisherigen Absätze als Werte ein): Nennt
+  `ping.features` `offer_per_lead_edit` (ab MCP 4.70.0), schaltet `update_campaign_offer` die Option an
+  oder aus und `change_offer_card` ändert die Karten (Skill `outreach-kampagne-aendern`, Abschnitt
+  „Angebot je Lead“), mit Vorschau und Ja, auch wenn Leads schon Mails haben. Der Vollersatz ist nur der
+  Rückfall ohne diese Fähigkeit: per `edit_campaign` (Vollersatz aus dem Export) genauso gebaut wie beim
+  Anlegen, und nur, solange noch kein Lead Mails hat (`list_leads` mit `campaign_status`
+  `"pending_review"`, `"approved"` und `"rejected"` leer; auch ein abgelehnter Lead hat Werte). Haben
+  Leads schon Mails, ginge das über den Blueprint nicht (diese Leads zeigten „[NOT GENERATED]“): dann
+  in der App (Angebots-Blatt, Schalter „Angebot je Lead“). Alle Wege gibt es nur, wenn die Kampagne
+  eine Station trägt (`get_campaign_part(part="offer")` nennt sonst `unavailable_reason` `no_station`, im
+  Export fehlt `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so
+  sagen.
 - Nie zusammen mit Schwerpunkten (`campaign.offerFocuses`) oder Angebotsblöcken (Variablen mit
   `offerRole`). Eine Kampagne mit beidem nimmt DealSupply nicht in „Angebot je Lead“.
 - Nur ab MCP 4.15.0 (`ping`). Ältere Server kennen die Option nicht oder zählen das

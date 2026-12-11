@@ -23,8 +23,17 @@ Vollersatz (Abschnitt „Vollersatz nur in drei Fällen“ unten).
 
 - **Erst lesen, dann ändern.** Nie aus dem Gedächtnis, nie eine Kampagnen-ID, Mail-Nummer oder Varianten-ID
   von früher im Gespräch übernehmen, wenn dazwischen etwas geändert wurde.
-- **Kein Schreiben ohne Ja zu genau dieser Änderung.** Erst die Vorschau zeigen, alt und neu nebeneinander,
-  dann auf das Ja warten. Ändert sich der Text nach der Vorschau, gibt es eine neue Vorschau.
+- **Wann ein eigenes Ja nötig ist.** Immer erst die Vorschau holen (`preview: true`). Dann:
+  - **Direkt ausführen und berichten**, wenn der Nutzer den neuen Wert selbst genau genannt hat (ein Name,
+    eine Wartezeit, eine Einstellung, ein Satz, den er wörtlich diktiert) und die Vorschau keine Folgen zeigt:
+    kein `stale_leads` mit `rewrite_needed: true`, nichts in oder nach Instantly (`mails_in_instantly`,
+    `instantly_needs_transfer`, `transfer`), kein Preis (`price_changes`), keine `effects`, nichts unter
+    `also_changed`. Sein Auftrag ist dann das Ja; danach alt und neu nennen.
+  - **Vorschau zeigen und auf das Ja warten**, wenn du den Text selbst entwirfst oder umformulierst, oder
+    wenn die Vorschau eine dieser Folgen zeigt. Alt und neu nebeneinander, darunter die Folgen. Das Ja gilt
+    für genau diese Vorschau; ändert sich der Text danach, gibt es eine neue Vorschau.
+  - Ohne `change_preview` die Folgen aus `state` ableiten (`leads_with_mails`, `mails_in_instantly`); ist
+    dort etwas, gilt der zweite Fall.
 - **Was nach außen wirkt, braucht ein eigenes Ja im Aufruf:** `confirm_instantly`,
   `confirm_pushed_sequence_change`, `confirm_overwrite`, `confirm_own_prompt`, `confirm_delete`, `confirm` beim
   Löschen. Nie vorab mitschicken, auch nicht, wenn ein Weg unter `way_out` das Argument schon nennt.
@@ -54,7 +63,7 @@ Einmal `ping` je Gespräch (Versions-Regel im Skill `outreach`). Daraus zwei Din
 | `variant_edit` | `update_mail_variant`, `add_mail_variant`, `delete_mail_variant`, `decide_variant_test` | Vollersatz mit `variants`, sobald Instantly Varianten hält nur App |
 | `sequence_edit` | `append_campaign_mail`, `delete_campaign_mail`, `get_campaign_part(part="sequence")` | Vollersatz |
 | `instantly_status` | `get_instantly_status` | App, Reiter Versand |
-| `instantly_link` | `link_instantly_campaign`, `get_instantly_variables`, `set_instantly_variable` (verknüpfen und zuordnen, je mit Vorschau und Ja) | App, Reiter Versand (`outreach-launch`) |
+| `instantly_link` | `link_instantly_campaign` (Vorschau, Ja, `confirm`), `get_instantly_variables`, `set_instantly_variable` (ohne Vorschau: die Zuordnung im Gespräch zeigen, Ja, dann setzen) | App, Reiter Versand (`outreach-launch`) |
 | `instantly_transfer` | `transfer_mails_to_instantly`, `push_leads_to_instantly` | App, Reiter Versand, „Änderungen übertragen“ |
 | `instantly_create` | `create_instantly_campaign` | App, Reiter Versand |
 | `offer_per_lead_edit` | `update_campaign_offer`, `change_offer_card` | ohne Leads mit Mails Vollersatz mit Station, sonst App (Angebots-Blatt) |
@@ -95,7 +104,9 @@ in `outreach-campaign` oder die App.
    etwa unveränderte Test-Kopien), `notes`, wie viele Leads den alten Stand behalten (`stale_leads`), ob
    Instantly den alten Text weiter sendet, und den Workspace. Ohne `change_preview` die Folgen aus `state`
    ableiten und als eigene Einschätzung kennzeichnen.
-6. **Bestätigen lassen.** Das Ja gilt für genau diese Vorschau.
+6. **Bestätigen lassen**, nach der Regel „Wann ein eigenes Ja nötig ist“ oben: Ein diktierter Wert ohne
+   Folgen in der Vorschau geht direkt (Schritt 7, danach berichten); sonst gilt das Ja für genau diese
+   Vorschau.
 7. **Ändern**, ein Aufruf je Teil, nur die übergebenen Felder. Bei Werkzeugen mit Bestätigung mit `confirm`
    und den IDs aus der Vorschau (`mail_id`, `variant_id`).
 8. **Antwort weitersagen:** `changed` (`false` heißt, der Wert stand schon so), `also_changed`, `notes` (je
@@ -312,8 +323,10 @@ pauschal und ist kein Befund.
 1. **Vorher lesen:** `part="variables"` und jede Mail (`part="mail"`, 1 bis `mail_count`). Alle Stellen sammeln,
    die die alte Anrede oder Sprache festschreiben: feste Sätze (auch Betreff und Grußformel) und jeden Prompt,
    der sie vorgibt, oft auch `hallo` und `intro` („immer du“, Beispielsätze), dazu Varianten.
-2. **Nichts gefunden?** Dann ist es ein Aufruf: `update_campaign_setting`, ohne Liste und ohne zweites Ja (der
-   Auftrag ist das Ja). Danach sagen, dass Mails und Prompts schon passten.
+2. **Nichts gefunden?** Dann ist es ein Aufruf: `update_campaign_setting` mit dem genannten Wert. Zeigt die
+   Vorschau keine Folgen, ohne Liste und ohne zweites Ja (der Auftrag ist das Ja, Regel „Wann ein eigenes Ja
+   nötig ist“); sonst die Folgen nennen und das Ja abwarten. Danach sagen, dass Mails und Prompts schon
+   passten.
 3. **Liste nennen,** bevor geschrieben wird: welche Mails, Varianten und Prompts betroffen sind, und dass ohne
    sie du und Sie (bzw. zwei Sprachen) in einer Mail stehen. Ganze Regeln lesen. Ein Ja für das Ganze, oder er
    wählt aus.
@@ -362,9 +375,17 @@ Nur auf ausdrücklichen Wunsch. Erst `get_campaign_part(part="offer")` lesen: `o
   `outreach-copy` → `references/fuer-erfahrene.md`, Teil 2. Karten lassen sich auch bei ausgeschaltetem Angebot
   je Lead ändern. `cards_full`: erst eine Karte entfernen, nach Ja.
 - **Neue Vorschläge der Recherche** (`offer_suggestions`, ab MCP 4.71.0): `suggest_offer_cards(campaign_id)`
-  kostet Credits. Der erste Aufruf nennt nur den Preis; dem Nutzer zeigen und erst nach seinem Ja mit
-  `confirm_cost=true` wiederholen. Geht nur, solange die Einrichtung offen ist; danach lehnt der Server mit
-  `setup_released` ab, dann Karten von Hand.
+  kostet Credits. Der erste Aufruf (ohne `confirm_cost`) läuft nicht, sondern antwortet `status: "quote"` mit
+  `cost.credits_estimate` und den bisherigen Vorschlägen. Den Preis nennen und erst nach dem Ja mit
+  `confirm_cost=true` wiederholen. Ist `credits_estimate` `null`, zahlt der Workspace die KI mit dem eigenen
+  Schlüssel oder es gibt noch keine Schätzung: dann sagen, dass der Preis vorab nicht feststeht bzw. über den
+  eigenen KI-Schlüssel läuft, nie eine Zahl erfinden, und trotzdem das Ja abwarten. Die Recherche schlägt den
+  ganzen Einstiegs-Schritt neu vor (die Formen und die weiteren Angebote), nicht nur eine Karte. Die neuen
+  Angebote stehen danach unter `offer_per_lead.suggestions` (die alten unter `previous_suggestions`);
+  gespeicherte Karten und Antworten bleiben, wie sie sind. Die Vorschläge zeigen, der Nutzer wählt aus, und
+  jeden gewählten Vorschlag nach seinem Ja einzeln mit `change_offer_card` übernehmen (Vorschau wie oben). Geht
+  nur, solange die Einrichtung offen ist; danach lehnt der Server mit `setup_released` ab, dann Karten von
+  Hand.
 - **Welches Angebot ein Lead bekam** (`offer_chosen`, ab MCP 4.71.0): `get_lead_variables` nennt an der Zeile
   von `angebot_ausfuehrung` `offerChosen` (`{number, name}`). Hilft beim Prüfen nach einer Änderung der Karten.
 - Danach: Leads mit altem Stand. Mails in Instantly behalten den alten Text bis zur Übertragung.

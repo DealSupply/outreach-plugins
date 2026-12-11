@@ -28,6 +28,7 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgeme
 
 ```
 1. list_campaigns -> Kampagne identifizieren (oder campaign_id aus Argument)
+   -> list_power_ups(campaign_id): bezahlte Power-ups mit Preis je Treffer nennen, Ja abwarten
    |
 2. list_leads(campaign_id, limit={batch_size}, fit_level="qualified",
               research_status="pending", campaign_status="processing")
@@ -56,6 +57,25 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgeme
 ## Phase 0: Vorprüfung — kein paralleler Server-Lauf
 
 `list_lead_runs(campaign_id, active_only=true)` aufrufen. Ist ein serverseitiger Lauf aktiv, der Research ODER Qualifizierung abdeckt, lehnt `write_lead_details` jeden Schreibvorgang mit `lead_run_active` ab (Rennschutz — das Tool prüft beide Stufen gemeinsam). Dann: auf den Terminal-Status warten (`get_lead_run_status`) oder den Lauf nach Rücksprache mit `cancel_lead_run` stoppen — NICHT parallel losarbeiten.
+
+## Phase 0b: Power-ups vor dem Start (ab MCP 4.6.0)
+
+Eingeschaltete Power-ups buchen auch in diesem Modus Credits: Die Sub-Agents rufen sie über `run_power_up`
+auf, und jeder Aufruf wird sofort gebucht. Darum vor dem ersten Agenten:
+
+1. `list_power_ups(campaign_id)` lesen (nur lesend).
+2. Dem Nutzer nennen, was für die Recherche eingeschaltet ist (`stages`) und bezahlt wird (`billed` nicht
+   `false`): je Werkzeug, was ein Treffer kostet (`credits_per_hit`), und dass jede andere Antwort die
+   Anbietergebühr kostet (meist Hundertstel Credits; `max_provider_cost_credits_per_call` ist nur der
+   Deckel). Mit eingeschalteten Power-ups bucht also auch dieser Lauf Credits. Google-Bewertungen
+   (`google_reviews`) ist kein Werkzeug, sondern ein fester Schritt nur im Server-Lauf: hier wirkt es nicht
+   und kostet nichts.
+3. **Erst nach seinem Ja starten.** Sagt er nein, die Agents mit dem Zusatz „ohne Power-ups“ im Auftrag
+   starten (dann ruft keiner `run_power_up` auf), oder das Power-up nach seinem Ja mit
+   `set_power_up(campaign_id, power_up, enabled=false)` abschalten.
+
+Ist kein bezahltes Power-up eingeschaltet, kurz sagen, dass der Lauf keine Credits kostet, und ohne
+Rückfrage weiter. Ein Power-up nur auf ausdrücklichen Wunsch einschalten (`set_power_up`), nie von sich aus.
 
 ## Phase 1: Leads laden
 
@@ -144,7 +164,8 @@ LEAD: {lead.company} (ID: {lead.id})
    Betriebs, `bestEmail` weglassen und die fremde Adresse im Report vermerken. Der Lead bekommt
    dann keine Mail (der Server überspringt ihn in der E-Mail-Stufe). Eine eigene DNS- oder
    MX-Prüfung der Adresse gibt es nicht und gehört nicht zur Recherche.
-   Power-ups (MCP ab 4.6.0): Nennt `lead.researchGeneration.powerUps` die Tools `verify_email`
+   Power-ups (MCP ab 4.6.0): Sagt dieser Auftrag „ohne Power-ups“, nie `run_power_up` aufrufen. Sonst gilt:
+   Nennt `lead.researchGeneration.powerUps` die Tools `verify_email`
    oder `find_person_email`, prüft bzw. sucht der Sub-Agent die Adresse über
    `run_power_up(campaign_id, lead_id, tool, input)` nach den Regeln im `lead-agent` (schon geprüfte
    Adressen aus `lead.emailVerdicts` und `lead.powerUpCalls` nicht erneut prüfen): Kandidaten in

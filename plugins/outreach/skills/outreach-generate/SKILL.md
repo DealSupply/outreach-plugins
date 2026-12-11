@@ -22,7 +22,7 @@ Dieser Skill orchestriert die vollautomatische AI-Variablen-Generierung für Lea
 
 ## Phase 0: Umgebung und Konfiguration prüfen
 
-Vor jeder Generierung `ping` und `list_campaigns` mit dem Auftrag abgleichen (richtiger Workspace, richtige Kampagne, Variablen und E-Mail-Sequenz vorhanden); bei Unklarheit stoppen. Die vollständige Konfiguration (E-Mail-Schritte, AI-Variablen, Kampagnenkontext) liefert `export_campaign_blueprint(campaign_id)`. Einen einzelnen Variablen-Prompt ändert `update_ai_variable`, Betreff, Text oder Wartezeit einer einzelnen Mail ab MCP 4.27.0 `update_campaign_mail` (vorher mit `get_campaign_part` lesen; Ablauf in `outreach-campaign`, „Gezielt ändern“). Mails anhängen oder entfernen, neue Variablen und der Umbau der Kampagne laufen über `edit_campaign` mit dem vollständigen Blueprint (Replace-all, kein Teil-Patch). Bereits generierte Werte bleiben dabei erhalten (Abgleich per Name), stammen aber aus dem alten Prompt; eine Neugenerierung nur mit ausdrücklicher Zustimmung des Users und nie während eines aktiven Laufs.
+Vor jeder Generierung `ping` und `list_campaigns` mit dem Auftrag abgleichen (richtiger Workspace, richtige Kampagne, Variablen und E-Mail-Sequenz vorhanden); bei Unklarheit stoppen. Die vollständige Konfiguration (E-Mail-Schritte, AI-Variablen, Kampagnenkontext) liefert `export_campaign_blueprint(campaign_id)`. Einen einzelnen Variablen-Prompt ändert `update_ai_variable`, Betreff, Text oder Wartezeit einer einzelnen Mail ab MCP 4.27.0 `update_campaign_mail` (vorher mit `get_campaign_part` lesen; Ablauf im Skill `outreach-kampagne-aendern`). Mails anhängen oder entfernen, neue Variablen und der Umbau der Kampagne laufen über `edit_campaign` mit dem vollständigen Blueprint (Replace-all, kein Teil-Patch). Bereits generierte Werte bleiben dabei erhalten (Abgleich per Name), stammen aber aus dem alten Prompt; eine Neugenerierung nur mit ausdrücklicher Zustimmung des Users und nie während eines aktiven Laufs.
 
 Sprache, Ansprache und Kampagnenkontext kommen pro Lead aus `get_lead_data` (`lead.emailGeneration.language`, `salutation`, `salutationRule`, `campaignContext`); die Ansprache gilt durchgängig für alle Variablen eines Leads. `lead.emailGeneration.language` (ab MCP 4.7.0, `de` oder `en`; fehlt es, deutsch) legt die Sprache aller Variablen fest: Bei `en` alle Werte auf Englisch, Anrede nach `salutationRule` (`Hi {first name},`, ohne Person `Hi there,`, kein du/Sie), natürliches US-Englisch statt Übersetzung; die deutschen Prüfpunkte unten (Umlaute, „…“, du/Sie, deutsche Einstiege und Reaktionen) gelten dann nicht, maßgeblich sind die Regeln in `systemPrompt`. `save_lead_variables` prüft deutsche Regeln (etwa ein offenes „) nur in deutschen Kampagnen. Den fertigen Text einzelner Leads prüfst du nicht über ein Vorschau-Tool, sondern über `get_lead_variables` nach dem Speichern.
 
@@ -41,7 +41,7 @@ Maßgeblich für die Werte eines Leads sind die Regeln, die der Server in `lead.
       nur qualifizierte, recherchierte Leads ohne Mail. Hat die Kampagne Leads, fehlen dort
       Qualifizierung oder Recherche (outreach-pipeline), nicht die Leads selbst.
    |
-3. Für jeden Lead: Sub-Agent spawnen (parallel, bis zu {batch_size} gleichzeitig)
+3. Für jeden Lead: Sub-Agent spawnen (parallel, höchstens 10 gleichzeitig, größere Batches in Wellen)
    -> Jeder Agent: get_lead_data() -> generiert Variablen -> save_lead_variables()
    |
 4. Batch-Report: "Batch 1/N done, X/Y leads processed"
