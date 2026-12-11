@@ -15,7 +15,7 @@ Dieser Skill orchestriert den automatischen Review von AI-generierten Variablen 
 
 > **Hinweis zur Parallelisierung:** Wenn dein Client parallele Subagents unterstützt (z.B. Claude Code), spawne pro Lead einen Subagent wie beschrieben. Andernfalls arbeite die Leads **sequentiell** mit exakt denselben Schritten ab — das Ergebnis ist identisch, nur langsamer.
 
-> **Wichtig:** Vor dem Review `ping` und `list_campaigns` prüfen: Konto, Workspace und Kampagne müssen zum Auftrag passen. Der fertige Mailtext entsteht erst beim Export aus E-Mail-Schritten und Variablen; geprüft werden hier die gespeicherten Variablenwerte (`get_lead_variables`), nicht ein gerenderter Gesamttext. `approve_lead_variables` setzt den Status `approved` (bereit für den CSV-Export, `export_leads`). Ist die Kampagne mit Instantly verknüpft und Auto-Push an, plant die Freigabe die Übertragung nach Instantly ein, wie in der App; sonst sind Push und Export eigene Schritte. Ab MCP 4.40.0 nennt die Antwort dann unter `instantly.unchecked_addresses`, wie viele freigegebene Leads mit ungeprüfter Versandadresse auf diese Übertragung warten: Ist die Zahl über 0, das dem Nutzer vor weiteren Freigaben sagen (Abschnitt `approve_lead_variables` unten). Während aktiver E-Mail-Läufe warten. Korrigiert wird nie inline: inhaltliche Korrekturen von Werten laufen über eine vollständige neue Version mit `save_lead_variables` oder eine ausdrücklich gestartete Neugenerierung (`start_lead_run`, Stufe `email`, für Mails im Review mit `regenerate_emails=true`; ohne den Schalter überspringt der Lauf sie); Änderungen an einem Variablen-Prompt über `update_ai_variable`, am festen Text einer Mail der Vorlage ab MCP 4.27.0 über `update_campaign_mail` (`outreach-campaign`, „Gezielt ändern“), auf älteren Servern und für den Umbau der Vorlage über `export_campaign_blueprint` + `edit_campaign` (Replace-all der Schritte). Generierte Werte bleiben dabei stehen; sie neu zu erzeugen kostet erneut und braucht die ausdrückliche Zustimmung.
+> **Wichtig:** Vor dem Review `ping` und `list_campaigns` prüfen: Konto, Workspace und Kampagne müssen zum Auftrag passen. Der fertige Mailtext entsteht erst beim Export aus E-Mail-Schritten und Variablen; geprüft werden hier die gespeicherten Variablenwerte (`get_lead_variables`), nicht ein gerenderter Gesamttext. `approve_lead_variables` setzt den Status `approved` (bereit für den CSV-Export, `export_leads`). Ist die Kampagne mit Instantly verknüpft und Auto-Push an, plant die Freigabe die Übertragung nach Instantly ein, wie in der App; sonst sind Push und Export eigene Schritte. Ab MCP 4.40.0 nennt die Antwort dann unter `instantly.unchecked_addresses`, wie viele freigegebene Leads mit ungeprüfter Versandadresse auf diese Übertragung warten: Ist die Zahl über 0, das dem Nutzer vor weiteren Freigaben sagen (Abschnitt `approve_lead_variables` unten). Während aktiver E-Mail-Läufe warten. Korrigiert wird nie inline: inhaltliche Korrekturen von Werten laufen über eine vollständige neue Version mit `save_lead_variables` oder eine ausdrücklich gestartete Neugenerierung (`start_lead_run`, Stufe `email`, für Mails im Review mit `regenerate_emails=true`; ohne den Schalter überspringt der Lauf sie); Änderungen an einem Variablen-Prompt über `update_ai_variable`, am festen Text einer Mail der Vorlage ab MCP 4.27.0 über `update_campaign_mail` (Skill `outreach-kampagne-aendern`), auf älteren Servern und für den Umbau der Vorlage über `export_campaign_blueprint` + `edit_campaign` (Replace-all der Schritte). Generierte Werte bleiben dabei stehen; sie neu zu erzeugen kostet erneut und braucht die ausdrückliche Zustimmung.
 
 ## Standard: Stichprobe statt Vollprüfung
 
@@ -30,7 +30,8 @@ nur wenige Einzelfälle. Darum:
 - **Vollprüfung nur auf ausdrücklichen Wunsch** des Nutzers (z. B. für eine besonders wertvolle Liste).
 - Export und Push nehmen nur freigegebene Leads (`approved`). Nach bestandener Stichprobe den Rest nur
   auf ausdrückliche Bestätigung freigeben: gesammelt in der App oder mit `approve_lead_variables` je Lead
-  aus der Hauptsitzung, ohne Prüf-Agenten. Leads mit offenem Hinweis (`fit`, `recht` oder nach dem
+  aus der Hauptsitzung, ohne Prüf-Agenten (mit Auto-Push geht jede Freigabe nach Instantly: vorher fragen
+  wie in Schritt 3 unten). Leads mit offenem Hinweis (`fit`, `recht` oder nach dem
   Nachbessern noch offen) bleiben draußen.
 
 > **Pfade:** In `get_lead_data` liegen alle Blöcke unter `lead` (`lead.emailGeneration.language`, `lead.emailGeneration.systemPrompt`, `lead.emailGeneration.salutationRule`, `lead.research`). Immer mit `stage` abrufen; der Mail-Block ist groß, gezielt die benötigten Schlüssel lesen.
@@ -56,6 +57,13 @@ Die Art sagt, wer einen Befund behebt: `text`, `recherche` und `adresse` werden 
    Prüf-Agents direkt starten.
 3. **Erste Läufe einer Kampagne im Modus „nur Urteil“:** Die Prüf-Agents setzen keinen Status. Erst wenn der
    Nutzer die Urteile gesehen hat, „entscheiden“; dann setzt der Agent `approved` bzw. `rejected`.
+   **Vor dem Modus „entscheiden“ Instantly prüfen:** Steht `get_instantly_status` in der Tool-Liste,
+   `get_instantly_status(campaign_id)` lesen (nur lesend). Ist `auto_push_enabled` `true`, geht jede Freigabe
+   von selbst nach Instantly, und Instantly schreibt den Lead an, sobald die Instantly-Kampagne läuft;
+   zurücknehmen lässt sich das von hier nicht. Bei `only_deliverable` `false` gehen dabei auch ungeprüfte
+   Adressen mit. Das dem Nutzer so sagen, mit der Zahl der Leads, die freigegeben würden, und erst nach
+   seinem Ja „entscheiden“. Ohne Auto-Push (oder ohne das Werkzeug) bleibt die Freigabe in DealSupply;
+   Übertragen oder Export sind eigene Schritte (`outreach-launch`, `outreach-export`).
 4. **Nachbessern (nur nach Zustimmung des Nutzers, nie im Modus „nur Urteil“):** Im Modus „nur Urteil“
    wird nichts geschrieben, auch keine nachgebesserte Version: Ein Fehlurteil des Prüfers würde sonst einen
    guten Text überschreiben. Erst die Urteile zeigen (je Lead Ergebnis, Art und Grund) und fragen, ob
@@ -89,7 +97,7 @@ Ohne diesen Agenten gilt der Ablauf unten mit der Sub-Agent-Vorlage. Sie folgt d
 2. list_leads(campaign_id, campaign_status="pending_review", fit_level="", research_status="", limit={batch_size})
    -> Leads mit generierten, noch nicht freigegebenen Variablen
    |
-3. Für jeden Lead: Sub-Agent spawnen (parallel, bis zu {batch_size} gleichzeitig)
+3. Für jeden Lead: Sub-Agent spawnen (parallel, höchstens 10 gleichzeitig, größere Batches in Wellen)
    -> Jeder Agent: get_lead_variables() -> Review -> Urteil (freigeben | ablehnen | hinweis);
       nur im Modus „entscheiden“ approve_lead_variables() bzw. reject_lead_variables()
    |
@@ -123,16 +131,18 @@ Wenn KEINE campaign_id als Argument übergeben wurde:
 
 Wenn campaign_id als Argument übergeben wurde: dieselbe Vorprüfung auf aktive Läufe (Punkt 5, `list_lead_runs(campaign_id, active_only=true)`), dann zur Copy-Prüfung.
 
-**Copy-Prüfung der Kampagne (Pflicht, einmal pro Kampagne):** Den Skill `outreach-copy` laden und die Sequenz aus `export_campaign_blueprint(campaign_id)` gegen dessen Selbstprüfung und Prüfliste halten; ab MCP 4.45.0 zuerst die ganzen Regeln der App für diese Kampagne lesen, `get_copy_rules(campaign_id, parts=["intro"])` und `get_copy_rules(campaign_id, parts=["mails"])` (die Prüfung einer ganzen Sequenz ist keine kleine Änderung), und wo sie von `outreach-copy` abweichen, nach der App prüfen (`outreach-copy`, „Die Regeln der App zuerst“). Die Punkte: Wortlimits je Step (Anrede und ein Bezug von bis zu 2 Sätzen eingerechnet), EIN CTA, kein Pitch, Offer und `{{ai.intro}}` nur in Step 1, zweiter Satz zum Angebot passend zur Karte (A/B/C der feste Satz der Karte, D/E keiner; mit „Angebot je Lead“ `{{ai.offer_text}}`, `{{ai.angebot_ausfuehrung}}`, `{{ai.offer_cta}}` und Step 3 mit dem neutralen Schluss), Angebotssatz, zweiter Satz und Schlussfrage je ein eigener Absatz, kein Link in Step 1 und kein „Link“ im Schlusssatz, Spam-Wörter, nur erlaubte Platzhalter, Betreffzeilen, Umlaute, `salutation` passend zu Text und `hallo`-Prompt. Ist `campaign.language` `en` (ab MCP 4.7.0), müssen Sequenz und Prompts englisch sein, Anrede `Hi {first name},` bzw. `Hi there,` und Gruß `Best,`; die deutschen Punkte (Umlaute, du/Sie, „…“) entfallen dann (siehe `outreach-copy`, Abschnitt „Kampagnensprache“). Kein Befund: ein fester zweiter Satz statt `{{ai.angebot_ausfuehrung}}` (Standard seit outreach 0.7.0), eine Kampagne ohne Varianten von Mail 1 (Tests sind für Erfahrene und standardmäßig aus) und Mail 3 mit dem neutralen Schluss bei „Angebot je Lead“. Fehlende Varianten sind nur ein Befund, wenn die Kampagne Tests trägt (Variablen `betreff_b` bzw. ein zweites Intro, aber keine passende Variante in Step 1). Funde dem User vor dem Review nennen: Fehler im festen Text oder in den Prompts behebt kein Approve, sie gehören über `/outreach-campaign` korrigiert. Ob trotzdem reviewt wird, entscheidet der User.
+**Copy-Prüfung der Kampagne (Pflicht, einmal pro Kampagne):** Den Skill `outreach-copy` laden und die Sequenz gegen dessen Selbstprüfung und Prüfliste halten; ab MCP 4.45.0 zuerst die ganzen Regeln der App für diese Kampagne lesen, `get_copy_rules(campaign_id, parts=["intro"])` und `get_copy_rules(campaign_id, parts=["mails"])` (die Prüfung einer ganzen Sequenz ist keine kleine Änderung), und wo sie von `outreach-copy` abweichen, nach der App prüfen (`outreach-copy`, „Die Regeln der App zuerst“). Die Sequenz lesen: Nennt `ping.features` `campaign_part_edit`, `get_campaign_part(campaign_id, part="sequence")` für Reihenfolge, Betreffe und Zahl der Varianten, dann je Mail `get_campaign_part(campaign_id, part="mail", mail=<n>)` für Text und Varianten (1 bis `mail_count`) und `part="variables"` für die Prompts; den ganzen `export_campaign_blueprint(campaign_id)` nur ohne die Fähigkeit. Die Punkte: Wortlimits je Step (Anrede und ein Bezug von bis zu 2 Sätzen eingerechnet), EIN CTA, kein Pitch, Offer und `{{ai.intro}}` nur in Step 1, zweiter Satz zum Angebot passend zur Karte (A/B/C der feste Satz der Karte, D/E keiner; mit „Angebot je Lead“ `{{ai.offer_text}}`, `{{ai.angebot_ausfuehrung}}`, `{{ai.offer_cta}}` und Step 3 mit dem neutralen Schluss), Angebotssatz, zweiter Satz und Schlussfrage je ein eigener Absatz, kein Link in Step 1 und kein „Link“ im Schlusssatz, Spam-Wörter, nur erlaubte Platzhalter, Betreffzeilen, Umlaute, `salutation` passend zu Text und `hallo`-Prompt. Ist `campaign.language` `en` (ab MCP 4.7.0), müssen Sequenz und Prompts englisch sein, Anrede `Hi {first name},` bzw. `Hi there,` und Gruß `Best,`; die deutschen Punkte (Umlaute, du/Sie, „…“) entfallen dann (siehe `outreach-copy`, Abschnitt „Kampagnensprache“). Kein Befund: ein fester zweiter Satz statt `{{ai.angebot_ausfuehrung}}` (Standard seit outreach 0.7.0), eine Kampagne ohne Varianten von Mail 1 (Tests sind für Erfahrene und standardmäßig aus) und Mail 3 mit dem neutralen Schluss bei „Angebot je Lead“. Fehlende Varianten sind nur ein Befund, wenn die Kampagne Tests trägt (Variablen `betreff_b` bzw. ein zweites Intro, aber keine passende Variante in Step 1). Funde dem User vor dem Review nennen: Fehler im festen Text oder in den Prompts behebt kein Approve, sie gehören über `/outreach-campaign` korrigiert. Ob trotzdem reviewt wird, entscheidet der User.
 
 **Batch-Größe abfragen:**
 
 Frage den User:
 "Wie viele Leads pro Batch? (Default: 10)"
 - 10 (Standard)
-- 50 (Schneller, 50 parallele Agents)
-- 100 (Aggressiv)
+- 50
+- 100
 - 200 (Maximum)
+
+Gleichzeitig laufen höchstens 10 Agents; größere Batches werden in Wellen abgearbeitet.
 
 Merke dir die Antwort als `{batch_size}`. Wenn der User einfach Enter drückt oder nichts sagt: `batch_size = 10`.
 

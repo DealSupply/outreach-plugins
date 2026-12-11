@@ -31,9 +31,10 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
   der Kampagne. Den Agents keinen Workspace mitgeben (Workspace-Regel im Skill `outreach`). Vor dem
   Start den Workspace nennen.
 - **Power-ups** (MCP ab 4.6.0): Vor dem Start `list_power_ups(campaign_id)` lesen und dem Nutzer
-  nennen, was eingeschaltet ist, was ein Treffer kostet und dass jede andere Antwort die Anbietergebühr
-  kostet (meist Hundertstel Credits). Mit eingeschalteten Power-ups bucht also auch der Abo-Lauf
-  Credits. Eingeschaltete Tools nutzt der `lead-agent`
+  nennen, was eingeschaltet ist, was ein Treffer kostet (`credits_per_hit`) und dass jede andere Antwort
+  die Anbietergebühr kostet (meist Hundertstel Credits). Mit eingeschalteten Power-ups bucht also auch der
+  Abo-Lauf Credits: erst nach seinem Ja starten. Sagt er nein, `stufen` um „ohne Power-ups“ ergänzen (dann
+  ruft kein Agent `run_power_up` auf) oder das Power-up nach seinem Ja abschalten. Eingeschaltete Tools nutzt der `lead-agent`
   über `run_power_up` (Regeln dort). Ein Power-up nur mit ausdrücklicher Zustimmung des Nutzers per
   `set_power_up` einschalten, nie von sich aus. Jede Stufe hat ihren eigenen Schalter (`stage`:
   `research`, der Standard, oder `qualification`; ab Werk überall aus, `list_power_ups` zeigt `stages`).
@@ -90,7 +91,7 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
 | `campaign_id` | Kampagne | – |
 | `leads` | `[{ id, company }]` aus `list_leads` | – |
 | `server` | Name des Outreach-Servers, wenn mehrere verbunden sind (z. B. `dealsupply`) | leer |
-| `stufen` | Einschränkung wie „nur Qualifizierung und Recherche“; leer = alle Stufen. Für aussortierte Leads nach einer Änderung der Kriterien, nur mit Zustimmung des Nutzers: „neu urteilen, nur Qualifizierung“ bzw. „neu urteilen, nur Qualifizierung und Recherche“ (Auswahl und Regeln: `outreach-qualify`, Abschnitt „Neu urteilen“) | leer |
+| `stufen` | Einschränkung wie „nur Qualifizierung und Recherche“, auch mit „ohne Power-ups“ (z. B. „ohne Power-ups“ allein oder „nur Recherche, ohne Power-ups“); leer = alle Stufen. Für aussortierte Leads nach einer Änderung der Kriterien, nur mit Zustimmung des Nutzers: „neu urteilen, nur Qualifizierung“ bzw. „neu urteilen, nur Qualifizierung und Recherche“ (Auswahl und Regeln: `outreach-qualify`, Abschnitt „Neu urteilen“) | leer |
 | `pruefen` | Größe der Stichprobe (0 = keine, Anzahl der Leads = alle) | 10 |
 | `nur_pruefen` | `true`: Leads haben schon Mail-Variablen, nur prüfen und nachbessern (aus `outreach-verify`); `pruefen` dann = Anzahl der Leads | `false` |
 | `bauen`, `pruefer` | Modelle | `haiku`, `sonnet` |

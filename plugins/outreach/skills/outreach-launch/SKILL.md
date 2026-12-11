@@ -35,13 +35,14 @@ Referenzen und dieser SKILL.md gilt diese SKILL.md.
 | Domains, Postfächer, DNS, Warm-up | beim Kunden (Domain-Anbieter, Zapmail, Instantly) | `references/technisches-setup.md` |
 | Versand, Zeitplan, Limits, A/B-Varianten | Instantly | `references/launch-und-optimierung.md` |
 | Antworten, Nachtelefonieren, Termine | Postfach, Telefon, CRM | `references/launch-und-optimierung.md` |
-| Angeschriebene Leads ins CRM Close spiegeln (Stufe, Antwort, Briefing; Smart Views für die Caller) | DealSupply → Close-Org des Kunden; einrichten in der App unter Integrationen → Close | Stand per `get_close_status`, je Kampagne an/aus per `set_close_sync` (ab MCP 4.8.0) |
+| Angeschriebene Leads ins CRM Close spiegeln (Stufe, Antwort, Briefing; Smart Views für die Caller) | DealSupply → Close-Org des Kunden; einrichten in der App unter Integrationen → Close | Stand per `get_close_status`, je Kampagne an/aus per `set_close_sync` (ab MCP 4.8.0; vor dem Einschalten fragen, ob schon versendete Leads mitgehen oder nur Outreach ab jetzt, `transfer_backlog=false`); was sonst in Close steht, liest `close_read` |
 | Kontaktstatus zurück nach DealSupply (kontaktiert, geantwortet, gesperrt) | DealSupply | Kontaktstatus-Sync der Instantly-Integration (sofort: `sync_instantly`), sonst `mark_leads_contacted` |
 
 Der Agent bedient weder Zapmail noch einen Domain-Anbieter, und in Instantly nur, was über DealSupply geht:
 die Übergabe einer Kampagne über ihre eigenen Werkzeuge (Phase 2) und, mit eingeschaltetem Zugang, den
-Tunnel (`instantly_read`, `prepare_external_write`) für alles andere, etwa Postfächer oder Zahlen. Er
-erklärt die Schritte, prüft Angaben des Nutzers gegen die Checklisten und erledigt die DealSupply-Seite per MCP.
+Tunnel für alles andere, etwa Postfächer oder Zahlen: lesen mit `instantly_read` bzw. `close_read` ohne
+Rückfrage, schreiben nur nach Regel 9 (`prepare_external_write` → Vorschau zeigen → Ja →
+`confirm_external_write`). Er erklärt die Schritte, prüft Angaben des Nutzers gegen die Checklisten und erledigt die DealSupply-Seite per MCP.
 Käufe und Abos (Domains, Zapmail, Instantly) entscheidet und bezahlt der Kunde.
 
 ## Regeln
@@ -70,6 +71,21 @@ Käufe und Abos (Domains, Zapmail, Instantly) entscheidet und bezahlt der Kunde.
    MCP 4.69.0 mit `use_campaign_tool` ab und nennt das Werkzeug: `push_leads_to_instantly` bzw.
    `transfer_mails_to_instantly`. Auch auf älteren Servern so halten; sonst führt die App einen falschen
    Stand. Einstellungen der Instantly-Kampagne und Kampagnen ohne Verknüpfung bleiben im Tunnel offen.
+9. **Schreiben über den Tunnel nur mit Vorschau und Ja.** Was in Instantly oder Close etwas anlegt, ändert,
+   löscht, sendet oder kostet (und kein eigenes Werkzeug der Kampagne hat), geht in drei Schritten:
+   1. `prepare_external_write(provider, method, path, query?, body?)` (`provider` `instantly` oder `close`)
+      sendet nichts und antwortet mit dem genauen Aufruf, dem verbundenen Konto, den Warnhinweisen
+      (`costs_money`, `irreversible`, `sends_messages`, `exposes_data`, `running_campaign`,
+      `replaces_values` …) und einer `confirmation_id` (15 Minuten gültig). Vor einem `PATCH` oder `PUT` den
+      Stand mit `instantly_read` bzw. `close_read` lesen: Listen und Objekte werden oft als Ganzes ersetzt.
+   2. Dem Nutzer Konto, Methode, Adresse, Query, Body und jeden Warnhinweis so zeigen, wie sie kommen, und auf
+      sein ausdrückliches Ja zu genau diesem Aufruf warten.
+   3. Erst dann `confirm_external_write(confirmation_id)`. Ein Ja gilt für genau eine Vorschau; ein neuer oder
+      geänderter Aufruf braucht eine neue. `outcome: unknown`: nie wiederholen, erst den Stand lesen und es
+      dem Nutzer sagen. `confirmation_expired`, `connection_changed`, `confirmation_not_found`: es wurde nichts
+      gesendet, neue Vorschau.
+   Wo ein eigenes Werkzeug den Wunsch abdeckt (`set_close_sync`, die Werkzeuge der Kampagne in Phase 2), geht
+   es über das Werkzeug, nicht über den Tunnel.
 
 ## Phase 1: Setup (parallel zur Arbeit in DealSupply)
 
@@ -83,8 +99,10 @@ abhaken.
 
 ## Phase 2: Übergabe aus DealSupply
 
-1. `list_campaigns` und `export_campaign_blueprint(campaign_id)`: Stimmt die Kampagne, sind Sequenz
-   und Variablen nach `outreach-copy` geprüft? Ab MCP 4.27.0 zeigt
+1. `list_campaigns`, dann die Kampagne lesen: Stimmt sie, sind Sequenz und Variablen nach `outreach-copy`
+   geprüft? Nennt `ping.features` `campaign_part_edit`, `get_campaign_part(campaign_id, part="sequence")`
+   (Mails, Betreffe, Wartezeiten, Zahl der Varianten) und `part="variables"`, den Text einer Mail bei Bedarf
+   mit `part="mail"`; den ganzen `export_campaign_blueprint(campaign_id)` nur ohne die Fähigkeit. Ab MCP 4.27.0 zeigt
    `get_campaign_part(campaign_id, part="state")`, ob die Mails schon in Instantly stehen
    (`mails_in_instantly`) und ob Instantly einen älteren Text hält als DealSupply
    (`instantly_outdated`: dann fehlt noch die Übertragung der Änderungen). Mit `instantly_status` in

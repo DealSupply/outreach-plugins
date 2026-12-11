@@ -9,10 +9,11 @@ description: Use when user says "Personensuche", "Entscheider finden", "Ansprech
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
-Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröße und Ort. Sie hat drei Teile:
+Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröße und Ort. Sie hat drei Teile, davor optional die Firmensuche nach Beschreibung:
 
 | Teil | Werkzeuge | Kosten |
 |---|---|---|
+| Firmen nach Beschreibung vorab (optional, ab MCP 4.51.0) | `find_companies` | nichts |
 | Suchen und blättern | `search_people_filter_values`, `create_people_search`, `list_people_results`, `update_prospect_search` | in der Regel nichts; ab MCP 4.25.0 kann eine neue Suche einen kleinen Betrag kosten (`search_cost`, siehe unten) |
 | Personen als Leads übernehmen | `quote_people_import`, dann `import_people` | Credits je Person, die ein neuer Lead wird |
 | E-Mail-Adressen suchen | `quote_people_email_search`, dann `start_people_email_search` | Credits je bestätigter persönlicher Adresse |
@@ -55,6 +56,14 @@ Fragen, was fehlt: welche Rolle (Jobtitel, Führungsebene, Abteilung), in welche
 5. **Funktion** (Vertriebsleiter, Head of Marketing): `job_titles` in beiden Sprachen. Ohne `exact_job_titles` kommen auch verwandte Titel mit (zu „Head of Marketing“ auch „Marketing Manager“). Zeigen die Beispiele das, `exact_job_titles: true` setzen und alle gewünschten Schreibweisen aufzählen, statt die Ausreißer einzeln abzuwählen.
 6. **Ort:** ein kleiner Ort findet wenige Personen. Eine Region sind mehrere Orte in einem `include`, jeder über die Ortssuche geholt (Schritt 2).
 7. **`business_models`** ist Freitext zum Geschäftsmodell der Firma. Welche Begriffe dort treffen, ist nicht dokumentiert: nur auf Wunsch des Nutzers nutzen und ihm offen sagen, dass das ein Versuch ist.
+
+**Firmen zuerst über die Beschreibung (ab MCP 4.51.0, `find_companies` in der Tool-Liste).** Ist die Zielgruppe über das bestimmt, was eine Firma ist, nicht über Branche und Ort („Shopify-Shops in Deutschland mit 1 bis 10 Leuten“, „Business-Coaches in Deutschland“), passen Branche und Stichworte oft schlecht. Dann zuerst die Firmen suchen und ihre Domains in die Personensuche geben:
+
+1. `find_companies(query)` mit einem Satz auf Deutsch oder Englisch, Land und Firmengröße im Satz selbst (ohne Größe kommen meist Konzerne). Filter (`countries`, `headcounts`, `industries`, `technologies`) nur in einem Aufruf ohne `query`; neben einem Satz wirken sie nicht. Kostet nichts und legt keinen Lead an.
+2. Dem Nutzer `total`, die von der Quelle verwendeten `filters` und einige Firmen zeigen; Firmen mit `no_personal_address: true` nennen, nie still weglassen. Etwa ein Drittel der Treffer (Verbände, Portale, Agenturen) passt oft nicht; die Qualifizierung der Kampagne sortiert sie später aus. Einen Satz nie mit `offset` weiterblättern (die Quelle liest ihn bei jedem Aufruf neu, das wäre eine andere Suche); für weitere Firmen den Satz ändern oder schärfen. Verlässlich blättern lässt sich nur eine Suche mit Filtern ohne `query`.
+3. Bis zu 50 Domains in `lists.domains.include` der Personensuche (`create_people_search` bzw. `update_prospect_search`), mit `seniorities` `owner`, `founder`, `c_suite`, `partner` für die Leitung, dann weiter mit Schritt 3 (Probe) und dem Angebot (`quote_people_import`).
+
+Lokale Handwerker und Praxen sind in Firmendatenbanken dünn: für sie `outreach-leads-finden` (Google Maps).
 
 ### 2. Filterwerte aus dem Katalog holen
 

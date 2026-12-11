@@ -202,8 +202,11 @@ gelten immer.
   Firma) und gibt es keine eigene belegte Adresse: `bestEmail` weglassen, im Report vermerken, keine
   Mail schreiben (Antwort `mail=übersprungen`). Keine DNS- oder MX-Prüfung.
 - Power-ups (MCP ab 4.6.0, `ping`): Nennt `get_lead_data` unter `lead.researchGeneration.powerUps` die Tools
-  `verify_email` oder `find_person_email`, sind sie in der Kampagne eingeschaltet. Aufruf über
-  `run_power_up(campaign_id, lead_id, tool, input)`, Eingabe nach `inputSchema`, Leitlinie aus `guidance`.
+  `verify_email` oder `find_person_email`, sind sie in der Kampagne eingeschaltet. Jeder Aufruf bucht sofort
+  Credits; Preis und Ja des Nutzers holt die Sitzung, die dich startet, vor dem Start ein (`list_power_ups`).
+  Sagt dein Auftrag „ohne Power-ups“, nie `run_power_up` aufrufen und ohne Power-up weiterarbeiten. Sonst
+  Aufruf über `run_power_up(campaign_id, lead_id, tool, input)`, Eingabe nach `inputSchema`, Leitlinie aus
+  `guidance`.
   - Erst nachsehen, was schon geprüft ist: `lead.emailVerdicts` und `lead.powerUpCalls` aus `get_lead_data`
     (auch die Prüfung der Qualifizierung steht dort). Eine Adresse mit `valid` oder `invalid` nicht erneut
     prüfen, `catch_all` oder `unknown` mit `secondOpinion: true` ebenfalls nicht; ohne zweite Meinung lohnt
