@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-11 – outreach 0.17.0 (Copy-Regeln nur noch aus der App)
+
+DS-399. Das Plugin führt keine eigene Fassung der Copy-Regeln mehr. Die Regeln für Betreff, Intro, Mail 1 bis 4, Anrede, Ausgabe und Formales kommen nur noch über `get_copy_rules(campaign_id, parts=[…])` (ab MCP 4.45.0), je Teil mit Prüfliste; die Werte eines Leads prüfen Agents gegen `lead.emailGeneration.systemPrompt`. Fehlt `get_copy_rules` (keine Verbindung, Server vor 4.45.0), sagen die Skills, dass die Regeln fehlen, statt nach einer alten Fassung zu schreiben.
+
+**outreach**
+- `outreach-copy` → von rund 1.050 auf rund 550 Zeilen: Kampagnensprache, Tonalität, Anrede, Anatomie, Intro-Regeln, Chance-Winkel, Sequenz, Betreffzeilen, harte Verbote, Selbstprüfung und Prüfliste stehen nicht mehr im Skill, sondern als Verweis auf die Teile der App (neue Tabelle „Welcher Teil wofür“). Bleiben: das Gespräch zum Angebot (Karten A–E, Werttest, Überleitungen), die festen Sätze je Karte (zweiter Satz, Schlussfrage, Muster), „Angebot je Lead“, Anrede im Blueprint, Prompts der Variablen, Platzhalter, Sequenz im Blueprint, Tests für Erfahrene und die neue „Prüfung des Blueprints“ (Aufbau, Variablen vorhanden, Platzhalter auflösbar, feste Sätze, Anrede stimmig, Prompts, Varianten). `check_copy.py` bleibt als mechanische Hilfe; wo es abweicht, gilt die App.
+- `references/copy-lehre.md` → nur noch Hintergrund (Grundhaltung, warum Opener und Überleitung wirken, Beschwerdequote) und eine Tabelle, welcher frühere Abschnitt heute in welchem Teil der App steht.
+- `outreach-generate` → hängt keine Abschnitte aus `outreach-copy` mehr an die Agenten; die Prüfliste je Variable verweist auf die Regeln im `systemPrompt`.
+- `outreach-verify` → die Sequenz wird gegen die ganzen Regeln der App (`["intro"]`, `["mails"]`) und die Prüfung des Blueprints geprüft, die Werte je Lead gegen den `systemPrompt`; die abgeschriebene Checkliste je Variable ist weg.
+- `verify-agent` → prüft jeden Wert gegen den `systemPrompt` des Leads, auch in deutschen Kampagnen, und liest einmal den Teil `formal` (Abmeldezeile); die abgeschriebenen Regeln zu Schluss, Sternen, Länge, Copy, Chance-Winkel, Betreff, Abmeldezeile, „Angebot je Lead“ und Routing sind weg. Es bleiben Fakten gegen Recherche und Quelle, Person und Routing-Namen, Person 2 und Fall D, die Regeln der Kampagne, Kontaktstatus, Adressprüfung, ungefähre Firmenzahlen, Tracking als Aufhänger, das Urteilsschema mit Marken des Servers und drei ausdrücklich markierte Zusätze (Preis als Aufhänger, Beobachtung zur Website nur in Chance-Variablen, frühere Abmeldezeile). Ohne Regeln im `systemPrompt` oder ohne `get_copy_rules` gibt er nie frei.
+- `lead-agent` → keine eigene Intro-Gegenprobe mehr, er prüft gegen den `systemPrompt`; fehlen dort die Regeln, meldet er `copy-regeln-fehlen`.
+- `outreach-campaign` (auch `references/copywriting.md`, `references/research.md`), `outreach-launch` (Launch-Check), `outreach-abo-lauf`, `outreach-kampagne-aendern`, `outreach-setup`, `marketing-offer.md`, `beispiel-blueprint.md` → verweisen auf die Teile der App statt auf entfallene Abschnitte.
+- `kern/` bleibt unverändert die Quelle des Heartbeat-Skills `cold-mail-copy`; die README sagt jetzt, dass kein Outreach-Skill ihn als Regelquelle liest.
+
 ## 2026-12-11 – outreach 0.16.0 (Credits und Versand nur nach Ja, ungenutzte Werkzeuge nutzen)
 
 DS-537. Was Credits kostet oder nach Instantly bzw. Close geht, läuft jetzt überall erst nach einem Ja; Werkzeuge, die der Server schon hatte, die Skills aber nicht nannten, sind eingebunden. Mit älteren Servern verhält sich das Plugin wie 0.15.0.

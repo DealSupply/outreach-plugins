@@ -129,7 +129,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
     findet `list_prospect_searches(kind="people")`, und das Angebot der E-Mail-Suche nennt
     `subscription_required`;
   - ab 4.45.0 liefert `get_copy_rules` die Copy-Regeln der App ganz oder in Teilen (`outreach-copy`,
-    „Die Regeln der App zuerst“); ab 4.45.1 meldet `find_similar_companies` eine Ablehnung der
+    „Die Regeln aus der App“); ab 4.45.1 meldet `find_similar_companies` eine Ablehnung der
     Datenquelle ohne Kosten als `rate_limited`; ab 4.46.0 tragen Telefonnummern ihre Art (`phoneType`,
     `lead.phoneLines`: Mobil, Festnetz, Service oder ungeprüft).
 - `get_credit_balance`: Abrechnungsmodus und Konto. Bei `billing_mode: credits` die verfügbaren Credits

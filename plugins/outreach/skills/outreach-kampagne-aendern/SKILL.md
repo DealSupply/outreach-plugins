@@ -120,7 +120,9 @@ in `outreach-campaign` oder die App.
 ## Copy-Regeln: nur so weit wie die Änderung
 
 Ab MCP 4.45.0 kommen die Regeln aus der App (`get_copy_rules`, immer mit `campaign_id`: dann gelten Sprache,
-Anrede und die festen Sätze der Kampagne). Auf älteren Servern gilt der Skill `outreach-copy`.
+Anrede und die festen Sätze der Kampagne). Fehlt `get_copy_rules` (ältere Server, keine Verbindung), fehlen
+die Regeln: das dem Nutzer sagen und keinen Text nach einer alten Fassung schreiben (`outreach-copy`); Änderungen
+ohne Text (Wartezeit, Name, Schalter) gehen trotzdem.
 
 **Klein ist eine Stelle: ein Betreff, ein Satz, ein Absatz oder die Anweisung einer Variable**
 (Entscheidung vom 17.11.2026, so steht es auch in `get_copy_rules`). Für Kleines nur den passenden Teil samt
@@ -446,6 +448,6 @@ einen Vollersatz.
 ## Verwandt
 
 - `outreach-campaign`: anlegen, leere Kampagne füllen, neu aufsetzen, Vollersatz, Setup-Check, Freigabe
-- `outreach-copy`: die Copy-Lehre, wenn neu geschrieben wird
+- `outreach-copy`: Angebot, Bau des Blueprints und welcher Teil der Copy-Regeln der App wann, wenn neu geschrieben wird
 - `outreach-pipeline`: Leads neu schreiben (Angebot, Ja, Start)
 - `outreach-launch`: Instantly verknüpfen, Leads übertragen, Auswertung
