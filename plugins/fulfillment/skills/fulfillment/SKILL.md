@@ -84,7 +84,9 @@ Eine Frage, wenn es nicht aus dem Auftrag hervorgeht:
 | fertige Liste mit passenden Kunden, Leads, Kontakten | `demo-leadliste` |
 | Kaltakquise-/Outreach-System, Akquise-Kampagne, Sequenz für den Lead | `demo-kampagne` |
 
-4. Nach dem Bau immer `demo-ausliefern`: veröffentlichen, Link am Lead speichern, Antwort-Text.
+4. Nach dem Bau immer `demo-ausliefern`: veröffentlichen, Link am Lead speichern, dann den
+   nächsten Schritt nach dem Grundkurs: zuerst anrufen und die Demo im Termin gemeinsam ansehen,
+   nicht einfach den Link schicken.
 
 Passt das Offer in keine Zeile: Machbarkeits-Check aus `demo-katalog.md` (Abschnitt „Unbekanntes
 Offer“) durchgehen und dem Nutzer ehrlich sagen, was mit KI geht und was er selbst machen muss.
@@ -99,4 +101,5 @@ Datei zum Herunterladen; der Nutzer veröffentlicht per Drag & Drop.
 ## Abschluss
 
 Kurz berichten: Kampagne, Lead, Offer, gebaute Demo-Art, Link, ob der Link am Lead gespeichert ist,
-was der Nutzer noch selbst tun muss (z. B. Antwort abschicken).
+was der Nutzer noch selbst tun muss (anrufen und einen Termin ausmachen; erst nach zwei, drei
+vergeblichen Versuchen ein kurzes Loom-Video).

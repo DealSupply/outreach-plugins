@@ -50,7 +50,9 @@ apify datasets get-items {datasetId} --format json
 1. **Kein kostenpflichtiger Lauf ohne genannten Preis.** Vorher aus `apify-actors.md`/`kosten.md`
    kalkulieren und dem Nutzer nennen: „Das kostet etwa X $ — ok?"
 2. **Jeder Lauf hat einen Kosten-Deckel** (maxTotalChargeUsd bzw. Query-Parameter).
-3. **Pilot vor Skalierung.** Erst ~50 Ergebnisse in EINER Stadt, Trefferquote prüfen, dann hochziehen.
+3. **Kleiner Test vor dem großen Lauf.** Erst ~50 Ergebnisse in EINER Stadt, dann hochziehen. Mit
+   DealSupply nur grob prüfen, ob die richtige Art Firmen kommt; ohne DealSupply die Trefferquote
+   (Leitsatz 4 in `datenbeschaffung`).
 4. **Actor-IDs kommen aus `apify-actors.md`** — nie raten, nie aus dem Gedächtnis.
 5. **Nie einen Actor freigeben, der Vollzugriff auf das Apify-Konto verlangt** („requires full
    access to your account“). Er könnte mit dem Token des Kunden alles im Konto tun. Einen anderen

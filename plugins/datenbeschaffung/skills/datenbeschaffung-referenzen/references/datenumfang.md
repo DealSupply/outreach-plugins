@@ -16,7 +16,7 @@
 |---|---|
 | Qualifizierung | Startseite, Kontakt- und Angebotsseite, Screenshots mobil und Desktop. Importierte Kategorie, Bewertung, Reichweite und Ort nutzt sie als Hilfsevidenz. |
 | Recherche | 3 bis 20 Seiten der Website, je nach Recherche-Tiefe der Kampagne (`quick` 3 bis 5, `standard` 8 bis 12, `deep` 10 bis 20); das Impressum ist Pflicht. Findet den Ansprechpartner mit Rolle und ersetzt eine Rollen-Adresse (info@) durch die persönliche Adresse, wenn sie eine findet. Dazu 2, 3 oder 5 Websuchen (Register, Bewertungen, Presse). |
-| Nicht | Google Maps und Google-Bewertungen abrufen, LinkedIn, Instagram, Shop-Technologie, Daten von Verkaufsplattformen. Was davon in die Mail soll, muss mit dem Import kommen. |
+| Nicht | LinkedIn, Instagram, Shop-Technologie, Daten von Verkaufsplattformen. Was davon in die Mail soll, muss mit dem Import kommen. Google-Bewertungen holt die Recherche im Server-Lauf ab MCP 4.50.0 selbst (Power-up Google-Bewertungen, ab Werk an); ein Maps-Lauf bringt Bewertung und Rezensionen trotzdem gleich mit. |
 
 Daraus folgt:
 
@@ -63,35 +63,41 @@ Weitere Rohfelder nur mit `--keep` und nur, wenn sie einen Einstieg tragen, den 
 | Zusatz | Preis (GOLD) | Warum aus |
 |---|---|---|
 | Business-Leads-Anreicherung (Entscheider, Arbeits-E-Mail) | 0,004 $ je Lead | Macht die Recherche. |
-| E-Mail-Verifizierung im Actor | 0,002 $ je Adresse | Der eigene Verifier kostet 0,0006 $ (`listen-qualitaet`). |
+| E-Mail-Verifizierung im Actor | 0,002 $ je Adresse | Mit DealSupply prüft der E-Mail-Check der Kampagne; ohne DealSupply kostet der eigene Verifier 0,0006 $ (`listen-qualitaet`). |
 | Social-Profile, Bilder, Wettbewerber-Analyse | ab 0,00026 $ je Stück | Kein Einstieg für die Mail. |
 
 ## Die Kontaktlücke: vorab anreichern oder der Recherche überlassen
 
 Treffer ohne Adresse (bei Maps 20 bis 50 %) dürfen ab MCP 4.0.0 mit ihrer eigenen Website
 importiert werden: Die Recherche sucht dann die Kontaktadresse (Impressum, Kontaktseite, Footer).
-Findet sie keine, scheidet der Lead aus und bekommt keine Mail. Auf älteren Servern braucht jede
-Zeile weiter eine Adresse; dann gilt die Reihenfolge unten als Pflicht.
+Findet sie keine, entsteht für den Lead keine Mail. Auf älteren Servern braucht jede Zeile weiter
+eine Adresse; dann gilt die Reihenfolge unten als Pflicht.
+
+**Mit DealSupply ist der Standard: direkt mit Website importieren.** Ansprechpartner und
+E-Mail-Adresse sucht DealSupply; mehr lässt der Nutzer nicht extra holen. Vorab anreichern wird
+nicht von sich aus angeboten, sondern nur in den Ausnahmen unten.
 
 Was eine Lücke kostet:
 
 | Weg | Kosten je Lead |
 |---|---|
-| Impressum-Actor vorab (`impressum-enrichment`) | rund 0,2 Cent je Domain plus Startgebühr, Batches ab etwa 50 Domains (`kosten.md`) |
-| DealSupply-Server-Lauf | Qualifizierung plus Recherche, rund 2 bis 3 Cent je Lead, auch wenn am Ende keine Adresse kommt; dazu ein Platz im Lead-Kontingent |
+| Impressum-Actor vorab (`impressum-enrichment`) | rund 0,2 Cent je Domain plus Startgebühr beim Anbieter (`kosten.md`) |
+| DealSupply-Server-Lauf | Qualifizierung plus Recherche in Credits nach dem Angebot von `quote_lead_run`, auch wenn am Ende keine Adresse kommt; dazu ein Platz im Lead-Kontingent |
 | Abo-Lauf | kein Geld, aber Abo-Kontingent je Lead |
 
-Entscheidung, jeweils mit dem Nutzer:
+Ausnahmen, in denen vorab angereichert wird, jeweils mit dem Nutzer:
 
 | Lage | Empfehlung |
 |---|---|
-| Quelle ohne Kontaktdaten (Google-Suche, LinkedIn-Firmen, Instagram-Websites, Händlerdomains) **und** ab etwa 50 Domains | Vorab `impressum-enrichment`: rund 10-mal billiger als die Recherche, und es läuft vor der Qualifizierung (29 von 40 LinkedIn-Firmen bekamen so eine Adresse). |
-| Maps-Lauf (Kontaktanreicherung ist schon im Preis) | Kein Zusatzlauf: Im Test vom 11.10.2026 fanden drei Impressum- und Kontakt-Actors für 28 Domains ohne Adresse nur 1 bis 5 Adressen. Leads mit eigener Website importieren (die Recherche sucht) oder abspalten; die niedrige Erwartung nennen. |
-| Liste unter 50 Leads oder Pilot | Nicht anreichern, die Recherche erledigt es. |
+| Der Nutzer will es ausdrücklich | Vorab `impressum-enrichment` mit genannten Kosten. Bei Quellen ohne Kontaktdaten (Google-Suche, LinkedIn-Firmen, Händlerdomains) bringt es viel (29 von 40 LinkedIn-Firmen bekamen so eine Adresse), nach einem Maps-Lauf kaum etwas (Zeile unten). |
 | `max_leads` knapp | Vorab anreichern oder Leads ohne Adresse weglassen: jeder importierte Lead belegt einen Platz, auch wenn er später ausscheidet. |
 | Abo-Lauf mit knappem Kontingent und großer Liste | Vorab anreichern. |
-| Verifizierte Adressen vor dem Import gewünscht (Bounce unter 3 %) | Vorab anreichern: Adressen aus der Recherche laufen nicht durch den Verifier (`listen-qualitaet`). |
-| Nicht-DACH-Domains | Optional `kontaktseiten-fallback`, sonst die Recherche. Erwartung und Grenzen: `ausserhalb-dach.md`. |
+| Server unter MCP 4.0.0 | Pflicht, sonst lassen sich Leads ohne Adresse nicht importieren. |
+| Maps-Lauf (Kontaktanreicherung ist schon im Preis) | Kein Zusatzlauf: Im Test vom 11.10.2026 fanden drei Impressum- und Kontakt-Actors für 28 Domains ohne Adresse nur 1 bis 5 Adressen. Leads mit eigener Website importieren (die Recherche sucht). |
+| Nicht-DACH-Domains | Die Recherche sucht; `kontaktseiten-fallback` nur auf Wunsch. Erwartung und Grenzen: `ausserhalb-dach.md`. |
+
+Adressen, die es nicht gibt, hält mit DealSupply der E-Mail-Check der Kampagne zurück (Power-up,
+im Credit-Modus); dafür braucht es keine Prüfung vor dem Import (`listen-qualitaet`, Schritt 3).
 
 Immer zuerst: die Adresse aus dem Impressum der Maps-Kontaktanreicherung nehmen (macht
 `build_csv.py` selbst, nur mit eigener Domain oder Freemail; fremde Firmen-Domains im Impressum sind

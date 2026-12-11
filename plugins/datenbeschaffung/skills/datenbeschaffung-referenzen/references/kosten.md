@@ -100,7 +100,8 @@ Plugins: Wo oben ein belegter Ist-Wert steht, gilt der. Vor jedem Lauf mit dem A
 |---|---|---|
 | B2B über Google, eine Branche DACH-weit (800 bis 1.200 Leads) mit Impressum | 3 bis 6 $ | 4 |
 | Shops über Google: eine Nischen-Suche / DACH komplett / 500 Shops mit Impressum | ca. 0,02 $ / ca. 1,60 $ / 4 bis 5 $ | 5 |
-| Coaches je 1.000 Leads: Google B2B / LinkedIn / Google-Website B2C / Google-Instagram / Hashtag | 10 bis 15 $ / 5 bis 10 $ / 10 bis 15 $ / 5 bis 8 $ / 3 bis 5 $ | 7 |
+| Coaches je 1.000 Leads: Google B2B / LinkedIn / Google-Website B2C / Google-Instagram | 10 bis 15 $ / 5 bis 10 $ / 10 bis 15 $ / 5 bis 8 $ | 7 |
+| Coaches über Hashtags: je 1.000 Beiträge (nicht Leads; daraus werden etwa 50 bis 150 passende Coaches) | 3 bis 5 $ | 7 |
 | Plattform-Verkäufer je 100 / 500 / 1.000 Seller: Amazon | ca. 0,40 $ / 2 $ / 4 $ | 8 |
 | dieselben: Etsy | ca. 0,50 $ / 2,50 $ / 5 $ | 8 |
 | dieselben: eBay | ca. 0,60 $ / 3 $ / 6 $ | 8 |

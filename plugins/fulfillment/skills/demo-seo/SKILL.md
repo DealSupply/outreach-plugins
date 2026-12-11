@@ -56,7 +56,8 @@ Wissen dazu (alle unter `../fulfillment-referenzen/references/`): `demo-katalog.
      Die Adresse kommt **nur einmal**, sofort sichern. Die Seite ist für Suchmaschinen gesperrt und
      läuft nach 30 Tagen ab. `show_powered_by=false` blendet den RankM8-Hinweis aus; die Adresse
      bleibt eine RankM8-Adresse. Danach den Link wie in `demo-ausliefern` am Lead speichern
-     (Abschnitt 3 „Link am Lead speichern“) und den Antwort-Text von dort nehmen; Netlify entfällt.
+     (Abschnitt 3 „Link am Lead speichern“) und den nächsten Schritt von dort nehmen (anrufen, im
+     Termin zeigen); Netlify entfällt.
    - **Eigene Seite:** wie Schritt 4, wenn die Seite unter eigener Adresse laufen oder Titel und
      `llms.txt` direkt enthalten soll.
 7. Zurückziehen, falls nötig: `revoke_quick_check_share(share_id)`.

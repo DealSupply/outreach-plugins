@@ -39,8 +39,10 @@ SmartScout liefern Umsatz und Marken, aber keine Kontaktdaten; deshalb ist Apify
   Live-Discovery über Keyword, Kategorie oder Seller-URL; sie liest die deutschen Händlerangaben
   mit und ist für DACH der interessantere, aber jüngere Weg.
 - **Etsy:** Zweistufig. Der Discovery-Actor findet Shops (Keyword, Standort, Verkäufe, Rating,
-  Shopalter), liefert aber keine E-Mail. Erst qualifizieren, dann **nur die priorisierten
-  Shop-URLs** in den Kontakt-Actor geben — nie die ganze Discovery-Menge anreichern.
+  Shopalter), liefert aber keine E-Mail. Ohne DealSupply erst qualifizieren, dann **nur die
+  priorisierten Shop-URLs** in den Kontakt-Actor geben, nie die ganze Discovery-Menge anreichern.
+  Mit DealSupply reicht die eigene Website aus dem Shop-Profil oder der Google-Suche (Schritt 6);
+  ob der Shop passt, prüft die Qualifizierung.
 - **eBay:** Der funktional beste Actor hat praktisch keine Nutzungshistorie. Er wird nur im
   Pilotmodus eingesetzt (Schritt 3), Fallbacks liefern Seller-URLs ohne Kontakte.
 
@@ -56,15 +58,19 @@ Kosten laut Kurshandbuch (Kap. 8, Stand 19.08.2026; Abrechnung je Ergebnis, kein
 | 500 Seller | ca. 2 $ | ca. 2,50 $ | ca. 3 $ |
 | 1.000 Seller | ca. 4 $ | ca. 5 $ | ca. 6 $ |
 
-Dazu kommen die Anreicherung der Händler-Websites (`impressum-enrichment`) und die Prüfung der
-Adressen. Ausgewertet wird:
+Ohne DealSupply kommen die Anreicherung der Händler-Websites (`impressum-enrichment`) und die
+Prüfung der Adressen dazu; mit DealSupply gehen Händler mit eigener Website direkt in die Liste,
+Ansprechpartner und E-Mail-Adresse sucht DealSupply. Ausgewertet wird:
 
 - Anteil mit brauchbarem Kontaktweg (E-Mail oder eigene Shop-Website)
 - Anteil im Zielland — Marktplätze mischen Länder gnadenlos
 - Anteil echter Händler im Sinne des ICP (kein Wiederverkäufer-Rauschen, keine Dropshipper)
 - Dubletten je Firma über mehrere Listings hinweg
 
-**Ab ~70 % ICP-Fit skalieren**, darunter Kategorien/Keywords schärfen und den Piloten wiederholen.
+**Mit DealSupply** reicht ein grober Blick: Woher kommen die Händler, und welche Kontaktwege bringt
+der Abruf wirklich? Passt das, skalieren; ob der einzelne Händler passt, prüft die Qualifizierung.
+**Ohne DealSupply ab ~70 % ICP-Fit skalieren.** Darunter bzw. bei falschem Zielland
+Kategorien/Keywords schärfen und den Piloten wiederholen.
 
 **Qualitäts-Einschätzung je Seller** (aus dem Kurs, Kap. 8): Der Amazon-Skill des alten Kurses gab
 jedem Seller einen Quality Score von 0 bis 100 aus drei Merkmalen: **Aktivität** (Verkäufe,
@@ -111,12 +117,13 @@ Shop-Seiten auf dem Marktplatz (amazon.de, etsy.com, ebay.de) sind Profil-Links,
 
 ## Schritt 6 — Die Kontakt-Lücke
 
-Etsy und die eBay-Fallbacks liefern oft nur Shop-URLs. Dann `impressum-enrichment` (deutsche Shops
+Etsy und die eBay-Fallbacks liefern oft nur Shop-URLs. **Mit DealSupply** (ab MCP 4.0.0) reicht
+die eigene Domain des Händlers für die Liste: Die Recherche sucht die Adresse dort, und ob der
+Händler passt, prüft die Qualifizierung; vorab anreichern nur in den Ausnahmen aus
+`datenumfang.md`, „Die Kontaktlücke“. **Ohne DealSupply** `impressum-enrichment` (deutsche Shops
 mit eigener Website) oder `kontaktseiten-fallback` (internationale Domains) über die **eigenen
-Domains der Händler** laufen lassen; mit DealSupply ab MCP 4.0.0 optional, dann sucht die
-Recherche die Adresse auf der Händler-Domain (Entscheidung nach `datenumfang.md`, „Die
-Kontaktlücke“); ohne DealSupply Pflicht. Händler ohne eigene Domain und ohne Adresse sind nicht
-importierbar.
+Domains der Händler** laufen lassen, als Pflicht. Händler ohne eigene Domain und ohne Adresse sind
+nicht importierbar: Die Seite auf dem Marktplatz allein reicht nicht.
 
 **Die eigene Website finden** (Kap. 8): Viele erfolgreiche Plattform-Händler haben neben dem Shop
 auf dem Marktplatz eine eigene Website. Zwei Wege, die billigste zuerst:
@@ -128,7 +135,10 @@ auf dem Marktplatz eine eigene Website. Zwei Wege, die billigste zuerst:
    fr` usw.): eine Suchseite je Händler, Kosten wie dort genannt. Übernommen wird nur eine Domain,
    die zum Namen passt und kein Portal ist.
 
-Sobald die Website steht, greift der normale Weg über das Impressum. Die Marktplatz-Domains selbst (amazon.de, etsy.com, ebay.de)
+Mit DealSupply für alle Shops der Liste die Links aus dem Shop-Profil übernehmen, ohne Vorauswahl
+nach Aktivität; nur die bezahlte Google-Suche je Händler braucht Preis und Freigabe. Sobald die
+Website steht, geht der Händler mit DealSupply so in die Liste, ohne DealSupply greift der normale
+Weg über das Impressum. Die Marktplatz-Domains selbst (amazon.de, etsy.com, ebay.de)
 werden **nie** angereichert — sie gehören in die `domainBlacklist` aus `noise-domains.md`, sonst
 werden sie voll berechnet.
 

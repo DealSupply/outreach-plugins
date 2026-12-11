@@ -45,5 +45,5 @@ Kein Grund für das teuerste Modell; wichtig ist ein Modell mit Tool-Unterstütz
 ## Was NICHT gebraucht wird
 
 - Kein Outscraper-Account (nur für sehr große Volumina, siehe `outscraper-bulk`-Skill)
-- Kein LinkedIn-Account und keine Cookies (unsere LinkedIn-Empfehlung arbeitet ohne — Sperr-Risiko null)
+- Kein LinkedIn-Account und keine Cookies (unsere LinkedIn-Empfehlung arbeitet ohne Anmeldung; das eigene LinkedIn-Konto des Nutzers ist nicht beteiligt)
 - Kein Clay/PhantomBuster-Abo

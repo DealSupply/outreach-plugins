@@ -78,7 +78,9 @@ Deckel ≤ 0,50 $. Pilotstadt: B2B Frankfurt oder München, B2C Berlin oder Wien
 python3 ../datenbeschaffung-referenzen/scripts/process_serp.py --in serp-pilot.json --out coaches-pilot.csv --report
 ```
 
-**Ab ~70 % Fit skalieren.** Für Ernährung und Spiritualität sind 60–70 % nach Filterung schon ein
+**Mit DealSupply** nur grob prüfen, ob die richtige Art Coaches kommt (eigene Website, passende
+Nische); passt das, skalieren, aussortieren macht die Qualifizierung. **Ohne DealSupply ab ~70 %
+Fit skalieren.** Für Ernährung und Spiritualität sind 60–70 % nach Filterung schon ein
 gutes Ergebnis (belegt) — hier lieber eine Query-Variante tauschen als die Seitenzahl erhöhen.
 Durchgerutschte Portale vor dem Skalieren in `noise-domains.md` eintragen.
 

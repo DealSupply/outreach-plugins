@@ -194,6 +194,6 @@ Der Server antwortet mit `<code>: <Meldung>`.
 ## Verwandt
 
 - `outreach-leads-finden`: lokale Betriebe über Google Maps finden.
-- `outreach-personensuche`: Entscheider in Firmen finden.
+- `outreach-personensuche`: Entscheider in Firmen finden, ab MCP 4.51.0 auch Firmen nach Beschreibung (Shop-System, Branche, Größe, Land).
 - `outreach-campaign`, `outreach-pipeline`: Kampagne einrichten und die Leads verarbeiten.
 - `outreach-lists`: die Liste ansehen oder in eine Kampagne übernehmen.

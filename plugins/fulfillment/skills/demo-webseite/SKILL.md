@@ -64,7 +64,8 @@ das ändern, was gesagt wird, sonst nichts**, danach erneut zeigen. Erst nach se
 
 ### 6. Übergabe
 
-`demo-ausliefern` laden: veröffentlichen, Link am Lead speichern, Antwort-Text.
+`demo-ausliefern` laden: veröffentlichen, Link am Lead speichern, nächster Schritt (anrufen, im
+Termin zeigen).
 
 ## Grenzen
 

@@ -1,4 +1,4 @@
-# Marketing Offer — der Türöffner, der 80 % der Reply Rate macht
+# Marketing Offer — der Türöffner
 
 > Offer-Lehre zu `outreach-copy`. Bei einem Widerspruch gilt die `SKILL.md` des Skills.
 > Die Formulierungen sind deutsch. In englischen Kampagnen (`campaign.language` `en`) nicht übersetzen;
@@ -10,7 +10,7 @@
 
 ## Grundhaltung
 
-Das Offer bestimmt 80 % der Reply Rate. Die Copy transportiert es nur. Wer an der Copy schraubt, während das Offer schwach ist, optimiert die Verpackung eines Produkts, das keiner will.
+Das Offer entscheidet, ob jemand antwortet. Die Copy transportiert es nur. Wer an der Copy schraubt, während das Offer schwach ist, optimiert die Verpackung eines Produkts, das keiner will.
 
 Und der Marketing Offer ist nicht deine Dienstleistung. Er ist der Türöffner: das konkrete, greifbare Ding, das den Erstkontakt trägt. Die Dienstleistung verkaufst du später im Gespräch. Wer beides verwechselt, schreibt eine Verkaufsmail statt eines Geschenks - und Verkaufsmails werden gelöscht.
 
@@ -81,7 +81,7 @@ Der häufigste Fehler beim Formulieren: Der Nutzer beschreibt, was er macht, nic
 
 Die rechte Spalte ist die Sprache für Offer und Mail. Die linke steht auf seiner Website.
 
-## Reziprozitäts-Upgrade (optional, verdoppelt Reply Rate)
+## Reziprozitäts-Upgrade (optional)
 
 Statt „Darf ich dir etwas anbieten?" sagen wir „Ich habe schon etwas für dich gemacht, darf ich es dir zusenden?"
 
@@ -184,8 +184,7 @@ Quoten immer als Spanne nennen („bis zu 100 %"), nie als Zusage - die Förderh
 
 Quelle: Kurs Outbound 3.0, Lektion 2.5 „Die Offer-Bibliothek“. Alle folgen der Master-Formel (Lob →
 „Deswegen …“ → Offer → Feinheiten-Satz → „Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig
-unverbindlich natürlich.“; der Kurs trägt das „morgen“ noch im Halbsatz „… und werde morgen mit [dem
-Deliverable] fertig.“). Nur das Offer wechselt. Die Formulierungen sind Vorlagen
+unverbindlich natürlich.“; „morgen“ steht nur in dieser Schlussfrage). Nur das Offer wechselt. Die Formulierungen sind Vorlagen
 für die Überleitung in Mail 1, Pronomen an die `salutation` der Kampagne anpassen (Standard: du,
 Singular).
 
@@ -220,7 +219,9 @@ Ohne Follow-up verpufft auch ein gutes Offer — viele Leads sehen erst den Nach
 
 ## Das Offer schnell liefern
 
-Wer ein Offer verspricht, muss liefern können, bevor der Lead kalt wird. Vorlagen und Prozesse, mit denen das versprochene Deliverable in Stunden statt Tagen rausgeht, gehören vor den Versand geklärt. Ein Offer, dessen Einlösung eine Woche dauert, ist in der Wirkung ein gebrochenes Versprechen.
+Wer ein Offer verspricht, muss liefern können, bevor der Lead kalt wird. Die App rechnet mit höchstens 5 bis 10 Minuten eigener Arbeit je Antwort, mit KI: Karte C wird bis morgen fertig, wie die Schlussfrage es anbietet; eine Teilleistung (Karte A) entsteht nach dem Anruf. Dafür vor dem Versand einmal eine gute Vorlage für die Branche bauen und sie je Betrieb anpassen (Leistungen und Farben von seiner Website übernehmen, dann prüfen, ob es wirklich passt). Kommen mehr Antworten, als der Nutzer schafft, lieber das Tageslimit in Instantly senken. Gebaut wird mit dem Plugin **fulfillment**.
+
+Nach der Antwort den Türöffner nicht einfach losschicken, auch wenn die Mail angeboten hat, ihn zuzusenden: zuerst anrufen, hören, was der Betrieb braucht, und einen Termin ausmachen, an dem beide ihn gemeinsam ansehen. Fragt er, warum nicht per Mail: Er ist noch in den letzten Feinheiten und wird im Termin gezeigt. Erreicht der Nutzer nach zwei, drei Versuchen niemanden, zeigt er den Türöffner in einem kurzen Loom-Video; die Dateien selbst schickt er nicht mit, in diese Mail gehört der Link zur Terminbuchung.
 
 ## Was kein Offer ist
 

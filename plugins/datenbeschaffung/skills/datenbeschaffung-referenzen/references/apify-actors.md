@@ -72,7 +72,7 @@ danach die LinkedIn-Firmensuche plus Impressum; Datenbanken erst, wenn beides ni
 
 | Rang | Actor | Preis | Warum |
 |---|---|---|---|
-| Primär | `harvestapi/linkedin-profile-search` | Short 0,002 $/Profil (Seite voll) · Full 0,0032 $ · Full+E-Mail 0,008 $ | **Kein LinkedIn-Login, keine Cookies** (Sperr-Risiko null — hartes Kriterium). 41 strukturierte Filter. Belegt: freie Query = ⅔ Noise → **Standort + Jobtitel IMMER über die strukturierten Filter** |
+| Primär | `harvestapi/linkedin-profile-search` | Short 0,002 $/Profil (Seite voll) · Full 0,0032 $ · Full+E-Mail 0,008 $ | **Kein LinkedIn-Login, keine Cookies** (kein Konto des Kunden beteiligt, hartes Kriterium). 41 strukturierte Filter. Belegt: freie Query = ⅔ Noise → **Standort + Jobtitel IMMER über die strukturierten Filter** |
 | Szenario | `harvestapi/linkedin-company-employees` | Basic 0,0015 $/Profil | Wenn die Zielfirmen schon bekannt sind (account-based) |
 | Enrichment | `apimaestro/linkedin-profile-detail` | 0,005 $/Profil inkl. E-Mail-Suche | Für bereits bekannte Profil-URLs |
 

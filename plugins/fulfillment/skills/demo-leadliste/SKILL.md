@@ -65,8 +65,9 @@ Eine Seite (HTML, schlicht, Grundlage `../fulfillment-referenzen/references/webs
 4. Die ersten 10 Einträge als Vorschau mit „Warum passend“
 5. Was als Nächstes möglich wäre (mehr Regionen, laufende Suche), nur nach Angaben des Nutzers
 
-Die vollständige Liste (CSV) **nicht** öffentlich mitveröffentlichen; sie geht nach der Antwort per
-Mail an den Lead. Hinweis zur Nutzung: „nur Firmen, öffentlich erreichbare Kontakte; Ansprache nach
+Die vollständige Liste (CSV) **nicht** öffentlich mitveröffentlichen und nicht vorab per Mail an
+den Lead schicken: Nach der Antwort ruft der Nutzer zuerst an und zeigt das Ergebnis im Termin
+(`demo-ausliefern`). Hinweis zur Nutzung: „nur Firmen, öffentlich erreichbare Kontakte; Ansprache nach
 den geltenden Regeln für Werbung“.
 
 ### 5. Prüfen und ausliefern

@@ -6,7 +6,7 @@
 ## Maßstab
 
 Ein Offer taugt als Türöffner, wenn der Nutzer selbst nur **5–10 Minuten** pro Lead braucht
-(Prüfen, Abstimmen, Antwort schicken) und die KI den Rest in einem Lauf schafft. Mit Laufzeit der KI
+(Prüfen, Abstimmen, im Termin zeigen) und die KI den Rest in einem Lauf schafft. Mit Laufzeit der KI
 sind das je nach Demo-Art 10–30 Minuten (Spalte „Aufwand“). Die Cold-Mail verspricht „morgen
 fertig“; der Aufwand fällt erst an, wenn jemand antwortet.
 

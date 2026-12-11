@@ -66,4 +66,5 @@ erfinden, die als Team des Leads wirken.
 Eine Seite (HTML, schlicht) mit den Anzeigen als Karten: Bild oder Bildidee oben, Texte darunter,
 Zeichenzahlen klein daneben. Keine Logos oder Oberflächen von Meta oder Google nachbauen; neutral
 „So könnte die Anzeige aussehen“. Prüfen nach `qualitaet.md` (harte Punkte) und Branchenregeln,
-dann `demo-ausliefern`. Alternativ als Dokument zum Verschicken.
+dann `demo-ausliefern`. Alternativ als Dokument, das der Nutzer im Termin zeigt; vorab
+verschickt wird es nicht (`demo-ausliefern`).

@@ -6,6 +6,10 @@
 > (19.08.2026) und das, was die Werkzeuge technisch hergeben. Das dem Nutzer vor dem ersten Lauf
 > so sagen.
 
+Mit DealSupply vor dem externen Weg prüfen, ob die Firmensuche (Firmen nach Beschreibung, ab MCP
+4.51.0, `find_companies` mit `countries`, Skill `outreach-personensuche`) oder die Personensuche das
+Zielland abdeckt. Leads finden über Maps und die ähnlichen Firmen gibt es nur für DACH.
+
 ## Was belegt ist
 
 | Aussage | Quelle |

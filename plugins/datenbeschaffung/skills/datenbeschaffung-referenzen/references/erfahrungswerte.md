@@ -4,7 +4,8 @@
 > Quelle gehören nicht in diese Datei. Die Wege verweisen hierher, statt Zahlen zu wiederholen.
 >
 > Lesart „Trefferquote": Anteil der SERP-Domains, die nach dem Filtern (`process_serp.py`)
-> wirklich zum ICP passen. Die Pilot-Schwelle des Pakets (~70 %) gilt gegen genau diese Zahl.
+> wirklich zum ICP passen. Die Pilot-Schwelle des Pakets ohne DealSupply (~70 %) gilt gegen genau
+> diese Zahl; mit DealSupply prüft der kleine Test nur grob, ob die richtige Art Firmen kommt.
 
 ## Query-Varianten mit belegter Trefferquote
 

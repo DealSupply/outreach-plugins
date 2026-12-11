@@ -6,7 +6,7 @@ description: Weg D des Datenbeschaffungs-Pakets — B2C coaches and personal bra
 # Weg D — Instagram-Coaches über Google
 
 Der Weg für B2C-Coaches (Fitness, Ernährung, Mindset, Dating, Spiritualität): Sie haben selten einen
-Google-Maps-Eintrag und oft keine klassische Firmen-Website, aber fast immer ein Instagram-Profil.
+Google-Maps-Eintrag und oft keine klassische Firmen-Website, dafür häufig ein Instagram-Profil.
 Google indexiert diese Profile samt Anzeigename und Bio-Anfang — das ergibt eine billige Vorstufe,
 bevor Instagram selbst angefasst wird.
 
@@ -73,8 +73,10 @@ Regeln aus dem SERP-Dataset filtern:
 4. Offensichtliche Nicht-Personen aussortieren: Magazine, Listen-Artikel, Marken- und Studio-Accounts
    ohne Personenbezug.
 
-Auswertung dem Nutzer zeigen (gefundene Profile, Anteil mit Follower-Hinweis, 5–10 Beispiele) und
-gegen den ICP halten: **ab ~70 % Fit skalieren**, darunter Query-Schichten nachschärfen. Die gemessene
+Auswertung dem Nutzer zeigen (gefundene Profile, Anteil mit Follower-Hinweis, 5–10 Beispiele).
+**Mit DealSupply** nur grob prüfen, ob die richtige Art Coaches kommt; passt das, skalieren,
+aussortieren macht die Qualifizierung. **Ohne DealSupply** gegen den ICP halten: ab ~70 % Fit
+skalieren. Sonst Query-Schichten nachschärfen. Die gemessene
 Quote je Query-Schicht gehört mit Datum nach `../datenbeschaffung-referenzen/references/erfahrungswerte.md`.
 
 ## Schritt 4 — Skalierung
