@@ -19,8 +19,8 @@ passenden Skill. Dazu hält er die Workspace-Regel und die Melde-Regel, auf die 
 
 | Der Nutzer will … | Skill |
 |---|---|
-| eine Kampagne anlegen oder ändern | `outreach-campaign` |
-| an einer bestehenden Kampagne eine Mail (Betreff, Text, Wartezeit), eine Einstellung (Name, Sprache, Anrede, Recherche-Stufe, Kriterien) oder einen Variablen-Prompt ändern, oder nur einen Teil ansehen | `outreach-campaign`, Phase 3, „Gezielt ändern“ (ab MCP 4.27.0: `get_campaign_part`, `update_campaign_mail`, `update_campaign_setting`; die Kampagne wird dafür nicht ersetzt) |
+| eine Kampagne anlegen oder ausdrücklich neu aufsetzen | `outreach-campaign` |
+| an einer bestehenden Kampagne etwas ändern oder nur einen Teil ansehen: eine Mail (Betreff, Satz, Text, Wartezeit), eine Einstellung (Name, Sprache, Anrede, Recherche-Stufe, Kriterien), eine KI-Variable, Varianten und Tests, Mails anhängen oder löschen, „Angebot je Lead“, Leads herausnehmen, die Kampagne löschen oder kopieren, Änderungen nach Instantly übertragen | `outreach-kampagne-aendern` (ab MCP 4.27.0; die Kampagne wird dafür nicht ersetzt, neue Wege nur, wenn `ping.features` sie nennt) |
 | mit dem Start-Satz aus der App eine Kampagne einrichten („Richte mit outreach die Kampagne #123 ein.“) | `outreach-campaign`, Ablauf „Genannte leere Kampagne füllen“: genau diese Kampagne füllen, nie eine neue anlegen |
 | Cold-Mail-Copy schreiben oder prüfen, ein Marketing-Offer formulieren | `outreach-copy` (ab MCP 4.45.0 mit den Copy-Regeln der App aus `get_copy_rules`) |
 | neue lokale Betriebe als Leads finden, nach Branche und Gebiet über Google Maps („Leads finden“, „Friseure in Freiburg“) | `outreach-leads-finden` (ab MCP 4.16.0): Angebot zeigen, nach Zustimmung starten, Stand abfragen, an eine Kampagne übergeben |
@@ -113,6 +113,7 @@ Gilt für jeden Outreach-Skill. Viele Stellen sagen „ab MCP x“. So wird das 
 2. **Ein neues Werkzeug:** Steht es in der Tool-Liste deiner Umgebung, kennt der Server es; dafür braucht es kein `ping`. Fehlt es, gilt der Weg für ältere Server, den der Skill nennt.
 3. **Ein neuer Parameter oder ein neues Feld an einem alten Werkzeug** (etwa `filter` und `view_id`, `budget_credits`, `confirm_pushed_sequence_change`): Das zeigt die Tool-Liste nicht verlässlich. Hier entscheidet die Version aus `ping`. Einen Parameter, den die Version nicht kennt, nie mitschicken: Ältere Server übergehen ihn ohne Fehler.
 4. `list_campaigns` prüft nicht die Version, sondern nur, ob Kampagne und Workspace zum Auftrag passen.
+5. **Fähigkeiten (ab MCP 4.57.0):** `ping` nennt unter `features` die Wege, die der Server kennt (etwa `change_preview`, `stale_leads`, `way_out`, `edit_lock`, `campaign_manage`, `lead_mails`, `variant_edit`, `sequence_edit`, `instantly_status`, `instantly_link`, `instantly_transfer`, `instantly_create`, `offer_per_lead_edit`). Einen solchen Weg nur anbieten, wenn sein Name in `features` steht. Fehlt `features` oder der Name, gilt der bisherige Ablauf des Skills. Welcher Name welchen Weg freigibt, steht in `outreach-kampagne-aendern`, Schritt 0. Namen kommen dazu, keiner wird umbenannt.
 
 ## Workspace-Regel
 

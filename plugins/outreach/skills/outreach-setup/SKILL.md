@@ -96,8 +96,9 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
   - ab 4.26.0 fragt `edit_campaign` eigens nach, bevor es Mails ersetzt, die schon in Instantly stehen
     (`confirm_pushed_sequence_change`), und nennt unter `removed`, was es entfernt hat; ab 4.27.0 ändern
     `update_campaign_mail` und `update_campaign_setting` eine einzelne Mail bzw. Einstellung, ohne die
-    Kampagne zu ersetzen, und `get_campaign_part` liest einen Teil samt Stand (`outreach-campaign`,
-    „Gezielt ändern“). Auf älteren Servern geht das nur über den Vollersatz oder in der App;
+    Kampagne zu ersetzen, und `get_campaign_part` liest einen Teil samt Stand (`outreach-kampagne-aendern`;
+    neuere Wege dort nur, wenn `ping.features` sie nennt). Auf älteren Servern geht das nur über den
+    Vollersatz oder in der App;
   - ab 4.31.0 wählt die App die KI-Modelle, der Nutzer stellt nur Denktiefe und Recherche-Stufe ein
     (Seite Agents); `model_not_priced` und `model_missing` sind dann ein Fall für den Support;
   - ab 4.32.0 der Filter der App für Leads: `describe_lead_filters`, `count_leads`, `list_lead_views`,

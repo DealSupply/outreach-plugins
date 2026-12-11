@@ -114,9 +114,11 @@ und der Schlussfrage.
   auch ein abgelehnter Lead hat Werte): dann per
   `edit_campaign` (Vollersatz aus dem Export) genauso gebaut wie beim Anlegen. Haben Leads schon
   Mails, ginge das über den Blueprint nicht: Diese Leads zeigten „[NOT GENERATED]“. Dann geht es nur
-  in der App (Angebots-Blatt, Schalter „Angebot je Lead“, dort trägt DealSupply die bisherigen Absätze
-  als Werte ein), und den Schalter gibt es dort nur, wenn die Kampagne eine Station trägt (im Export
-  steht `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so sagen.
+  gezielt, so wie das Angebots-Blatt der App (dort trägt DealSupply die bisherigen Absätze als Werte
+  ein): Nennt `ping.features` `offer_per_lead_edit` (ab MCP 4.70.0), mit `update_campaign_offer` und
+  `change_offer_card` (Skill `outreach-kampagne-aendern`), sonst in der App (Angebots-Blatt, Schalter
+  „Angebot je Lead“). Beides gibt es nur, wenn die Kampagne eine Station trägt (im Export steht
+  `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so sagen.
 - Nie zusammen mit Schwerpunkten (`campaign.offerFocuses`) oder Angebotsblöcken (Variablen mit
   `offerRole`). Eine Kampagne mit beidem nimmt DealSupply nicht in „Angebot je Lead“.
 - Nur ab MCP 4.15.0 (`ping`). Ältere Server kennen die Option nicht oder zählen das
@@ -422,8 +424,10 @@ Tests lassen sich dazu wählen: Die Varianten übernehmen Mail 1 mit den drei Pl
   Variablen dazu passen; nichts wurde übernommen, die Meldung nennt, was fehlt. Nicht unverändert
   erneut senden. Einschalten: Mail 1 (und jede Variante) mit den drei Platzhaltern und die drei
   Variablen mitschicken. Ausschalten: Mail 1 und ihre Varianten mit Angebotssatz, festem zweitem
-  Satz und Schlussfrage statt `{{ai.offer_text}}` und `{{ai.offer_cta}}`. Oder den Nutzer in der App
-  umschalten lassen (Angebots-Blatt, Schalter „Angebot je Lead“).
+  Satz und Schlussfrage statt `{{ai.offer_text}}` und `{{ai.offer_cta}}`. Oder gezielt umschalten:
+  mit `offer_per_lead_edit` in `ping.features` über `update_campaign_offer` (zieht Mail 1 und die
+  Variablen mit, `outreach-kampagne-aendern`), sonst den Nutzer in der App umschalten lassen
+  (Angebots-Blatt, Schalter „Angebot je Lead“).
 - `create_campaign` lehnt nicht ab, sondern nennt dieselbe Lücke unter `warnings` („offer_per_lead: …
   is on, but mail 1 lacks …“) und legt die Kampagne halb eingerichtet an. Dann vor den Leads mit
   `edit_campaign` (Vollersatz aus dem Export) Mail 1 und die Variablen nachreichen.
