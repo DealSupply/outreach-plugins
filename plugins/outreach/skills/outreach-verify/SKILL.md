@@ -26,7 +26,7 @@ nur wenige Einzelfälle. Darum:
 - **Stichprobe von 10 Leads** bei einer neuen Kampagne, nach einer Änderung an Prompts oder Plugin und vor
   dem ersten Export. Die 10 über die Liste streuen (verschiedene Scores, persönliche und Sammeladressen).
 - Findet die Stichprobe einen Fehler, der sich wiederholen kann: die Ursache beheben (Variablen-Prompt über
-  `/outreach-campaign`, sonst im Generator) und die betroffenen Leads neu generieren (nur nach Zustimmung des Nutzers, nie im Modus „nur Urteil“; Schritt 4 unter „Mit dem verify-agent“), nicht alle prüfen.
+  `/outreach-kampagne-aendern`, sonst im Generator) und die betroffenen Leads neu generieren (nur nach Zustimmung des Nutzers, nie im Modus „nur Urteil“; Schritt 4 unter „Mit dem verify-agent“), nicht alle prüfen.
 - **Vollprüfung nur auf ausdrücklichen Wunsch** des Nutzers (z. B. für eine besonders wertvolle Liste).
 - Export und Push nehmen nur freigegebene Leads (`approved`). Nach bestandener Stichprobe den Rest nur
   auf ausdrückliche Bestätigung freigeben: gesammelt in der App oder mit `approve_lead_variables` je Lead
@@ -71,7 +71,7 @@ Die Art sagt, wer einen Befund behebt: `text`, `recherche` und `adresse` werden 
    - Höchstens eine Runde je Lead. Besteht die Gegenprüfung nicht oder meldet der Lead-Agent
      `UNVERÄNDERT`, geht der Lead mit Grund an den Nutzer.
    - Ist derselbe Befund bei drei oder mehr Leads aufgetreten, ist er systematisch: nicht einzeln
-     nachbessern, sondern die Ursache beheben (Variablen-Prompt über `/outreach-campaign`) und die
+     nachbessern, sondern die Ursache beheben (Variablen-Prompt über `/outreach-kampagne-aendern`) und die
      betroffenen Leads neu generieren (siehe Stichprobe oben), ebenfalls erst nach Zustimmung.
    - Ohne Subagents bessert die Hauptsitzung selbst nach (gleiche Regeln, Skill `outreach-copy`), gibt die
      Leads aber nicht frei, sondern legt sie dem Nutzer zur Freigabe vor.

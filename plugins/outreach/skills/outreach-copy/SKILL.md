@@ -1,6 +1,6 @@
 ---
 name: outreach-copy
-description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "zweiter Angebotssatz", "angebot_ausfuehrung", "Angebot je Lead", "A/B-Test", "Betreff-Test", "Intro-Test", "Für Erfahrene", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, fester zweiter Satz je Karte, für Erfahrene Tests und „Angebot je Lead“, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
+description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "zweiter Angebotssatz", "angebot_ausfuehrung", "Angebot je Lead", "A/B-Test", "Betreff-Test", "Intro-Test", "Für Erfahrene", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Not for a small targeted change (one subject, sentence, paragraph or variable instruction of an existing campaign): outreach-kampagne-aendern reads only the matching part of the rules of the app. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, fester zweiter Satz je Karte, für Erfahrene Tests und „Angebot je Lead“, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
 ---
 
 # Outreach Copy — die Cold-Mail-Regeln für Kampagnen
@@ -12,6 +12,7 @@ Sequenz (Betreff und Body jedes Steps), die Prompts der AI-Variablen `hallo` und
 | Skill | Wann diesen Skill laden |
 |---|---|
 | `outreach-campaign` | bevor eine Zeile Sequenz oder Variablen-Prompt entsteht (`create_campaign`, `edit_campaign`) |
+| `outreach-kampagne-aendern` | nur wenn neu geschrieben wird (eine ganze Mail, eine angehängte Mail, eine neue Variable oder Variante, Anrede oder Sprache umstellen); für eine kleine Änderung nicht |
 | `outreach-generate` | bevor `hallo`/`intro` für einen Lead geschrieben werden (`save_lead_variables`) |
 | `outreach-verify` | beim Prüfen der Werte (`get_lead_variables`) vor `approve_lead_variables`/`reject_lead_variables` |
 
@@ -36,15 +37,17 @@ So wird gelesen:
 
    | Aufgabe | Aufruf |
    |---|---|
-   | eine **kleine Änderung**: nur der Betreff oder ein einzelner Satz einer bestehenden Mail | nur den passenden Teil samt Prüfliste: Betreff `["subject"]`, ein Satz in Mail 1 `["mail_1"]`, in Mail 2 bis 4 `["mail_2"]`, `["mail_3"]`, `["mail_4"]` |
-   | alles andere: eine ganze Mail, mehrere Sätze, ein Intro-Prompt oder ein anderer Variablen-Prompt, eine neue Kampagne, eine leere Kampagne füllen, eine neue Variable, Anrede oder Sprache umstellen | die ganzen Regeln in zwei Aufrufen: `get_copy_rules(parts=["intro"], …)` und `get_copy_rules(parts=["mails"], …)` |
+   | eine **kleine Änderung**: eine Stelle einer bestehenden Kampagne, also ein Betreff, ein Satz, ein Absatz oder die Anweisung einer Variable | nur den passenden Teil samt Prüfliste: Betreff `["subject"]`, ein Satz oder Absatz in Mail 1 `["mail_1"]`, in Mail 2 bis 4 `["mail_2"]`, `["mail_3"]`, `["mail_4"]` (nur bei einer Sequenz mit genau vier Mails, sonst `["mails"]`), die Anweisung von `intro` `["intro"]`, von `hallo` `["salutation"]`, von `routing` `["routing"]`; Tabelle in `outreach-kampagne-aendern` |
+   | alles andere: eine ganze Mail, mehrere Absätze, eine neue Kampagne, eine leere Kampagne füllen, eine neue Mail, Variable oder Variante, Anrede oder Sprache umstellen | die ganzen Regeln in zwei Aufrufen: `get_copy_rules(parts=["intro"], …)` und `get_copy_rules(parts=["mails"], …)` |
    | die Werte **eines Leads** schreiben oder prüfen (`outreach-generate`, `lead-agent`, `verify-agent`) | nichts von hier: `get_lead_data` trägt dieselben Regeln schon in `lead.emailGeneration.systemPrompt` |
    | nur wissen, welche Teile es gibt | `get_copy_rules()` ohne `parts`: das Verzeichnis ohne Regeltext |
 
    `["all"]` nicht in einem Aufruf: Rund 65.000 Zeichen schneiden manche Umgebungen ab
-   (`chars_total` zeigt, wie viel ankam). Klein ist nur der Betreff oder ein einzelner Satz einer Mail
-   (Entscheidung vom 26.11.2026); alles andere holt die ganzen Regeln. Nur die Wartezeit einer Mail zu
-   ändern, berührt keinen Text und braucht keine Regeln.
+   (`chars_total` zeigt, wie viel ankam). Klein ist eine Stelle: ein Betreff, ein Satz, ein Absatz oder
+   die Anweisung einer Variable (Entscheidung vom 17.11.2026, so steht es auch in der Beschreibung von
+   `get_copy_rules`); alles andere ist neu schreiben und holt die ganzen Regeln. Die Teile `mail_2` bis
+   `mail_4` hängen an der Nummer (Erinnerung, neuer Winkel, Abschied), ein `mail_5` gibt es nicht. Nur
+   die Wartezeit einer Mail zu ändern, berührt keinen Text und braucht keine Regeln.
 2. **Zur Kampagne lesen.** Bei einer bestehenden Kampagne `campaign_id` mitgeben: Dann gelten ihre
    Sprache und Anrede, und `fixed_mail_text` bringt ihre festen Sätze mit. Freigegebene feste Sätze einer
    Kampagne gehen jeder Regel vor. Ohne Kampagne (neue Kampagne) `language` (`de`, `en`) und

@@ -12,6 +12,15 @@ liefert `export_leads`, siehe `outreach-lists`.
 Braucht MCP 4.4.0 (`ping`). Kennt der Server `export_campaign_leads` nicht, auf die App verweisen: Kampagne öffnen →
 „Exportieren“.
 
+**Für Instantly erst die Integration prüfen.** Will der Nutzer die Leads für Instantly (Zweck `sending`) und nennt
+`ping.features` `instantly_status`, zuerst `get_instantly_status(campaign_id)` lesen. Ist die Kampagne verknüpft
+(`linked`), ist die Übertragung über die Integration meist der bessere Weg: Mit `instantly_transfer` überträgt
+`push_leads_to_instantly` die freigegebenen Leads mit Vorschau, `token` und Ja (`outreach-launch`, Phase 2,
+Schritt 3e), DealSupply führt dann den Stand und gleicht Antworten ab. Das anbieten; will der Nutzer trotzdem
+eine Datei, oder fehlen Fähigkeit oder Verknüpfung, gilt der Ablauf unten. Leads einer verknüpften
+Instantly-Kampagne nie per Datei und Tunnel nach Instantly schreiben, wenn sie dort über die Integration
+liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
+
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
 ## Ablauf
