@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-11 – outreach 0.18.0 (Kauf-Link in Ablehnungen, Review-Alltag über den Server)
+
+DS-535 und DS-536. Neues nutzen die Skills nur, wenn `ping.features` es nennt (ab MCP 4.72.0 bzw. 4.73.0); mit älteren Servern verhalten sie sich wie 0.17.0.
+
+**outreach**
+- `outreach` → Eine Ablehnung wegen Credits, gesperrtem Guthaben, Testphase oder Planlimit trägt ab `purchase_hint` selbst `purchase`: sagen, was fehlt, bei `allowed` den Link zum Nachkaufen nennen, sonst den Grund erklären, nie in einer Schleife wiederholen. Neuer Wegweiser „Leads löschen“ (`delete_leads`, erst Vorschau, dann nach ausdrücklichem Ja `confirm_delete`). Beispiel-Liste der Fähigkeiten ergänzt.
+- `outreach-verify` → einzelnen Wert korrigieren mit `correct_lead_value` (Freigabe bleibt, Vorschau vor dem Ja); mehrere Leads auf einmal freigeben oder ablehnen (`lead_ids`), Freigabe zurücknehmen (`reset_lead_approval`); Abweichung im Angebotsabsatz bestätigen oder zurücksetzen (`review_offer_block`).
+- `outreach-launch` → Adressen vor dem Versand prüfen: `quote_address_check` zeigen, nach Ja `start_address_check` mit dem `quote_hash`.
+- `outreach-kampagne-aendern` → Ersatzwerte der Platzhalter lesen und setzen (`get_campaign_part` Teil `fallbacks`, `set_field_fallback`, Wunsch 33).
+- `outreach-pipeline` → Leads neu recherchieren im Lauf (`redo_research`, ab `research_redo`): nur auf ausdrücklichen Wunsch, im Angebot `redo_research_count` nennen.
+
 ## 2026-12-11 – outreach 0.17.0 (Copy-Regeln nur noch aus der App)
 
 DS-399. Das Plugin führt keine eigene Fassung der Copy-Regeln mehr. Die Regeln für Betreff, Intro, Mail 1 bis 4, Anrede, Ausgabe und Formales kommen nur noch über `get_copy_rules(campaign_id, parts=[…])` (ab MCP 4.45.0), je Teil mit Prüfliste; die Werte eines Leads prüfen Agents gegen `lead.emailGeneration.systemPrompt`. Fehlt `get_copy_rules` (keine Verbindung, Server vor 4.45.0), sagen die Skills, dass die Regeln fehlen, statt nach einer alten Fassung zu schreiben.

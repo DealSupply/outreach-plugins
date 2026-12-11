@@ -69,6 +69,7 @@ Einmal `ping` je Gespräch (Versions-Regel im Skill `outreach`). Daraus zwei Din
 | `offer_per_lead_edit` | `update_campaign_offer`, `change_offer_card` | ohne Leads mit Mails Vollersatz mit Station, sonst App (Angebots-Blatt) |
 | `offer_suggestions` | `suggest_offer_cards` (ab MCP 4.71.0) | Karten von Hand mit `change_offer_card` |
 | `offer_chosen` | `get_lead_variables` nennt je Lead das gewählte Angebot (Feld `offerChosen`, ab MCP 4.71.0) | kein gewähltes Angebot je Lead |
+| `field_fallbacks` | Ersatzwerte der Platzhalter (`{{firstName}}` u. a.) lesen (`get_campaign_part` Teil `fallbacks`) und setzen (`set_field_fallback`, ab MCP 4.73.0) | in der App, Reiter Sequenzen, Feld-Ersatzwerte |
 
 Fehlt `get_campaign_part` in der Tool-Liste (Server vor MCP 4.27.0), geht keine gezielte Änderung: Vollersatz
 in `outreach-campaign` oder die App.

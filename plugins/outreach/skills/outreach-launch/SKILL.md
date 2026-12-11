@@ -200,6 +200,11 @@ abhaken.
      nach, wenn Versandadressen ungeprüft sind. Der E-Mail-Check steht im Reiter „Versand“ der Kampagne
      („Jetzt prüfen“, die App nennt dort die Credits, die er kostet) und als Power-up im Lauf
      (`list_power_ups`). Nicht jedes Konto hat ihn; fehlt er, die Prüfung in Instantly einschalten.
+   - Prüfen über den MCP (ab `address_check` in `ping.features`, MCP 4.73.0): `quote_address_check(campaign_id,
+     lead_ids?)` (ohne `lead_ids` die freigegebenen Leads, die noch nicht in Instantly sind) nennt Zahl der
+     Adressen und Credits (typisch und höchstens). Das dem Nutzer zeigen; erst nach seinem Ja
+     `start_address_check(campaign_id, quote_hash, lead_ids?)` mit denselben `lead_ids`. `quote_changed`: neu
+     anbieten. Den Stand liest ein neuer Aufruf von `quote_address_check` (`running`, `last_result`).
    - Die Einstellung „Nur zustellbare Adressen“ (je Kampagne; mit `instantly_transfer` über
      `set_instantly_auto_push(campaign_id, only_deliverable=true)`, sonst im Reiter „Versand“): Ist sie an,
      gehen nur Leads mit dem Prüfergebnis „zustellbar“ an Instantly, von Hand wie automatisch. Ungeprüfte und
