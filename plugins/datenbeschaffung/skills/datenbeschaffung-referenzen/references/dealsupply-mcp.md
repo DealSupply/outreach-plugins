@@ -311,7 +311,11 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
   Job-Ergebnis (`rejected`, dort heißt der Index `rowIndex` statt `row`, die Werte sind gleich).
 - Ablehnungscodes in `rejected_rows`: `not_an_object`, `missing_contact` (weder E-Mail noch
   Website), `invalid_email` (ungültige E-Mail ohne brauchbare Website), `invalid_website`,
-  `platform_only_website` (nur Plattform-URL, keine E-Mail), `website_too_long`.
+  `platform_only_website` (nur Plattform-URL, keine E-Mail), `website_too_long`. Ab MCP 4.76.0 wird
+  eine Zeile ohne E-Mail und ohne eigene Website trotzdem ein Lead, wenn sie eine Google-Place-ID
+  unter einem Schlüssel trägt, der nach Place ID heißt (`place_id`, `placeId`); eine Plattform-URL in
+  `website` bleibt dann weg (Hinweis `website_ignored`). Ein solcher Lead ist erst mit E-Mail
+  anschreibbar.
 - `limit_reached` ist in der Tool-Antwort kein Zeilencode, sondern ein Fehler für den ganzen Aufruf
   (siehe unten). Als Zeilencode steht es nur im Job-Ergebnis `rejected`: Zeilen, die erst während
   des Jobs am Kontingent scheiterten.
@@ -362,7 +366,8 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
   zuordnen. Bereits zugeordnete Leads werden übersprungen, `do_not_contact`-Leads **nie** verlinkt.
   Antwort: `added`, `already_in_campaign`, `skipped_do_not_contact`. Die Qualifizierung beginnt in
   der Zielkampagne von vorn (Urteile gelten pro Kampagne), vorhandene Recherche wird wiederverwendet.
-  Danach `start_lead_run`.
+  Die Verarbeitung ist ein eigener Schritt: erst das Angebot aus `quote_lead_run` zeigen, nach dem Ja
+  des Nutzers `start_lead_run`.
 - `mark_leads_contacted`: setzt den Kontaktstatus über alle Kampagnen des Workspaces (höchstens
   1000), entweder `emails`, `lead_ids` oder ab MCP 4.32.0 `filter`/`view_id`. `status` ist `contacted` (Standard), `replied`, `opportunity`, `do_not_contact` oder
   `not_contacted` (Zurücksetzen nur mit `confirm_reset=true`). Status werden nie herabgestuft;
@@ -414,8 +419,9 @@ App, `write_lead_details` mit `bestEmail`), fällt die Sperre von selbst weg.
 ## Weiterverarbeitung
 
 Nach dem Import: Liste prüfen (`get_list`), auf Wunsch einer bestätigten Kampagne zuordnen
-(`add_leads_to_campaign`) und über den Outreach-Workflow `start_lead_run` für `qualification`,
-`research`, `email` verarbeiten. `start_lead_run` nimmt keine `list_id`; die Auswahl der Leads
+(`add_leads_to_campaign`) und über den Outreach-Workflow verarbeiten (`qualification`, `research`,
+`email`): erst das Angebot aus `quote_lead_run` zeigen, nach dem Ja des Nutzers `start_lead_run`; ein
+Lauf kostet Credits und startet nie von selbst. `start_lead_run` nimmt keine `list_id`; die Auswahl der Leads
 erfolgt über die Kampagne, ab MCP 4.32.0 auch über einen Filter oder eine Ansicht der Kampagne
 (`outreach-pipeline`). Vorher aktive Lead-Läufe prüfen (`list_lead_runs`). Der KI-Lauf kostet
 Credits je Lead, vorher zeigt `quote_lead_run` den Preis; im Abo-Lauf kostet er

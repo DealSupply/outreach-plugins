@@ -15,7 +15,7 @@ Dieser Skill orchestriert den automatischen Review von AI-generierten Variablen 
 
 > **Hinweis zur Parallelisierung:** Wenn dein Client parallele Subagents unterstützt (z.B. Claude Code), spawne pro Lead einen Subagent wie beschrieben. Andernfalls arbeite die Leads **sequentiell** mit exakt denselben Schritten ab — das Ergebnis ist identisch, nur langsamer.
 
-> **Wichtig:** Vor dem Review `ping` und `list_campaigns` prüfen: Konto, Workspace und Kampagne müssen zum Auftrag passen. Der fertige Mailtext entsteht erst beim Export aus E-Mail-Schritten und Variablen; geprüft werden hier die gespeicherten Variablenwerte (`get_lead_variables`), nicht ein gerenderter Gesamttext. `approve_lead_variables` setzt den Status `approved` (bereit für den CSV-Export, `export_leads`). Ist die Kampagne mit Instantly verknüpft und Auto-Push an, plant die Freigabe die Übertragung nach Instantly ein, wie in der App; sonst sind Push und Export eigene Schritte. Ab MCP 4.40.0 nennt die Antwort dann unter `instantly.unchecked_addresses`, wie viele freigegebene Leads mit ungeprüfter Versandadresse auf diese Übertragung warten: Ist die Zahl über 0, das dem Nutzer vor weiteren Freigaben sagen (Abschnitt `approve_lead_variables` unten). Während aktiver E-Mail-Läufe warten. Korrigiert wird nie inline: Nennt `ping.features` `lead_value_edit` (ab MCP 4.73.0), korrigiert `correct_lead_value(campaign_id, lead_id, name, value)` einen einzelnen Wert wie die App (gleiche Version, eine Freigabe bleibt, nur Person 1): erst mit `preview=true` alt und neu zeigen, nach dem Ja schreiben; einen Wortlaut, den der Nutzer selbst diktiert, direkt. Sonst laufen inhaltliche Korrekturen von Werten über eine vollständige neue Version mit `save_lead_variables` oder eine ausdrücklich gestartete Neugenerierung (`start_lead_run`, Stufe `email`, für Mails im Review mit `regenerate_emails=true`; ohne den Schalter überspringt der Lauf sie); Änderungen an einem Variablen-Prompt über `update_ai_variable`, am festen Text einer Mail der Vorlage ab MCP 4.27.0 über `update_campaign_mail` (Skill `outreach-kampagne-aendern`), auf älteren Servern und für den Umbau der Vorlage über `export_campaign_blueprint` + `edit_campaign` (Replace-all der Schritte). Generierte Werte bleiben dabei stehen; sie neu zu erzeugen kostet erneut und braucht die ausdrückliche Zustimmung.
+> **Wichtig:** Vor dem Review `ping` und `list_campaigns` prüfen: Konto, Workspace und Kampagne müssen zum Auftrag passen. Der fertige Mailtext entsteht erst beim Export aus E-Mail-Schritten und Variablen; geprüft werden hier die gespeicherten Variablenwerte (`get_lead_variables`), nicht ein gerenderter Gesamttext. `approve_lead_variables` setzt den Status `approved` (bereit für den CSV-Export, `export_leads`). Ist die Kampagne mit Instantly verknüpft und Auto-Push an, plant die Freigabe die Übertragung nach Instantly ein, wie in der App; sonst sind Push und Export eigene Schritte. Ab MCP 4.40.0 nennt die Antwort dann unter `instantly.unchecked_addresses`, wie viele freigegebene Leads mit ungeprüfter Versandadresse auf diese Übertragung warten: Ist die Zahl über 0, das dem Nutzer vor weiteren Freigaben sagen (Abschnitt `approve_lead_variables` unten). Während aktiver E-Mail-Läufe warten. Ein Prüf-Agent korrigiert nie selbst. Die Hauptsitzung kann einen einzelnen Wert korrigieren, wenn der Nutzer es will: Nennt `ping.features` `lead_value_edit` (ab MCP 4.74.0), ändert `correct_lead_value(campaign_id, lead_id, name, value)` ihn wie die App (gleiche Version, eine Freigabe bleibt, nur Person 1): erst mit `preview=true` alt und neu zeigen, nach dem Ja schreiben; einen Wortlaut, den der Nutzer selbst diktiert, direkt. Sonst laufen inhaltliche Korrekturen von Werten über eine vollständige neue Version mit `save_lead_variables` oder eine ausdrücklich gestartete Neugenerierung (`start_lead_run`, Stufe `email`, für Mails im Review mit `regenerate_emails=true`; ohne den Schalter überspringt der Lauf sie); Änderungen an einem Variablen-Prompt über `update_ai_variable`, am festen Text einer Mail der Vorlage ab MCP 4.27.0 über `update_campaign_mail` (Skill `outreach-kampagne-aendern`), auf älteren Servern und für den Umbau der Vorlage über `export_campaign_blueprint` + `edit_campaign` (Replace-all der Schritte). Generierte Werte bleiben dabei stehen; sie neu zu erzeugen kostet erneut und braucht die ausdrückliche Zustimmung.
 
 ## Standard: Stichprobe statt Vollprüfung
 
@@ -177,7 +177,9 @@ Für jeden Lead ausschließlich die tatsächlich verfügbare Agent-Signatur nutz
 - `name`: "verify-{lead.company}" (auf 20 Zeichen begrenzen)
 - `description`: "Mailvorschau und Variablen für {lead.company} prüfen"
 
-**WICHTIG:** Spawne ALLE Agents eines Batches in EINEM Message-Block, damit sie parallel laufen.
+**WICHTIG:** Höchstens 10 Agents gleichzeitig, auch bei größeren Batches: die Agents einer Welle in EINEM Message-Block starten, damit sie parallel laufen, die nächste Welle nach deren Antworten.
+
+**Vor dem Modus „entscheiden“ gilt dieselbe Instantly-Prüfung wie mit dem `verify-agent`** (oben, Punkt 3): `get_instantly_status(campaign_id)` lesen; bei `auto_push_enabled` `true` dem Nutzer sagen, dass jede Freigabe nach Instantly geht und der Lead dort angeschrieben wird (bei `only_deliverable` `false` auch mit ungeprüfter Adresse), mit der Zahl der Leads, und sein Ja abwarten. Ein Prüf-Agent kann nicht fragen; ohne dieses Ja startet kein Agent im Modus „entscheiden“.
 
 #### Sub-Agent Prompt Template
 
@@ -208,15 +210,6 @@ MODUS: {nur Urteil | entscheiden}   (Standard: nur Urteil)
    c) hinweis: ein kleiner Befund, der die Mail nicht unbrauchbar macht
 6. SCHREIBEN nur nach dem Modus:
    - Modus „nur Urteil“: nichts schreiben, keinen Status setzen.
-   - Mehrere Leads auf einmal (ab `approval_reset` in `ping.features`, MCP 4.73.0): `approve_lead_variables`
-     bzw. `reject_lead_variables` mit `lead_ids` (bis 1000) statt `lead_id`. Entschieden werden nur Leads in
-     Prüfung mit Werten; die Antwort zählt `updated` und die übersprungenen (`skipped`, `skipped_generating`,
-     `skipped_unsendable`, `not_in_campaign`), diese Zahlen dem Nutzer nennen. Eine Freigabe zurücknehmen
-     („doch nochmal prüfen“) nach Ja mit `reset_lead_approval(campaign_id, lead_ids)`.
-   - Abweichung im Angebotsabsatz (`deviationReason` an einer Zeile von `get_lead_variables`): ab
-     `offer_block_review` dem Nutzer alten und neuen Absatz zeigen und nach seinem Ja
-     `review_offer_block(campaign_id, lead_id, name, action)` mit `confirm` (angepassten Text behalten) oder
-     `reset` (zurück zur Vorlage).
    - Modus „entscheiden“: bei freigeben approve_lead_variables(campaign_id={campaign.id}, lead_id={lead.id}),
      bei ablehnen reject_lead_variables(campaign_id={campaign.id}, lead_id={lead.id}, reason="..."),
      bei hinweis nichts schreiben. Nie selbst nachbessern.
@@ -275,6 +268,14 @@ Die Copy-Regeln für die Werte eines Leads stehen nur in `lead.emailGeneration.s
 Gib am Ende genau eine Zeile zurück:
 URTEIL lead={lead.id} ergebnis=<freigeben|ablehnen|hinweis> art=<text|recherche|adresse|fit|recht|-> geschrieben=<ja|nein> grund=<Variable und Defekt>
 ```
+
+### Sammelaktionen der Hauptsitzung (nie im Prüf-Agenten)
+
+Diese drei Wege ändern viele Leads auf einmal oder brauchen eine Rückfrage. Sie gehören in die Hauptsitzung, nach den Urteilen und nach einem Ja des Nutzers; in der Vorlage eines Prüf-Agenten stehen sie nie.
+
+- **Mehrere Leads auf einmal freigeben oder ablehnen** (ab `approval_reset` in `ping.features`, MCP 4.74.0): `approve_lead_variables` bzw. `reject_lead_variables` mit `lead_ids` (bis 1000) statt `lead_id`. Vor einer Sammelfreigabe die Instantly-Prüfung von oben: Bei `auto_push_enabled` gehen alle diese Leads nach Instantly und werden angeschrieben; die Zahl nennen und das Ja abwarten. Entschieden werden nur Leads in Prüfung mit Werten; die Antwort zählt `updated` und die übersprungenen (`skipped`, `skipped_generating`, `skipped_unsendable`, `not_in_campaign`), diese Zahlen dem Nutzer nennen.
+- **Freigabe zurücknehmen** („doch nochmal prüfen“): nach Ja `reset_lead_approval(campaign_id, lead_ids)`.
+- **Abweichung im Angebotsabsatz** (`deviationReason` an einer Zeile von `get_lead_variables`): ab `offer_block_review` dem Nutzer alten und neuen Absatz zeigen und nach seinem Ja `review_offer_block(campaign_id, lead_id, name, action)` mit `confirm` (angepassten Text behalten) oder `reset` (zurück zur Vorlage). `no_deviation` heißt: An diesem Baustein gibt es nichts zu bestätigen.
 
 ### Phase 4: Ergebnisse sammeln & Report
 
@@ -460,7 +461,7 @@ Success-Response:
 
 1. **Zwischen den Rückfragen durchlaufen:** Gefragt wird vor dem Start (Batch-Größe, Modus), nach den Urteilen (entscheiden? nachbessern?) und vor jeder Freigabe. Innerhalb eines Batches keine Rückfragen je Lead.
 2. **{batch_size}er-Batches** — {batch_size} Leads pro Batch (vom User gewählt, Default 10, Maximum 200).
-3. **Parallel** — Alle Agents eines Batches gleichzeitig spawnen (ein Message-Block).
+3. **Parallel** — Höchstens 10 Agents gleichzeitig, je Welle in einem Message-Block.
 4. **Idempotent** — Freigegebene/abgelehnte Leads tauchen nicht mehr in list_leads(`pending_review`) auf.
-5. **Prüfen und Schreiben getrennt** — Der Prüf-Agent urteilt nur (Approve oder Reject im Modus „entscheiden“). Behebbare Befunde (`text`, `recherche`, `adresse`) bessert ein Lead-Agent mit einer vollständigen neuen Version nach (`save_lead_variables`), aber nur nach Zustimmung des Nutzers und nie im Modus „nur Urteil“; danach prüft ein neuer Prüf-Agent (siehe „Mit dem verify-agent“, Schritt 4). Keine Inline-Korrektur einzelner Felder.
+5. **Prüfen und Schreiben getrennt** — Der Prüf-Agent urteilt nur (Approve oder Reject im Modus „entscheiden“). Behebbare Befunde (`text`, `recherche`, `adresse`) bessert ein Lead-Agent mit einer vollständigen neuen Version nach (`save_lead_variables`), aber nur nach Zustimmung des Nutzers und nie im Modus „nur Urteil“; danach prüft ein neuer Prüf-Agent (siehe „Mit dem verify-agent“, Schritt 4). Ein Prüf-Agent korrigiert nie einzelne Felder; einen einzelnen Wert ändert nur die Hauptsitzung auf Wunsch des Nutzers mit `correct_lead_value` (oben).
 6. **Audit-Trail** — Reject-Reasons werden via Logger persistiert (siehe `RejectLeadVariablesTool`).

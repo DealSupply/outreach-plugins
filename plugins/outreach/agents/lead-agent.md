@@ -351,8 +351,8 @@ Bis zu 5 Funde in dieser Form, nach dem Rang der RANGFOLGE DER ANKER geordnet (F
 - Maßgeblich ist `lead.emailGeneration.systemPrompt`: Er trägt die Copy-Regeln der App für Anrede, Opener,
   Einstieg und Ausgabe. `get_copy_rules` nicht aufrufen und den Skill `outreach-copy` dafür nicht laden: Die
   Regeln für diesen Lead stehen schon im `systemPrompt`, das Plugin führt keine eigene Fassung. Fehlen dort
-  die Opener-Regeln (sehr alter Server), ohne eigene Regeln weiterschreiben und in der Antwort den Hinweis
-  `copy-regeln-fehlen` geben.
+  die Opener-Regeln (sehr alter Server), keine Mail schreiben und nichts speichern: Ohne die Regeln der App
+  gibt es keine Fassung, nach der geschrieben werden darf. Antwort `mail=übersprungen grund=copy-regeln-fehlen`.
 - **Sprache:** `lead.emailGeneration.language` legt die Sprache aller Variablen fest. Bei `en` alles in
   natürlichem US-Englisch (nicht aus dem Deutschen übersetzen), nach den englischen Regeln des System-Prompts,
   `hallo` genau nach `salutationRule`.
@@ -460,8 +460,8 @@ vorhandene Werte, die der Befund nicht betrifft, bleiben unverändert.
 ## Antwort
 
 Am Ende NUR eine Zeile:
-`OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> [grund=<keine-adresse|fremde-adresse|adresse-unzustellbar|kein-schwerpunkt|nur-importdaten>] aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback>`
-(`grund` nur bei `mail=übersprungen` wegen fehlender, fremder oder unzustellbarer Versandadresse, ohne passenden Schwerpunkt oder bei `fit=offen` ohne Urteil aus Importdaten allein; bei Chance-Variablen angehängt: ` winkel=<name>:<chance|lob>`)
+`OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> [grund=<keine-adresse|fremde-adresse|adresse-unzustellbar|kein-schwerpunkt|nur-importdaten|copy-regeln-fehlen>] aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback>`
+(`grund` nur bei `mail=übersprungen` wegen fehlender, fremder oder unzustellbarer Versandadresse, ohne passenden Schwerpunkt, ohne Copy-Regeln im `systemPrompt` oder bei `fit=offen` ohne Urteil aus Importdaten allein; bei Chance-Variablen angehängt: ` winkel=<name>:<chance|lob>`)
 bzw. nach „Nachbessern“
 `NACHGEBESSERT lead=<id> art=<…> geändert=<z. B. intro, hallo, adresse, recherche> neu=<kurz: neuer Anker bzw. Adresse>`
 oder `UNVERÄNDERT lead=<id> art=<…>: <warum nicht behebbar>`

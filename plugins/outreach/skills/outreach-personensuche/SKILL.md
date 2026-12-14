@@ -146,9 +146,11 @@ Fragen, etwa: „Soll ich diese Personen als Leads übernehmen? Abgebucht werden
 
 Die Antwort nennt `import_id`. Stand: `get_people_search(search_id)` alle 10 bis 30 Sekunden, bis der Schritt in `steps[]` den Status `finished` hat. Dann berichten:
 
-- `people.created` (neue Leads), `people.free` (schon im Konto oder ohne Website, nie berechnet), `people.held_back` (nicht in die Kampagne gegangen, weil schon kontaktiert oder in einer anderen Kampagne);
+- `people.created` (neue Leads), `people.free` (schon im Konto oder ohne Website, nie berechnet), `people.held_back` (nicht in die Kampagne gegangen, weil schon kontaktiert oder in einer anderen Kampagne); ab MCP 4.62.0 nennt `people.held_back_by` den Grund in den Gruppen `in_campaign`, `contacted` und `other_campaign` (`null` ohne Kampagne und bis die Übergabe fertig ist): den Grund mitnennen;
 - `credits.charged` (berechnet); der Rest der Reservierung ist wieder frei;
 - `stop_reason`: `done`, `cap_reached` (Höchstbetrag erreicht), `lead_limit_reached` (Plan voll), `cancelled`, `failed`.
+
+Ab MCP 4.60.0 kann eine laufende Übernahme auf die Personendatenbank warten: `steps[].waiting` trägt dann `since` und `reason` (`capacity_exhausted` oder `timeout`), sonst `null`. Das ist kein Fehler. Dem Nutzer sagen, dass die Datenbank gerade nicht liefert und die Übernahme von selbst weitermacht; stoppen lässt sie sich mit `cancel_people_step`. Dauert die Störung länger als sechs Stunden, endet der Schritt mit `steps[].failure` `source_out`: Übernommenes bleibt, der Rest der Reservierung ist frei, und eine neue Übernahme holt den Rest ohne doppelte Kosten.
 
 ### 7. E-Mail-Adressen suchen
 

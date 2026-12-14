@@ -15,7 +15,8 @@
 | Betreffzeilen und Betreff-Test | `["subject"]` |
 | Signatur, Links, Abmeldezeile, Plain Text | `["formal"]` |
 | Follow-ups, Wortlimits, Wartezeiten, Threads, Dringlichkeit, CTA von Mail zu Mail | `["sequence"]`, einzeln `["mail_2"]`, `["mail_3"]`, `["mail_4"]` |
-| Anrede, du und ihr | `["salutation"]`, `["second_person"]` |
+| Anrede, du und ihr | `["salutation"]` |
+| Zweite Person derselben Firma | `["second_person"]` |
 | 12 Gebote, Anti-Patterns, formale Anforderungen, Spam-Trigger, „kostenlos“, Proof-Reading-Checkliste, Prüfdurchlauf | verteilt auf `["output"]`, `["mail_1"]`, `["subject"]`, `["formal"]`, `["precedence"]` und die Prüfliste (`checklist`) jedes Teils |
 
 Was die App nicht liefert, steht in `outreach-copy` selbst (Offer-Karten, feste Sätze je Karte, Prompts der

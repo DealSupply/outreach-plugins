@@ -56,7 +56,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
 
 - `ping`: Server-Version. Diese Skills setzen MCP 3.0.0 voraus. Liegt die Version darunter, kennt der
   Server noch keine Credits; das dem Nutzer sagen, Server-Läufe rechnen dann über das eigene
-  OpenRouter-Konto ab. Abgestimmt sind die Skills auf MCP 4.46.0. Was neuer ist als 3.0.0, nutzen sie
+  OpenRouter-Konto ab. Abgestimmt sind die Skills auf MCP 4.76.0. Was neuer ist als 3.0.0, nutzen sie
   nur, wenn der Server es kennt:
   - ab 4.0.0 Leads ohne E-Mail (E-Mail oder eigene Website je Lead), ab 4.4.0 der Kampagnen-Export als
     Datei, ab 4.5.0 Workspaces, ab 4.6.0 Power-ups, ab 4.7.0 englische Kampagnen (`campaign.language`;
@@ -131,7 +131,15 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
   - ab 4.45.0 liefert `get_copy_rules` die Copy-Regeln der App ganz oder in Teilen (`outreach-copy`,
     „Die Regeln aus der App“); ab 4.45.1 meldet `find_similar_companies` eine Ablehnung der
     Datenquelle ohne Kosten als `rate_limited`; ab 4.46.0 tragen Telefonnummern ihre Art (`phoneType`,
-    `lead.phoneLines`: Mobil, Festnetz, Service oder ungeprüft).
+    `lead.phoneLines`: Mobil, Festnetz, Service oder ungeprüft);
+  - ab 4.60.0 wartet eine Übernahme der Personensuche bei einer Störung von selbst (`steps[].waiting`);
+    ab 4.62.0 nennen Übergaben den Grund zurückgehaltener Leads (`held_back_by`);
+  - ab 4.69.0 Signal-Suchen nach Firmen mit aktuellem Anlass (`quote_signal_search`,
+    `start_signal_search`; nur in der Tool-Liste, wenn DealSupply sie für das Konto freigeschaltet hat);
+    ab 4.75.0 kann eine Suche über Leads finden in einem dünnen Gebiet pausieren (`stop_reason`
+    `low_yield`, weitersuchen möglich); ab 4.76.0 findet Leads finden auf Wunsch nur Betriebe ohne
+    eigene Website (`only_without_website`), und der Import nimmt Zeilen ohne E-Mail und Website an,
+    wenn sie eine Google-Place-ID tragen (alles in `outreach-leads-finden` bzw. `outreach-import`).
 - `get_credit_balance`: Abrechnungsmodus und Konto. Bei `billing_mode: credits` die verfügbaren Credits
   (`available`) nennen; ein eigener OpenRouter-Key ist dann nicht nötig. Bei `billing_mode: byok`
   zahlt das Konto die KI mit dem eigenen OpenRouter-Key, der in der App hinterlegt sein muss (Seite

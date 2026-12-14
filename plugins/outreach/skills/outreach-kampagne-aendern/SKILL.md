@@ -23,15 +23,22 @@ Vollersatz (Abschnitt „Vollersatz nur in drei Fällen“ unten).
 
 - **Erst lesen, dann ändern.** Nie aus dem Gedächtnis, nie eine Kampagnen-ID, Mail-Nummer oder Varianten-ID
   von früher im Gespräch übernehmen, wenn dazwischen etwas geändert wurde.
-- **Wann ein eigenes Ja nötig ist.** Immer erst die Vorschau holen (`preview: true`). Dann:
+- **Wann ein eigenes Ja nötig ist.** Wo das Werkzeug eine Vorschau hat, immer erst die Vorschau holen (`preview: true`). Dann:
   - **Direkt ausführen und berichten**, wenn der Nutzer den neuen Wert selbst genau genannt hat (ein Name,
     eine Wartezeit, eine Einstellung, ein Satz, den er wörtlich diktiert) und die Vorschau keine Folgen zeigt:
     kein `stale_leads` mit `rewrite_needed: true`, nichts in oder nach Instantly (`mails_in_instantly`,
-    `instantly_needs_transfer`, `transfer`), kein Preis (`price_changes`), keine `effects`, nichts unter
-    `also_changed`. Sein Auftrag ist dann das Ja; danach alt und neu nennen.
+    `instantly_needs_transfer`, `transfer`), kein Preis (der Code `price_changes` in `notes`; ein eigenes Feld
+    dafür gibt es nicht), keine `effects`, nichts unter `also_changed`. Sein Auftrag ist dann das Ja; danach
+    alt und neu nennen.
   - **Vorschau zeigen und auf das Ja warten**, wenn du den Text selbst entwirfst oder umformulierst, oder
     wenn die Vorschau eine dieser Folgen zeigt. Alt und neu nebeneinander, darunter die Folgen. Das Ja gilt
     für genau diese Vorschau; ändert sich der Text danach, gibt es eine neue Vorschau.
+  - **Nie direkt, immer zeigen und auf das Ja warten:** alles, was löscht oder entfernt (Mail, Variante,
+    Variable, Karte, Leads aus der Kampagne, die Kampagne selbst), und jedes Werkzeug ohne Vorschau:
+    `decide_variant_test`, `add_mail_variant`, `create_ai_variable`, `duplicate_campaign`,
+    `set_instantly_variable`. Dort im Gespräch sagen, was der Aufruf tut, und das Ja abwarten. Die Vorschau
+    von `change_offer_card` zeigt nur die Karten, wie sie wären, keine Folgen für Leads mit Mails: bei
+    Leads mit Mails (`state.leads_with_mails`) deshalb immer fragen.
   - Ohne `change_preview` die Folgen aus `state` ableiten (`leads_with_mails`, `mails_in_instantly`); ist
     dort etwas, gilt der zweite Fall.
 - **Was nach außen wirkt, braucht ein eigenes Ja im Aufruf:** `confirm_instantly`,
@@ -67,9 +74,15 @@ Einmal `ping` je Gespräch (Versions-Regel im Skill `outreach`). Daraus zwei Din
 | `instantly_transfer` | `transfer_mails_to_instantly`, `push_leads_to_instantly` | App, Reiter Versand, „Änderungen übertragen“ |
 | `instantly_create` | `create_instantly_campaign` | App, Reiter Versand |
 | `offer_per_lead_edit` | `update_campaign_offer`, `change_offer_card` | ohne Leads mit Mails Vollersatz mit Station, sonst App (Angebots-Blatt) |
-| `offer_suggestions` | `suggest_offer_cards` (ab MCP 4.71.0) | Karten von Hand mit `change_offer_card` |
-| `offer_chosen` | `get_lead_variables` nennt je Lead das gewählte Angebot (Feld `offerChosen`, ab MCP 4.71.0) | kein gewähltes Angebot je Lead |
-| `field_fallbacks` | Ersatzwerte der Platzhalter (`{{firstName}}` u. a.) lesen (`get_campaign_part` Teil `fallbacks`) und setzen (`set_field_fallback`, ab MCP 4.73.0) | in der App, Reiter Sequenzen, Feld-Ersatzwerte |
+| `offer_suggestions` | `suggest_offer_cards` (ab MCP 4.72.0) | Karten von Hand mit `change_offer_card` |
+| `offer_chosen` | `get_lead_variables` nennt je Lead das gewählte Angebot (Feld `offerChosen`, ab MCP 4.72.0) | kein gewähltes Angebot je Lead |
+| `field_fallbacks` | Ersatzwerte der Lead-Felder in den Mails lesen (`get_campaign_part` Teil `fallbacks`: `fields_in_mails`, `locked`) und setzen (`set_field_fallback`, ab MCP 4.74.0). `field` ist `lead.firstName`, `custom.<key>` oder der Platzhalter selbst (`{{lead.firstName}}`); ein bloßes `{{firstName}}` lehnt der Server mit `validation_failed` ab. Fest, sobald Leads in Instantly sind (`field_fallback_locked`) | in der App, Reiter Sequenzen, Feld-Ersatzwerte |
+| `lead_value_edit` | einen KI-Wert eines Leads von Hand korrigieren (`correct_lead_value`, ab MCP 4.74.0) | nicht in diesem Skill: `outreach-verify` |
+| `approval_reset` | mehrere Leads auf einmal freigeben oder ablehnen (`lead_ids`), Freigabe zurücknehmen (`reset_lead_approval`) | nicht in diesem Skill: `outreach-verify` |
+| `offer_block_review` | Abweichung im Angebotsabsatz bestätigen oder zurücksetzen (`review_offer_block`) | nicht in diesem Skill: `outreach-verify` |
+| `address_check` | Versandadressen prüfen (`quote_address_check`, `start_address_check`) | nicht in diesem Skill: `outreach-launch` |
+| `research_redo` | Leads im Lauf neu recherchieren (`redo_research`) | nicht in diesem Skill: `outreach-pipeline` |
+| `lead_delete` | Leads endgültig löschen (`delete_leads`) | nicht in diesem Skill: Wegweiser im Skill `outreach` |
 
 Fehlt `get_campaign_part` in der Tool-Liste (Server vor MCP 4.27.0), geht keine gezielte Änderung: Vollersatz
 in `outreach-campaign` oder die App.
@@ -132,7 +145,7 @@ Prüfliste lesen; den Skill `outreach-copy` nicht laden.
 | Änderung | `parts` |
 |---|---|
 | Betreff einer Mail oder Variante | `["subject"]` |
-| Satz oder Absatz in Mail 1 | `["mail_1"]` |
+| Satz oder Absatz in Mail 1 | `["mail_1", "formal"]`: `mail_1` trägt Aufbau, Angebot und Schlussfrage, aber weder Wortgrenze noch Formales. Die Wortgrenze von Mail 1 steht in `["sequence"]`; sie dazulesen, wenn die Änderung die Mail länger macht |
 | Satz oder Absatz in Mail 2, 3 oder 4 | `["mail_2"]`, `["mail_3"]`, `["mail_4"]`, aber nur bei einer Sequenz mit genau vier Mails: Die Teile hängen an der Nummer (Erinnerung, neuer Winkel, Abschied). Hat die Sequenz mehr oder weniger Mails, `["mails"]`; ein `mail_5` gibt es nicht |
 | Anweisung von `intro` (auch `intro_b` …) | `["intro"]` |
 | Anweisung von `hallo` | `["salutation"]` |
@@ -377,7 +390,7 @@ Nur auf ausdrücklichen Wunsch. Erst `get_campaign_part(part="offer")` lesen: `o
   oder nicht), optional `noun`, `detail`, `note`. Nur übergebene Felder ändern sich. Inhalt der Karten nach
   `outreach-copy` → `references/fuer-erfahrene.md`, Teil 2. Karten lassen sich auch bei ausgeschaltetem Angebot
   je Lead ändern. `cards_full`: erst eine Karte entfernen, nach Ja.
-- **Neue Vorschläge der Recherche** (`offer_suggestions`, ab MCP 4.71.0): `suggest_offer_cards(campaign_id)`
+- **Neue Vorschläge der Recherche** (`offer_suggestions`, ab MCP 4.72.0): `suggest_offer_cards(campaign_id)`
   kostet Credits. Der erste Aufruf (ohne `confirm_cost`) läuft nicht, sondern antwortet `status: "quote"` mit
   `cost.credits_estimate` und den bisherigen Vorschlägen. Den Preis nennen und erst nach dem Ja mit
   `confirm_cost=true` wiederholen. Ist `credits_estimate` `null`, zahlt der Workspace die KI mit dem eigenen
@@ -389,7 +402,7 @@ Nur auf ausdrücklichen Wunsch. Erst `get_campaign_part(part="offer")` lesen: `o
   jeden gewählten Vorschlag nach seinem Ja einzeln mit `change_offer_card` übernehmen (Vorschau wie oben). Geht
   nur, solange die Einrichtung offen ist; danach lehnt der Server mit `setup_released` ab, dann Karten von
   Hand.
-- **Welches Angebot ein Lead bekam** (`offer_chosen`, ab MCP 4.71.0): `get_lead_variables` nennt an der Zeile
+- **Welches Angebot ein Lead bekam** (`offer_chosen`, ab MCP 4.72.0): `get_lead_variables` nennt an der Zeile
   von `angebot_ausfuehrung` `offerChosen` (`{number, name}`). Hilft beim Prüfen nach einer Änderung der Karten.
 - Danach: Leads mit altem Stand. Mails in Instantly behalten den alten Text bis zur Übertragung.
 

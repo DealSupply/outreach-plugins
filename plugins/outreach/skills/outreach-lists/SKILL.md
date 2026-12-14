@@ -248,7 +248,8 @@ Gleichstand beide nennen. Gezählt sind alle Leads der Kampagne, nicht nur die m
 Bestätigung → `add_leads_to_campaign(campaign_id, list_id)` → Report (added / already / dnc-skipped).
 Bei > 1000 Leads in der Liste: IDs paginiert holen (`get_list` mit limit max. 200 oder `export_leads(format="json", list_id=…, limit=1000, offset hochzählen)`), je 1000 als
 `lead_ids`-Chunk verlinken, Reports aufsummieren — `list_id` direkt würde `limit_reached` werfen.
-Danach startet `start_lead_run` die Verarbeitung (vorher `list_lead_runs(active_only=true)` prüfen).
+Die Verarbeitung ist ein eigener Schritt und kostet Credits: fragen, ob sie starten soll, dann über `outreach-pipeline`
+(erst `list_lead_runs(active_only=true)`, dann das Angebot aus `quote_lead_run` zeigen, erst nach dem Ja `start_lead_run`).
 
 ## Grenzen (ehrlich benennen)
 

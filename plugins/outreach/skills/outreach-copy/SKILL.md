@@ -78,7 +78,7 @@ So wird gelesen:
 | Erinnerung (Mail 2), neuer Winkel mit Beleg (Mail 3), Abschied (Mail 4), je mit Wortlimit und Formalem | `["mail_2"]`, `["mail_3"]`, `["mail_4"]`, nur bei einer Sequenz mit genau vier Mails; sonst `["sequence"]` bzw. `["mails"]`. Ein `mail_5` gibt es nicht |
 | ganze Sequenz: Wortlimits, Wartezeiten, Threads, Dringlichkeit, kürzere oder längere Sequenzen | `["sequence"]` |
 | Formales: Plain Text, Links, Grußformel mit `{{accountSignature}}`, Abmeldezeile, keine Opt-out-Fachsprache | `["formal"]` |
-| Anrede: Begrüßung, du oder Sie, Fallback ohne Person, `hallo`-Prompt | `["salutation"]`, für du/ihr bei Firma und Person `["second_person"]` |
+| Anrede: Begrüßung, du oder Sie, Fallback ohne Person, `hallo`-Prompt | `["salutation"]`; für die zweite Person derselben Firma (Kampagnen mit zwei Personen je Firma) `["second_person"]` |
 | Ausgabe: Gedankenstriche, Anführungszeichen, Umlaute, keine internen Begriffe | `["output"]` |
 | Rangfolge bei Widerspruch (Wahrheit, Anrede, Prompt, Beispiele) | `["precedence"]` |
 | Intro: Anker und Reihenfolge, Schluss, Muss und Nie, Varianten, Beispiele | `["intro"]` (oder einzeln `intro_anchor`, `intro_close`, `intro_rules`, `intro_variants`, `intro_examples`) |
@@ -100,7 +100,7 @@ Ziel ist eine Antwort, kein Klick und kein Termin in Mail 1.
 
 ## Anrede im Blueprint
 
-Wie gegrüßt und angesprochen wird, sagen die Teile `salutation` und `second_person`. Für den Bau gilt:
+Wie gegrüßt und angesprochen wird, sagt der Teil `salutation`; was für die zweite Person derselben Firma gilt, der Teil `second_person`. Für den Bau gilt:
 
 - `emailAgentConfig.salutation` immer ausdrücklich setzen: `du` (Standard, auch bei Praxen, Kanzleien
   und generischen Adressen) oder `sie` (nur, wenn der Nutzer es für die Kampagne wählt, nie je Lead). Den

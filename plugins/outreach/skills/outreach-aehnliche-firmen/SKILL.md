@@ -65,6 +65,7 @@ Hat eine Kampagne noch keine oder wenige Firmen: Die Sammlung läuft im Hintergr
 
 **Beispiel-Websites:** `find_similar_companies(example_domains)` mit einer bis fünf Domains oder Adressen (etwa `elektro-ehret.de`). Die Antwort trägt `companies` und `counts` (`new`, `known`, `blocked`).
 
+- Sagt die Beschreibung des Werkzeugs in der Tool-Liste, dass es nur gespeicherte Vorschläge liest („Read up to 25 previously saved suggestions“, „Never starts a new search“), holt der Aufruf nichts Neues: Er liefert nur Sätze, die der Workspace schon hat, und antwortet sonst mit `order_required` (Fehlertabelle). Neue Beispiele bestellt der Nutzer dann in der App.
 - Der Aufruf bucht nichts und legt keinen Lead an. Ein neuer Abruf zählt aber gegen ein Tageslimit der Person; Beispiele, die DealSupply schon kennt, zählen nicht. Deshalb nicht auf Verdacht mit wechselnden Beispielen probieren, sondern die Beispiele mit dem Nutzer abstimmen.
 - Die Beispiele müssen Websites von Firmen sein. Ein Profil in einem sozialen Netzwerk lehnt der Server mit `invalid_domain` ab.
 - Reihenfolge und Schreibweise der Beispiele sind egal; dieselben Beispiele liefern dieselben Firmen.
@@ -176,7 +177,8 @@ Der Server antwortet mit `<code>: <Meldung>`.
 | `daily_limit` | Die Abrufe der Person für 24 Stunden sind aufgebraucht; die Meldung nennt `retry_after` in Sekunden | so lange warten; schon geholte Beispiele bleiben lesbar und lassen sich übernehmen |
 | `source_unavailable` | Zu den Beispielen kommt gerade nichts. Ab MCP 4.45.1 gilt eine solche Sperre nach einem Abruf, der etwas gekostet hat, höchstens eine Stunde | später erneut, spätestens nach einer Stunde, oder andere Beispiele; keine Schleife |
 | `invalid_domain` | Ein Beispiel ist keine Firmen-Website (die Meldung nennt den Wert) | den Nutzer nach der Website der Firma fragen |
-| `examples_not_stored` | Zu diesen Beispielen wurde noch nichts geholt | erst `find_similar_companies` mit denselben Beispielen |
+| `examples_not_stored` | Zu diesen Beispielen hält der Workspace keinen Satz | erst `find_similar_companies` mit denselben Beispielen; lehnt auch das ab, aufhören und nicht auf anderem Weg nachholen |
+| `order_required` | Der Server liest für dieses Konto nur noch Sätze, die schon bestellt sind, und startet über MCP keinen neuen Abruf (die Beschreibung von `find_similar_companies` sagt dann „Never starts a new search“) | aufhören. Dem Nutzer sagen, dass er die Beispiele in der App unter Kampagne → Leads mit „Ähnliche Leads finden“ auswählt und dort den Preis bestätigt; danach liest `find_similar_companies` den Satz. Nicht wiederholen, nicht von Hand importieren und kein anderes Werkzeug nehmen, um die Bestätigung zu umgehen |
 | `quote_changed` | Das Angebot gilt nicht mehr | siehe Schritt 5 |
 | `nothing_to_import` | Alle Firmen sind schon Lead oder gesperrt | andere Quelle |
 | `request_id_conflict` | Die `request_id` gehört zu einer anderen Übernahme (die Meldung nennt deren `import_id`) | neue UUID nehmen |

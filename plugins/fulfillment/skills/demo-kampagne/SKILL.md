@@ -10,7 +10,8 @@ Beispiel-Mails an echte Firmen aus seiner Zielgruppe. Das ist der stärkste Bewe
 KI-Akquise-System, weil der Lead die Personalisierung an Firmen sieht, die er kennt.
 
 **Verbindlich:** `outreach-copy` (Plugin outreach) für alle Mail-Texte: Offer-Karten, Anatomie der
-Entry-Mail, Feinheiten-Satz, Sequenz, Verbote, Selbstprüfung. Ist das Plugin outreach nicht
+Entry-Mail, Feinheiten-Satz, Sequenz. Die Regeln selbst (Verbote, Wortgrenzen, Formales) kommen aus der App
+über `get_copy_rules`, wie `outreach-copy` es beschreibt. Ist das Plugin outreach nicht
 installiert, auf `fulfillment-setup` verweisen; ohne `outreach-copy` keine Mail-Texte.
 
 Wissen (alle unter `../fulfillment-referenzen/references/`): `qualitaet.md`, `recht-und-grenzen.md`, `webseiten-bauplan.md`.
@@ -42,8 +43,8 @@ Tonalität. Nur Belegtes; Lücken markieren.
 
 Vier Mails nach `outreach-copy` (Entry-Mail mit Variablen `{{ai.hallo}}`, `{{ai.intro}}`, drei
 Follow-ups). Anrede nach `outreach-copy`: Standard `du`; `sie` nur, wenn der Nutzer oder der Lead
-es ausdrücklich wählt (die Branche allein ist kein Grund). Die Selbstprüfung aus `outreach-copy`
-vollständig durchlaufen.
+es ausdrücklich wählt (die Branche allein ist kein Grund). Danach die „Prüfung des Blueprints“ aus `outreach-copy`
+vollständig durchlaufen und die Mails gegen die Prüflisten der Teile aus `get_copy_rules` (`["intro"]`, `["mails"]`) prüfen.
 
 ### 4. Drei Beispiel-Mails an echte Wunschkunden (10 Min.)
 
@@ -70,5 +71,6 @@ Eine Seite (HTML, schlicht, `webseiten-bauplan.md` als Grundlage):
 
 ### 6. Prüfen und ausliefern
 
-`qualitaet.md` (harte Punkte), Selbstprüfung aus `outreach-copy` für alle Mails, dann
+`qualitaet.md` (harte Punkte), „Prüfung des Blueprints“ aus `outreach-copy` und die Prüflisten aus
+`get_copy_rules` für alle Mails, dann
 `demo-ausliefern`.
