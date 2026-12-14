@@ -142,7 +142,7 @@ plugins/
   `client/src/pages/McpInfo/skillCatalog.ts` und die Beschreibung `mcp.skill.<name>` in
   `api/translations/messages.de.yaml` und `messages.en.yaml`. Sonst fehlt der Skill auf der Seite
   „MCP & Skills“ der App. Ein entfernter Skill kommt dort ebenso heraus.
-- Live-Ansicht: `claude plugin test plugins/outreach`; Copy-Prüfskript: `python3 -I plugins/outreach/tests/test_check_copy.py`; Manifeste: `claude plugin validate .`;
+- Live-Ansicht: `claude plugin test plugins/outreach`; Copy-Kern des Heartbeat-Skills (liegt in `kern/`, nicht in einem Plugin): `python3 -I kern/test_check_copy.py`; Manifeste: `claude plugin validate .`;
   Skripte der Datenbeschaffung: `python3 -I plugins/datenbeschaffung/tests/test_build_csv.py`,
   `test_dedup.py`, `test_weg_f_saas.py`, `test_instantly.py` (Sperrliste und Datei für Instantly)
 - Kein `bin/`-Ordner in einem Plugin (claude.ai lehnt das ganze Plugin sonst ab), keine Symlinks.

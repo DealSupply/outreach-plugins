@@ -518,16 +518,8 @@ jeder Korrektur von vorne beginnen: Kürzungen erzeugen neue Fehler.
 8. **Beispielwerte** für `hallo`/`intro`, die du dem Nutzer zeigst: fertiger Klartext ohne `{{…}}`, Namen
    und Firmen erkennbar fiktiv, nach den Regeln des Teils `intro`.
 
-**Skript:** `kern/check_copy.py` prüft einen Teil davon mechanisch. Aufruf: `python3 -I <Pfad des
-Skills>/kern/check_copy.py <datei.md> --dealsupply [--firma "<Kurzname>"] [--sprache de|en]` (`-I` ist
-Pflicht, `--dealsupply` schaltet die Prüfungen für Sequenzen in DealSupply ein: jede Mail beginnt mit
-`{{ai.hallo}}`, Step 1 trägt `{{ai.intro}}`, nur bekannte Platzhalter, unter der Grußformel nur
-`{{accountSignature}}`, Step 4 trägt `{{ai.routing}}`). Die Datei trägt je Mail eine Überschrift `## Step 1`
-bis `## Step 4`, darunter `Betreff: …` (bei Step 2 bis 4 `Betreff: (leer)`, ein Betreff-Test als Zeile
-„Betreff B: …“, der Kurzname als `--firma` oder Zeile „Kurzname: …“), dann den Body mit echten
-Zeilenumbrüchen. Beispiel in dieser Form: `references/beispiel-sequenz.md`. Das Skript ist ein Hilfsmittel
-und ersetzt die Regeln der App nicht: Wo es von ihnen abweicht, gelten die Regeln der App. Exit-Code 0 heißt
-keine harten Fehler.
+Ein eigenes Prüfskript bringt der Skill nicht mehr mit: Maßstab sind allein die Regeln und Prüflisten der App
+(`get_copy_rules`) und diese Prüfung. Das Format einer Sequenz zeigt `references/beispiel-sequenz.md`.
 
 ## Verwandt
 

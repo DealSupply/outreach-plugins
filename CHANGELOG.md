@@ -30,7 +30,10 @@ Abgleich aller Server-Versionen bis MCP 4.76.0 gegen die Skills, dazu die offene
 **fulfillment**
 - `demo-kampagne` → verweist auf die „Prüfung des Blueprints“ und die Prüflisten aus `get_copy_rules` statt auf die entfallene Selbstprüfung.
 
-Offen: `kern/` und `check_copy.py` tragen weiter eine eigene Fassung der Copy-Regeln (Quelle des Heartbeat-Skills); ein Prüflauf des `verify-agent` an einer englischen Kampagne steht aus.
+**Copy-Kern**
+- Der Copy-Kern des Heartbeat-Skills (`copy-lehre.md`, `marketing-offer.md`, `beispiele.md`, `check_copy.py`) liegt jetzt in `kern/` an der Wurzel des Repos und nicht mehr im Skill `outreach-copy`. Das Plugin `outreach` liefert damit keine zweite Fassung der Copy-Regeln mehr aus; `outreach-copy` nutzt das Prüfskript nicht mehr. Der Export in den Heartbeat-Skill (`scripts/export-copy-kern.sh`) liest von dort.
+
+Offen: ein Prüflauf des `verify-agent` an einer englischen Kampagne gegen einen Server.
 
 ## 2026-12-11 – outreach 0.18.0 (Kauf-Link in Ablehnungen, Review-Alltag über den Server)
 

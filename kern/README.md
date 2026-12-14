@@ -3,10 +3,9 @@
 Die software-freien Cold-Mail-Copy-Regeln für den Heartbeat-Skill ohne DealSupply:
 Anatomie, Intro, Offer, Follow-ups, Betreff, Verbote, Selbstprüfung.
 
-Für Kampagnen in DealSupply gilt allein der Wortlaut der App (`get_copy_rules`, siehe `outreach-copy`,
-Abschnitt „Die Regeln aus der App“); kein Outreach-Skill liest diesen Kern als Regelquelle. Er bleibt nur
-die Quelle für den Heartbeat-Skill, der ohne DealSupply arbeitet, und für das Prüfskript `check_copy.py`,
-das `outreach-copy` als mechanische Hilfe nutzt.
+Der Kern liegt an der Wurzel des Repos und gehört zu keinem Plugin: Kein Kunde bekommt ihn mit
+`outreach` ausgeliefert, und kein Outreach-Skill liest ihn. Für Kampagnen in DealSupply gilt allein der
+Wortlaut der App (`get_copy_rules`, siehe `outreach-copy`, Abschnitt „Die Regeln aus der App“).
 
 | Datei | Inhalt |
 |---|---|
@@ -14,20 +13,20 @@ das `outreach-copy` als mechanische Hilfe nutzt.
 | `marketing-offer.md` | Offer-Karten A bis E, Tests, Offer-Bibliothek |
 | `beispiele.md` | vollständige Sequenz und Entry Mails je Karte, zugleich Ausgabeformat |
 | `check_copy.py` | Prüfskript für die mechanisch prüfbaren Regeln |
+| `test_check_copy.py` | Tests des Prüfskripts, auch gegen `beispiel-sequenz.md` aus `outreach-copy` |
 
 ## Wer den Kern nutzt
 
 - **Heartbeat-Skill `cold-mail-copy`** (Repo heartbeat-skills, Plugin `cold-mail-copy`): bekommt den
   Kern per `scripts/export-copy-kern.sh` als generierte Kopie unter `references/kern/` und
   `scripts/check_copy.py`.
-- **`outreach-copy`** (dieser Skill): nutzt aus dem Kern nur `check_copy.py`. Seine Copy-Regeln liest er
-  aus der App (`get_copy_rules`); `SKILL.md` und `references/copy-lehre.md` tragen keine eigene Fassung
-  mehr (DS-399).
+- Sonst niemand. `outreach-copy` liest seine Copy-Regeln aus der App und nutzt auch das Prüfskript nicht mehr.
 
 ## Regeln ändern
 
 1. Nur hier ändern, nie in der exportierten Kopie.
-2. `python3 check_copy.py beispiele.md` muss ohne Fehler durchlaufen.
+2. `python3 -I kern/test_check_copy.py` und `python3 kern/check_copy.py kern/beispiele.md` müssen ohne
+   Fehler durchlaufen.
 3. Export: `scripts/export-copy-kern.sh` (Ziel per `HEARTBEAT_SKILLS_PATH`, Standard
    `../heartbeat-skills`).
 4. Abweichungen prüfen: `scripts/export-copy-kern.sh --check` (Exit-Code 1 bei Drift).
