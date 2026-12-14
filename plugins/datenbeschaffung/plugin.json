@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "datenbeschaffung",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Leads beschaffen: standardmäßig mit DealSupply selbst (Leads finden, Personensuche, ähnliche Firmen, ohne eigenes Apify-Konto). Als Ausnahme externe Quellen mit eigenem Apify- oder Outscraper-Konto für Zielgruppen, die DealSupply nicht abdeckt, oder ohne DealSupply-Konto bis zur Datei für Instantly.",
   "author": {
     "name": "DealSupply"

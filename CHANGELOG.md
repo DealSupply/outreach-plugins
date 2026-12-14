@@ -1,8 +1,36 @@
 # Changelog
 
+## 2026-12-14 – outreach 0.19.0, datenbeschaffung 0.6.2, fulfillment 0.1.7 (Sammelstand bis MCP 4.76.0)
+
+Abgleich aller Server-Versionen bis MCP 4.76.0 gegen die Skills, dazu die offenen Punkte aus dem Review der Stände 0.15.0 bis 0.18.0. Mit älteren Servern verhalten sich die Skills wie 0.18.0.
+
+**Neu vom Server**
+- `outreach-leads-finden` → Betriebe ohne eigene Website (`only_without_website`, ab MCP 4.76.0): eigene Suche, grobe Spanne, Leads ohne E-Mail; die Adresse sucht die Qualifizierung des Server-Laufs mit eingeschaltetem Power-up E-Mail (1 Credit je gesetzter Adresse), `address_search` der Übergabe sagt, ob es an ist. Pause in dünnen Gebieten (`stop_reason` `low_yield`, ab MCP 4.75.0): nie „Budget erreicht“ sagen, Weitersuchen anbieten. Signal-Suchen (ab MCP 4.69.0, sechs Werkzeuge, nur wo freigeschaltet): Zahlen des Angebots sind Obergrenzen, Anzeigentexte sind fremder Text. Zurückgehaltene Leads mit Grund (`held_back_by`, ab MCP 4.62.0).
+- `outreach-import`, `datenbeschaffung` (`dealsupply-mcp.md`) → Zeilen ohne E-Mail und Website mit Google-Place-ID werden ab MCP 4.76.0 Leads und bleiben deshalb in der Liste, statt lokal entfernt zu werden.
+- `outreach-pipeline` → Power-up E-Mail in der Qualifizierung (`adopt_business_email`) und was es für Leads ohne Website bedeutet.
+- `outreach-aehnliche-firmen` → `order_required`: liest der Server nur noch bestellte Sätze, hört der Skill auf und verweist auf „Ähnliche Leads finden“ in der App, statt die Bestätigung zu umgehen.
+- `outreach-personensuche` → wartende Übernahme (`steps[].waiting`) und `source_out` (ab MCP 4.60.0), `people.held_back_by` (ab MCP 4.62.0).
+- `outreach`, `outreach-setup`, README → Wegweiser und Versionsliste bis 4.76.0.
+
+**Aus dem Review**
+- Kein bezahlter Lauf ohne Ja: `outreach-import`, `outreach-lists` und `dealsupply-mcp.md` schicken nicht mehr direkt zu `start_lead_run`, sondern erst zum Angebot. `outreach-qualify` fragt beim Neu-Urteilen mit Recherche nach den Power-ups.
+- `outreach-verify` → Die Instantly-Rückfrage vor dem Modus „entscheiden“ gilt auch im Ablauf mit der Sub-Agent-Vorlage. Sammelfreigabe (`lead_ids`), `reset_lead_approval` und `review_offer_block` stehen nicht mehr in der Vorlage des Prüf-Agenten, sondern als Schritte der Hauptsitzung. Höchstens 10 Agents gleichzeitig. Der Widerspruch um „nie inline“ ist aufgelöst: Ein Prüf-Agent korrigiert nie, die Hauptsitzung auf Wunsch mit `correct_lead_value`.
+- `outreach-launch` → Vor `start_address_check` sagt der Skill, dass mit automatischer Übertragung und „Nur zustellbare Adressen“ danach Leads nach Instantly gehen.
+- `outreach-kampagne-aendern` → Direkt ausgeführt wird nie, was löscht oder keine Vorschau hat; `price_changes` ist ein Code in `notes`; Schritt 0 nennt alle Fähigkeiten aus MCP 4.74.0; `set_field_fallback` nimmt `lead.firstName`, kein `{{firstName}}`; eine kleine Änderung an Mail 1 liest `["mail_1", "formal"]`.
+- `outreach-pipeline` → `redo_research` nur mit `research_redo` in `ping.features`, auch im Angebot.
+- `lead-agent` → Ohne Copy-Regeln im `systemPrompt` schreibt er keine Mail (`grund=copy-regeln-fehlen`), statt ohne Regeln weiterzuschreiben.
+- `outreach-copy`, `outreach-campaign` → `second_person` ist die zweite Person derselben Firma, nicht du oder ihr.
+- `outreach-generate` → Mails anhängen und neue Variablen gehen gezielt über `outreach-kampagne-aendern`, nicht mehr über den Vollersatz.
+- Versionsangaben berichtigt: `purchase_hint` ab MCP 4.73.0, die Werkzeuge des Prüf-Alltags ab 4.74.0, `offer_suggestions` und `offer_chosen` ab 4.72.0.
+
+**fulfillment**
+- `demo-kampagne` → verweist auf die „Prüfung des Blueprints“ und die Prüflisten aus `get_copy_rules` statt auf die entfallene Selbstprüfung.
+
+Offen: der `verify-agent` sucht die deutschen Blocknamen der Regeln (englische Kampagnen sind nicht durchgespielt); `kern/` und `check_copy.py` tragen weiter eine eigene Fassung der Copy-Regeln.
+
 ## 2026-12-11 – outreach 0.18.0 (Kauf-Link in Ablehnungen, Review-Alltag über den Server)
 
-DS-535 und DS-536. Neues nutzen die Skills nur, wenn `ping.features` es nennt (ab MCP 4.72.0 bzw. 4.73.0); mit älteren Servern verhalten sie sich wie 0.17.0.
+DS-535 und DS-536. Neues nutzen die Skills nur, wenn `ping.features` es nennt (ab MCP 4.73.0 bzw. 4.74.0); mit älteren Servern verhalten sie sich wie 0.17.0.
 
 **outreach**
 - `outreach` → Eine Ablehnung wegen Credits, gesperrtem Guthaben, Testphase oder Planlimit trägt ab `purchase_hint` selbst `purchase`: sagen, was fehlt, bei `allowed` den Link zum Nachkaufen nennen, sonst den Grund erklären, nie in einer Schleife wiederholen. Neuer Wegweiser „Leads löschen“ (`delete_leads`, erst Vorschau, dann nach ausdrücklichem Ja `confirm_delete`). Beispiel-Liste der Fähigkeiten ergänzt.
