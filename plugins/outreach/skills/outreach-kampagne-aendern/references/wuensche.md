@@ -1,7 +1,6 @@
 # Wünsche an eine bestehende Kampagne
 
-Stand MCP 4.74.0 (14.12.2026). Nummern 1 bis 30 wie in der
-Plugin-Prüfung zu DS-270, 31 und 32 kamen danach dazu. Jede Zeile gilt nur, wenn die Fähigkeit in
+Stand MCP 4.74.0 (14.12.2026). Jede Zeile gilt nur, wenn die Fähigkeit in
 `ping.features` steht; sonst die letzte Spalte.
 
 **Fähigkeit** `campaign_part_edit` heißt: auf Servern ohne `features` (MCP 4.27.0 bis 4.56.x) genügt es, dass
@@ -41,7 +40,7 @@ Mails schreibt (`campaign_is_writing`).
 | 21 | Variante an- oder abschalten | `update_mail_variant(…, active)` | `variant_edit` | – | eine aktive Variante bleibt; bei Instantly `confirm_instantly` | I! | Vollersatz oder App |
 | 22 | Test beenden, Gewinner festhalten, Variante löschen | `decide_variant_test`, `delete_mail_variant` | `variant_edit` | – | `end` bei Instantly `confirm_instantly`; eine Variante in Instantly nur abschalten (`variants_locked`) | I! bei `end` | App |
 | 23 | Test anlegen (eigene Variante, Kopie, Intro-Test) | `add_mail_variant(kind)` | `variant_edit` | eigener Text: ganz | nur auf ausdrücklichen Wunsch; genug Mails je Variante; kein Betreff-Test über das Werkzeug | A für `intro_b`, I, S | Vollersatz mit `variants` (`outreach-copy` → `fuer-erfahrene.md`) |
-| 24 | Schwerpunkte ändern | – | – | – | abraten: Schwerpunkte und `set_offer_focus` fallen weg (DS-421) | – | nur auf Beharren: Vollersatz `offerFocuses` oder App |
+| 24 | Schwerpunkte ändern | – | – | – | abraten und auf „Angebot je Lead“ verweisen; den Schwerpunkt eines einzelnen Leads setzt `set_offer_focus` (Skill `outreach`) | – | nur auf Beharren: Vollersatz `offerFocuses` oder App |
 | 25 | „Angebot je Lead“ an oder aus | `update_campaign_offer(offer_per_lead)` | `offer_per_lead_edit` | – | Mail 1, drei Variablen und Lead-Werte gehen mit; nur mit Station, `unavailable_reason` | A, I, S | ohne Leads mit Mails Vollersatz mit Station, sonst App (Angebots-Blatt) |
 | 26 | Angebotskarten, eigene Anweisung, neue Vorschläge | `change_offer_card`, `update_campaign_offer(offer_prompt, use_built_instruction)`, `suggest_offer_cards` | `offer_per_lead_edit`; Vorschläge `offer_suggestions` | Anweisung: `mail_1` | `confirm_own_prompt` eigens; Vorschläge kosten (Preis aus `cost.credits_estimate`, `null` = unbekannt bzw. eigener KI-Schlüssel), schlagen den ganzen Einstiegs-Schritt neu vor, gehen nur bei offener Einrichtung; gewählte Vorschläge einzeln mit `change_offer_card` übernehmen | A, S | App |
 | 27 | Leads aus der Kampagne nehmen | `remove_leads_from_campaign` (Vorschau, `confirm`) | `campaign_manage` | – | Leads in Instantly bleiben dort | – | App |

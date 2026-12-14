@@ -66,9 +66,25 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
    - `lead.contactStatus`, `lead.emailVerdicts`, `lead.companyFacts` und `lead.websiteFacts`: Nur dort stehen
      sie, `get_lead_variables` liefert sie nicht.
    Schlägt der Abruf fehl oder fehlt im `systemPrompt` der Regelteil (Server vor MCP 4.45.0: keine Blöcke wie
-   POSITIVER SCHLUSS, MUSS, NIEMALS, AUSGABE), fehlen die Copy-Regeln: nie nach einer Fassung aus dem Gedächtnis
+   POSITIVER SCHLUSS, MUSS, NIEMALS, AUSGABE; in einer englischen Kampagne heißen sie POSITIVE CLOSE, MUST,
+   NEVER, OUTPUT, siehe Tabelle unten), fehlen die Copy-Regeln: nie nach einer Fassung aus dem Gedächtnis
    prüfen und nie `freigeben`. Ergebnis ist `hinweis` (oder `ablehnen`, wenn ein Befund aus den übrigen Punkten
    das trägt), `grund` beginnt mit `copy-regeln-fehlen` und nennt die Punkte, die deshalb ungeprüft sind.
+   **Blocknamen je Sprache.** Der `systemPrompt` einer englischen Kampagne trägt dieselben Blöcke unter
+   englischen Namen. Wo diese Datei einen deutschen Blocknamen nennt, in einer englischen Kampagne den
+   englischen suchen; fehlt nur der deutsche Name, fehlen die Regeln nicht:
+
+   | deutsch | englisch |
+   |---|---|
+   | POSITIVER SCHLUSS | POSITIVE CLOSE |
+   | MUSS | MUST |
+   | NIEMALS | NEVER |
+   | AUSGABE | OUTPUT |
+   | RANGFOLGE | PRECEDENCE |
+   | ZWEITE PERSON | SECOND PERSON |
+   | CHANCE-WINKEL | OPPORTUNITY ANGLE |
+
+   In `grund` den Blocknamen nennen, wie er im `systemPrompt` des Leads steht.
    **Englische Kampagne** (`campaign.language` bzw. `lead.emailGeneration.language` ist `en`): Alle Variablen
    müssen englisch sein (sonst `ablehnen`, `art=text`); Prüfgrundlage sind die englischen Regeln des
    `systemPrompt` (Begrüßung nach `salutationRule`) und die englische Fassung von `formal`. Die deutschen
@@ -129,7 +145,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
     in `grund` (auch bei `freigeben`, z. B. `grund=schluss-reaktion „hat mir gut gefallen“`). Die Reaktion
     schlägt der Server je Lead aus einer festen Liste vor, eine eigene im selben Ton ist erlaubt;
     Wiederholungen über die Kampagne sind erwartet und kein Befund, solange sie wechseln; steht in fast
-    allen Mails derselbe Satz, auch ein frei gebildeter, ist das ein systematischer Befund. Ausnahme: „das hab ich richtig gern gelesen“ („That was really nice to read.“) hinter Firmengeschichte, Gründung oder Alter ist die feste Reaktion (E54); derselbe Satz in vielen Mails und in zwei Intro-Varianten eines Leads ist dort gewollt, kein Befund; DealSupply setzt ihn hinter dem Anker `geschichte` selbst ein (DS-172), beanstande die getauschte Form nicht. Ebenso ist „Hallo Herr/Frau Nachname,“ in der Sie-Form, die DealSupply aus „Guten Tag Herr/Frau …,“ macht, kein Befund. Gleich lautende Würdigungen und Mechanik-Nutzen über mehrere Leads (etwa
+    allen Mails derselbe Satz, auch ein frei gebildeter, ist das ein systematischer Befund. Ausnahme: „das hab ich richtig gern gelesen“ („That was really nice to read.“) hinter Firmengeschichte, Gründung oder Alter ist die feste Reaktion (E54); derselbe Satz in vielen Mails und in zwei Intro-Varianten eines Leads ist dort gewollt, kein Befund; DealSupply setzt ihn hinter dem Anker `geschichte` selbst ein, beanstande die getauschte Form nicht. Ebenso ist „Hallo Herr/Frau Nachname,“ in der Sie-Form, die DealSupply aus „Guten Tag Herr/Frau …,“ macht, kein Befund. Gleich lautende Würdigungen und Mechanik-Nutzen über mehrere Leads (etwa
     „so können sich Interessierte vorab orientieren“ hinter Bewertungszahlen) meldet der Bericht als
     systematischen Befund.
 - **Heikler Aufhänger, Zusatz des Plugins:** Neben den heiklen Themen aus NIEMALS ist auch ein Preis oder

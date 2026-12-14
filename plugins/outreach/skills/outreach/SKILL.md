@@ -83,8 +83,14 @@ passenden Skill. Dazu hält er die Workspace-Regel und die Melde-Regel, auf die 
   `purchase_hint` (ab MCP 4.73.0), trägt die Ablehnung selbst `purchase` wie oben; dann kein eigener Aufruf
   von `get_credit_balance` nötig. Dem Nutzer in einem Satz sagen, was fehlt (Zahlen aus der Meldung), und:
   bei `allowed: true` den Link `app_url` zum Nachkaufen nennen; sonst den `blocker` in Alltagssprache
-  erklären (`trial`: Abo jetzt starten, `not_payer`: wer im Workspace zahlt, kauft, `wallet_blocked`: in der
-  App unter Abrechnung klären, `byok_account`: das eigene KI-Konto aufladen) und den Link nur als Ort nennen.
+  erklären und den Link nur als Ort nennen: `trial` (Testphase: Abo jetzt starten), `free_plan` und
+  `no_subscription` (kein bezahlter Plan: erst einen Plan wählen, Credits gibt es nur dazu),
+  `payment_pending` (eine Zahlung ist offen: erst die klären), `canceled` und `inactive` (das Abo ist
+  gekündigt oder ruht: reaktivieren), `not_payer` (wer im Workspace zahlt, kauft), `wallet_blocked` (in der
+  App unter Abrechnung klären, keinen Kauf vorschlagen), `byok_account` (das eigene KI-Konto aufladen),
+  `tier_unknown` (an den Support verweisen). `purchase` hängt auch an einer Ablehnung wegen eines Planlimits
+  (`limit_reached`: Leads, Kampagnen); `app_url` führt aber zu den Credits. Dort hilft kein Credit-Kauf,
+  sondern ein größerer Plan oder weniger Leads bzw. Kampagnen: das sagen und den Link nicht als Lösung nennen.
   Den Auftrag erst nach der Rückmeldung des Nutzers wiederholen, nie in einer Schleife. Ohne `purchase_hint`
   wie bisher `get_credit_balance` lesen.
 

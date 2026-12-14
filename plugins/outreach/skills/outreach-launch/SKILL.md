@@ -1,6 +1,6 @@
 ---
 name: outreach-launch
-description: 'Use when user says "Kampagne launchen", "Kampagne live schalten", "Versand vorbereiten", "Domains einrichten", "Postfächer einrichten", "Zapmail", "SPF DKIM DMARC", "Warm-up", "Warmup", "Instantly einrichten", "Instantly verknüpfen", "Leads nach Instantly übertragen", "Mails nach Instantly übertragen", "Auto-Push", "Instantly-Kampagne anlegen", "Cloudflare Domain", "Health Score", "Campaign slow ramp", "Tracking", "Sendelimit", "Versandvolumen", "Kampagne hochfahren", "Antwortquote verbessern", "Reply Rate verbessern", "Bounce Rate zu hoch", "Mails landen im Spam", "Kampagne auswerten", "Kampagne optimieren", "A/B-Test", "Nachtelefonieren", or asks what happens after the export from DealSupply. Versand-Vorbereitung und Launch außerhalb von DealSupply: Domains, Postfächer, Warm-up, Instantly-Setup, Hochfahren, KPI-Auswertung, Stopp-Schwellen, Optimierung und wann Copy, Offer oder Liste geändert werden. Die Übergabe an Instantly (Stand, verknüpfen oder anlegen, Variablen zuordnen, Mails und Leads übertragen, Auto-Push, Zahlen) läuft über die Werkzeuge der Kampagne, wenn ping.features sie nennt, sonst in der App oder per CSV.'
+description: 'Use when user says "Kampagne launchen", "Kampagne live schalten", "Versand vorbereiten", "Domains einrichten", "Postfächer einrichten", "SPF DKIM DMARC", "Warm-up", "Instantly einrichten", "Instantly verknüpfen", "Leads nach Instantly übertragen", "Mails nach Instantly übertragen", "Auto-Push", "Instantly-Kampagne anlegen", "Sendelimit", "Kampagne hochfahren", "Antwortquote verbessern", "Bounce Rate zu hoch", "Mails landen im Spam", "Kampagne auswerten", "Kampagne optimieren", "Nachtelefonieren", or asks what happens after the export from DealSupply. Versand-Vorbereitung und Launch: Domains, Postfächer, Warm-up, Instantly-Setup, Hochfahren, KPI-Auswertung, Stopp-Schwellen und Optimierung. Die Übergabe an Instantly (verknüpfen oder anlegen, Variablen zuordnen, Mails und Leads übertragen, Auto-Push, Zahlen) läuft über die Werkzeuge der Kampagne, wenn ping.features sie nennt, sonst in der App oder per CSV.'
 ---
 
 # Outreach Launch — vom Export zur laufenden Kampagne
@@ -68,7 +68,7 @@ Käufe und Abos (Domains, Zapmail, Instantly) entscheidet und bezahlt der Kunde.
 8. **Leads und Mails einer verknüpften Instantly-Kampagne nie über den Tunnel.** `prepare_external_write`
    mit Leads (`POST /leads` mit `campaign`, `POST /leads/add`, `POST /leads/move` mit `to_campaign_id`) oder
    der Sequenz (`PATCH /campaigns/{id}` mit `sequences`) einer verknüpften Kampagne lehnt der Server ab
-   MCP 4.69.0 mit `use_campaign_tool` ab und nennt das Werkzeug: `push_leads_to_instantly` bzw.
+   MCP 4.70.0 mit `use_campaign_tool` ab und nennt das Werkzeug: `push_leads_to_instantly` bzw.
    `transfer_mails_to_instantly`. Auch auf älteren Servern so halten; sonst führt die App einen falschen
    Stand. Einstellungen der Instantly-Kampagne und Kampagnen ohne Verknüpfung bleiben im Tunnel offen.
 9. **Schreiben über den Tunnel nur mit Vorschau und Ja.** Was in Instantly oder Close etwas anlegt, ändert,
@@ -281,7 +281,7 @@ eines Tests gehen dagegen sofort nach Instantly und brauchen ein eigenes Ja (`co
 Eine Mail entfernen, deren Sequenz schon in Instantly steht, lässt die Zahlen dort an der falschen
 Mail hängen: dafür fragt der Server eigens (`confirm_pushed_sequence_change`). Leads und Mails einer
 verknüpften Instantly-Kampagne nie über den Tunnel (`prepare_external_write`) schreiben: Ab MCP
-4.69.0 lehnt der Server das mit `use_campaign_tool` ab und nennt `push_leads_to_instantly` bzw.
+4.70.0 lehnt der Server das mit `use_campaign_tool` ab und nennt `push_leads_to_instantly` bzw.
 `transfer_mails_to_instantly`. Auf Servern vor 4.27.0 geht eine einzelne Mail nur über den
 Vollersatz oder in der App.
 Erzeugte Werte bleiben auf jedem Weg stehen; sie stammen aber aus dem alten Prompt, und sie neu zu

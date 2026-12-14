@@ -21,12 +21,16 @@ Abgleich aller Server-Versionen bis MCP 4.76.0 gegen die Skills, dazu die offene
 - `lead-agent` → Ohne Copy-Regeln im `systemPrompt` schreibt er keine Mail (`grund=copy-regeln-fehlen`), statt ohne Regeln weiterzuschreiben.
 - `outreach-copy`, `outreach-campaign` → `second_person` ist die zweite Person derselben Firma, nicht du oder ihr.
 - `outreach-generate` → Mails anhängen und neue Variablen gehen gezielt über `outreach-kampagne-aendern`, nicht mehr über den Vollersatz.
-- Versionsangaben berichtigt: `purchase_hint` ab MCP 4.73.0, die Werkzeuge des Prüf-Alltags ab 4.74.0, `offer_suggestions` und `offer_chosen` ab 4.72.0.
+- Versionsangaben berichtigt: `purchase_hint` ab MCP 4.73.0, die Werkzeuge des Prüf-Alltags ab 4.74.0, `offer_suggestions` und `offer_chosen` ab 4.72.0, `offer_per_lead_edit` ab 4.71.0, `use_campaign_tool` ab 4.70.0.
+- `outreach` → alle zehn Gründe (`blocker`), aus denen ein Kauf gesperrt ist, sind erklärt, auch `free_plan` und `no_subscription`; bei einem Planlimit nennt der Skill den Credit-Link nicht als Lösung. `outreach-kampagne-aendern` folgt bei `credits_exhausted` derselben Regel.
+- `verify-agent` → kennt die englischen Blocknamen der Regeln (POSITIVE CLOSE, MUST, NEVER, OUTPUT, PRECEDENCE, SECOND PERSON, OPPORTUNITY ANGLE); in einer englischen Kampagne gelten die Regeln damit nicht mehr als fehlend.
+- Schwerpunkte: kein „fallen weg“ mehr, `set_offer_focus` je Lead bleibt wie im Wegweiser; `no_station` ist kein Wert von `unavailable_reason` und steht nicht mehr so da.
+- Interne Ticketnummern und Entscheidungsdaten stehen nicht mehr in den Skills; die Beschreibungen von `outreach-launch`, `outreach-kampagne-aendern` und `outreach-copy` liegen unter 1024 Zeichen.
 
 **fulfillment**
 - `demo-kampagne` → verweist auf die „Prüfung des Blueprints“ und die Prüflisten aus `get_copy_rules` statt auf die entfallene Selbstprüfung.
 
-Offen: der `verify-agent` sucht die deutschen Blocknamen der Regeln (englische Kampagnen sind nicht durchgespielt); `kern/` und `check_copy.py` tragen weiter eine eigene Fassung der Copy-Regeln.
+Offen: `kern/` und `check_copy.py` tragen weiter eine eigene Fassung der Copy-Regeln (Quelle des Heartbeat-Skills); ein Prüflauf des `verify-agent` an einer englischen Kampagne steht aus.
 
 ## 2026-12-11 – outreach 0.18.0 (Kauf-Link in Ablehnungen, Review-Alltag über den Server)
 

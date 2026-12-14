@@ -1,6 +1,6 @@
 ---
 name: outreach-kampagne-aendern
-description: 'Use when user says "ändere Mail 2", "Betreff ändern", "Satz in Mail 3 ändern", "Wartezeit ändern", "Anrede auf Sie", "Kampagne auf Englisch", "Kampagne umbenennen", "Recherche-Stufe ändern", "Sperrliste ändern", "Kriterien ändern", "Intro-Prompt anpassen", "Variable anlegen", "Variable löschen", "Variante B ändern", "Variante abschalten", "Test beenden", "Gewinner festhalten", "Mail anhängen", "Mail löschen", "Angebot je Lead an/aus", "Angebotskarte ändern", "Leads aus der Kampagne nehmen", "Kampagne löschen", "Kampagne kopieren", "Änderungen nach Instantly übertragen", "bearbeite kampagne 80", or wants to change one part of an EXISTING campaign or just look at it. Ändert eine bestehende Kampagne gezielt, so wie der Speichern-Knopf der App, ohne sie zu ersetzen: Teil lesen (get_campaign_part), Copy-Regeln nur so weit wie die Änderung, Vorschau mit alt und neu nebeneinander, Ja, ändern, Leads mit altem Stand nennen und nur nach Ja neu schreiben lassen. Neue Wege nur, wenn ping.features sie nennt. Kampagnen anlegen, leere füllen, neu aufsetzen: outreach-campaign.'
+description: 'Use when user says "ändere Mail 2", "Betreff ändern", "Satz in Mail 3 ändern", "Wartezeit ändern", "Anrede auf Sie", "Kampagne auf Englisch", "Kampagne umbenennen", "Recherche-Stufe ändern", "Sperrliste ändern", "Kriterien ändern", "Intro-Prompt anpassen", "Variable anlegen", "Variable löschen", "Variante ändern", "Test beenden", "Mail anhängen", "Mail löschen", "Angebot je Lead an/aus", "Angebotskarte ändern", "Leads aus der Kampagne nehmen", "Kampagne löschen", "Kampagne kopieren", "bearbeite kampagne 80", or wants to change one part of an EXISTING campaign or just look at it. Ändert eine bestehende Kampagne gezielt, ohne sie zu ersetzen: Teil lesen (get_campaign_part), Copy-Regeln nur so weit wie die Änderung, Vorschau mit alt und neu, Ja, ändern, Leads mit altem Stand nennen und nur nach Ja neu schreiben. Neue Wege nur, wenn ping.features sie nennt. Kampagnen anlegen, leere füllen, neu aufsetzen: outreach-campaign.'
 ---
 
 # Kampagne gezielt ändern
@@ -46,9 +46,9 @@ Vollersatz (Abschnitt „Vollersatz nur in drei Fällen“ unten).
   Löschen. Nie vorab mitschicken, auch nicht, wenn ein Weg unter `way_out` das Argument schon nennt.
 - **Kein Lauf ohne Ja.** Leads neu schreiben kostet erneut; den Preis nennt nur `quote_lead_run`.
 - **Tests nie von sich aus anbieten.** Eine Variante oder einen Test nur auf ausdrücklichen Wunsch anlegen.
-- **Schwerpunkte des Angebots** (`offerFocuses`) nicht ändern und keinen Ablauf darauf bauen: Sie fallen
-  weg (DS-421), auch `set_offer_focus`. Will der Nutzer sie ändern, davon abraten und auf „Angebot je Lead“
-  verweisen.
+- **Schwerpunkte des Angebots** (`offerFocuses`) nicht ändern und keinen Ablauf darauf bauen. Will der
+  Nutzer sie ändern, davon abraten und auf „Angebot je Lead“ verweisen. Den Schwerpunkt eines einzelnen
+  Leads von Hand setzen bleibt möglich (`set_offer_focus`, Wegweiser im Skill `outreach`).
 
 ## Schritt 0: Server und Fähigkeiten
 
@@ -139,7 +139,7 @@ die Regeln: das dem Nutzer sagen und keinen Text nach einer alten Fassung schrei
 ohne Text (Wartezeit, Name, Schalter) gehen trotzdem.
 
 **Klein ist eine Stelle: ein Betreff, ein Satz, ein Absatz oder die Anweisung einer Variable**
-(Entscheidung vom 17.11.2026, so steht es auch in `get_copy_rules`). Für Kleines nur den passenden Teil samt
+(so steht es auch in `get_copy_rules`). Für Kleines nur den passenden Teil samt
 Prüfliste lesen; den Skill `outreach-copy` nicht laden.
 
 | Änderung | `parts` |
@@ -250,7 +250,7 @@ Sagt der Nutzer nein, bleibt es dabei: Neue Leads schreibt jeder spätere Lauf m
 - **Mail löschen** bei Mails in Instantly: Die Zahlen dort hängen an der Position, danach stünden die Zahlen
   der gelöschten Mail an der nächsten. Das eigens fragen und erst dann `confirm_pushed_sequence_change=true`.
 - **Nie über den Tunnel:** Leads und Mails einer Instantly-Kampagne, die mit einer DealSupply-Kampagne
-  verknüpft ist, nie mit `prepare_external_write` schreiben. Ab MCP 4.69.0 lehnt der Server das mit
+  verknüpft ist, nie mit `prepare_external_write` schreiben. Ab MCP 4.70.0 lehnt der Server das mit
   `use_campaign_tool` ab und nennt das Werkzeug: `transfer_mails_to_instantly` für die Mails,
   `push_leads_to_instantly` für die Leads (mit `instantly_transfer`: ohne `confirm` Vorschau mit `token`, nach
   dem Ja `confirm=true` mit diesem `token`; ungeprüfte Adressen nur nach eigenem Ja mit `confirm_unchecked`).
@@ -373,8 +373,8 @@ Nur auf ausdrücklichen Wunsch. Erst `get_campaign_part(part="offer")` lesen: `o
 `available`, `on`, `cards`, `instruction`, `instruction_own`, `unavailable_reason`.
 
 - **Nicht verfügbar:** `unavailable_reason` `offer_focuses` (die Kampagne nutzt Schwerpunkte), `form` (die Form
-  des Einstiegs kennt kein Angebot je Lead), oder die Kampagne ist nicht mit dem Assistenten eingerichtet
-  (`no_station`, Standard-Kampagnen aus dem Plugin). Das dem Nutzer so sagen; es gibt keinen Weg drumherum.
+  des Einstiegs kennt kein Angebot je Lead). Ist `offer_per_lead` leer, ist die Kampagne nicht mit dem
+  Assistenten eingerichtet (ohne Station, etwa Standard-Kampagnen aus dem Plugin). Das dem Nutzer so sagen; es gibt keinen Weg drumherum.
 - **An oder aus:** `update_campaign_offer(campaign_id, offer_per_lead, preview=true)`. Die Vorschau nennt, was
   mitgeht: Mail 1, die Variablen `offer_text`, `angebot_ausfuehrung`, `offer_cta` und die Werte der Leads
   (`effects`, `also_changed`), dazu `stale_leads`. Ausgeschaltet bleiben Karten und eigene Anweisung gespeichert.
@@ -454,7 +454,7 @@ einen Vollersatz.
 | `setup_open` | die Einrichtung ist offen: in der App fertig einrichten oder `release_campaign` nach Ja |
 | `setup_released`, `released` | neue Vorschläge gibt es nur in der Einrichtung; Karten von Hand (`change_offer_card`) |
 | `invalid_answers` | im Assistenten fehlen Firma, Angebot oder Zielgruppe; dort ergänzen lassen |
-| `credits_exhausted`, `credit_wallet_blocked` | nichts lief; Guthaben in der App prüfen lassen, nicht wiederholen |
+| `credits_exhausted`, `credit_wallet_blocked` | nichts lief. Trägt die Ablehnung `purchase` (ab `purchase_hint`): sagen, was fehlt, und nach der Regel im Skill `outreach` den Link nennen oder den `blocker` erklären; sonst `get_credit_balance` lesen. Nicht wiederholen, bevor der Nutzer sich meldet |
 | `validation_failed`, `update_failed` | Meldung lesen, Wert korrigieren |
 | `workspace_read_only` | nur lesen; ändern kann ein Mitglied oder Admin |
 | `internal_error` | einmal neu lesen und wiederholen, dann Melde-Regel |

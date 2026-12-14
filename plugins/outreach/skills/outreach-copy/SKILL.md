@@ -1,6 +1,6 @@
 ---
 name: outreach-copy
-description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "zweiter Angebotssatz", "angebot_ausfuehrung", "Angebot je Lead", "A/B-Test", "Betreff-Test", "Intro-Test", "Für Erfahrene", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Not for a small targeted change (one subject, sentence, paragraph or variable instruction of an existing campaign): outreach-kampagne-aendern reads only the matching part of the rules of the app. Die Copy-Regeln selbst liest der Skill aus der App (get_copy_rules); er führt das Gespräch zum Angebot (Offer-Karten A-E, Werttest, fester zweiter Satz je Karte), baut den Blueprint (Platzhalter, Prompts der Variablen, „Angebot je Lead“, Tests für Erfahrene) und prüft ihn als Ganzes. outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
+description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "angebot_ausfuehrung", "Angebot je Lead", "A/B-Test", "Betreff-Test", "Intro-Test", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Not for a small targeted change (one subject, sentence, paragraph or variable instruction of an existing campaign): that is outreach-kampagne-aendern. Die Copy-Regeln liest der Skill aus der App (get_copy_rules); er führt das Gespräch zum Angebot (Offer-Karten A-E, Werttest, fester zweiter Satz je Karte), baut den Blueprint (Platzhalter, Prompts der Variablen, „Angebot je Lead“, Tests für Erfahrene) und prüft ihn als Ganzes. outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
 ---
 
 # Outreach Copy — Angebot, Blueprint und die Copy-Regeln der App
@@ -48,7 +48,7 @@ So wird gelesen:
 
    `["all"]` nicht in einem Aufruf: Rund 65.000 Zeichen schneiden manche Umgebungen ab
    (`chars_total` zeigt, wie viel ankam). Klein ist eine Stelle: ein Betreff, ein Satz, ein Absatz oder
-   die Anweisung einer Variable (Entscheidung vom 17.11.2026, so steht es auch in der Beschreibung von
+   die Anweisung einer Variable (so steht es auch in der Beschreibung von
    `get_copy_rules`); alles andere ist neu schreiben und holt die ganzen Regeln. Nur die Wartezeit einer
    Mail zu ändern, berührt keinen Text und braucht keine Regeln.
 2. **Zur Kampagne lesen.** Bei einer bestehenden Kampagne `campaign_id` mitgeben: Dann gelten ihre

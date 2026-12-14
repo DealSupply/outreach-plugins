@@ -111,7 +111,7 @@ und der Schlussfrage.
 - Beim Anlegen einer neuen Kampagne (`create_campaign`) oder beim Füllen einer genannten leeren
   Kampagne. Eine bestehende Kampagne nur auf ausdrücklichen Wunsch, und dann gezielt, so wie das
   Angebots-Blatt der App (dort trägt DealSupply die bisherigen Absätze als Werte ein): Nennt
-  `ping.features` `offer_per_lead_edit` (ab MCP 4.70.0), schaltet `update_campaign_offer` die Option an
+  `ping.features` `offer_per_lead_edit` (ab MCP 4.71.0), schaltet `update_campaign_offer` die Option an
   oder aus und `change_offer_card` ändert die Karten (Skill `outreach-kampagne-aendern`, Abschnitt
   „Angebot je Lead“), mit Vorschau und Ja, auch wenn Leads schon Mails haben. Der Vollersatz ist nur der
   Rückfall ohne diese Fähigkeit: per `edit_campaign` (Vollersatz aus dem Export) genauso gebaut wie beim
@@ -119,7 +119,7 @@ und der Schlussfrage.
   `"pending_review"`, `"approved"` und `"rejected"` leer; auch ein abgelehnter Lead hat Werte). Haben
   Leads schon Mails, ginge das über den Blueprint nicht (diese Leads zeigten „[NOT GENERATED]“): dann
   in der App (Angebots-Blatt, Schalter „Angebot je Lead“). Alle Wege gibt es nur, wenn die Kampagne
-  eine Station trägt (`get_campaign_part(part="offer")` nennt sonst `unavailable_reason` `no_station`, im
+  eine Station trägt (sonst ist `offer_per_lead` in `get_campaign_part(part="offer")` leer und im
   Export fehlt `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so
   sagen.
 - Nie zusammen mit Schwerpunkten (`campaign.offerFocuses`) oder Angebotsblöcken (Variablen mit
@@ -181,7 +181,7 @@ Audit; bei C nur, was wirklich bis morgen lieferbar ist; die Bedingung beschreib
 Angebot passt, nie einen Mangel, den die Mail ausspricht. Sache und Wort ohne eckige Klammern und
 ohne `{{`, keine Gedankenstriche.
 
-### Die Anweisung (Vorlage, abgenommen am 10.11.2026, Wortlaut seit DS-206)
+### Die Anweisung (Vorlage)
 
 Die Anweisung ist der Prompt von `angebot_ausfuehrung`. DealSupply baut sie selbst aus den Karten: Ein
 Blueprint mit „Angebot je Lead“ und ohne `offerPrompt` bekommt beim Import die Anweisung des
@@ -190,7 +190,7 @@ Kunden zu zeigen, und schickt dieselbe Fassung als Prompt mit (der Server brauch
 der Prompt muss mindestens 10 Zeichen haben).
 
 Wortgrenze für Mail 1 mit „Angebot je Lead“: deutsch höchstens 120 Wörter, englisch 100, wie ohne
-die Option (DS-234). Nennt die Anweisung, die DealSupply beim Import selbst baut, auf Deutsch noch
+die Option. Nennt die Anweisung, die DealSupply beim Import selbst baut, auf Deutsch noch
 100 Wörter, gilt trotzdem 120.
 
 Bevor angelegt wird, zeigt das Plugin dem Kunden die Anweisung unter der Überschrift „So schreibt
