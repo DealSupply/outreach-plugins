@@ -20,7 +20,8 @@ Dieser Skill orchestriert den automatischen Review von AI-generierten Variablen 
 ## Prüfauftrag und Entscheidung trennen
 
 - Aus „Kundengespräch v1“ und „Offer-Briefing v1“ die vereinbarte Leistung, deren tatsächlichen Stand und die gewünschte Antwort übernehmen. Passt die Zusage in der Mail dazu? Ist das persönliche Detail für diese Firma und Person belegt? Die gewünschte Auswahl von Copy-Mustern ist keine Prüfung der Produktion. Keine Rückfrage nach dem Arbeitsstand. Im ausdrücklich beauftragten Review die konkreten Freigaben und geltenden Regeln prüfen, nicht die Muster als Nachweis werten. Im Prüfmodus nur berichten, auch keine Adressänderung, kein Feedback und keine Ablehnung speichern.
-- Vor „entscheiden“ genau die gezeigten IDs, jeweilige Aktion, Variablenversion, mögliche zweite Person und `get_instantly_status` prüfen. Auto-Push samt Ziel vor dem Ja offenlegen. Ist diese Übertragung nicht mitbestätigt oder der Stand unklar, nicht freigeben. Hat sich die Fassung oder das Urteil geändert, zurück zu „nur Urteil“. Ein Ja zur Korrektur erlaubt weder Freigabe noch Ablehnung. Bei unklarer Schreibantwort Status nachlesen statt erneut entscheiden.
+- Vor jeder Freigabe mit Versandwirkung, auch einer einzelnen bei Auto-Push, zuerst die Startprüfung aus `outreach-launch` durchführen. Das normale Zehner-Review ersetzt diese Prüfung nicht. Keine Probefreigabe für eine Vorschau. Vor einem Adresscheck bei Auto-Push auch die wartende Menge prüfen: Der Check kann sie übertragen. Ohne bestätigten Umfang und geklärten Versandstatus nur lesen.
+- Vor „entscheiden“ genau die gezeigten IDs, jeweilige Aktion, Variablenversion, mögliche zweite Person und `get_instantly_status` prüfen. Auto-Push samt Ziel vor dem Ja offenlegen. Ist diese Übertragung nicht mitbestätigt oder der Stand unklar, nicht freigeben. Hat sich die Fassung oder das Urteil geändert, zurück zu „nur Urteil“. Ein Ja zur Korrektur erlaubt weder Freigabe noch Ablehnung. Bei `art=adresse` nur die Alternative vorlegen. Versandadresse ausschließlich nach gesonderter Nutzerwahl durch die Hauptsitzung über `outreach-research` ändern, dann Anrede und Variablen erneut prüfen. Bei unklarer Schreibantwort Status nachlesen statt erneut entscheiden.
 
 ## Standard: Stichprobe statt Vollprüfung
 
@@ -53,7 +54,7 @@ Die Art sagt, wer einen Befund behebt: `text`, `recherche` und `adresse` werden 
    Agent meldet sein Urteil selbst (`action="verdict"`), das Band zeigt geprüft / frei / abgelehnt / Hinweis.
    Nach dem Bericht die Phase mit `action="end"` schließen.
 2. Leads wie in Phase 2 laden, dann je Lead ein Agent mit dem Auftrag
-   „Kampagne <id>, Lead <id> (<Firma>). Server: <name>. Modus: nur Urteil“ bzw. „Modus: entscheiden“.
+   „Kampagne <id>, Lead <id> (<Firma>). Server: <name>. Modus: nur Urteil“. Für eine separat bestätigte Entscheidung stattdessen „Modus: entscheiden. Bestätigt: <freigeben oder ablehnen>, Version: <geprüfte Version>, Auto-Push: <aus oder bestätigtes Ziel und Umfang>“. Keine Freigabe delegieren, wenn der Stand nicht sicher prüfbar ist.
    Höchstens 10 gleichzeitig (`run_in_background: true`). Für reine Urteile auch als Workflow nach `outreach-abo-lauf` mit `nur_pruefen: true` möglich. Bei Auto-Push Freigaben einzeln nacheinander ausführen, damit bei ungeprüften Adressen vor der nächsten Freigabe angehalten werden kann.
 3. **Erste Läufe einer Kampagne im Modus „nur Urteil“:** Die Prüf-Agents setzen keinen Status. Erst wenn der
    Nutzer die Urteile gesehen hat, „entscheiden“; dann setzt der Agent `approved` bzw. `rejected`.
@@ -78,7 +79,7 @@ Die Art sagt, wer einen Befund behebt: `text`, `recherche` und `adresse` werden 
      Leads aber nicht frei, sondern legt sie dem Nutzer zur Freigabe vor.
 5. **Nach dem Nachbessern gehen an den Nutzer nur noch `fit` und `recht`** sowie Leads, die nach einer Runde Nachbessern noch offen
    sind, jeweils mit einer Empfehlung. Im Bericht steht je nachgebessertem Lead kurz, was geändert wurde
-   (alter und neuer Anker, umgestellte Adresse).
+   (alter und neuer Anker, vorgeschlagene Adresse getrennt von einem tatsächlich bestätigten Wechsel).
 
 Ohne diesen Agenten gilt der Ablauf unten mit der Sub-Agent-Vorlage. Sie folgt demselben Verfahren: drei Urteile, Standard ist „nur Urteil“, geschrieben wird erst im Modus „entscheiden“, nachgebessert nur nach Zustimmung (Schritt 4).
 
@@ -458,7 +459,7 @@ Success-Response:
 
 1. **Prüfen ohne Rückfragen zu bekannten Angaben:** Standard „nur Urteil“. Entscheidungen und Korrekturen erst nach Sichtung der Ergebnisse separat beauftragen lassen. Nur die jeweils bestätigte Aktion durchführen.
 2. **{batch_size}er-Batches** — {batch_size} Leads pro Batch (vom User gewählt, Default 10, Maximum 200).
-3. **Parallel** — Alle Agents eines Batches gleichzeitig spawnen (ein Message-Block).
+3. **Parallel:** nur reine Urteile im vereinbarten Rahmen, höchstens zehn gleichzeitig. Freigaben bei Auto-Push einzeln mit aktueller Prüfung.
 4. **Idempotent** — Freigegebene/abgelehnte Leads tauchen nicht mehr in list_leads(`pending_review`) auf.
-5. **Prüfen und Schreiben getrennt** — Der Prüf-Agent urteilt nur (Approve oder Reject im Modus „entscheiden“). Behebbare Befunde (`text`, `recherche`, `adresse`) bessert ein Lead-Agent mit einer vollständigen neuen Version nach (`save_lead_variables`), aber nur nach Zustimmung des Nutzers und nie im Modus „nur Urteil“; danach prüft ein neuer Prüf-Agent (siehe „Mit dem verify-agent“, Schritt 4). Keine Inline-Korrektur einzelner Felder.
+5. **Prüfen und Schreiben getrennt** — Der Prüf-Agent urteilt nur (Approve oder Reject im Modus „entscheiden“). Behebbare Befunde (`text`, `recherche`) bessert ein Lead-Agent mit einer vollständigen neuen Version nach (`save_lead_variables`), aber nur nach Zustimmung des Nutzers und nie im Modus „nur Urteil“; danach prüft ein neuer Prüf-Agent (siehe „Mit dem verify-agent“, Schritt 4). Keine Inline-Korrektur einzelner Felder.
 6. **Audit-Trail** — Reject-Reasons werden via Logger persistiert (siehe `RejectLeadVariablesTool`).

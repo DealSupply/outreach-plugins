@@ -52,4 +52,12 @@ Für die lokale Erzeugung die [Anleitung des Generators](scripts/README.md) lese
 
 Ohne Dateien, Generator oder Zusatzplugin den vollständigen kopierbaren `SKILL.md`-Text mit `name`, `description`, Triggern, Version, Ablauf und Prüfungen im Chat liefern. Profil und Testergebnisse getrennt danebenstellen. Keine Dateierzeugung oder Installation behaupten. Bei ausstehenden Prüfungen als Entwurf kennzeichnen.
 
-Zum Schluss Name, Version, konkreten Beispielaufruf, Testergebnis und Ablage bzw. Kopiervorlage nennen. **Nicht installieren oder aktivieren.** Erst ein eigener Installationsauftrag für diese Version und dieses Ziel erlaubt den nächsten Schritt. Auch dann bei Konflikten nicht überschreiben.
+## 6. Nur auf eigenen Auftrag installieren
+
+Zuerst Name, Version, Ziel und Reichweite abgleichen. Den bisherigen Ordner nicht löschen und nicht in den Cache eines Plugins schreiben. Persönliche Vorlagen bestehen aus dem Ordner `mo-…` und der geprüften `SKILL.md` darin. Kein Profil, keine internen Prüfnotizen und keine echten Empfängerdaten mit ausliefern.
+
+- Bei lokaler Skill-Unterstützung in Claude Code nach Zustimmung genau diesen Ordner in die persönliche Ablage `~/.claude/skills/` oder bei ausdrücklich gewünschter Projektnutzung unter `.claude/skills/` des Zielprojekts kopieren. Bei anderem aktiven Konfigurationsordner erst das tatsächliche Ziel prüfen. Namenskonflikte auch in der jeweils anderen Ablage klären. Keine automatische Installation in einem geteilten Projekt.
+- Bei einem Client mit Upload für eigene Skills den geprüften Ordner als ZIP mit genau einem Wurzelordner bereitstellen. Den Nutzer in der Skill-Verwaltung den lokalen Upload bestätigen und die Erweiterung einschalten lassen, soweit die Umgebung das unterstützt. Keine Weitergabe an fremde Konten. Ohne diese Funktion den Text im Gespräch verwenden.
+- In einer frischen Sitzung den individuellen Auslöser an einem vollständig erfundenen Auftrag ohne externe Aktionen prüfen. Nur nach erfolgreichem Laden als installiert melden. Wird ein anderer Skill geladen, zuerst den Namenskonflikt klären.
+
+Zum Schluss Name, Version, konkreten Beispielaufruf, Testergebnis und Ablage bzw. Kopiervorlage nennen. **Der Bau allein erlaubt keine Installation oder Aktivierung.** Erst ein eigener Installationsauftrag für diese Version und dieses Ziel erlaubt den nächsten Schritt. Auch dann bei Konflikten nicht überschreiben.

@@ -40,6 +40,18 @@ class Pilot(unittest.TestCase):
         self.assertEqual(daten['wege']['Maps']['zusaetzlich'], 1)
         self.assertEqual(daten['wege']['Datenbank']['offen'], 1)
 
+    def test_kleine_stueckpreise_sind_nicht_kostenlos(self):
+        self.a.update(einheit='USD', ist='0.054', deckel='0.06',
+                      probe=[[str(i), 'ja', 'ja', 'ja'] for i in range(15)])
+        self.plan.update(wege=[self.a], budget={'USD':'0.06'})
+        ergebnis = PILOT(self.plan)
+        self.assertEqual(ergebnis['je_firma'], '0.0036')
+        self.assertEqual(ergebnis['wege']['Datenbank']['je_zusaetzlich'], '0.0036')
+        self.a['ist'] = '0.000001'
+        self.assertGreater(float(PILOT(self.plan)['je_firma']), 0)
+        self.a['ist'] = 0
+        self.assertEqual(PILOT(self.plan)['je_firma'], '0.00')
+
     def test_firma_bleibt_eine_firma(self):
         self.a['probe'].append([' A ', 'ja', 'ja', 'ja'])
         self.a['neue_person_bei_bestand'] = ['alt']
@@ -176,6 +188,39 @@ class Uebergaben(unittest.TestCase):
         self.assertIn('gesendete Variante',skill('fulfillment'))
         self.assertIn('Keine automatische Kette',skill('demo-ausliefern'))
         self.assertIn('Nicht zum normalen Einstieg',skill('demo-leadliste'))
+
+    def test_versandwirkung_erst_nach_pruefung(self):
+        text = skill('outreach-launch')
+        pruefung = text.index('Stichprobe vor Übertragung')
+        for schritt in ('transfer_mails_to_instantly', 'set_instantly_auto_push', 'push_leads_to_instantly'):
+            self.assertLess(pruefung, text.index(schritt))
+        for feld in ('leads_waiting', 'unchecked_addresses', 'confirm_overwrite=true',
+                     'confirm_unchecked=true', 'selection_changed', 'effects', 'only_deliverable'):
+            self.assertIn(feld, text)
+        self.assertNotIn('nur in der App schaltbar', text)
+        self.assertIn('Startprüfung', skill('outreach-verify'))
+
+    def test_pruefung_ist_keine_adressaenderung(self):
+        agent = (ROOT/'plugins/outreach/agents/lead-agent.md').read_text(encoding='utf-8')
+        abschnitt = agent.split('## Auftrag „Nachbessern“')[1].split('   - `recherche`:')[0]
+        for befehl in ('switch_primary_email', 'save_lead_variables', 'write_lead_details'):
+            self.assertNotIn(befehl, abschnitt)
+        self.assertIn('UNVERÄNDERT', abschnitt)
+        self.assertIn('Ohne diesen Rahmen', agent)
+
+    def test_kein_tunnel_ist_keine_leere_inbox(self):
+        inbox = skill('outreach-inbox')
+        for feld in ('tunnel_off', 'contact_status="opportunity"', 'contact_status="replied"',
+                     'body_fallback_reason', 'next_starting_after', 'instantly.instantly_campaign_id'):
+            self.assertIn(feld, inbox)
+
+    def test_server_verlangt_zustimmung_zu_mail_ohne_recherche(self):
+        text = skill('outreach-pipeline')
+        for feld in ('without_research_leads', 'research_first', 'write_anyway'):
+            self.assertLess(text.index(feld), text.index('4. **Starten**'))
+        kampagne = skill('outreach-campaign')
+        for feld in ('variant_id', 'preview=true', 'append_campaign_mail', 'create_ai_variable', 'writing_mails=true'):
+            self.assertIn(feld, kampagne)
 
     def test_zehn_pruefwege(self):
         check = Path(__file__).with_name('kundenreisen.md').read_text(encoding='utf-8')

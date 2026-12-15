@@ -110,7 +110,7 @@ Mobilnummern kommen praktisch keine heraus. Nur bei kleinen Mengen und knappem B
 6. **Zurück an `listen-qualitaet`** (Qualitätsstufe, Import per Oberfläche oder `import_leads`,
    ohne DealSupply die Datei für Instantly). Auch dieser Baustein übergibt nichts selbst. Neue
    Adressen laufen durch die Verifizierung, sofern das Tool keinen eigenen Zustellbarkeits-Status
-   mitliefert. Nur mit DealSupply: Bereits importierte Leads nicht neu importieren (ein Re-Import überschreibt keine Kernfelder), sondern die gefundene Adresse nur nach Prüfung von Sperren und Kontaktstatus sowie ausdrücklichem Änderungsauftrag am richtigen Lead ergänzen: per `write_lead_details(bestEmail=…)` oder in der App. Bei einem Lead ohne E-Mail wird sie dabei auch seine Identität, und die Sperre `no_contact_email` fällt weg; meldet die Antwort `address_conflict`, gehört die Adresse schon einem anderen Lead. Vorher `check_leads_exist` mit den neuen Adressen.
+   mitliefert. Nur mit DealSupply: Bereits importierte Leads nicht neu importieren (ein Re-Import überschreibt keine Kernfelder), sondern die gefundene Adresse nur nach Prüfung von Sperren und Kontaktstatus sowie ausdrücklichem Änderungsauftrag am richtigen Lead ergänzen: nur bei bestätigter Kampagnenzuordnung per `write_lead_details(campaign_id, lead_id, fields={"bestEmail": "<belegte Adresse>"}, mode="patch")` oder in der App. Ohne Kampagnenzuordnung die App verwenden, nicht zum Schreiben eine Kampagne erfinden. Bei einem Lead ohne E-Mail wird sie dabei auch seine Identität, und die Sperre `no_contact_email` fällt weg; meldet die Antwort `address_conflict`, gehört die Adresse schon einem anderen Lead. Vorher `check_leads_exist` mit den neuen Adressen.
 
 ## Bekannte Fallen
 

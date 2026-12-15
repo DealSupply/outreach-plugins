@@ -11,13 +11,10 @@ Versandbereitschaft und Interesse getrennt bewerten. Diese Hinweise sind kein Au
 ## Kampagne einrichten (in Instantly)
 
 1. [ ] Neue Kampagne erstellen, oder aus DealSupply heraus anlegen und verknüpfen (Reiter „Instantly" der DealSupply-Kampagne)
-2. [ ] Leads übernehmen: Push der freigegebenen Leads aus DealSupply (manuell oder per Auto-Push) oder CSV-Export aus DealSupply hochladen
-3. [ ] Sequenz einrichten (Entry Mail + 3 FUPs — die vier Steps aus der Kampagne; alle im Thread von Step 1, nur Step 1 mit Betreff): per Sequenz-Übertragung aus DealSupply oder von Hand
-4. [ ] Nur wenn Tests gewählt sind (für Erfahrene, standardmäßig aus): Die Varianten von Mail 1 kommen mit der Sequenz-Übertragung aus DealSupply mit (Betreff-Test als B, Intro-Test als nächste Variante). Ohne gewählte Tests entfällt der Punkt, eine einzige Fassung von Mail 1 ist richtig. Eine erneute Sequenz-Übertragung ersetzt die Sequenz in Instantly nach Bestätigung, von Hand angelegte Varianten also mit
-5. [ ] Alle 10 Sender-Accounts der Kampagne zuweisen
-6. [ ] Schedule: Mo-Fr, 09:00-17:00 mitteleuropäische Zeit (so legt DealSupply die Kampagne an, bleibt so)
-7. [ ] Daily limit der Kampagne: Postfächer mal 30 (300 bei 10 Inboxen); am Postfach Daily campaign limit 30 und Campaign slow ramp an
-8. [ ] Open Tracking und Link Tracking aus, keine Links in den Mails
+2. [ ] Status, aktuelle Sequenz und Auswirkungen auf vorhandene Empfänger prüfen. Bei Versandwirkung zuerst den Launch-Check unten durchführen. Keine Testfreigabe zum Prüfen.
+3. [ ] Nur ausdrücklich gewählte Varianten beibehalten. Sequenz nach separater Bestätigung übertragen. Pflichtvariablen zuordnen und Vorschau kontrollieren.
+4. [ ] Nur korrekt eingerichtete Absender verwenden. Zeitfenster und Zeitzone prüfen. Bei zehn Postfächern mit je 30 Mails Tageslimit der Kampagne höchstens 300, bestehende Auslastung abziehen. Warm-up und Hochfahren separat prüfen.
+5. [ ] Erst nach bestandener Startprüfung und Zustimmung zu genau diesem Umfang Leads übergeben. Der Aktivierungsauftrag für Auto-Push ist davon getrennt. Siehe `outreach-launch`, Phasen 2 und 3.
 
 ## Langsam hochfahren
 
@@ -38,9 +35,9 @@ Die Kampagne bekommt deshalb gleich 300 als Tageslimit; die Treppe macht Instant
 - [ ] Warmup läuft seit mind. 14 Tagen, Health Score über 90 %, am besten 98 bis 100 %
 - [ ] Campaign slow ramp an allen Postfächern an, Daily campaign limit 30, Tracking aus
 - [ ] E-Mails verifiziert (Bounce Rate Prognose unter 3 %)
-- [ ] AI-Opener der ersten 40 Mails manuell geprüft (rund 20 Minuten Lesezeit; in DealSupply im Review bzw. mit `outreach-verify`)
+- [ ] Einstiege der ersten 40 Mails, bei kleineren Listen alle, vor der Übertragung geprüft (rund 20 Minuten Lesezeit; in DealSupply im Review bzw. mit `outreach-verify`)
 - [ ] Betreff nach `outreach-copy`: Step 1 mit 2-5 Wörtern, kein Spam-Wort, Firmenname nur als `{{ai.firma}}` (nie `{{lead.company}}`, nie `{{firstName}}`), Step 2, 3 und 4 ohne Betreff (Thread von Step 1)
-- [ ] Variablen korrekt gemappt (Variablen-Zuordnung im Reiter „Instantly" vollständig, sonst blockiert der Push; Vorschau mit einem freigegebenen Lead angesehen)
+- [ ] Variablen korrekt gemappt (Variablen-Zuordnung im Reiter „Instantly" vollständig, sonst blockiert der Push; nach Einrichtung und vor dem Push die Vorschau ohne neue Freigabe ansehen)
 - [ ] Sperrliste geladen: Kontaktstatus in DealSupply aktuell (`do_not_contact`, bereits Kontaktierte) und Blockliste in Instantly gepflegt
 - [ ] Feste Abmeldezeile unter der Signatur von Step 1 und 3 (Wortlaut in `outreach-copy`, Abschnitt „Anatomie der Entry-Mail“), kein „STOPP“ und keine Opt-out-Fachsprache, List-Unsubscribe-Header aktiv
 
@@ -50,7 +47,13 @@ Der wichtigste Punkt ist die Stichprobe der AI-Opener. Wenn dort mehr als 8 von 
 
 Bei „Zeig mir die Antworten“ immer zuerst `outreach-inbox`. Erst nach Auswahl die echte Frage beantworten und das Versprochene ohne Gesprächshürde liefern. Telefonische Rücksprache nur bei passendem Anlass, nicht auf Grundlage eines Öffnungssignals. Eine CRM-Aufgabe ist kein Nachweis für eine erfolgte Lieferung. Bei Kontaktstopp keine weitere Ansprache.
 
+## Nachtelefonieren und Termine
+
+Bei einer konkreten Rückrufbitte vor dem vorgeschlagenen Rückruf die Zuständigkeit, Antwort, Kanalwahl und bereits erfolgte Kontakte prüfen. Einen Gesprächseinstieg vorbereiten: „Du wolltest wissen, wie der zweite Anfrageweg funktioniert. Ich kann dir direkt zeigen, was im Büro ankommt.“ Bei ausdrücklichem Wunsch nach einer Datei ohne Gespräch zuerst nur die Datei vorbereiten. Ohne Terminwunsch kein Gespräch zur Bedingung machen. Keine automatischen Anrufe oder CRM-Einträge.
+
 ## Diagnose und Messung
+
+Für die regelmäßige Durchsicht nur vergleichbare Gruppen mit gleichem Nachlauf verwenden. Als grobe Orientierung ab 200 tatsächlich angeschriebenen Leads: 10 % Antworten, davon 10 % positiv. Nicht für automatische Antworten, unterschiedliche Zeitfenster oder als Garantie verwenden. Bei kleineren Gruppen absolute Zahlen und die Lücke nennen. Bei über 3 % Rückläufern Adressqualität prüfen. Über 5 % Rückläufer oder über 0,3 % Beschwerden: sofortige Pause empfehlen, nicht selbst ausführen. Bei sinkender Postfachgesundheit die betroffenen Absender prüfen. Nicht auf die reguläre Auswertung warten. Nach einer Änderung die gleiche Kennzahl erneut vergleichen.
 
 `outreach-analytics` trennt Erstkontakte von Nachrichten und menschliche Antworten von Abwesenheiten. `outreach-optimierung` priorisiert einen Engpass. Prüfe zunächst das richtige Konto, Versandzeitraum und Warnungen zu Zustellung und Beschwerden. Bei Problemen eine Pause empfehlen und eine Entscheidung abwarten. Keine pauschale Ursache aus einer einzelnen Kennzahl ableiten.
 

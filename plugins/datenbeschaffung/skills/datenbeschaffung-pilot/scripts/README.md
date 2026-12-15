@@ -17,4 +17,4 @@ Je Zeile vier Texte: Firmenkürzel, Passung, richtige Rolle belegt, Mindestkonta
 }
 ```
 
-Erwartung: zwei neue nutzbare Firmen für neun Credits. Beide Wege finden A, nur Maps liefert C. `exklusiv` vergleicht mit allen anderen Wegen, `zusaetzlich` mit den jeweils vorherigen. `je_firma` ist der Gesamtpreis je neuer nutzbarer Firma, hier 4,50 Credits. Bei mehreren Einheiten oder ohne Treffer bleibt der Gesamtstückpreis leer. Bei offenen Angaben nur die nachgewiesene Teilmenge vergleichen. Ein leerer Lauf mit Kosten bleibt in der Gesamtsumme enthalten.
+Erwartung: zwei neue nutzbare Firmen für neun Credits. Beide Wege finden A, nur Maps liefert C. `exklusiv` vergleicht mit allen anderen Wegen, `zusaetzlich` mit den jeweils vorherigen. `je_firma` ist der Gesamtpreis je neuer nutzbarer Firma, hier 4,50 Credits. Bei mehreren Einheiten oder ohne Treffer bleibt der Gesamtstückpreis leer. Positive Stückpreise unter 0,01 werden mit mindestens vier Nachkommastellen gezeigt, nicht als kostenlos. Bei offenen Angaben nur die nachgewiesene Teilmenge vergleichen. Ein leerer Lauf mit Kosten bleibt in der Gesamtsumme enthalten.

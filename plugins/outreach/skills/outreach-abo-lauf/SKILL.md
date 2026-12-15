@@ -37,7 +37,7 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
   Credits. Ein aktiver Schalter ist keine Kostenzusage. Nur für bestätigte Werkzeuge, Stufen,
   Aufrufzahlen und Kostenobergrenzen je Lead den konkreten Rahmen als `powerUps` mitgeben.
   Lässt sich ein Gesamtbudget nicht sicher aufteilen, keine bezahlten Aufrufe parallel vergeben.
-  Nur innerhalb dieses Rahmens arbeitet der `lead-agent`
+  Auch beim Einstieg aus der App keine Freigabe aus einem Schalter ableiten. Fehlt der Rahmen, vor dem Start die Wahl zwischen dem konkreten kostenbegrenzten Angebot und dem Lauf ohne Power-ups anbieten. Bei Wahl ohne Zusatzaufrufe im Bericht die ausgefallene Adressprüfung nennen. Dieselben Grenzen an alle Ersatzwege ohne Workflow weitergeben. Nur innerhalb dieses Rahmens arbeitet der `lead-agent`
   über `run_power_up` (Regeln dort). Ein Power-up nur mit ausdrücklicher Zustimmung des Nutzers per
   `set_power_up` einschalten, nie von sich aus. Jede Stufe hat ihren eigenen Schalter (`stage`:
   `research`, der Standard, oder `qualification`; Status immer aus `list_power_ups` und `stages` lesen, keine pauschale Voreinstellung annehmen).

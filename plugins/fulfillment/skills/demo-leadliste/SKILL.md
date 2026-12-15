@@ -41,6 +41,12 @@ ICP-Satz nach dem Muster aus `datenbeschaffung` bestätigen lassen:
 
 Für die Vorschau nur bereits vorliegende freigegebene Firmendaten prüfen. Fehlende Treffer als Lücke nennen. Nicht zum normalen Einstieg `datenbeschaffung` zurückspringen: die vorstehende Tabelle ist eine Checkliste, keine Übergabe. Keine Datenbankübernahme, keine reguläre Vergleichssuche und keine automatische Ansprache.
 
+Bei gesonderter Beschaffung bleibt `demo-leadliste` selbst für die Ausführung zuständig. **Kein Rücksprung** in den regulären Suchprozess oder Weg-Skills. Wähle einen importfreien Weg:
+
+- Mit freigegebener öffentlicher Websuche kleine Stichproben passender Fachverzeichnisse oder Firmenwebsites von Hand prüfen. Je Betrieb die eigene Website, das belegte Merkmal, die Fundstelle und das Datum in der lokalen Arbeitstabelle dokumentieren. Keine privaten Kontakte. Nur kostenlose Abfragen ohne Upload von Kundenmaterial.
+- Wenn verfügbar `find_companies` mit Land, Zielmerkmal und Größe im Suchsatz sowie kleinem `limit` verwenden, im richtigen Workspace. Nur Firmendaten prüfen und nie übernehmen. Keine Suche mit automatischer Listenanlage. Für einen externen, explizit beauftragten Anbieter nur bei nachweislich importfreier Rückgabe und durchsetzbarem Kostendeckel die Datenbeschaffungsreferenz für den jeweiligen Anbieter benutzen, nicht den normalen Einstieg starten.
+- Ohne brauchbaren Zugang nur vorhandene Materialauszüge auswerten. Bei fehlender Abdeckung eine gezielte Änderung der Kategorie und die Restlücke zeigen. Keine automatische Nachprobe.
+
 Nur bei einem eigenen zusätzlichen Beschaffungsauftrag einen **importfreien** Weg aus dem Katalog wählen. Quellen und Konditionen vorab belegen. Externe Kosten einschließlich Nachproben zusammen auf 2 USD begrenzen. Interne Credits nur bei einem eigenen, präzise begrenzten und bestätigten Angebot für einen importfreien Weg. Jeder weitere Versuch benötigt ein neues Ja innerhalb des Deckels. Keine bezahlte Suche, wenn Kosten unklar oder nicht begrenzbar sind. Unterhalb der Zielmenge lieber die belegte Teilmenge mit Lücke nennen. Bei ausschließlich falschen Treffern Filterkorrektur vorschlagen und stoppen. Keine Firmen erfinden oder fehlende Menge als geliefert markieren.
 
 ### 3. Bereinigen und begründen (10 Min.)

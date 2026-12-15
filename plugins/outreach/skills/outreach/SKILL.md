@@ -22,7 +22,7 @@ Für Wiederaufnahme, Chatwechsel, getrennt installierte Plugins und konkurrieren
 
 Bei offener Quellenwahl mit `datenbeschaffung-quellenstrategie` und `datenbeschaffung-pilot` arbeiten, falls geladen. Ohne das Zusatzplugin im gleichen Workspace Bestand, Firmensuche (`find_companies`), Personensuche, einzelne tatsächlich verfügbare Maps-Kategorien und ähnliche Firmen auf Eignung prüfen. Weitere Signale nur bei vorhandenen Werkzeugen. Für die Firmensuche Land und Größe im Satz oder strukturierte Filter ohne Satz; bei Satzsuche nicht blind über Offset blättern. Treffer sind Firmen, nicht verifizierte Ansprechpartner.
 
-Fallback ohne Zusatzplugin: gleiche Zielkriterien und Region, je Weg kleine Stichprobe, vorhandene Firmen und Dubletten abziehen. Passung, Rolle, nutzbare Adresse, zusätzliche Abdeckung und Kosten getrennt ausweisen. Bei `search_cost.paid` schon vor dem ersten kostenpflichtigen Suchstand stoppen. Für klar begrenzte Tests die exakten Angebote mit Maxima je Währung gemeinsam zeigen; Zustimmung gilt nur für diese Positionen und ersetzt keine vorgeschriebene Einzelfreigabe. Bei geänderten Angeboten neu fragen. Erst nach Auswertung die große Suche gesondert anbieten. Bei Lücken gezielt ergänzen, nicht still nach außen melden.
+Fallback ohne Zusatzplugin: gleiche Zielkriterien und Region, je Weg kleine Stichprobe, vorhandene Firmen und Dubletten abziehen. Passung, Rolle, nutzbare Adresse, zusätzliche Abdeckung und Kosten getrennt ausweisen. Vor jeder potenziell berechneten neuen Zählung `get_people_search` und `search_cost` prüfen. Auch `paid: false` beschreibt nur den letzten Aufruf. Jede neue Filterkombination braucht einen ausdrücklich freigegebenen, begrenzten Testposten. Ohne belegte Kostenobergrenze nicht kostenpflichtig ausprobieren. Für klar begrenzte Tests die exakten Angebote mit Maxima je Währung gemeinsam zeigen; Zustimmung gilt nur für diese Positionen und ersetzt keine vorgeschriebene Einzelfreigabe. Bei geänderten Angeboten neu fragen. Erst nach Auswertung die große Suche gesondert anbieten. Bei Lücken gezielt ergänzen, nicht still nach außen melden.
 
 ## Erst prüfen, wenn die Aufgabe Kontozugriff braucht
 
@@ -89,13 +89,12 @@ Fallback ohne Zusatzplugin: gleiche Zielkriterien und Region, je Weg kleine Stic
   viele neue Leads passen noch; `null` = unbegrenzt), `over_limit` (mehr Leads als der Plan erlaubt:
   keine neuen, Läufe auf bestehenden Leads gehen weiter), `campaigns` von `campaign_limit`,
   `subscription_required` (kein aktives Abo: Es lässt sich nichts anlegen, zuerst einen Plan wählen).
-  Nur neue E-Mail-Adressen belegen einen Platz. Gelöschte Leads geben ihren Platz sofort frei, schon
+  Neue Leads belegen einen Platz, auch beim Import über eine neue Website ohne Adresse. Gelöschte Leads geben ihren Platz sofort frei, schon
   gebuchte Credits werden dafür nicht erstattet.
 - `purchase` (beide Modi): `allowed` sagt, ob der Nutzer jetzt Credits kaufen kann, `app_url` führt zur
   Credits-Seite der App. Einen Nachkauf nur bei `allowed: true` vorschlagen; kaufen kann nur der Nutzer
   selbst in der App. Sonst bleiben ein Planwechsel, eine geringere Denktiefe der Agents oder eine günstigere
-  Recherche-Stufe (das KI-Modell wählt ab MCP 4.31.0 die App, nicht mehr der Nutzer), oder der Abo-Lauf, der
-  keine Credits kostet.
+  Recherche-Stufe (das KI-Modell wählt ab MCP 4.31.0 die App, nicht mehr der Nutzer), oder der Abo-Lauf. Die Textarbeit dort nutzt Abo-Kontingent, zusätzlich beauftragte Power-ups können Credits kosten.
 
 Preise je Lead nie aus dem Gedächtnis nennen: Den verbindlichen Preis zeigt `quote_lead_run` vor einem
 Server-Lauf (`outreach-pipeline`). Wer ein Jahresabo hat, wechselt erst nach Ende der Laufzeit auf ein
@@ -103,11 +102,7 @@ Monatsabo; mehr nicht zusagen.
 
 ## Close erklären (ab MCP 4.8.0)
 
-Mit verbundenem und eingerichtetem Close überträgt die App jeden Lead, an den Instantly verschickt
-hat, in die Close-Org des Kunden: mit Stufe (`sent`, `opened`, `clicked`, `neutral_reply`,
-`interested`, `not_interested`, `do_not_contact`), Antwort und Briefing-Notiz. Verbinden und
-Einrichten gehen nur in der App (Integrationen → Close), ebenso Einstiegsstufe und Lead-Status je
-Stufe; beides gilt für alle Kampagnen.
+Nicht jeder Versand erzeugt sofort einen Eintrag in Close. Die App spiegelt Leads der aktivierten Kampagnen ab der gewählten Einstiegsstufe: versendet, geöffnet, geklickt, neutral geantwortet oder interessiert. Ein früherer Stand kann noch warten. Vor einer Fehlerdiagnose `get_close_status` für die Kampagne lesen und die Einstiegsstufe bei Bedarf in der App prüfen. Verbindung, Einrichtung, Einstiegsstufe und Statuszuordnung liegen dort unter Integrationen → Close. Für die konkrete Vertriebsarbeit `outreach-close`.
 
 - `get_close_status` (nur lesend): Verbindung, Leads je Status (`waiting`, `pushed`, `failed`) im
   Workspace und die zuletzt fehlgeschlagenen mit Grund; mit `campaign_id` auch, ob die Kampagne
@@ -128,6 +123,8 @@ Stufe; beides gilt für alle Kampagnen.
 - Eine bereits beantwortete Einstiegsfrage nicht wiederholen. Für reine Angebotsberatung ohne App-Zugriff entfallen Versions- und Workspace-Prüfung.
 
 ## Versions-Regel
+
+Ein `ping` ist kein Nachweis für Zugriff auf alle Funktionen. Wo `ping.features` vorliegt, für neue Wege den passenden Eintrag **und** das konkrete Werkzeug prüfen. `campaign_part_edit`, `change_preview`, `edit_lock`, `stale_leads`, `way_out`, `campaign_manage`, `variant_edit`, `sequence_edit`, `lead_mails`, `instantly_status`, `instantly_link` und `instantly_transfer` sind unterschiedliche Fähigkeiten. Für optionale Funktionen ohne eigenen Eintrag wie Signale ist die verfügbare Werkzeugliste entscheidend. Fehlt der Weg, keinen Parameter ausprobieren, sondern den beschriebenen älteren Weg oder die Oberfläche anbieten. Fehlende Rechte, abweichende Konten und `tunnel_off` nicht umgehen.
 
 Gilt für jeden Outreach-Skill. Viele Stellen sagen „ab MCP x“. So wird das geprüft, ohne doppelte Aufrufe:
 

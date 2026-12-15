@@ -20,7 +20,7 @@ Im laufenden Gespräch die Schritte als kurze Lernnotiz festhalten: Ziel, Ausgan
 
 ## Phase 0: Zugang und Rahmen klären
 
-Im regulären Auftrag zuerst `ping`, bei Verbindung `get_credit_balance` nur lesend prüfen. Den richtigen Workspace vor dem ersten Abgleich klären, bei Bedarf über `list_workspaces`. Für alle Schritte denselben Arbeitsbereich verwenden. Signaturen, Rechte und Workspace-Regeln: `../datenbeschaffung-referenzen/references/dealsupply-mcp.md`.
+Bei einem regulären Kontoauftrag zuerst `ping`, dann den Ziel-Workspace klären, bei Bedarf über `list_workspaces`. Erst danach `get_credit_balance` für diesen Workspace prüfen, außerhalb des Standards mit `workspace=<uuid>`. Ohne Verbindung keine Kontowerkzeuge aufrufen. Für alle Schritte denselben Arbeitsbereich verwenden. Signaturen, Rechte und Workspace-Regeln: `../datenbeschaffung-referenzen/references/dealsupply-mcp.md`.
 
 - **Mit DealSupply:** Die im Arbeitsbereich tatsächlich verfügbaren Funktionen, Plan, Abrechnungsmodus und Serverversion beachten. Bei `billing_mode: byok`, älteren Versionen oder fehlenden Rechten keine gesperrte Funktion versprechen. Ist `account.subscription_required` wahr, vor einer Beschaffung mit Importziel den fehlenden Plan klären. Eine einzelne fehlende Funktion macht nicht alle internen Wege unbrauchbar.
 - **Keine Verbindung:** Erst klären, ob ein Konto besteht. Bei vorhandenem Konto `datenbeschaffung-setup` anbieten. Ein Verbindungsfehler ist kein Beleg für fehlende Abdeckung. Bei gewünschter manueller CSV-Übergabe den fehlenden Bestandsabgleich klar benennen.

@@ -105,6 +105,8 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in linkedin.json \
 (`jobTitle`, `linkedinUrl`, `connectionsCount`) selbst; was es nicht kennt, mit `--keep`
 mitnehmen (`csv-spalten.md`).
 
+Vor dem Übergabeschritt die Rohdatei separat erhalten. `build_csv.py` unterscheidet in der Rohdatei Personen ohne Adresse nach ihrer LinkedIn-Profilkennung. Derselbe Profil-Link mit anderen Trackingparametern zählt einmal. Beim finalen `--uebergabe kontakt` werden Zeilen derselben Website ohne eigene Adresse zu einem Firmen-Lead. Das ist kein Import beider Personen. Für getrennte Personen erst den Weg über die Personensuche oder getrennt belegte Adressen prüfen. Vor der Übergabe die Zahl der Personen und die verbleibenden Firmen getrennt ausweisen. Eine Sammeladresse nicht mehreren Personen als persönliche Adresse zuweisen.
+
 Profile ohne E-Mail sind normal: LinkedIn ist eine Personen-, keine Kontaktdatenquelle. Wo eine
 Firmen-Website vorliegt, schließt `impressum-enrichment` die Lücke, oder mit DealSupply ab MCP
 4.0.0 die Recherche der Plattform (Lead mit Website importieren). Personen ohne Website und ohne E-Mail

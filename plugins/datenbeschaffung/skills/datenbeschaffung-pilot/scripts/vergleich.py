@@ -13,7 +13,13 @@ def betrag(wert):
 
 
 def je(kosten, anzahl):
-    return str((kosten / anzahl).quantize(Decimal('0.01'))) if anzahl else None
+    if not anzahl:
+        return None
+    preis = kosten / anzahl
+    if 0 < preis < Decimal('0.01'):
+        stellen = max(4, 1 - preis.adjusted())
+        return format(preis, f'.{stellen}f')
+    return str(preis.quantize(Decimal('0.01')))
 
 
 def auswerten(plan):
