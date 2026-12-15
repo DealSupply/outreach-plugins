@@ -15,7 +15,13 @@ Dieser Skill orchestriert den automatischen Review von AI-generierten Variablen 
 
 > **Hinweis zur Parallelisierung:** Wenn dein Client parallele Subagents unterstützt (z.B. Claude Code), spawne pro Lead einen Subagent wie beschrieben. Andernfalls arbeite die Leads **sequentiell** mit exakt denselben Schritten ab — das Ergebnis ist identisch, nur langsamer.
 
-> **Wichtig:** Vor dem Review `ping` und `list_campaigns` prüfen: Konto, Workspace und Kampagne müssen zum Auftrag passen. Der fertige Mailtext entsteht erst beim Export aus E-Mail-Schritten und Variablen; geprüft werden hier die gespeicherten Variablenwerte (`get_lead_variables`), nicht ein gerenderter Gesamttext. `approve_lead_variables` setzt den Status `approved` (bereit für den CSV-Export, `export_leads`). Ist die Kampagne mit Instantly verknüpft und Auto-Push an, plant die Freigabe die Übertragung nach Instantly ein, wie in der App; sonst sind Push und Export eigene Schritte. Ab MCP 4.40.0 nennt die Antwort dann unter `instantly.unchecked_addresses`, wie viele freigegebene Leads mit ungeprüfter Versandadresse auf diese Übertragung warten: Ist die Zahl über 0, das dem Nutzer vor weiteren Freigaben sagen (Abschnitt `approve_lead_variables` unten). Während aktiver E-Mail-Läufe warten. Korrigiert wird nie inline: inhaltliche Korrekturen von Werten laufen über eine vollständige neue Version mit `save_lead_variables` oder eine ausdrücklich gestartete Neugenerierung (`start_lead_run`, Stufe `email`, für Mails im Review mit `regenerate_emails=true`; ohne den Schalter überspringt der Lauf sie); Änderungen an einem Variablen-Prompt über `update_ai_variable`, am festen Text einer Mail der Vorlage ab MCP 4.27.0 über `update_campaign_mail` (`outreach-campaign`, „Gezielt ändern“), auf älteren Servern und für den Umbau der Vorlage über `export_campaign_blueprint` + `edit_campaign` (Replace-all der Schritte). Generierte Werte bleiben dabei stehen; sie neu zu erzeugen kostet erneut und braucht die ausdrückliche Zustimmung.
+> **Wichtig:** Vor dem Review `ping` und `list_campaigns` prüfen: Konto, Workspace und Kampagne müssen zum Auftrag passen. Die gespeicherten Variablenwerte mit `get_lead_variables` prüfen. Für eine personalisierte Demo, sofern verfügbar, zusätzlich die ganze Mail mit `get_lead_mails` lesen. Fehlt die Vorschau, ausdrücklich nur eine Prüfung von Werten und Vorlage berichten. `approve_lead_variables` setzt den Status `approved` (bereit für den Kampagnenexport, `export_campaign_leads`). Ist die Kampagne mit Instantly verknüpft und Auto-Push an, plant die Freigabe die Übertragung nach Instantly ein, wie in der App; sonst sind Push und Export eigene Schritte. Ab MCP 4.40.0 nennt die Antwort dann unter `instantly.unchecked_addresses`, wie viele freigegebene Leads mit ungeprüfter Versandadresse auf diese Übertragung warten: Ist die Zahl über 0, das dem Nutzer vor weiteren Freigaben sagen (Abschnitt `approve_lead_variables` unten). Während aktiver E-Mail-Läufe warten. Korrigiert wird nie inline: inhaltliche Korrekturen von Werten laufen über eine vollständige neue Version mit `save_lead_variables` oder eine ausdrücklich gestartete Neugenerierung (`start_lead_run`, Stufe `email`, für Mails im Review mit `regenerate_emails=true`; ohne den Schalter überspringt der Lauf sie); Änderungen an einem Variablen-Prompt über `update_ai_variable`, am festen Text einer Mail der Vorlage ab MCP 4.27.0 über `update_campaign_mail` (`outreach-campaign`, „Gezielt ändern“), auf älteren Servern und für den Umbau der Vorlage über `export_campaign_blueprint` + `edit_campaign` (Replace-all der Schritte). Generierte Werte bleiben dabei stehen; sie neu zu erzeugen kostet erneut und braucht die ausdrückliche Zustimmung.
+
+## Prüfauftrag und Entscheidung trennen
+
+- Aus „Kundengespräch v1“ und „Offer-Briefing v1“ die vereinbarte Leistung, deren tatsächlichen Stand und die gewünschte Antwort übernehmen. Passt die Zusage in der Mail dazu? Ist das persönliche Detail für diese Firma und Person belegt? Die gewünschte Auswahl von Copy-Mustern ist keine Prüfung der Produktion. Keine Rückfrage nach dem Arbeitsstand. Im ausdrücklich beauftragten Review die konkreten Freigaben und geltenden Regeln prüfen, nicht die Muster als Nachweis werten. Im Prüfmodus nur berichten, auch keine Adressänderung, kein Feedback und keine Ablehnung speichern.
+- Vor jeder Freigabe mit Versandwirkung, auch einer einzelnen bei Auto-Push, zuerst die Startprüfung aus `outreach-launch` durchführen. Das normale Zehner-Review ersetzt diese Prüfung nicht. Keine Probefreigabe für eine Vorschau. Vor einem Adresscheck bei Auto-Push auch die wartende Menge prüfen: Der Check kann sie übertragen. Ohne bestätigten Umfang und geklärten Versandstatus nur lesen.
+- Vor „entscheiden“ genau die gezeigten IDs, jeweilige Aktion, Variablenversion, mögliche zweite Person und `get_instantly_status` prüfen. Auto-Push samt Ziel vor dem Ja offenlegen. Ist diese Übertragung nicht mitbestätigt oder der Stand unklar, nicht freigeben. Hat sich die Fassung oder das Urteil geändert, zurück zu „nur Urteil“. Ein Ja zur Korrektur erlaubt weder Freigabe noch Ablehnung. Bei `art=adresse` nur die Alternative vorlegen. Versandadresse ausschließlich nach gesonderter Nutzerwahl durch die Hauptsitzung über `outreach-research` ändern, dann Anrede und Variablen erneut prüfen. Bei unklarer Schreibantwort Status nachlesen statt erneut entscheiden.
 
 ## Standard: Stichprobe statt Vollprüfung
 
@@ -25,8 +31,7 @@ nur wenige Einzelfälle. Darum:
 
 - **Stichprobe von 10 Leads** bei einer neuen Kampagne, nach einer Änderung an Prompts oder Plugin und vor
   dem ersten Export. Die 10 über die Liste streuen (verschiedene Scores, persönliche und Sammeladressen).
-- Findet die Stichprobe einen Fehler, der sich wiederholen kann: die Ursache beheben (Variablen-Prompt über
-  `/outreach-campaign`, sonst im Generator) und die betroffenen Leads neu generieren (nur nach Zustimmung des Nutzers, nie im Modus „nur Urteil“; Schritt 4 unter „Mit dem verify-agent“), nicht alle prüfen.
+- Findet die Stichprobe einen wiederkehrenden Fehler: Ursache benennen und eine gezielte Korrektur vorschlagen (Variablen-Prompt über `/outreach-campaign`, sonst im Generator). Nicht im Prüfmodus korrigieren oder neu generieren. Jede dieser Aktionen braucht eine eigene Entscheidung.
 - **Vollprüfung nur auf ausdrücklichen Wunsch** des Nutzers (z. B. für eine besonders wertvolle Liste).
 - Export und Push nehmen nur freigegebene Leads (`approved`). Nach bestandener Stichprobe den Rest nur
   auf ausdrückliche Bestätigung freigeben: gesammelt in der App oder mit `approve_lead_variables` je Lead
@@ -49,22 +54,19 @@ Die Art sagt, wer einen Befund behebt: `text`, `recherche` und `adresse` werden 
    Agent meldet sein Urteil selbst (`action="verdict"`), das Band zeigt geprüft / frei / abgelehnt / Hinweis.
    Nach dem Bericht die Phase mit `action="end"` schließen.
 2. Leads wie in Phase 2 laden, dann je Lead ein Agent mit dem Auftrag
-   „Kampagne <id>, Lead <id> (<Firma>). Server: <name>. Modus: nur Urteil“ bzw. „Modus: entscheiden“.
-   Höchstens 10 gleichzeitig (`run_in_background: true`). Der Workflow nach `outreach-abo-lauf` mit
-   `nur_pruefen: true` prüft, bessert nach und prüft gegen: Er schreibt also neue Versionen. Deshalb erst
-   starten, wenn der Nutzer dem Nachbessern zugestimmt hat (Schritt 4); für ein reines Urteil die
-   Prüf-Agents direkt starten.
+   „Kampagne <id>, Lead <id> (<Firma>). Server: <name>. Modus: nur Urteil“. Für eine separat bestätigte Entscheidung stattdessen „Modus: entscheiden. Bestätigt: <freigeben oder ablehnen>, Version: <geprüfte Version>, Auto-Push: <aus oder bestätigtes Ziel und Umfang>“. Keine Freigabe delegieren, wenn der Stand nicht sicher prüfbar ist.
+   Höchstens 10 gleichzeitig (`run_in_background: true`). Für reine Urteile auch als Workflow nach `outreach-abo-lauf` mit `nur_pruefen: true` möglich. Bei Auto-Push Freigaben einzeln nacheinander ausführen, damit bei ungeprüften Adressen vor der nächsten Freigabe angehalten werden kann.
 3. **Erste Läufe einer Kampagne im Modus „nur Urteil“:** Die Prüf-Agents setzen keinen Status. Erst wenn der
    Nutzer die Urteile gesehen hat, „entscheiden“; dann setzt der Agent `approved` bzw. `rejected`.
 4. **Nachbessern (nur nach Zustimmung des Nutzers, nie im Modus „nur Urteil“):** Im Modus „nur Urteil“
    wird nichts geschrieben, auch keine nachgebesserte Version: Ein Fehlurteil des Prüfers würde sonst einen
    guten Text überschreiben. Erst die Urteile zeigen (je Lead Ergebnis, Art und Grund) und fragen, ob
    nachgebessert werden soll. Sagt der Nutzer ja, gilt für diesen Lauf:
-   - Für jedes Urteil `ablehnen` oder `hinweis` mit `art=text|recherche|adresse` je Lead ein
-     `outreach:lead-agent` (Haiku, Abo, keine Credits) mit dem Auftrag
+   - Nur für ausdrücklich ausgewählte Urteile `ablehnen` oder `hinweis` mit `art=text|recherche|adresse` je Lead ein
+     `outreach:lead-agent` (Abo, ohne zusätzliche kostenpflichtige Werkzeuge) mit dem Auftrag
      „Kampagne <id>, Lead <id> (<Firma>). Server: <name>. Nachbessern: art=<art>, Befund: <grund>“.
      Er schreibt eine neue Version (`save_lead_variables`), recherchiert bei `recherche` gezielt nach und
-     stellt bei `adresse` die Versandadresse auf die belegte um. Höchstens 10 gleichzeitig. Gibt es
+     schlägt bei `adresse` die belegte Adresse nur vor. Sie umzustellen ist ein eigener Schritt der Hauptsitzung nach der Nutzerwahl (`outreach-research`). Höchstens 10 gleichzeitig. Gibt es
      `outreach_progress`, die Phase mit `phase="email"` und `total=<Anzahl>` anmelden.
    - **Gegenprüfung:** Je nachgebessertem Lead (`NACHGEBESSERT …`) ein NEUER `verify-agent` im Modus
      „nur Urteil“. Wer geschrieben hat, prüft und gibt nie selbst frei, auch nicht die Hauptsitzung.
@@ -77,7 +79,7 @@ Die Art sagt, wer einen Befund behebt: `text`, `recherche` und `adresse` werden 
      Leads aber nicht frei, sondern legt sie dem Nutzer zur Freigabe vor.
 5. **Nach dem Nachbessern gehen an den Nutzer nur noch `fit` und `recht`** sowie Leads, die nach einer Runde Nachbessern noch offen
    sind, jeweils mit einer Empfehlung. Im Bericht steht je nachgebessertem Lead kurz, was geändert wurde
-   (alter und neuer Anker, umgestellte Adresse).
+   (alter und neuer Anker, vorgeschlagene Adresse getrennt von einem tatsächlich bestätigten Wechsel).
 
 Ohne diesen Agenten gilt der Ablauf unten mit der Sub-Agent-Vorlage. Sie folgt demselben Verfahren: drei Urteile, Standard ist „nur Urteil“, geschrieben wird erst im Modus „entscheiden“, nachgebessert nur nach Zustimmung (Schritt 4).
 
@@ -125,7 +127,7 @@ Wenn campaign_id als Argument übergeben wurde: dieselbe Vorprüfung auf aktive 
 
 **Copy-Prüfung der Kampagne (Pflicht, einmal pro Kampagne):** Den Skill `outreach-copy` laden und die Sequenz aus `export_campaign_blueprint(campaign_id)` gegen dessen Selbstprüfung und Prüfliste halten; ab MCP 4.45.0 zuerst die ganzen Regeln der App für diese Kampagne lesen, `get_copy_rules(campaign_id, parts=["intro"])` und `get_copy_rules(campaign_id, parts=["mails"])` (die Prüfung einer ganzen Sequenz ist keine kleine Änderung), und wo sie von `outreach-copy` abweichen, nach der App prüfen (`outreach-copy`, „Die Regeln der App zuerst“). Die Punkte: Wortlimits je Step (Anrede und ein Bezug von bis zu 2 Sätzen eingerechnet), EIN CTA, kein Pitch, Offer und `{{ai.intro}}` nur in Step 1, zweiter Satz zum Angebot passend zur Karte (A/B/C der feste Satz der Karte, D/E keiner; mit „Angebot je Lead“ `{{ai.offer_text}}`, `{{ai.angebot_ausfuehrung}}`, `{{ai.offer_cta}}` und Step 3 mit dem neutralen Schluss), Angebotssatz, zweiter Satz und Schlussfrage je ein eigener Absatz, kein Link in Step 1 und kein „Link“ im Schlusssatz, Spam-Wörter, nur erlaubte Platzhalter, Betreffzeilen, Umlaute, `salutation` passend zu Text und `hallo`-Prompt. Ist `campaign.language` `en` (ab MCP 4.7.0), müssen Sequenz und Prompts englisch sein, Anrede `Hi {first name},` bzw. `Hi there,` und Gruß `Best,`; die deutschen Punkte (Umlaute, du/Sie, „…“) entfallen dann (siehe `outreach-copy`, Abschnitt „Kampagnensprache“). Kein Befund: ein fester zweiter Satz statt `{{ai.angebot_ausfuehrung}}` (Standard seit outreach 0.7.0), eine Kampagne ohne Varianten von Mail 1 (Tests sind für Erfahrene und standardmäßig aus) und Mail 3 mit dem neutralen Schluss bei „Angebot je Lead“. Fehlende Varianten sind nur ein Befund, wenn die Kampagne Tests trägt (Variablen `betreff_b` bzw. ein zweites Intro, aber keine passende Variante in Step 1). Funde dem User vor dem Review nennen: Fehler im festen Text oder in den Prompts behebt kein Approve, sie gehören über `/outreach-campaign` korrigiert. Ob trotzdem reviewt wird, entscheidet der User.
 
-**Batch-Größe abfragen:**
+**Batch-Größe nur bei offener Auswahl klären.** Bereits genannte IDs und Stichprobengröße gelten über alle Batches. Nur im vereinbarten Umfang weiterblättern, `remaining` allein erweitert den Auftrag nicht.
 
 Frage den User:
 "Wie viele Leads pro Batch? (Default: 10)"
@@ -159,7 +161,7 @@ Merke dir aus der Response:
 - `remaining` (verbleibend nach diesem Batch)
 - Die `leads[]` mit IDs und Basisdaten
 
-Wenn `leads` leer ist: "Keine Leads zur Review. Alle Leads sind bereits freigegeben oder abgelehnt." -> STOP.
+Wenn `leads` leer ist: „Keine offenen Mails in dieser Auswahl.“ Nicht auf eine erfolgte Freigabe schließen.
 
 ### Phase 3: Sub-Agents spawnen (parallel)
 
@@ -198,7 +200,7 @@ MODUS: {nur Urteil | entscheiden}   (Standard: nur Urteil)
    c) hinweis: ein kleiner Befund, der die Mail nicht unbrauchbar macht
 6. SCHREIBEN nur nach dem Modus:
    - Modus „nur Urteil“: nichts schreiben, keinen Status setzen.
-   - Modus „entscheiden“: bei freigeben approve_lead_variables(campaign_id={campaign.id}, lead_id={lead.id}),
+   - Modus „entscheiden“: nur bei unverändertem Urteil und genau der für diesen Lead bestätigten Aktion, sonst nichts schreiben. Bei freigeben approve_lead_variables(campaign_id={campaign.id}, lead_id={lead.id}),
      bei ablehnen reject_lead_variables(campaign_id={campaign.id}, lead_id={lead.id}, reason="..."),
      bei hinweis nichts schreiben. Nie selbst nachbessern.
      Trägt die Antwort von approve_lead_variables den Schlüssel instantly (ab MCP 4.40.0), an die Antwortzeile
@@ -455,9 +457,9 @@ Success-Response:
 
 ## Wichtige Hinweise
 
-1. **Zwischen den Rückfragen durchlaufen:** Gefragt wird vor dem Start (Batch-Größe, Modus), nach den Urteilen (entscheiden? nachbessern?) und vor jeder Freigabe. Innerhalb eines Batches keine Rückfragen je Lead.
+1. **Prüfen ohne Rückfragen zu bekannten Angaben:** Standard „nur Urteil“. Entscheidungen und Korrekturen erst nach Sichtung der Ergebnisse separat beauftragen lassen. Nur die jeweils bestätigte Aktion durchführen.
 2. **{batch_size}er-Batches** — {batch_size} Leads pro Batch (vom User gewählt, Default 10, Maximum 200).
-3. **Parallel** — Alle Agents eines Batches gleichzeitig spawnen (ein Message-Block).
+3. **Parallel:** nur reine Urteile im vereinbarten Rahmen, höchstens zehn gleichzeitig. Freigaben bei Auto-Push einzeln mit aktueller Prüfung.
 4. **Idempotent** — Freigegebene/abgelehnte Leads tauchen nicht mehr in list_leads(`pending_review`) auf.
-5. **Prüfen und Schreiben getrennt** — Der Prüf-Agent urteilt nur (Approve oder Reject im Modus „entscheiden“). Behebbare Befunde (`text`, `recherche`, `adresse`) bessert ein Lead-Agent mit einer vollständigen neuen Version nach (`save_lead_variables`), aber nur nach Zustimmung des Nutzers und nie im Modus „nur Urteil“; danach prüft ein neuer Prüf-Agent (siehe „Mit dem verify-agent“, Schritt 4). Keine Inline-Korrektur einzelner Felder.
+5. **Prüfen und Schreiben getrennt** — Der Prüf-Agent urteilt nur (Approve oder Reject im Modus „entscheiden“). Behebbare Befunde (`text`, `recherche`) bessert ein Lead-Agent mit einer vollständigen neuen Version nach (`save_lead_variables`), aber nur nach Zustimmung des Nutzers und nie im Modus „nur Urteil“; danach prüft ein neuer Prüf-Agent (siehe „Mit dem verify-agent“, Schritt 4). Keine Inline-Korrektur einzelner Felder.
 6. **Audit-Trail** — Reject-Reasons werden via Logger persistiert (siehe `RejectLeadVariablesTool`).

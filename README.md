@@ -6,16 +6,24 @@ Cowork, Claude Code) und für ChatGPT Desktop und Codex.
 | Plugin | Inhalt | Für wen |
 |---|---|---|
 | **outreach** | Kampagnen anlegen und ändern, Cold-Mail-Copy nach SOP, Leads importieren, qualifizieren, recherchieren, Mails generieren und prüfen, Launch vorbereiten. Bringt die MCP-Verbindung `dealsupply` (`app.dealsupply.ai`) und in Claude Code die Live-Ansicht (Lead-Vorschau, Fortschritt der Läufe) mit. | alle |
-| **datenbeschaffung** | Leads beschaffen. Standard ist DealSupply selbst: Der Einstieg führt zuerst zu Leads finden, Personensuche und ähnlichen Firmen (Plugin `outreach`), ohne eigenes Apify-Konto. Externe Quellen mit eigenem Apify- oder Outscraper-Konto nur als Ausnahme (Shops, Coaches auf Instagram, Händler auf Marktplätzen, Ziele außerhalb DACH, schwacher Pilot in DealSupply): Liste prüfen, als CSV bzw. per `import_leads` übernehmen. Ohne DealSupply-Konto: Adresse und Geschäftsführer aus dem Impressum, Sperrliste aus dem eigenen CRM, Datei für Instantly. | wer Leads braucht, die DealSupply nicht selbst findet, auch ohne DealSupply |
-| **fulfillment** | Das Marketing-Offer liefern: prüfen, welches Offer sich mit KI liefern lässt, und für Leads, die geantwortet haben, die versprochene Demo bauen (Webseiten-Entwurf, SEO-Ergebnis, Anzeigen, Leadliste, Muster-Kampagne), nicht auffindbar bei Netlify veröffentlichen und den Link als `demo-url` am Lead speichern. Optional mit RankM8 für SEO-Daten. | wer Karte A oder C nutzt |
+| **datenbeschaffung** | Leads beschaffen. Zuerst passende Suchwege in DealSupply mit kleinen Proben vergleichen: Firmensuche, Personensuche, Google Maps und ähnliche Firmen, je nach Verfügbarkeit auch Signale. Externe Quellen mit eigenem Apify- oder Outscraper-Konto nur als Ausnahme (Shops, Coaches auf Instagram, Händler auf Marktplätzen, Ziele außerhalb DACH, schwacher Pilot in DealSupply): Liste prüfen, als CSV bzw. per `import_leads` übernehmen. Ohne DealSupply-Konto: Adresse und Geschäftsführer aus dem Impressum, Sperrliste aus dem eigenen CRM, Datei für Instantly. | wer Leads braucht, die DealSupply nicht selbst findet, auch ohne DealSupply |
+| **fulfillment** | Persönliche Skills und lokale Entwürfe für Websites, SEO, Anzeigen, Video, Leadlisten und Kampagnen. Veröffentlichung und Speichern sind separate Aufträge. | für wiederkehrende Arbeit und ausgewählte Anfragen |
 
-Die Skills passen zum Outreach-MCP 4.46.0 mit **82 Tools** und **7 Prompts** (81 Tools, wo das Melden nicht eingerichtet ist; ältere Server ab 3.0.0 gehen auch, Neues nutzen die Skills nur, wo der Server es kennt). Ab MCP 4.16.0 führen sie Leads finden, die Personensuche und die ähnlichen Firmen; ab MCP 4.40.0 sagen sie vor weiteren Freigaben, wenn ungeprüfte Adressen an Instantly gehen, ab MCP 4.41.0 nennen sie bei Leads finden eine Spanne statt einer Zahl, ab MCP 4.44.0 jedes Gebiet mit seinem Land. Ab MCP 4.45.0 lesen sie die Copy-Regeln der Mails aus der App (`get_copy_rules`) statt aus einer eigenen Fassung. Fehler und Wünsche melden sie nach einer Rückfrage ab MCP 4.33.0 (`report_feedback`). Ab MCP 4.27.0 ändern sie eine einzelne Mail oder Einstellung einer Kampagne gezielt (`update_campaign_mail`, `update_campaign_setting`, `get_campaign_part`), ab MCP 4.32.0 zählen und filtern sie Leads mit dem Filter der App und kennen gespeicherte Ansichten (`describe_lead_filters`, `count_leads`, `list_lead_views`, `save_lead_view`, `delete_lead_view`), ab MCP 4.37.0 kennen sie Credit-Konten mit eigenem KI-Schlüssel (`own_ai_key`). Der MCP verarbeitet
+Die verfügbaren Funktionen hängen von den im Workspace freigeschalteten Werkzeugen ab. Keine zweite Verbindung zu Instantly oder Close nötig, wenn der entsprechende Zugriff über DealSupply eingerichtet ist. Ab MCP 4.16.0 führen sie Leads finden, die Personensuche und die ähnlichen Firmen; ab MCP 4.40.0 sagen sie vor weiteren Freigaben, wenn ungeprüfte Adressen an Instantly gehen, ab MCP 4.41.0 nennen sie bei Leads finden eine Spanne statt einer Zahl, ab MCP 4.44.0 jedes Gebiet mit seinem Land. Ab MCP 4.45.0 lesen sie die Copy-Regeln der Mails aus der App (`get_copy_rules`) statt aus einer eigenen Fassung. Fehler und Wünsche melden sie nach einer Rückfrage ab MCP 4.33.0 (`report_feedback`). Ab MCP 4.27.0 ändern sie eine einzelne Mail oder Einstellung einer Kampagne gezielt (`update_campaign_mail`, `update_campaign_setting`, `get_campaign_part`), ab MCP 4.32.0 zählen und filtern sie Leads mit dem Filter der App und kennen gespeicherte Ansichten (`describe_lead_filters`, `count_leads`, `list_lead_views`, `save_lead_view`, `delete_lead_view`), ab MCP 4.37.0 kennen sie Credit-Konten mit eigenem KI-Schlüssel (`own_ai_key`). Der MCP verarbeitet
 Leads und verwaltet Kampagnen und Listen; er scrapt nicht. Versand läuft beim Kunden
 (Instantly o. Ä.), nicht in der Plattform.
 
 Eine Verbindung gilt für alle Workspaces des Nutzers. Gibt es mehrere, fragt `outreach-setup`, in
 welchem gearbeitet wird; die Skills geben ihn bei Aufrufen ohne Objekt-ID mit (Workspace-Regel im
 Skill `outreach`). Ältere Server ohne `list_workspaces` arbeiten wie bisher im Standard-Workspace.
+
+## Vor dem ersten Call
+
+[Ohne Installation anfangen](plugins/outreach/skills/outreach-offer/references/start.md) oder mit `outreach:outreach` fragen: „Welchen Türöffner kann ich aus meinem Angebot machen?“ Der Skill `outreach-offer` zeigt [drei Alternativen je Zielgruppe und eine Probe](plugins/outreach/skills/outreach-offer/references/beispiele.md). Das Briefing lässt sich später für Copy und Kampagne übernehmen.
+
+Nach der Wahl zeigt die Beratung mit aktuellen App-Regeln mehrere Muster für dieselbe Zusage. Erst nach der Kampagnenvorbereitung wird ein eigener Skill angeboten. Nach Zustimmung die erste Fassung ansehen und die Richtung abstimmen. Erst danach folgen die wiederverwendbare Vorlage und die zweite Probe. In der [lokalen Offer-Werkstatt](plugins/outreach/skills/outreach-offer/assets/vorlagen.html) lassen sich zwei Website-Einstiege und drei Anzeigen mit Drehplan ausprobieren. Für einen eigenen Entwurf „Neue Firma“ wählen, die Angaben aus dem [Vorlagenablauf](plugins/outreach/skills/outreach-offer/references/vorlagen.md) übernehmen und die einzelne Vorschau lokal speichern. Die Werkstatt selbst ist keine Kundendatei.
+
+Nach Interesse: [Persönliche Demo vorbereiten](plugins/fulfillment/skills/fulfillment-referenzen/references/persoenliche-demo.md). Die [Szenenprobe](plugins/fulfillment/skills/fulfillment-referenzen/references/szenenprobe.html) lokal öffnen. Sie dient nur zum Üben mit zwei fiktiven Betrieben. Sie erzeugt weder eine Kundendatei noch einen Entwurf im Versandpostfach.
 
 ## Installation
 
@@ -47,8 +55,8 @@ eigenen MCP-Server anlegen (Adresse auf der App-Seite „MCP & Skills“).
 **Cursor & andere Agenten (nur Skills):** `npx skills add DealSupply/outreach-plugins`, die
 MCP-Verbindung separat über die App-Seite „MCP & Skills“.
 
-Nach der Installation: Skill **`outreach-setup`** aufrufen (bzw. **`datenbeschaffung-setup`** für das
-Plugin datenbeschaffung, **`fulfillment-setup`** für das Plugin fulfillment). Er prüft die Verbindung, räumt alte Skill-Kopien auf und zeigt die ersten Schritte.
+Nur bei Einrichtungsbedarf: Skill **`outreach-setup`** aufrufen (bzw. **`datenbeschaffung-setup`** für das
+Plugin datenbeschaffung, **`fulfillment-setup`** für das Plugin fulfillment). Er prüft die Verbindung, prüft alte Kopien ohne persönliche Skills zu ersetzen und zeigt die ersten Schritte.
 
 **Umstieg von `akquise`:** Bis outreach 0.5.1 brachte das Plugin die Verbindung `akquise`
 (`outreach.akquise.de`) mit. Ab 0.6.0 heißt sie `dealsupply` und zeigt auf `app.dealsupply.ai`. Nach
@@ -87,6 +95,15 @@ plugins/
     types/  tests/                  Typen und Tests der Live-Ansicht
     skills/
       outreach            Einstieg, leitet weiter, Workspace-Regel für alle Skills
+      outreach-business   Expertise und gewünschte Aufträge verstehen
+      outreach-targeting  Wunschkunden und Ausschlüsse festlegen
+      outreach-offer      Drei Angebote, Favorit, Probe und Übergabe
+      outreach-template   Erste Fassung und abgestimmter Produktionsablauf
+      outreach-instantly  Postfächer und Versandstand lesen
+      outreach-inbox      Erst Übersicht, dann den ausgewählten Fall bearbeiten
+      outreach-close      CRM und Zuständigkeit prüfen
+      outreach-analytics  Tatsächliche Kennzahlen einordnen
+      outreach-optimierung Einen Engpass und einen Test empfehlen
       outreach-setup      Einrichtung und Prüfung
       outreach-update     Aktualisieren
       outreach-campaign   Kampagne bauen und ändern nach der Cold-Mailing-SOP
@@ -107,6 +124,9 @@ plugins/
   datenbeschaffung/
     .claude-plugin/plugin.json  plugin.json
     skills/
+      datenbeschaffung-quellenstrategie   Interne Wege und belegte Lücken
+      datenbeschaffung-pilot    Vergleich und gemeinsames Testbudget
+      datenbeschaffung-individuell   Sonderquellen und Kundendateien
       datenbeschaffung    Einstieg: Weiche (DealSupply zuerst, extern als Ausnahme) → ICP → Weg → Qualität
       datenbeschaffung-setup   Einrichtung: DealSupply-Verbindung, Apify und Outscraper nur für den externen Weg
       datenbeschaffung-update  Aktualisieren
@@ -119,17 +139,26 @@ plugins/
   fulfillment/
     .claude-plugin/plugin.json  plugin.json
     skills/
-      fulfillment          Einstieg: Offer finden (vor der Kampagne) oder Demo liefern (nach der Antwort)
+      fulfillment          Machbarkeit und ausgewählte Zusage prüfen
+      fulfillment-skill-builder   Persönlichen Skill nach Richtungsfreigabe erstellen
+      demo-creative        Einzelmotiv oder gestaltete Vorschau
+      demo-video           Eigene Aufnahme mit vier Standbildern schneiden
       fulfillment-setup    Einrichtung: Outreach-Verbindung, Plugins, Netlify, optional RankM8
       fulfillment-update   Aktualisieren
       demo-webseite        Webseiten-Entwurf aus der bestehenden Website des Leads (eine index.html)
       demo-seo             SEO-Ergebnis: Suchbegriffe auf Seite 2, lokale Suche, Titel, KI-Suchmaschinen
       demo-anzeigen        Meta-/Google-Anzeigen, Stellenanzeige, Content-Plan
-      demo-leadliste       Lead-System mit 30–50 passenden Wunschkunden (datenbeschaffung im Geschenk-Modus)
+      demo-leadliste       Lokale Firmenauswahl ohne Import oder Versand
       demo-kampagne        Muster-Kampagne mit Sequenz und 3 Beispiel-Mails (nach outreach-copy)
       demo-ausliefern      Netlify (Connector, CLI oder Drop), noindex, demo-url am Lead, Antwort-Text
       fulfillment-referenzen   Demo-Katalog, Lead-Kontext, Umgebungen, Netlify, Qualität, Recht, Webseiten-Bauplan
 ```
+
+## Lokal prüfen
+
+- [Zehn synthetische Kundenreisen](tests/kundenreisen.md) und `python3 -I -B tests/test_kundenreisen.py` für die Übergaben, den lokalen [Pilotvergleich](plugins/datenbeschaffung/skills/datenbeschaffung-pilot/scripts/README.md) und den [Generator für persönliche Skills](plugins/fulfillment/skills/fulfillment-skill-builder/scripts/README.md).
+- `python3 -I -B plugins/outreach/tests/test_offer.py` für die Beratung. Mit bereits vorhandenem Playwright und Chromium prüft `node plugins/outreach/tests/offer-vorlagen.cjs` den Editor offline. Keine Installation erforderlich, wenn das Modul für Node erreichbar ist.
+- Suchergebnisse sind keine Versandfreigabe. Nur ein gemeinsam bestätigter, begrenzter Pilot, dann Empfehlung und getrennte Entscheidung über die große Suche. Ohne automatische Rückmeldung an Dritte.
 
 ## Pflege
 

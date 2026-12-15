@@ -816,7 +816,7 @@ Weitere Regeln:
 
 ## Wenn Antworten kommen, aber keine Termine
 
-Dann ist nicht die Sequenz das Problem. Dann wurde nicht nachtelefoniert - der Schritt, den Kunden am häufigsten überspringen und der die Terminquote am stärksten verändert.
+Zuerst den offenen Wunsch und den tatsächlichen Lieferstand prüfen. Fehlende Termine allein belegen keine Ursache. Rückrufe nur bei passendem Anlass nach `outreach-launch`, nicht statt des versprochenen Ergebnisses.
 
 ---
 

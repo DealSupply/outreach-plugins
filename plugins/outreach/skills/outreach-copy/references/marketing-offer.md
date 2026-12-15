@@ -1,4 +1,4 @@
-# Marketing Offer — der Türöffner, der 80 % der Reply Rate macht
+# Marketing-Offer: ein greifbarer Türöffner
 
 > Offer-Lehre zu `outreach-copy`. Bei einem Widerspruch gilt die `SKILL.md` des Skills.
 > Die Formulierungen sind deutsch. In englischen Kampagnen (`campaign.language` `en`) nicht übersetzen;
@@ -10,7 +10,7 @@
 
 ## Grundhaltung
 
-Das Offer bestimmt 80 % der Reply Rate. Die Copy transportiert es nur. Wer an der Copy schraubt, während das Offer schwach ist, optimiert die Verpackung eines Produkts, das keiner will.
+Das Offer bestimmt, welchen Wert der Empfänger erkennen kann. Die Copy transportiert es nur. Wer an der Copy schraubt, während das Offer schwach ist, optimiert die Verpackung eines Produkts, das keiner will.
 
 Und der Marketing Offer ist nicht deine Dienstleistung. Er ist der Türöffner: das konkrete, greifbare Ding, das den Erstkontakt trägt. Die Dienstleistung verkaufst du später im Gespräch. Wer beides verwechselt, schreibt eine Verkaufsmail statt eines Geschenks - und Verkaufsmails werden gelöscht.
 
@@ -22,7 +22,7 @@ In dieser Reihenfolge:
 2. Sonst aus dem Angebot des Nutzers abgeleitet (seine Leistungen und Kanäle aus dem Gespräch).
 3. Sonst einen Vorschlag nach Karte A machen und vom Nutzer bestätigen lassen.
 
-Ein Offer, das der Nutzer nicht liefern kann, wird nicht geschrieben. Auch was „Angebot je Lead“ je Angebot als „konkret drin“ nennt, kommt aus seinen Angaben. Was sich mit KI so liefern lässt, dass dem Nutzer nach der Antwort 5-10 Minuten eigene Arbeit bleiben, steht im Demo-Katalog des Plugins **fulfillment** (Einstieg `fulfillment`, Modus „Offer finden“); dort liegen auch die Bau-Skills für die Lieferung nach der Antwort.
+Ein Offer, das der Nutzer nicht liefern kann, wird nicht geschrieben. Auch was „Angebot je Lead“ je Angebot als „konkret drin“ nennt, kommt aus seinen Angaben. Was sich mit KI so liefern lässt, dass dem Nutzer nach der Antwort 5-10 Minuten eigene Arbeit bleiben, steht im Demo-Katalog des Plugins **fulfillment** (Einstieg `fulfillment`, Abschnitt „Vor der Kampagne: Machbarkeit“); dort liegen auch die Bau-Skills für die Lieferung nach der Antwort.
 
 ## Die 5 bewährten Offer-Typen
 
@@ -81,7 +81,7 @@ Der häufigste Fehler beim Formulieren: Der Nutzer beschreibt, was er macht, nic
 
 Die rechte Spalte ist die Sprache für Offer und Mail. Die linke steht auf seiner Website.
 
-## Reziprozitäts-Upgrade (optional, verdoppelt Reply Rate)
+## Zusätzliches Detail zum Angebot
 
 Statt „Darf ich dir etwas anbieten?" sagen wir „Ich habe schon etwas für dich gemacht, darf ich es dir zusenden?"
 

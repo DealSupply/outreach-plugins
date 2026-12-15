@@ -14,7 +14,9 @@ Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")`
 Kanal als über die eigene Website, sind `weg-d-coaches-linkedin` (B2B) oder `weg-d-instagram-*`
 (B2C) die besseren Wege — einmal gegenprüfen, dann hier weiter.
 
-Welcher der fünf Coach-Wege für wen passt und was er je 1.000 Leads kostet, zeigt die Tabelle im Einstieg `datenbeschaffung`, Phase 2. Die Wege finden kaum dieselben Coaches: Wer mehr Menge braucht, kombiniert sie, statt einen Weg zu überdehnen.
+`datenbeschaffung-quellenstrategie` prüft zuerst in DealSupply bei B2B die Rolle und das Firmenangebot, bei lokalen B2C-Angeboten die verfügbaren Maps-Kategorien. Google ergänzt belegte Lücken wie ein nur auf der eigenen Website beschriebenes Einzelcoaching. Auch bei ausdrücklichem Wunsch oder ohne DealSupply-Konto möglich. Geschenk oder persönliche Demo an `demo-leadliste` abgeben, nie importieren.
+
+`datenbeschaffung-pilot` vergleicht je Segment neu gefundene Anbieter mit eigenem buchbarem Angebot. Themenbegriff und Stadt sind Suchhinweise, keine belegte Spezialisierung oder Niederlassung. Angebotsseite und tatsächliche Kundengruppe an `listen-qualitaet` mitgeben. Weitere Kanäle erst nach Abgleich der Personen und Websites einplanen.
 
 ## Schritt 0 — Segment festlegen (erste Frage)
 
@@ -78,8 +80,7 @@ Deckel ≤ 0,50 $. Pilotstadt: B2B Frankfurt oder München, B2C Berlin oder Wien
 python3 ../datenbeschaffung-referenzen/scripts/process_serp.py --in serp-pilot.json --out coaches-pilot.csv --report
 ```
 
-**Ab ~70 % Fit skalieren.** Für Ernährung und Spiritualität sind 60–70 % nach Filterung schon ein
-gutes Ergebnis (belegt) — hier lieber eine Query-Variante tauschen als die Seitenzahl erhöhen.
+**Die Kursquote ist keine Mengenentscheidung.** Für Ernährung und Spiritualität waren 60 bis 70 % nach Filterung ein gutes Suchergebnis. Bei hohem Streuverlust eine Variante tauschen statt die Seitenzahl zu erhöhen. Zusätzliche Abrufe erst nach neuer Kalkulation und Bestätigung.
 Durchgerutschte Portale vor dem Skalieren in `noise-domains.md` eintragen.
 
 ## Schritt 3 — Was kein Lead ist
@@ -103,8 +104,7 @@ fast immer eine Arztpraxis.
 Städte aus `../datenbeschaffung-referenzen/references/staedte.md`, ein Land je Lauf (der Länder-Code gilt pro Lauf) —
 DE/AT/CH getrennt, gern parallel; alle Stadt-mal-Query-Kombinationen eines Landes in EINEN Lauf.
 Danach alle Datasets zusammenführen und einmal durch `process_serp.py`: so greift der Dedup auf
-Root-Domain über Städte hinweg — ein Coach, der drei Städte bedient, ist ein Lead. Deckel:
-kalkulierte Kosten + 50 %. Für die Schweiz Begriffe prüfen („Personal Trainer Zürich" schlägt
+Root-Domain über Städte hinweg. Ein Coach, der drei Städte bedient, ist ein Lead. Vor Pilot und Menge den aktuellen Preis je Query und Seite prüfen. Der bestätigte Gesamtdeckel gilt für alle parallelen Läufe zusammen, mit hartem Teilbetrag je Land. Für die Schweiz Begriffe prüfen („Personal Trainer Zürich" schlägt
 „Fitness Coach Zürich").
 
 ## Schritt 5 — Kontaktdaten und Roh-CSV

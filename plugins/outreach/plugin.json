@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "outreach",
-  "version": "0.14.0",
-  "description": "Kampagnen anlegen, Cold-Mail-Copy nach SOP, Leads qualifizieren, recherchieren und Mails generieren, Launch vorbereiten.",
+  "version": "0.20.0",
+  "description": "Vom ersten Angebot zur Kampagne: Zielgruppe, Türöffner, Copy, Leadverarbeitung, Versandvorbereitung und Auswertung. Neue Antworten zuerst im Überblick, einzelne Fälle erst nach Auswahl.",
   "author": {
     "name": "DealSupply"
   },
@@ -17,7 +17,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Outreach",
-        "shortDescription": "Kampagnen bauen, Leads qualifizieren und Mails generieren",
+        "shortDescription": "Beratung, Kampagnen, Antworten und Auswertung",
         "developerName": "DealSupply",
         "category": "Productivity",
         "capabilities": [

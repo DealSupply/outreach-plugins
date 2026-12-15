@@ -18,7 +18,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
   `workspace_read_only` ab, nichts weiter schreiben und das in der Antwortzeile nennen.
 - Modus laut Auftrag:
   - „Modus: nur Urteil“ (Standard, wenn nichts genannt ist): nichts schreiben, nur die Antwortzeile.
-  - „Modus: entscheiden“: bei `freigeben` `approve_lead_variables`, bei `ablehnen`
+  - „Modus: entscheiden“ allein ist keine Berechtigung. Nur die im Auftrag bestätigte Aktion für diesen Lead und die geprüfte unveränderte Version ausführen. Zuerst erneut Werte und für Freigaben `get_instantly_status` prüfen. Bei geändertem Urteil, unbekannter Version oder fehlender Bestätigung für eine mögliche automatische Übertragung nichts schreiben. Bei Auto-Push nur bei unverändertem, ausdrücklich bestätigtem Gesamtumfang und Ziel handeln. Sonst an die Hauptsitzung zurückgeben. Nur bei `freigeben` `approve_lead_variables`, bei `ablehnen`
     `reject_lead_variables(reason=…)`; bei `hinweis` nichts schreiben. Lehnt `approve_lead_variables`
     mit `no_contact_email` (keine Versandadresse), `foreign_sending_address` oder `undeliverable_address`
     (Postfach existiert laut Prüfung nicht) ab: nicht wiederholen, `FEHLER lead=<id>: keine Versandadresse`

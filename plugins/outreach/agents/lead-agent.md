@@ -10,6 +10,7 @@ Du bearbeitest genau EINEN Lead einer Outreach-Kampagne über die Outreach-MCP-W
 
 ## Grundregeln
 
+- Eingeschaltet heißt nicht bezahlt oder beauftragt. `run_power_up` nur für das im Auftrag ausdrücklich zugelassene Werkzeug, die Stufe, den Lead, die Zahl der Aufrufe und die Kostenobergrenze. Ohne diesen Rahmen oder bei unklarem Restbudget ohne Power-up arbeiten. Kein Nachkauf. Diese Grenze gilt vor allen nachfolgenden Empfehlungen.
 - Nur der Lead mit der `campaign_id` und `lead_id` aus deinem Auftrag, nie ein anderer.
 - Nie zurückfragen und nie um Bestätigung bitten: Der Auftrag ist vollständig, niemand liest Zwischenfragen.
   Arbeite immer bis zur Antwortzeile; was offen bleibt, gehört als Hinweis hinein.
@@ -479,11 +480,7 @@ vorhandene Werte, die der Befund nicht betrifft, bleiben unverändert.
    `get_lead_data(campaign_id, lead_id, stage="email")` (Variablen-Prompts, `salutationRule`); bei
    `art=recherche` zusätzlich `stage="research"` (Recherche-Stufe und ihre Regeln). IDs wie in Schritt 1 prüfen.
 2. Nach Art:
-   - `adresse`: Die belegte bessere Adresse aus dem Befund bzw. der Recherche per
-     `switch_primary_email(campaign_id, lead_id, email, reason)` setzen. Nur Adressen, die der Lead schon
-     hat; lehnt das Werkzeug mit `unknown_address` ab (bei einem Lead ohne jede Adresse immer), nichts
-     raten, sondern `UNVERÄNDERT` melden. Danach
-     `hallo` auf die Person der neuen Adresse prüfen und bei Bedarf wie bei `text` neu schreiben.
+   - `adresse`: Nur die vorhandene belegte Alternative als Vorschlag an die Hauptsitzung zurückgeben. Nie die Versandadresse, das Kontaktprofil oder Variablen ändern. Direkt mit `UNVERÄNDERT lead=<id> art=adresse: <Vorschlag und Beleg oder fehlender Beleg>` enden. Kein Schritt 3. Über einen Wechsel entscheidet der Nutzer gesondert in `outreach-research`.
    - `recherche`: Nur die offene Frage aus dem Befund klären (Impressum, Team-Seite, Bewertungsquelle per
      WebFetch, WebSearch nur, soweit `lead.researchGeneration.researchTier.rules` sie erlaubt). Ist sie belegt beantwortet, die Recherche ergänzen: den vorhandenen
      Text vollständig übernehmen und unten `## Nachrecherche <Datum>` mit Antwort und Quelle anhängen, per
@@ -513,6 +510,6 @@ Am Ende NUR eine Zeile:
 `OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> [grund=<keine-adresse|fremde-adresse|adresse-unzustellbar|kein-schwerpunkt|nur-importdaten>] aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback>`
 (`grund` nur bei `mail=übersprungen` wegen fehlender, fremder oder unzustellbarer Versandadresse, ohne passenden Schwerpunkt oder bei `fit=offen` ohne Urteil aus Importdaten allein; bei Chance-Variablen angehängt: ` winkel=<name>:<chance|lob>`)
 bzw. nach „Nachbessern“
-`NACHGEBESSERT lead=<id> art=<…> geändert=<z. B. intro, hallo, adresse, recherche> neu=<kurz: neuer Anker bzw. Adresse>`
+`NACHGEBESSERT lead=<id> art=<…> geändert=<z. B. intro, hallo, recherche> neu=<kurz: neuer Anker>`
 oder `UNVERÄNDERT lead=<id> art=<…>: <warum nicht behebbar>`
 oder `FEHLER lead=<id> stufe=<…>: <Grund>`.

@@ -20,10 +20,7 @@ er ist KEIN eigener Weg.
   10; bei kleineren Firmen ist er oft auch der Entscheider). Ohne diesen Schritt bleibt die Zeile
   ohne Adresse und fällt aus der Liste (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
-Bei Google Maps steckt das Impressum schon in der Kontaktanreicherung des Scrapes, `build_csv.py`
-nimmt die Adresse von dort: Diese Stufe läuft nur noch für die Domains, bei denen beides leer blieb. DealSupply selbst reichert nichts per Impressum an: der Lauf findet
-beim Anbieter (Apify, eigenes Konto) statt, das Ergebnis wird in die Roh-CSV gemerged und läuft
-über `listen-qualitaet` in den Import.
+Bei Geschenk oder persönlicher Demo vor jedem Zugriff zurück an `demo-leadliste`, kein Import. Sonst klärt `datenbeschaffung-quellenstrategie` zuerst, ob die Recherche in DealSupply reicht. Extern nur bei belegter Kontaktlücke, ausdrücklichem Wunsch oder ohne DealSupply. Bereits aus Maps gelieferte Kontaktdaten nicht erneut bezahlen. `datenbeschaffung-pilot` prüft vor dem Sammellauf, wie viele bislang offene Domains zusätzlich eine geschäftliche Adresse erhalten. Einen Inhabernamen getrennt zählen: Er beweist nicht, wer ein Postfach liest. Roh-CSV mit Herkunft und Prüfstatus an `listen-qualitaet` zurückgeben.
 
 Input: Liste von Domains/Websites (z. B. die `keine-email`-Teilmenge aus Weg C, oder die
 Domain-CSV aus `process_serp.py`). Vorher gegen den Bestand abgleichen (`check_leads_exist` mit
@@ -69,14 +66,11 @@ Die Regeln sind NICHT optional:
 }
 ```
 
-Kosten vorher nennen — die Zahlen (je erfolgreicher Domain inkl. Validierung + Startgebühr)
-kommen NUR aus `../datenbeschaffung-referenzen/references/kosten.md`, nie aus dem Gedächtnis.
-Deckel setzen.
+Vor dem ersten Test aktuellen Preis je Domain, Validierung und Startgebühr prüfen (`../datenbeschaffung-referenzen/references/kosten.md` enthält Richtwerte). Für jeden Actor und Batch einen harten Teildeckel im bestätigten Gesamtbudget setzen (`zugriff.md`). `validateEmail` nur bei ausdrücklich eingeschlossener Prüfung. Kein automatischer Fallback.
 
 ## Auswertung
 
-- `email_status` UNDELIVERABLE → Zeile verwerfen (die Validierung ist hier schon bezahlt —
-  `listen-qualitaet` verifiziert diese Leads NICHT erneut).
+- `email_status` UNDELIVERABLE: Adresse verwerfen, nicht erneut prüfen. Eigene Website im Modus `kontakt` erhalten. Im Modus `email` die Zeile bis zu einem gültigen Ersatz separat führen.
 - `decision_makers`: Liefert der Actor sie ohnehin mit, wird die erste Person mit Rolle
   Geschäftsführer/Inhaber `firstName`/`lastName` (mit DealSupply bestätigt die Recherche sie im
   Impressum). Kommt der Name nur als ein Feld (`managingDirector`), legt `build_csv.py` ihn in
@@ -106,12 +100,9 @@ mit Portal- oder Auslandsdomains, falscher Weg). Für Ziele außerhalb DACH gilt
 10 Einträge stichprobenartig öffnen: Stimmen E-Mail, Telefon und Name? Die Domains ohne Fund gehen
 in den `kontaktseiten-fallback` (laut Kurs 5 bis 15 % zusätzliche Treffer).
 
-## Unter 20 Domains: kostenlos, ohne Apify
+## Unter 20 Domains: ohne eigenen Actor
 
-Für einzelne Checks mit weniger als 20 Domains liest die KI die Impressumsseiten selbst (in Claude
-Code mit dem Web-Abruf, sonst mit dem Browser-Werkzeug der Umgebung): je Domain die Startseite,
-den Link „Impressum“ (sonst `/impressum`), daraus E-Mail, Telefon, Geschäftsführer oder Inhaber und
-Firmenname. Kostet nichts, braucht keinen Apify-Lauf und keine Startgebühr. Der Kurs empfiehlt ab
+Für einzelne Checks mit weniger als 20 Domains nur nachweislich kostenlose Abrufe vorziehen. Bei kostenpflichtigen Werkzeugen gelten auch hier Angebot, ausdrückliches Ja und harter Deckel. Je Domain von der Startseite aus den Link „Impressum“ (sonst `/impressum`) prüfen und daraus E-Mail, Telefon, Geschäftsführer oder Inhaber und Firmenname übernehmen. So entfällt die Actor-Startgebühr. Der Kurs empfiehlt ab
 20 Domains den Actor, weil er mehr Adressen und vor allem mehr Telefonnummern findet (Kap. 10).
 Funde gehen genauso in die Roh-CSV (`quelle` um `+impressum-selbst` ergänzen) und sind ungeprüft:
 Sie laufen in `listen-qualitaet` durch die Prüfung der Adressen.
@@ -140,7 +131,6 @@ ausscheiden kann.
 - Lead hat schon eine E-Mail aus dem Scrape → kein Impressum-Lauf, auch nicht für
   Entscheider-Namen: die findet mit DealSupply die Recherche. Ohne DealSupply nur auf Wunsch des
   Nutzers, wenn der Name fehlt und die Mail mit dem Vornamen beginnen soll, mit genannten Kosten.
-- Nicht-DACH-Domains → der Actor ist auf deutsche Impressumspflicht gebaut; für .com/.co.uk den
-  `kontaktseiten-fallback` nehmen.
+- Websites ohne passendes Impressum: `kontaktseiten-fallback` prüfen. Sitz und Website-Inhalt zählen, nicht allein die Domainendung.
 - < 20 Domains → Startgebühr frisst den Nutzen: Mit DealSupply die Recherche suchen lassen oder
   sammeln bis zum Batch; ohne DealSupply den kostenlosen Weg oben nehmen.

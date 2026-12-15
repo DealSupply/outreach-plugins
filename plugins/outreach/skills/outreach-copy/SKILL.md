@@ -1,6 +1,6 @@
 ---
 name: outreach-copy
-description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "Marketing-Offer formulieren", "Offer schärfen", "Feinheiten-Satz", "zweiter Angebotssatz", "angebot_ausfuehrung", "Angebot je Lead", "A/B-Test", "Betreff-Test", "Intro-Test", "Für Erfahrene", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, fester zweiter Satz je Karte, für Erfahrene Tests und „Angebot je Lead“, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
+description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Copy prüfen", "Kampagnen-Copy", "Sequenz schreiben", "Betreffzeile", "Opener", "Intro-Prompt", "hallo-Prompt", "gewähltes Marketing-Offer formulieren", "Angebotssatz schärfen", "Feinheiten-Satz", "zweiter Angebotssatz", "angebot_ausfuehrung", "Angebot je Lead", "A/B-Test", "Betreff-Test", "Intro-Test", "Für Erfahrene", "Follow-ups schreiben", or wants to write, review or fix the copy of an outreach campaign. Verbindliche Cold-Mail-Copy-Regeln (Anatomie der Entry-Mail, Offer-Karten A-E, fester zweiter Satz je Karte, für Erfahrene Tests und „Angebot je Lead“, 4er-Sequenz, Wortlimits, Intro- und Anrede-Regeln, Verbote, Selbstprüfung). outreach-campaign, outreach-generate und outreach-verify laden diesen Skill verbindlich.'
 ---
 
 # Outreach Copy — die Cold-Mail-Regeln für Kampagnen
@@ -22,13 +22,18 @@ standardmäßig aus): `references/fuer-erfahrene.md`. Bei einem Widerspruch zwis
 gilt diese SKILL.md, bei einem Widerspruch zu den Regeln der App (nächster Abschnitt) gelten die Regeln
 der App.
 
+## Einstieg mit oder ohne Auswahl
+
+Geht es erst um das Werkstück, an `outreach-offer` abgeben. Mit `Offer-Briefing v1` nicht zurückverweisen. Die gewählte Zusage, Zielgruppe, Detail, Belege und Sprache direkt übernehmen. Für die Musterauswahl erst das Verzeichnis `get_copy_rules()` für den Kontext lesen, dann `parts=["intro"]` und `parts=["mails"]` vollständig und versionsgleich. Fehlt der Zugriff, beim fachlichen Briefing bleiben. Die App ist die einzige normative Copy-Quelle.
+
+Nach der Wahl standardmäßig drei **Textmuster für dieselbe Zusage** anbieten. Bei der gewünschten Vorarbeitsform im Deutschen jeweils zwei Absätze: „Deswegen … erstellt.“ und „Ich bin gerade noch an den letzten Feinheiten …“ mit genau einem konkreten Detail. Unterschiede in der Beschreibung des Werks oder der Perspektive zeigen, keine neuen Leistungen, Referenzen oder Zahlen erfinden. Favorit knapp begründen. Keine Produktionsabfrage, kein Warnblock. Bei festen Sätzen die gesperrten Teile unverändert lassen, Alternativen nur für offene Teile. Die Muster sind weder ein Prüfvermerk noch Aktivierung von A/B-Tests. Für übernommene Kampagnentexte gelten die tatsächliche Lieferzusage, Sprache, Anrede und festen Sätze nach den App-Regeln. Ein Muster ist kein Beleg für Arbeit an konkreten Empfängern. Nach Auswahl des Texts an `outreach-campaign`, nicht automatisch zur Produktion.
+
 ## Die Regeln der App zuerst (ab MCP 4.45.0: `get_copy_rules`)
 
 Die Copy-Regeln für Betreff, Intro, Mail 1 bis 4, Anrede und Ausgabe stehen einmal, in der App. Steht
 `get_copy_rules` in der Tool-Liste, liest du sie dort und hältst dich an genau diesen Wortlaut. Die
 Regeln in diesem Skill und in `references/copy-lehre.md` sind dann nur noch Erklärung und Beispiel; wo
-sie von der App abweichen, gilt die App. Fehlt das Werkzeug (Server vor 4.45.0), gilt dieser Skill wie
-bisher.
+sie von der App abweichen, gilt die App. Fehlt das Werkzeug, nur fachlich beraten und vor neuer Copy den Zugriff klären.
 
 So wird gelesen:
 
@@ -102,7 +107,7 @@ Ziel ist eine Antwort, kein Klick und kein Termin in Mail 1.
 - Nur verwenden, was der Nutzer im Gespräch angegeben hat (Angebot, Zielgruppe, Absender, Belege,
   Kapazitäten) oder was die Recherche pro Lead liefert. Keine Zahlen, Namen, Referenzen oder
   Fristen erfinden. Wo Angaben fehlen, allgemeiner formulieren oder beim Nutzer nachfragen.
-- Der Marketing-Offer bestimmt 80 % der Reply Rate. Ohne konkretes Deliverable keine Copy:
+- Ein klares Angebot ist entscheidend. Ohne konkretes Deliverable keine Copy:
   erst das Offer schärfen (siehe unten), dann schreiben.
 
 ## Tonalität und Formatierung
@@ -192,7 +197,7 @@ ohne Beleg passt nicht.
 | B: Tester/Pilotprojekt („Pilotprojekt“) | das Angebot neu ist, mit wenigen Referenzen und echt begrenzten Plätzen | das Angebot schon breit läuft oder die Plätze nicht wirklich begrenzt sind (künstliche Knappheit) |
 | D: Förder-Hook („Förderung“) | der Nutzer Programm und Quote nennt oder seine Website sie nennt | Programm oder Quote nicht belegt sind: eine Förderquote zu nennen wäre geraten |
 
-Die Überleitung (der Angebotssatz) ist für alle Leads gleich und steht wörtlich wie in der App:
+Die Überleitung (der Angebotssatz) ist ohne abweichend bestätigte Fassung für alle Leads gleich und steht wörtlich wie in der App:
 
 | Karte | du | Sie |
 |---|---|---|
@@ -273,7 +278,7 @@ Abmeldezeile                     7. nach einer Leerzeile unter der Signatur (Ste
 
 **Zweiter Satz zum Angebot (Stand 10.11.2026, wie die App):** Nach dem Angebotssatz folgt in Mail 1
 ein zweiter Satz zum Angebot, als eigener Absatz zwischen Offer und CTA. Er ist KEIN zweites Offer
-und KEIN zweiter CTA. Standard ist der feste Satz der Karte, für alle Leads gleich, als Text im Body
+und KEIN zweiter CTA. Bei einer bestätigten individuellen Formulierung gilt diese wörtlich einschließlich des gewählten Details. Ohne individuelle Wahl ist der Standard der feste Satz der Karte, für alle Leads gleich, als Text im Body
 (keine Variable). Angebotssatz, zweiter Satz und Schlussfrage stehen immer in drei eigenen Absätzen,
 auch mit „Angebot je Lead“ und in jeder Variante (W17).
 
@@ -284,7 +289,7 @@ auch mit „Angebot je Lead“ und in jeder Variante (W17).
 | B: Tester/Pilotprojekt | „Im Pilot bekommt ihr das kostenlos, dafür bräuchten wir nur ehrliches Feedback.“ | „Im Pilot bekommen Sie das kostenlos, dafür bräuchten wir nur ehrliches Feedback.“ | “You'd get it free during the pilot, all we'd ask for is honest feedback.” |
 | D: Förder-Hook, E: Partner gesucht | kein zweiter Satz, die Überleitung hat schon zwei Sätze | | |
 
-Die Sätze sind die der App (P12, P15) und gelten wörtlich; „euch“ bei A und „ihr“ bei B meinen den
+Die folgenden Standardvorgaben greifen nur ohne abweichenden bestätigten Satz; „euch“ bei A und „ihr“ bei B meinen den
 Betrieb, nicht die Person, und sind deshalb kein Anrede-Fehler. Der Pilot-Satz der App trägt im
 Englischen „free“; das ist die abgenommene Ausnahme von der Regel „kein „free“ im Text“.
 

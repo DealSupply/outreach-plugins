@@ -1,69 +1,40 @@
 ---
 name: demo-ausliefern
-description: Veröffentlicht eine fertige Demo (Webseiten-Entwurf, SEO-Ergebnis, Anzeigen, Muster-Kampagne) nicht auffindbar bei Netlify, speichert den Link als demo-url am Lead in der Outreach-App und schreibt die Antwort an den Lead. Verwenden bei „Demo veröffentlichen“, „Entwurf online stellen“, „Link für den Lead“, „Demo ausliefern“, „Netlify“, „Antwort mit Link schreiben“ oder nach jedem demo-Skill.
+description: Nur bei eigenständigem Auftrag für eine konkrete geprüfte Empfängerversion wie „diesen Entwurf auf Netlify veröffentlichen“, „diesen SEO-Bericht als Link teilen“ oder „diesen Demo-Link am ausgewählten Lead speichern“. Nicht nach dem Bau, bei einer eingegangenen Antwort, für eine Kopiervorlage oder ein bloßes „passt“ starten.
 ---
 
-# Demo ausliefern
+# Eine einzelne beauftragte Aktion ausführen
 
-Die fertige Demo online stellen, so dass Suchmaschinen sie nicht finden und nur hat, wer den Link
-bekommt, den Link am Lead speichern und die Antwort-Mail vorbereiten. Wissen (alle unter
-`../fulfillment-referenzen/references/`): `netlify.md`, `demo-link.md`, `qualitaet.md`.
+**Keine automatische Kette.** Veröffentlichung, Speicherung am Lead und Antworttext sind getrennte Vorgänge. Nur die ausdrücklich beauftragte Aktion bearbeiten und dann stoppen. „Ausliefern“ ohne Angabe des gewünschten Schritts erst klären. Kein Versand, keine Nachricht oder Änderung im Postfach.
 
-## Vorher prüfen
+## Vor jeder Aktion
 
-- Qualitätsprüfung (`qualitaet.md`) ist bestanden. Wenn nicht: zurück zum Bau-Skill.
-- Jede HTML-Seite enthält `<meta name="robots" content="noindex, nofollow">`. Kann die KI Dateien
-  schreiben, liegt zusätzlich `_headers` im Ordner. Fehlt etwas, jetzt ergänzen.
-- Entwurfs-Hinweis ist sichtbar.
+- Bei echten Antworten gilt `../fulfillment/SKILL.md`, Abschnitt „Nach einer Antwort“: zuerst die Übersicht über `outreach-inbox`, ohne Plugin anhand der Nutzerangaben. Nur mit einem ausgewählten Fall fortfahren. Aktuellen Verlauf, tatsächlich gesendete Variante, Empfänger und Absenderpostfach direkt vorher erneut abgleichen. Bei Empfänger- oder Postfachwechsel, geänderter Lage oder fehlendem Nachweis stoppen. `../fulfillment-referenzen/references/persoenliche-demo.md` beachten.
+- Nur die **getrennte geprüfte Empfängerversion** verwenden. Zusage, Format, Firma, Inhalt, Dateinamen, Links und Metadaten kontrollieren. Keine Arbeitsordner, Testfälle, Quellenprotokolle, Vorlagensammlungen, privaten Daten oder vollständigen Firmenlisten hochladen. Bei Lücken zurück zur lokalen Prüfung. `qualitaet.md` ist nur eine Checkliste.
+- Dem Nutzer Ziel, Inhalt, betroffenen Empfänger, Sichtbarkeit und mögliche Kosten der **einen** Aktion zeigen. Ein Link ist kein Zugriffsschutz. Bestätigung genau dieser Vorschau abwarten. Bei Änderungen neu prüfen. Ohne passende Werkzeuge nur eine Anleitung geben, niemals Erfolg behaupten.
 
-## 1. Weg wählen
+## A. Eine geprüfte Seite veröffentlichen
 
-| Lage | Weg |
-|---|---|
-| Netlify-Connector verbunden (Netlify-Tools vorhanden) | Connector |
-| Claude Code oder Codex mit Shell | Netlify CLI (bei erstem Mal `login`) |
-| sonst (claude.ai ohne Connector, andere KI, No-Code) | Netlify Drop |
+Jede HTML-Seite braucht `<meta name="robots" content="noindex, nofollow">`, einen sichtbaren Entwurfshinweis und nach Möglichkeit `_headers`. Nur den isolierten Ausgabeordner verwenden. Unter `../fulfillment-referenzen/references/netlify.md` den passenden Weg nachschlagen: Netlify-Connector, CLI oder manuell per Drop. Neue, schwer erratbare Adresse ohne Personenangaben wählen. Bestehende Projekte nicht überschreiben.
 
-Hat der Nutzer noch kein Netlify-Konto: kurz erklären, warum es nötig ist (ohne Konto wird die Seite
-nach einer Stunde entfernt) und wie es geht (netlify.com). Der Gratisplan reicht für etwa 20
-Veröffentlichungen im Monat (`netlify.md`). Einmalig.
+Nach der Veröffentlichung Adresse öffnen, Inhalt, Bilder, Links und `noindex` prüfen. Ohne Zugriff die Prüfung als offen melden. Adresse und ggf. Löschtermin nennen. **Hier endet der Auftrag.** Nicht am Lead speichern, nicht versenden und nicht automatisch löschen.
 
-## 2. Veröffentlichen
+## B. Einen SEO-Bericht als Link veröffentlichen
 
-1. Projektname nach Schema `entwurf-<firma-kurz>-<6 zufällige Zeichen>` bilden und nennen.
-2. Dem Nutzer sagen, was veröffentlicht wird (Ordner, Anzahl Dateien), und bestätigen lassen.
-3. Veröffentlichen nach dem gewählten Weg (`netlify.md`).
-4. Adresse öffnen bzw. abrufen und prüfen: Seite lädt, Bilder sind da, `noindex` ist aktiv. In
-   Claude Code: `curl -sI <adresse> | grep -i x-robots-tag` und `curl -s <adresse> | grep -i noindex`.
-   Sonst: den Nutzer die Seite öffnen lassen, Rechtsklick → Seitenquelltext anzeigen, nach
-   `noindex` suchen.
+`share_quick_check` ist eine **eigene Veröffentlichung**, kein Teil von `quick_check` oder der SEO-Vorschau. Nur nach eigenem Auftrag und bestätigter Vorschau des konkreten Berichts einschließlich Kontaktdaten, Empfehlungen, Anbieter und Sichtbarkeit nutzen. Ist die Empfängerversion nicht prüfbar oder fehlen zugesagte Bestandteile, stoppen.
 
-## 3. Link am Lead speichern
+`share_quick_check(quick_check_id, agency_name="<absender-firma>", contact_line="<kontakt des absenders>", recommendations=[<geprüfte Empfehlungen>])` erzeugt die Adresse. Diese kann nur einmal angezeigt werden. Dem Nutzer die Adresse mit Prüfstand und angegebener Gültigkeit zurückgeben. Nicht zusätzlich bei Netlify veröffentlichen oder am Lead speichern. Ein Widerruf mit `revoke_quick_check_share(share_id)` ist wieder ein eigener Auftrag.
 
-Mit Outreach-Verbindung:
+## C. Einen bereits geprüften Link am Lead speichern
+
+Nur auf **separaten Speicherauftrag**. Richtigen Workspace, genau einen Lead, bestehende Werte, freigegebene Adresse und Datum vorab zeigen. Bei unklarer Zuordnung, fehlendem Schreibrecht oder bestehendem abweichendem Link stoppen. Kein testweises Schreiben. Mit passender Verbindung und bestätigter Vorschau:
 
 ```
 bulk_set_lead_attributes(lead_ids=[<lead_id>], attributes={"demo-url": "<adresse>", "demo-datum": "<JJJJ-MM-TT>"}, create_missing=true)
 ```
 
-Schlüssel mit Bindestrich, nie mit Unterstrich (Grund in `demo-link.md`); `attributes_created` in
-der Antwort prüfen. Ohne Verbindung oder ohne Schreibrecht: Link dem Nutzer nennen, er trägt ihn in
-der App am Lead ein.
+Schlüssel mit Bindestrich, siehe `../fulfillment-referenzen/references/demo-link.md`. Ergebnis einschließlich `attributes_created` prüfen, nur tatsächlich bestätigte Änderungen berichten. Weder Veröffentlichung noch Versand anschließen.
 
-## 4. Antwort an den Lead
+## Nur ein Antworttext?
 
-Antwort nach `demo-link.md` schreiben: Anrede wie in der Kampagne, Link, ein Satz zum versprochenen
-Detail, eine Frage. Dem Nutzer zum Kopieren geben. **Nie selbst versenden**; der Versand läuft im
-Postfach des Nutzers bzw. in Instantly.
-
-## 5. Merken und aufräumen
-
-Dem Nutzer eine Zeile für seine Demo-Liste geben: `Firma | Adresse | Datum | Lead in der App`.
-Hinweis: Demos ohne Auftrag nach 30 Tagen löschen (`netlify.md`, Abschnitt Aufräumen), dazu das
-Löschdatum nennen. Fragt der Nutzer „welche Demos sind alt“, seine Demo-Liste durchgehen; in der App
-stehen `demo-url` und `demo-datum` am Lead.
-
-## Abschluss
-
-Kurz: Adresse, `noindex` geprüft ja/nein, Link am Lead gespeichert ja/nein, Antwort-Text bereit,
-Löschdatum.
+Zurück zu `persoenliche-demo.md`. Nur nach erneuter Verlaufsprüfung und mit geprüftem Lieferweg eine Kopiervorlage im Chat zeigen. Nie einen Link erfinden. Nichts im Postfach anlegen oder senden.

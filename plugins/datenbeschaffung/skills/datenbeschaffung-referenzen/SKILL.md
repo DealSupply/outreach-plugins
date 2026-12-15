@@ -7,15 +7,13 @@ description: Dieses Referenzpaket wird von Datenbeschaffungs-Master und Weg-Skil
 
 Kein eigenständiger Skill, sondern die geteilte Wissensbasis der Datenbeschaffungs-Familie.
 Wird zusammen mit den anderen Skills installiert; Master, Weg-Skills und `listen-qualitaet`
-lesen von hier (`references/`). Standard ist DealSupply selbst (ab MCP 4.16.0: `outreach-leads-finden`,
-`outreach-personensuche`, `outreach-aehnliche-firmen` im Plugin outreach, Weiche im Einstieg
-`datenbeschaffung`). Die Wege dieses Plugins sind die Ausnahme: Dort scrapt der Kunde mit eigenem
-Apify- oder Outscraper-Konto außerhalb von DealSupply, bereinigt die Ergebnisse und importiert sie
-als CSV über die Oberfläche oder per MCP `import_leads`. Für die DealSupply-Seite zuerst `references/dealsupply-mcp.md` lesen.
-Ohne DealSupply-Konto endet der Weg mit einer Datei für Instantly: `references/ohne-dealsupply.md`.
+lesen von hier (`references/`). **Geschenk-Modus oder persönliche Demo:** vor Kontoabfragen an `demo-leadliste` abgeben, nie importieren. Die Importanleitungen gelten nur für reguläre Aufträge.
 
-Preise in `kosten.md` und `apify-actors.md` sind Richtwerte mit Prüfdatum; vor jedem Lauf den aktuellen
-Preis beim Anbieter prüfen und freigeben lassen.
+`datenbeschaffung-quellenstrategie` prüft zuerst DealSupply: Firmenmerkmale, Personenrollen, einzelne Maps-Kategorien, ähnliche Firmen oder aktuelle Signale. Nur belegte Lücken, ausdrücklicher Quellenwunsch oder fehlendes DealSupply-Konto führen zu externen Wegen. Für Sonderquellen ohne passenden Weg gibt es `datenbeschaffung-individuell`.
+
+`datenbeschaffung-pilot` vergleicht vor der Menge je Quelle und tatsächlicher Kategorie eindeutige zusätzliche Treffer und neu belegte Merkmale getrennt. Preise in `kosten.md` und `apify-actors.md` sind Richtwerte. Vor jedem bezahlten Schritt gilt `references/zugriff.md`: aktuelles Angebot, ausdrückliches Ja zum genauen Umfang und durchsetzbarer Kostendeckel.
+
+Externe Ergebnisse gehen mit Herkunft und Datentyp über `listen-qualitaet` zur vereinbarten Übergabe. Mit DealSupply zuerst `references/dealsupply-mcp.md` lesen, ohne Konto endet der Weg mit einer Datei für Instantly (`references/ohne-dealsupply.md`).
 
 | Datei | Inhalt |
 |---|---|

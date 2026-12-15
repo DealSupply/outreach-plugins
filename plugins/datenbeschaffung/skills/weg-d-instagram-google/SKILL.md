@@ -10,13 +10,14 @@ Google-Maps-Eintrag und oft keine klassische Firmen-Website, aber fast immer ein
 Google indexiert diese Profile samt Anzeigename und Bio-Anfang — das ergibt eine billige Vorstufe,
 bevor Instagram selbst angefasst wird.
 
-Zusatznutzen: Wer mit seinem Profil bei Google rankt, ist meist professioneller aufgestellt als der
-Durchschnitt der Nische.
+Vor der Suche mit `datenbeschaffung-quellenstrategie` in DealSupply Firmenangebot, lokale Kategorien oder passende Personen prüfen. Google ergänzt nur eine belegte Lücke bei öffentlich auffindbaren Personenmarken, einen ausdrücklichen Quellenwunsch oder die Suche ohne DealSupply-Konto. Geschenk oder persönliche Demo an `demo-leadliste` zurückgeben, kein Import.
+
+Zusatznutzen sind indexierte Profile mit belegtem Coaching-Angebot, die in der Firmensuche fehlen. Ein gutes Ranking beweist weder Professionalität noch Standort. `datenbeschaffung-pilot` prüft vor der Menge die ganze Kette vom Suchtreffer bis zur erreichbaren Person.
 
 Voraussetzungen vom Master: bestätigter ICP-Satz, Zugriffsweg steht (`../datenbeschaffung-referenzen/references/zugriff.md`),
 Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
-Welcher der fünf Coach-Wege für wen passt und was er je 1.000 Leads kostet, zeigt die Tabelle im Einstieg `datenbeschaffung`, Phase 2. Die Wege finden kaum dieselben Coaches: Wer mehr Menge braucht, kombiniert sie, statt einen Weg zu überdehnen.
+Für Suchseiten, Profilabrufe und Kontaktanreicherung jeweils aktuelle Preise, genaue Mengen und harte Teildeckel innerhalb des Gesamtbudgets bestätigen lassen. Nur genehmigte Schritte starten. Eine Freigabe für Google umfasst keine Instagram-Abfragen.
 
 ## Ehrliche Erwartungswerte (vor dem ersten Lauf nennen)
 
@@ -73,14 +74,11 @@ Regeln aus dem SERP-Dataset filtern:
 4. Offensichtliche Nicht-Personen aussortieren: Magazine, Listen-Artikel, Marken- und Studio-Accounts
    ohne Personenbezug.
 
-Auswertung dem Nutzer zeigen (gefundene Profile, Anteil mit Follower-Hinweis, 5–10 Beispiele) und
-gegen den ICP halten: **ab ~70 % Fit skalieren**, darunter Query-Schichten nachschärfen. Die gemessene
-Quote je Query-Schicht gehört mit Datum nach `../datenbeschaffung-referenzen/references/erfahrungswerte.md`.
+Für die bestätigte Probe zuerst Schritt 5 im Kleinen durchführen. Je Suchschicht eindeutige neue Handles, belegte Angebote und nutzbare eigene Websites bzw. E-Mails berichten. Gegen bekannte Hashtag-Treffer abgleichen. Relevante Profile ohne Kontaktweg nicht als erreichbare Leads ausgeben. Bei zu wenig Zusatznutzen stoppen.
 
-## Schritt 4 — Skalierung
+## Schritt 4: Skalierung nach Pilotentscheidung
 
-Restliche Städte und Nischenbegriffe als weitere Multi-Query-Läufe fahren, Ergebnisse
-zusammenführen, erneut auf Username deduplizieren. Deckel: kalkulierte Kosten + 50 %.
+Nur die erneut bestätigten Städte und Suchbegriffe mit eigenem Kostendeckel abrufen, Ergebnisse zusammenführen, erneut auf Username deduplizieren.
 
 ## Schritt 5 — Instagram-Profile qualifizieren
 

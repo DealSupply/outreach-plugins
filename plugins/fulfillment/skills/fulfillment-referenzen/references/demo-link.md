@@ -4,7 +4,7 @@
 
 ## Link am Lead speichern
 
-Der Link wird als Custom-Attribut am Lead gespeichert. So sieht der Nutzer in der App, welcher Lead
+Nur nach einem gesonderten Speicherauftrag und bestätigter Vorschau in `demo-ausliefern` kann ein bereits geprüfter Link als Custom-Attribut am Lead gespeichert werden. So sieht der Nutzer in der App, welcher Lead
 schon eine Demo hat und wann sie entstand.
 
 ```
