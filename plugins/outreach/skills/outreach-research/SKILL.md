@@ -20,6 +20,10 @@ Dieser Skill orchestriert das Lead-Research via MCP Business Tools. Claude-Subag
 > - **Parallelität:** höchstens 10 Agents gleichzeitig. Mehr als eine Handvoll Leads in Claude Code: als Workflow nach `outreach-abo-lauf` mit `stufen: "nur Recherche"` – die Sitzung liest dann ein Ergebnis statt jeder einzelnen Agent-Meldung und verbraucht so ein Vielfaches weniger.
 > - **Fortschritt:** Gibt es das Werkzeug `outreach_progress` (Claude Code mit Plugin `outreach`), zu Beginn einmal `outreach_progress(action="start", campaign_id, phase="research", total=<Leads>)` aufrufen; gezählt wird automatisch, auch jeder Schreibaufruf der Subagents. Den Stand danach aus den Agenten-Antworten berichten, nicht per `list_leads` erneut auflisten, und die Phase mit `outreach_progress(action="end", …)` schließen, damit Leads ohne Schreibaufruf nicht offen im Band hängen.
 
+**Vor der Recherche:** Aus „Kundengespräch v1“ und „Offer-Briefing v1“ die entscheidende Frage zur Passung ableiten, etwa ob der Betrieb eine bestimmte Leistung selbst anbietet. Mit `researchGeneration.config` abgleichen. Der Bericht gilt kampagnenübergreifend: vorhandene Belege zuerst prüfen, keine Angebotsannahmen als Firmenfakten speichern. Bei Personen-Leads Rolle und Adresse der konkreten Person zuordnen, nicht vom Kollegen derselben Domain übernehmen. Im Prüfmodus nur vorhandene Quellen und Lücken zeigen, weder Bericht noch Versandadresse ändern.
+
+**Kosten:** Die manuelle Recherche selbst braucht keine Lauf-Credits. `run_power_up` kann trotzdem sofort Credits buchen. Vor der Vergabe mit `list_power_ups` und den vorhandenen Ergebnissen prüfen, was noch nötig ist. Kostenpflichtige Aufrufe nur für die vereinbarten Leads, Werkzeuge, Aufrufzahlen und den ausdrücklich bestätigten Höchstbetrag erlauben. Fehlt das, auch im Agentenauftrag ausschließen, nicht durch andere bezahlte Quellen ersetzen.
+
 ## Websitehinweise und gespeicherte Sperren getrennt halten
 
 Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgemeine Hinweise gegen Werbung in Website, Impressum oder AGB nur informativ mit Quelle im Report erfassen. Sie allein begründen weder Score-Abwertung noch fachliches `not_qualified` oder das Unterdrücken weiterer Research. Sie niemals in einen Kontaktstatus (`do_not_contact`) umdeuten. Echte gespeicherte Kontaktstatus bleiben verbindlich; nicht entsperren. Opt-in, rechtliche Prüfung und Versandentscheidung liegen beim Kunden, nicht in der Research-Klassifizierung.
@@ -49,7 +53,7 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgeme
 | `/outreach-research 80` | Startet direkt für Kampagne 80 |
 | `recherchiere leads für kampagne 80` | Startet direkt für Kampagne 80 |
 
-**Batch-Größe abfragen** (wie /outreach-generate): Default 10, Optionen 50/100/200.
+**Batch-Größe** nur klären, wenn noch offen (Default 10, Optionen 50/100/200). Die vereinbarte Auswahl ist die Grenze, kein Nachladen weiterer Leads nach einer Stichprobe.
 
 **Vorbedingung:** Leads sollten qualifiziert sein (`/outreach-qualify` zuerst). Wer bewusst unqualifizierte Leads recherchieren will: `fit_level=""` verwenden.
 
@@ -144,7 +148,7 @@ LEAD: {lead.company} (ID: {lead.id})
    Betriebs, `bestEmail` weglassen und die fremde Adresse im Report vermerken. Der Lead bekommt
    dann keine Mail (der Server überspringt ihn in der E-Mail-Stufe). Eine eigene DNS- oder
    MX-Prüfung der Adresse gibt es nicht und gehört nicht zur Recherche.
-   Power-ups (MCP ab 4.6.0): Nennt `lead.researchGeneration.powerUps` die Tools `verify_email`
+   Power-ups (MCP ab 4.6.0): Nur ausdrücklich im Auftrag zugelassene Aufrufe ausführen, sonst auslassen. Nennt `lead.researchGeneration.powerUps` die Tools `verify_email`
    oder `find_person_email`, prüft bzw. sucht der Sub-Agent die Adresse über
    `run_power_up(campaign_id, lead_id, tool, input)` nach den Regeln im `lead-agent` (schon geprüfte
    Adressen aus `lead.emailVerdicts` und `lead.powerUpCalls` nicht erneut prüfen): Kandidaten in

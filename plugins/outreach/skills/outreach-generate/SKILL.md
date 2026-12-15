@@ -20,6 +20,8 @@ Dieser Skill orchestriert die vollautomatische AI-Variablen-Generierung für Lea
 > - **Parallelität:** höchstens 10 Agents gleichzeitig. Mehr als eine Handvoll Leads in Claude Code: als Workflow nach `outreach-abo-lauf` mit `stufen: "nur Mail-Variablen"` – die Sitzung liest dann ein Ergebnis statt jeder einzelnen Agent-Meldung und verbraucht so ein Vielfaches weniger.
 > - **Fortschritt:** Gibt es das Werkzeug `outreach_progress` (Claude Code mit Plugin `outreach`), zu Beginn einmal `outreach_progress(action="start", campaign_id, phase="email", total=<Leads>)` aufrufen; gezählt wird automatisch, auch jeder Schreibaufruf der Subagents. Den Stand danach aus den Agenten-Antworten berichten, nicht per `list_leads` erneut auflisten, und die Phase mit `outreach_progress(action="end", …)` schließen, damit Leads ohne Schreibaufruf nicht offen im Band hängen.
 
+**Demo, Prüfung oder Speichern?** Für eine Vorschau im Gespräch nur einen Entwurf zeigen. Wer vorhandene Mails prüfen will, bekommt `outreach-verify` im Prüfmodus, keine Neugenerierung. Nur für einen ausdrücklichen Schreibauftrag die folgenden Phasen ausführen. Vorher versprochene Leistung, Beleg und nächsten Schritt aus „Kundengespräch v1“ und „Offer-Briefing v1“ mit der aktuellen Sequenz und den Angebotskarten abgleichen. Bei Abweichung den Unterschied klären, nicht über eine Variable das Angebot ändern. Eine geplante personalisierte Demo nie als bereits erstellt ausgeben.
+
 ## Phase 0: Umgebung und Konfiguration prüfen
 
 Vor jeder Generierung `ping` und `list_campaigns` mit dem Auftrag abgleichen (richtiger Workspace, richtige Kampagne, Variablen und E-Mail-Sequenz vorhanden); bei Unklarheit stoppen. Die vollständige Konfiguration (E-Mail-Schritte, AI-Variablen, Kampagnenkontext) liefert `export_campaign_blueprint(campaign_id)`. Einen einzelnen Variablen-Prompt ändert `update_ai_variable`, Betreff, Text oder Wartezeit einer einzelnen Mail ab MCP 4.27.0 `update_campaign_mail` (vorher mit `get_campaign_part` lesen; Ablauf in `outreach-campaign`, „Gezielt ändern“). Mails anhängen oder entfernen, neue Variablen und der Umbau der Kampagne laufen über `edit_campaign` mit dem vollständigen Blueprint (Replace-all, kein Teil-Patch). Bereits generierte Werte bleiben dabei erhalten (Abgleich per Name), stammen aber aus dem alten Prompt; eine Neugenerierung nur mit ausdrücklicher Zustimmung des Users und nie während eines aktiven Laufs.
@@ -71,9 +73,9 @@ Wenn KEINE campaign_id als Argument übergeben wurde:
 4. Merke dir die campaign_id
 5. Vorprüfung: `list_lead_runs(campaign_id, active_only=true)` — läuft ein serverseitiger Lauf mit E-Mail-Stufe, lehnt `save_lead_variables` die Leads, deren E-Mail-Stufe er noch vor sich hat, mit `lead_run_active` ab, einen Lead mit laufendem E-Mail-Job mit `email_generation_active` (Rennschutz je Lead). Erst nach Terminal-Status starten (`get_lead_run_status`) oder den Lauf nach Rücksprache mit `cancel_lead_run` stoppen (bereits laufende Jobs laufen aus).
 
-Wenn campaign_id als Argument übergeben wurde: Direkt zur Batch-Größe-Abfrage.
+Bei bekannter Kampagne direkt die Vorprüfung in Punkt 5 ausführen. Eine bereits vereinbarte Anzahl übernehmen. Bei fester Auswahl oder Obergrenze nur diese Leads über alle Batches hinweg bearbeiten, niemals die restliche Kampagne nachladen.
 
-**Batch-Größe abfragen:**
+**Batch-Größe nur bei Bedarf abfragen:**
 
 Frage den User:
 "Wie viele Leads pro Batch? (Default: 10)"
@@ -106,7 +108,7 @@ Merke dir aus der Response:
 - `remaining` (verbleibend nach diesem Batch)
 - Die `leads[]` mit IDs und Basisdaten
 
-Wenn `leads` leer ist: "Keine Leads zur Verarbeitung. Alle Leads haben bereits generierte Variablen." -> STOP.
+Wenn `leads` leer ist: `hint` und `campaign_leads_total` prüfen, nur die leere Auswahl melden, keine Vollständigkeit behaupten. Dann stoppen.
 
 ### Phase 3: Sub-Agents spawnen (parallel)
 
@@ -169,6 +171,8 @@ Zähle:
 - Erfolgreiche Generierungen (`save_lead_variables` liefert das unveränderte Erfolgs-Payload mit `status: "success"`)
 - Fehler (`save_lead_variables` liefert ein MCP-Tool-Result mit `isError: true`; der Text beginnt mit einem Code wie `validation_failed:` oder `contact_gate:` — oder der Agent selbst ist fehlgeschlagen)
 
+Bei unklarer Speicherantwort zuerst mit `get_lead_variables` den tatsächlichen Stand prüfen, nicht blind eine weitere Version erzeugen. Bei einer Demo `get_lead_mails` für die gespeicherte Fassung lesen und prüfen, ob Anrede, Einstieg, Angebot und CTA zusammenpassen. Abweichungen und Rückfälle berichten, nicht still nachschreiben oder freigeben.
+
 Zeige Batch-Report:
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -194,7 +198,7 @@ Gesamt verarbeitet: {total_processed} Leads
 Erfolg: {total_success} | Fehler: {total_errors}
 Status: Verarbeitete Leads auf "pending_review" gesetzt
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Nächster Schritt: Stichprobe mit /outreach-verify (10 Leads) bei neuer Kampagne, nach Änderungen oder vor dem ersten Export; danach freigeben
+Nächster Schritt: Stichprobe mit /outreach-verify (10 Leads) bei neuer Kampagne, nach Änderungen oder vor dem ersten Export. Freigabe nur auf gesonderten Auftrag.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -281,7 +285,7 @@ Ab MCP 4.30.0 speichert der Server einen Gedankenstrich in einem Wert oder Betre
 - Je Block mit Rolle `offer`, `detail` oder `cta`: `<name>__stand` `uebernommen` (Wert leer lassen, der Server setzt die Vorlage des Schwerpunkts ein) oder `angepasst` mit eigenem Text und `<name>__grund`. Text ohne `<name>__stand: angepasst` ersetzt der Server durch die Vorlage. Eine Anpassung, die ein Versprechenswort weglässt, Neues verspricht, um ein Gespräch bittet oder über einen kurzen Halbsatz hinauswächst, fällt auf die Vorlage zurück (`offer_blocks.blocks[<name>].refused`). Blöcke mit Rolle `proof` und `noun` sind immer Serverwerte.
 - `no_offer_focus`: Die gespeicherte Prüfung (oder `check_answers`) schließt jeden Schwerpunkt aus. Lead überspringen und dem Nutzer nennen; nur auf seinen Wunsch mit `set_offer_focus(campaign_id, lead_id, rank)` einen Schwerpunkt von Hand setzen (überstimmt die Prüfung, `unknown_focus` bei einem Rang ohne aktiven Schwerpunkt) und erneut speichern.
 
-**Angebot je Lead (ab MCP 4.15.0):** Nur in Kampagnen, deren Mail 1 `offer_text`, `angebot_ausfuehrung` und `offer_cta` ohne `offerRole` trägt; `expectedOutput` nennt dann `angebot` (die Nummern der Angebote wie auf den Karten: 1 = Haupt-Angebot, ab 2 die weiteren) und für `offer_text` und `offer_cta` „set by the server“. Der Prompt von `angebot_ausfuehrung` ist die Anweisung mit den Angeboten, ihren Bedingungen und den Regeln für Absatz 2 (Vorlage und Hintergrund: `outreach-copy` → `references/fuer-erfahrene.md`).
+**Angebot je Lead (ab MCP 4.15.0):** Nur in Kampagnen, deren Mail 1 `offer_text`, `angebot_ausfuehrung` und `offer_cta` ohne `offerRole` trägt; `expectedOutput` nennt dann `angebot` (die Nummern der Angebote wie auf den Karten: 1 = Haupt-Angebot, ab 2 die weiteren) und für `offer_text` und `offer_cta` „set by the server“. Der Prompt von `angebot_ausfuehrung` ist die Anweisung mit den Angeboten, ihren Bedingungen und den Regeln für Absatz 2 (Vorlage und Hintergrund: `outreach-copy` → `../outreach-copy/references/fuer-erfahrene.md`).
 - Wahl: Ein weiteres Angebot nur, wenn seine Bedingung im Abschnitt `WEBSITE-BEFUND` der Recherche für diesen Lead belegt ist; „unklar“ oder nicht erwähnt zählt als nicht belegt. Passen mehrere, das mit der kleinsten Nummer; passt keins, das Haupt-Angebot (in der Anweisung „(Haupt-Angebot)“, ab MCP 4.15.0 die 1). Melden als `"angebot": <Nummer>` (Zahl oder Ziffern).
 - `angebot_ausfuehrung` ist nur Absatz 2: ein Satz, höchstens 25 Wörter, nach der Regel der Karte in der Anweisung, aus dem, was beim gewählten Angebot konkret drin ist, zugeschnitten auf die Recherche; die Bedingung steht nie im Text.
 - `offer_text` und `offer_cta` leer schicken: Der Server speichert Absatz 1 und 3 des gemeldeten Angebots, was auch immer unter diesen Namen steht. Ab MCP 4.15.0 lehnt `save_lead_variables` eine fehlende oder unbekannte Nummer mit `validation_failed` ab, speichert nichts und nennt die gültigen Nummern: Nummer korrigieren (Absatz 2 passend zum Angebot) und erneut speichern, das kostet nichts.

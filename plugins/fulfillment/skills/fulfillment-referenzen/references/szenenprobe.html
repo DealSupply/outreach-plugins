@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>Szenenprobe für den eigenen Dreh</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#153b32;font:17px/1.5 system-ui;margin:5vw auto;padding:0 5vw;max-width:1180px}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:0}main{background:white;border:1px solid #d5dad3;border-radius:20px;display:grid;grid-template-columns:32% auto;gap:4%;align-items:end;padding:4%;margin:24px 0}article{min-height:320px}h2{font-size:clamp(26px,3vw,40px);line-height:1.12;letter-spacing:-.03em}video{width:100%;aspect-ratio:4/3;background:#132a26;border-radius:12px;object-fit:contain}button,select{background:#15523f;color:white;font:inherit;padding:10px 14px;border:0;border-radius:8px;margin:3px;cursor:pointer}select{color:#153b32;background:#e1e9dd}input[type=range]{width:100%;accent-color:#15523f}input[type=file]{max-width:100%}small{display:block;color:#4c645c}output{font-variant-numeric:tabular-nums}button:hover{background:#246e58}@media(max-width:680px){main{grid-template-columns:1fr;gap:12px}article{min-height:240px}video{max-width:250px}}
+</style>
+<header><small>Lokale Übung · Nur erfundene Beispiele</small><h1>Ein Dreh, zwei Entwürfe</h1>
+<p>Ziehe den Regler oder öffne deine eigene vierminütige Aufnahme. Die Datei bleibt in diesem Fenster. Diese Übung ist keine Kundendatei und erzeugt keine MP4.</p></header>
+<label>Entwurf <select id="wahl"><option>Dachbetrieb</option><option>Trainingsstudio</option></select></label>
+<main><section><video id="film" controls playsinline></video><label>Eigene Aufnahme <input id="datei" type="file" accept="video/*"></label><small id="hinweis">Ohne Aufnahme: Szenen von Hand durchgehen.</small></section>
+<article><small id="szene"></small><h2 id="titel"></h2><p id="text"></p><div id="wege"></div><p id="frage" aria-live="polite"></p></article></main>
+<label for="zeit">Vorschau <output id="uhr">0:00</output></label><input id="zeit" type="range" min="0" max="240" step="0.1" value="0">
+<small>0:00 Einstieg · 0:30 Auswahl · 1:30 Folgefrage · 3:00 Selbst ausprobieren</small>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const daten = [
+ ['Was braucht dein Dach?', 'Schaden melden', 'Neues Dach planen', 'Wo ist die undichte Stelle aufgefallen?', 'Was möchtest du am Dach verändern?'],
+ ['Wie möchtest du starten?', 'Allein mit Trainer', 'In einer Gruppe', 'Woran möchtest du arbeiten?', 'Welcher Kurs interessiert dich?']
+];
+const film=el('film'), zeit=el('zeit'), wahl=el('wahl');
+let quelle,stand='';
+function anzeigen(t){
+ const index=[30,90,180].filter(grenze=>t>=grenze).length;
+ zeit.value=t; el('uhr').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ const neu=wahl.value+index;
+ if(stand===neu)return;
+ stand=neu;
+ const [titel,a,b,x,y]=daten[wahl.selectedIndex];
+ el('szene').textContent=wahl.value+' · Szene '+(index+1)+' von 4';
+ el('titel').textContent=titel;
+ el('text').textContent=['Zwei Wege für deine Anfrage.',a+' oder '+b+'?',a+': '+x+' '+b+': '+y,'Probiere beide Wege aus. Es werden keine Daten erfasst.'][index];
+ el('wege').replaceChildren();el('frage').textContent='';
+ if(index!==2)for(const [name,frage] of [[a,x],[b,y]]){
+  const knopf=document.createElement('button');knopf.textContent=name;knopf.onclick=()=>{el('frage').textContent=frage};el('wege').append(knopf);
+ }
+}
+wahl.onchange=()=>anzeigen(+zeit.value);
+zeit.oninput=()=>{if(film.readyState)film.currentTime=+zeit.value;anzeigen(+zeit.value)};
+for(const ereignis of ['timeupdate','seeked','ended','play'])film.addEventListener(ereignis,()=>anzeigen(film.currentTime));
+el('datei').onchange=event=>{
+ const datei=event.target.files[0];if(!datei)return;
+ film.pause();if(quelle)URL.revokeObjectURL(quelle);stand='';anzeigen(0);zeit.max=240;
+ quelle=URL.createObjectURL(datei);film.src=quelle;
+};
+film.onloadedmetadata=()=>{zeit.max=film.duration;el('hinweis').textContent=Math.abs(film.duration-240)<1?'Die Zeitmarken am gesprochenen Text prüfen.':'Die Länge weicht von vier Minuten ab. Zeitmarken vor Nutzung an den Dreh anpassen.'};
+film.onerror=()=>{el('hinweis').textContent='Aufnahme nicht abspielbar. Nur manuelle Vorschau.'};
+anzeigen(0);
+</script></html>

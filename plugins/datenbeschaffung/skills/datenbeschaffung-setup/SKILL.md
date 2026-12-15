@@ -13,11 +13,9 @@ Die Details zu Konto, Token und Zugriffswegen stehen in
 `../datenbeschaffung-referenzen/references/setup.md` und `zugriff.md`. Dieser Skill führt nur durch
 die Prüfung, er wiederholt sie nicht.
 
-**Standard ist DealSupply selbst:** Mit verbundenem DealSupply findet der Nutzer lokale Betriebe,
-Entscheider und ähnliche Firmen ohne eigenes Apify-Konto (`outreach-leads-finden`,
-`outreach-personensuche`, `outreach-aehnliche-firmen`). Apify und Outscraper werden nur
-eingerichtet, wenn ein externer Weg gebraucht wird (Weiche im Einstieg `datenbeschaffung`,
-Phase 0) oder kein DealSupply-Konto da ist.
+**Geschenk oder persönliche Demo:** Vor jeder Kontoprüfung an `demo-leadliste` übergeben. Kein Setup und kein Import.
+
+**Standard ist DealSupply selbst:** `datenbeschaffung-quellenstrategie` prüft die verfügbare Firmen-, Personen- und lokale Suche, ähnliche Firmen und Signale. Erst bei konkreter Lücke, ausdrücklich gewünschter externer Quelle oder fehlendem DealSupply-Konto den dafür nötigen Zugang prüfen. Ein fehlender Connector allein ist keine Lücke in den Daten.
 
 **Token bleiben beim Kunden:** Apify- oder Outscraper-Schlüssel nie im Chat abfragen, ausgeben oder
 irgendwohin senden. Der Nutzer hinterlegt sie selbst (Apify-Connector, Umgebungsvariable, CLI-Login).
@@ -37,13 +35,9 @@ und Import laufen direkt. Das Plugin funktioniert aber auch ohne DealSupply-Kont
 Lauf mit einer Datei für Instantly und einer eigenen Sperrliste
 (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
-- `list_lists` aufrufen (nur lesend).
-  - **Antwort kommt:** Verbindung steht, Anzahl der Listen nennen. `get_credit_balance` lesen: Bei
-    `billing_mode: byok` gibt es Leads finden, Personensuche und ähnliche Firmen nicht, dann ist
-    für neue Leads ein externer Weg nötig.
-  - **Workspace:** Gibt es `list_workspaces`, aufrufen und den Workspace in einem Satz nennen. Bei
-    mehreren fragen, in welchen importiert werden soll; ist es nicht der Standard, die Listen mit
-    `list_lists(workspace=<uuid>)` neu zählen. Mit der Rolle `viewer` geht dort nur der Abgleich,
+- Mit `ping` die Verbindung prüfen und mit `list_workspaces`, soweit verfügbar, zuerst den Arbeitsbereich klären. Erst dort `list_lists` und `get_credit_balance` lesen (außerhalb des Standards mit `workspace=<uuid>`).
+  - **Antwort kommt:** Anzahl Listen, Abrechnungsart und tatsächlich verfügbare Suchwege nennen. Einschränkungen wie `billing_mode: byok` je Funktion prüfen, nicht automatisch auf Apify wechseln.
+  - **Workspace:** Mit der Rolle `viewer` geht dort nur der Abgleich,
     kein Import. Fehlt das Tool (älterer Server), überspringen. Regel:
     `../datenbeschaffung-referenzen/references/dealsupply-mcp.md`, Abschnitt „Workspace“.
   - **Kein Outreach-Tool vorhanden:** fragen, ob der Nutzer ein DealSupply-Konto hat.
@@ -56,11 +50,7 @@ Lauf mit einer Datei für Instantly und einer eigenen Sperrliste
 
 ## 3. Apify-Zugang prüfen (nur für den externen Weg)
 
-Nur, wenn der Nutzer kein DealSupply-Konto hat, sein Konto mit eigenem KI-Schlüssel rechnet oder
-er eine Zielgruppe sucht, die DealSupply nicht abdeckt (Onlineshops ohne Maps-Eintrag, B2C-Coaches
-auf Instagram, Händler auf Amazon, Etsy, eBay, Ziele außerhalb von Deutschland, Österreich und der
-Schweiz). Sonst diesen Schritt und Schritt 4 überspringen und sagen, dass Apify erst gebraucht
-wird, wenn ein externer Weg dazukommt.
+Nur bei einem ausgewählten Apify-Weg. Ein vorhandener Shop-Export etwa braucht für die lokale Bereinigung keinen Actor. Auch Schritt 4 nur bei tatsächlich gewähltem Outscraper-Weg ausführen.
 
 **Zuerst die Preisfalle im kostenlosen Apify-Plan.** Bevor Apify eingerichtet wird, dem Nutzer
 das in eigenen Worten sagen (Zahlen aus `../datenbeschaffung-referenzen/references/kosten.md`,
@@ -123,4 +113,4 @@ Marketplaces → `outreach-plugins` → Auto-Update einschalten. Sonst `datenbes
 Kurz berichten: Umgebung, Modus (mit oder ohne DealSupply), DealSupply-Verbindung ja/nein
 (Workspace, Anzahl Listen, Abrechnung), Apify-Zugang ja/nein/nicht nötig und über welchen Weg,
 Apify-Plan (kostenlos oder bezahlt), Outscraper ja/nein/nicht nötig, aufgeräumte Kopien, Auto-Update ja/nein. Danach weiter
-mit dem Einstieg `datenbeschaffung`.
+mit dem Einstieg `datenbeschaffung`. Die Tarifbeispiele oben sind Richtwerte, kein Kaufauftrag. Ein erfolgreicher Selbsttest erlaubt keinen bezahlten Schritt. Vor Menge mit `datenbeschaffung-pilot` den Zusatznutzen prüfen, vor Kosten das genaue Angebot und einen durchsetzbaren Deckel ausdrücklich bestätigen lassen.

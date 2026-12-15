@@ -52,6 +52,10 @@ Keine Dateipfade oder URLs an den Server übergeben: `import_leads` erhält ein 
 
 ## Phase 2: Import
 
+**Vor `create_list` oder `import_leads`:** Herkunft, vereinbarten Ausschnitt und Ausschlüsse aus „Kundengespräch v1“, „Offer-Briefing v1“ und ggf. dem Ergebnis von `datenbeschaffung-pilot` abgleichen. Bei „nur neue Firmen“ auch bei vorhandener E-Mail die Domain prüfen, bekannte Firmen herausnehmen und ungeklärte Fälle zurückstellen. Weitere Ansprechpartner bekannter Firmen nur beim entsprechenden Kontaktauftrag mitzählen. `created` zählt neue Leads, keine eindeutigen Firmen.
+
+Workspace, Zeilenzahl, Mapping und Ziel zeigen. Nur die konkret vereinbarte Auswahl importieren. Die Zustimmung zum Suchtest oder zur Dateiprüfung erlaubt keinen Import, die zur Liste keine Zuordnung per `campaign_id`. Bei vorhandener Zielliste deren ID verwenden statt eine zweite anzulegen.
+
 ```text
 import_leads(leads=[…], campaign_id=…, list_id=…, attribute_mappings={…})
 ```
@@ -96,7 +100,7 @@ Erwartete Tool-Fehler sind MCP-Tool-Results mit `isError: true`; ihr Text beginn
 
 - `secondaryEmails` wird vom Bulk-Import-Pfad nicht verarbeitet (nur via `write_lead_details`).
 - **Kosten bei Leads ohne E-Mail:** Sie durchlaufen Qualifizierung und Recherche, auch wenn am Ende keine Adresse gefunden wird (im Server-Lauf Credits nach dem Angebot von `quote_lead_run`, im Abo-Lauf das eigene Kontingent), und belegen einen Platz im `max_leads`-Kontingent. Bei großen Listen dem Nutzer anbieten, die Adressen vorab zu beschaffen (Plugin `datenbeschaffung`, `impressum-enrichment`).
-- Import und Verarbeitung sind getrennt: Nach dem Job-Ende `start_lead_run` (vorher `list_lead_runs(active_only=true)` prüfen).
+- Bei einem gesonderten Folgeauftrag vor Verarbeitung `list_lead_runs(active_only=true)` prüfen, keinen Parallelstart auslösen. Bei mehreren Paketen `job_id` und ursprüngliche Zeilen je Paket zuordnen. Ablehnungen aus Aufruf und Job getrennt berichten, bei unklarem Stand erst Job und Zielliste prüfen, kein ganzes Paket erneut senden. Nach dem Report stoppen. Nur bei gesondertem Laufauftrag zu `outreach-pipeline` wechseln.
 
 ## Verwandt
 

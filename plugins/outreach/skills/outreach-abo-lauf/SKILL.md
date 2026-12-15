@@ -1,6 +1,6 @@
 ---
 name: outreach-abo-lauf
-description: "Führt einen Abo-Lauf aus – Leads einer Kampagne mit Agents im eigenen Claude- bzw. ChatGPT-Abo verarbeiten statt auf dem Server (keine Credits und kein OpenRouter-Guthaben, nur Abo-Kontingent). Wird von outreach-pipeline (Laufart Abo) und outreach-verify (Prüfen im Abo) geladen; direkt verwenden bei „abo-lauf als workflow“, „workflow für leads“, „leads im workflow verarbeiten“, „abo-lauf fortsetzen“. In Claude Code als ein Workflow: Haiku baut, Sonnet prüft eine Stichprobe, Haiku bessert nach, Sonnet prüft gegen."
+description: "Führt einen Abo-Lauf aus: Leads einer Kampagne mit Agents im eigenen Claude- bzw. ChatGPT-Abo verarbeiten statt auf dem Server (KI über Abo-Kontingent, Power-ups können Credits kosten). Wird von outreach-pipeline (Laufart Abo) und outreach-verify (Prüfen im Abo) geladen; direkt verwenden bei „abo-lauf als workflow“, „workflow für leads“, „leads im workflow verarbeiten“, „abo-lauf fortsetzen“. In Claude Code als ein Workflow: Haiku baut, Sonnet prüft eine Stichprobe. Nur in einem separaten Korrekturauftrag bessert Haiku nach und Sonnet prüft gegen."
 ---
 
 # Abo-Lauf – Leads mit Agents im eigenen Abo verarbeiten
@@ -8,7 +8,7 @@ description: "Führt einen Abo-Lauf aus – Leads einer Kampagne mit Agents im e
 Der Abo-Lauf ist die zweite, gleichwertige Laufart neben dem Server-Lauf (`start_lead_run`). Gleich sind
 Kampagne, Stufen, Lead-Auswahl, Bericht und der nächste Schritt (Stichprobe prüfen). Anders ist nur, wer
 arbeitet: Statt der Kampagnen-Agents auf dem Server bearbeitet je Lead EIN Agent in deinem KI-Tool alle
-Stufen. Das kostet keine Credits und kein OpenRouter-Guthaben, nur Kontingent deines Abos, und dauert etwas länger
+Stufen. Die KI verbraucht nur Kontingent deines Abos. Der Lauf dauert etwas länger
 (30 Leads ≈ 5 Minuten). Die Sitzung muss dabei offen bleiben.
 
 Kommst du nicht über `outreach-pipeline`, zuerst dessen gemeinsame Schritte 0–2 erledigen (Umgebung und
@@ -18,6 +18,7 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
 
 ## Grundregeln
 
+- **Auftrag begrenzen:** Nur die vereinbarten IDs und Stufen bearbeiten. Ein Suchtest, ein Export oder ein Prüfauftrag ist kein Bauauftrag. Für vorhandene Mails im Prüfmodus ausschließlich `nur_pruefen: true`, keine Bauphase anmelden. Die Stichprobe endet mit Urteilen, auch bei Fehlern. Eine Korrektur ist ein eigener Auftrag nach Sichtung der Befunde (siehe unten), keine Freigabe.
 - **Ein Lead pro Agent, immer.** Nie mehrere Leads in einen Agenten geben, Modelle verwechseln sonst Leads.
 - **Modelle:** Der `lead-agent` läuft auf **Haiku** (baut und bessert nach), der `verify-agent` auf
   **Sonnet** (prüft). Wer gebaut hat, prüft nie selbst. Nie das Modell der Sitzung erben lassen: Opus
@@ -33,10 +34,13 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
 - **Power-ups** (MCP ab 4.6.0): Vor dem Start `list_power_ups(campaign_id)` lesen und dem Nutzer
   nennen, was eingeschaltet ist, was ein Treffer kostet und dass jede andere Antwort die Anbietergebühr
   kostet (meist Hundertstel Credits). Mit eingeschalteten Power-ups bucht also auch der Abo-Lauf
-  Credits. Eingeschaltete Tools nutzt der `lead-agent`
+  Credits. Ein aktiver Schalter ist keine Kostenzusage. Nur für bestätigte Werkzeuge, Stufen,
+  Aufrufzahlen und Kostenobergrenzen je Lead den konkreten Rahmen als `powerUps` mitgeben.
+  Lässt sich ein Gesamtbudget nicht sicher aufteilen, keine bezahlten Aufrufe parallel vergeben.
+  Nur innerhalb dieses Rahmens arbeitet der `lead-agent`
   über `run_power_up` (Regeln dort). Ein Power-up nur mit ausdrücklicher Zustimmung des Nutzers per
   `set_power_up` einschalten, nie von sich aus. Jede Stufe hat ihren eigenen Schalter (`stage`:
-  `research`, der Standard, oder `qualification`; ab Werk überall aus, `list_power_ups` zeigt `stages`).
+  `research`, der Standard, oder `qualification`; Status immer aus `list_power_ups` und `stages` lesen, keine pauschale Voreinstellung annehmen).
   Der Quali-Schalter prüft in Server-Läufen nach jedem passenden Urteil die Adressen des Leads; im
   Abo-Lauf erlaubt er `verify_email`, `find_person_email` nur der Recherche-Schalter. Im Bericht: Anzahl der Treffer und die gebuchten Credits
   (`credits` in den `run_power_up`-Antworten). Google-Bewertungen (`google_reviews`, ab MCP 4.16.0 laut
@@ -52,9 +56,8 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
 1. **Fortschritt anmelden** (wenn `outreach_progress` verfügbar): je einmal
    `outreach_progress(action="start", campaign_id, phase=…, total=<Leads>)` für die gebuchten Stufen
    (`qualification`, `research`, `email`). Das Band zählt die Schreibaufrufe der Agents selbst.
-2. **Ausführen**, je nach Client:
-   - **Claude Code (Werkzeug `Workflow` vorhanden):** das Skript unten mit `args` starten. Dieser Skill ist
-     die ausdrückliche Anweisung dazu, eine weitere Freigabe braucht es nicht.
+2. **Ausführen**, je nach Client. Für `nur_pruefen` ohne Workflow statt aller Bauwege direkt `outreach-verify` im Modus „nur Urteil“ nutzen.
+   - **Claude Code (Werkzeug `Workflow` vorhanden):** das Skript unten mit `args` nur für den vereinbarten Auftrag starten.
    - **Ohne Workflow, mit Subagents** (Cowork, ältere Clients): je Lead ein `outreach:lead-agent` mit dem
      Auftrag aus `auftrag()` unten und `model: "haiku"`, `run_in_background: true`, höchstens 10 gleichzeitig,
      eine Welle je Nachrichtenblock. Danach die Stichprobe wie in `outreach-verify`.
@@ -76,7 +79,7 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
    nach der Melde-Regel im Skill `outreach` fragen (ab MCP 4.33.0); bei einem Ja je Fehlerbild eine
    Meldung mit `failed_call_id` aus `recent_failed_calls`, nie eine je Lead.
 4. **Rennschutz:** Meldet ein Agent `lead_run_active`, läuft parallel ein Server-Lauf über dieselben Leads.
-   Abwarten (`get_lead_run_status`), dann diese Leads erneut starten.
+   Abwarten (`get_lead_run_status`), dann nur offene Stufen nach „Abgebrochen? Fortsetzen“ prüfen.
 5. **Ohne Adresse:** `no_contact_email` (Lead ohne Versandadresse) beendet einen Lead ohne Fehler; nicht
    erneut starten. Dasselbe gilt für `undeliverable_address` (Postfach der Versandadresse existiert laut
    Prüfung nicht, MCP ab 4.6.0); im Bericht als „Adresse unzustellbar“ zählen.
@@ -92,20 +95,21 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
 | `server` | Name des Outreach-Servers, wenn mehrere verbunden sind (z. B. `dealsupply`) | leer |
 | `stufen` | Einschränkung wie „nur Qualifizierung und Recherche“; leer = alle Stufen. Für aussortierte Leads nach einer Änderung der Kriterien, nur mit Zustimmung des Nutzers: „neu urteilen, nur Qualifizierung“ bzw. „neu urteilen, nur Qualifizierung und Recherche“ (Auswahl und Regeln: `outreach-qualify`, Abschnitt „Neu urteilen“) | leer |
 | `pruefen` | Größe der Stichprobe (0 = keine, Anzahl der Leads = alle) | 10 |
-| `nur_pruefen` | `true`: Leads haben schon Mail-Variablen, nur prüfen und nachbessern (aus `outreach-verify`); `pruefen` dann = Anzahl der Leads | `false` |
+| `nur_pruefen` | `true`: vorhandene Mail-Variablen nur lesen und beurteilen, nie ändern, ablehnen oder freigeben; `leads` auf die vereinbarte Stichprobe begrenzen | `false` |
+| `powerUps` | Je Lead-ID der bestätigte Rahmen als Text, ohne Eintrag keine Power-up-Aufrufe | `{}` |
 | `bauen`, `pruefer` | Modelle | `haiku`, `sonnet` |
 
 ```js
 export const meta = {
   name: 'outreach-abo-lauf',
-  description: 'Abo-Lauf: je Lead bauen, Stichprobe prüfen, Befunde nachbessern und gegenprüfen',
-  phases: [{ title: 'Bauen' }, { title: 'Prüfen' }, { title: 'Nachbessern' }],
+  description: 'Abo-Lauf: je Lead bauen oder vorhandene Mails prüfen, nur Urteile melden',
+  phases: [{ title: 'Bauen' }, { title: 'Prüfen' }],
 }
 const { campaign_id, leads, server = '', stufen = '', nur_pruefen = false, bauen = 'haiku', pruefer = 'sonnet' } = args
 const pruefen = args.pruefen ?? (nur_pruefen ? leads.length : 10)
 const srv = server ? ` Server: ${server}.` : ''
 const kopf = l => `Kampagne ${campaign_id}, Lead ${l.id} (${l.company}).${srv}`
-const auftrag = l => `${kopf(l)}${stufen ? ` ${stufen}.` : ''} Ohne Rückfragen bis zur Antwortzeile arbeiten.`
+const auftrag = l => `${kopf(l)}${stufen ? ` ${stufen}.` : ''} Power-ups: ${args.powerUps?.[l.id] || 'keine Aufrufe erlaubt'}. Ohne Rückfragen bis zur Antwortzeile arbeiten.`
 const zeile = (r, re) => String(r ?? '').split('\n').map(s => s.trim()).find(s => re.test(s))
 // Stichprobe gleichmäßig über die Liste streuen
 const abstand = pruefen > 0 ? Math.max(1, Math.floor(leads.length / pruefen)) : 0
@@ -114,41 +118,29 @@ const lead = (label, phase) => ({ agentType: 'outreach:lead-agent', model: bauen
 const pruef = (label, phase) => ({ agentType: 'outreach:verify-agent', model: pruefer, label, phase })
 
 const ergebnis = await pipeline(leads,
-  l => nur_pruefen ? `OK lead=${l.id} mail=gespeichert (vorhanden)` : agent(auftrag(l), lead(`Bauen ${l.id}`, 'Bauen'))
+  l => nur_pruefen ? `PRÜFUNG lead=${l.id}` : agent(auftrag(l), lead(`Bauen ${l.id}`, 'Bauen'))
     .then(r => zeile(r, /^(OK|FEHLER) lead=/) ?? `FEHLER lead=${l.id} stufe=agent: ${String(r).slice(0, 150)}`),
   async (bau, l) => {
-    if (!stichprobe.has(l.id) || !/mail=gespeichert/.test(bau)) return { bau }
-    const urteil = zeile(await agent(`${kopf(l)} Modus: nur Urteil`, pruef(`Prüfen ${l.id}`, 'Prüfen')), /^(URTEIL|FEHLER) lead=/)
-    return { bau, urteil }
-  },
-  async (r, l) => {
-    const m = /ergebnis=(ablehnen|hinweis) art=(text|recherche|adresse) .*?grund=(.*)$/.exec(r.urteil ?? '')
-    if (!m) return r
-    const nach = zeile(await agent(`${kopf(l)} Nachbessern: art=${m[2]}, Befund: ${m[3]}`,
-      lead(`Nachbessern ${l.id}`, 'Nachbessern')), /^(NACHGEBESSERT|UNVERÄNDERT|FEHLER) lead=/)
-    if (!/^NACHGEBESSERT/.test(nach ?? '')) return { ...r, nach }
-    const gegen = zeile(await agent(`${kopf(l)} Modus: nur Urteil`, pruef(`Gegenprüfen ${l.id}`, 'Nachbessern')), /^(URTEIL|FEHLER) lead=/)
-    return { ...r, nach, gegen }
+    if (!stichprobe.has(l.id) || (!nur_pruefen && !/^OK .*mail=gespeichert/.test(bau))) return { bau }
+    const urteil = zeile(await agent(`${kopf(l)} Modus: nur Urteil. Nur lesen, nichts ändern oder freigeben.`, pruef(`Prüfen ${l.id}`, 'Prüfen')), /^(URTEIL|FEHLER) lead=/)
+    return { bau, urteil: urteil ?? `FEHLER lead=${l.id} stufe=prüfung: Urteil fehlt` }
   })
 return ergebnis.map((r, i) => r ?? { bau: `FEHLER lead=${leads[i].id} stufe=workflow: abgebrochen` })
 ```
 
-Je Lead kommt `{ bau, urteil?, nach?, gegen? }` zurück:
+Je Lead kommt `{ bau, urteil? }` zurück. `PRÜFUNG` bezeichnet nur den Prüfauftrag, nie eine gespeicherte Mail. Fehlende oder zur falschen ID gehörende Antworten als offen zählen.
 
 - `bau`: `OK lead=… fit=… recherche=… mail=…` bzw. `FEHLER …`. `fit=not_qualified` heißt aussortiert, `fit=offen` (`grund=nur-importdaten`) heißt ohne Urteil: Website ohne Evidenz und die Importdaten allein passen nicht; der Lead bleibt offen und geht mit diesem Grund an den Nutzer.
 - `urteil` (nur Stichprobe): `URTEIL lead=… ergebnis=<freigeben|ablehnen|hinweis> art=…`.
-- `nach` und `gegen`: eine Runde Nachbessern für `art=text|recherche|adresse` und die Gegenprüfung.
-  Besteht die Gegenprüfung nicht oder lautet `nach` `UNVERÄNDERT`, geht der Lead mit Grund an den Nutzer,
-  ebenso jedes Urteil mit `art=fit` oder `art=recht`.
-- Derselbe Befund bei drei oder mehr Leads ist systematisch: nicht einzeln nachbessern, sondern die
-  Ursache beheben (Variablen-Prompt über `outreach-campaign`) und die betroffenen Leads neu generieren.
+- **Separater Folgeauftrag:** Erst die Urteile zeigen. Nur für ausdrücklich bestätigte Befunde `art=text|recherche|adresse` eine Runde Nachbessern und unabhängige Gegenprüfung nach `outreach-verify`, Schritt 4. Bei `UNVERÄNDERT`, offener Gegenprüfung, `art=fit` oder `art=recht` den Grund nennen und die Entscheidung dem Nutzer lassen.
+- Derselbe Befund bei drei oder mehr Leads ist systematisch: statt Einzelkorrekturen die Ursache zeigen und eine Änderung über `outreach-campaign` vorschlagen. Diese erlaubt keine Neugenerierung.
 
 Der Workflow fährt so viele Agents gleichzeitig, wie der Rechner zulässt (meist 6–14). Mehr als etwa
 200 Leads in einem Lauf: lieber den Server-Lauf vorschlagen, der ohne offene Sitzung weiterläuft.
 
 ## Abgebrochen? Fortsetzen
 
-Endet die Sitzung mitten im Lauf, ist nichts verloren. Ein erneuter Start ist harmlos: Abgeschlossene
+Nach einem Abbruch oder parallelen Server-Lauf zuerst je ursprünglicher ID die offenen Stufen, gespeicherten Variablen und bereits gebuchten Power-ups prüfen. Nur die Schnittmenge aus ursprünglichem Auftrag und tatsächlich offener Arbeit fortsetzen, nie neu hinzugekommene Filtertreffer. Bei unklarem Schreibstand oder verbrauchtem Kostenrahmen stoppen. Abgeschlossene
 Qualifizierungsurteile sind final und werden übersprungen, eine vorhandene Recherche wird nur genutzt.
 
 - Gleiche Sitzung: `Workflow({ scriptPath, resumeFromRunId })`. Fertige Agents kommen aus dem Cache.

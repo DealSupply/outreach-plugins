@@ -19,9 +19,9 @@ im Plugin noch nicht: Die Kostentabelle unten ist der Richtwert des Kurses; vor 
 Actor-Preis rechnen, Deckel setzen, die echten Zahlen im Piloten messen und in `kosten.md`
 nachtragen — keine Zahlen raten.
 
-Warum ein eigener Weg (Kap. 8): Plattform-Händler haben oft keine eigene Domain, Google-Suche und
-Shop-Datenbanken finden sie deshalb nicht, und manches Impressum übernimmt die Plattform. Tools wie
-SmartScout liefern Umsatz und Marken, aber keine Kontaktdaten; deshalb ist Apify hier der Weg.
+`datenbeschaffung-quellenstrategie` prüft zuerst, ob DealSupply die Händler als Firmen oder über verfügbare Signale findet. Bei Amazon gegebenenfalls den konkreten Marktplatzbeleg prüfen. Fehlt nur der Nachweis des Vertriebskanals, keine neue Firmenliste kaufen. Extern nur für die belegte Lücke, auf ausdrücklichen Wunsch oder ohne Konto. Geschenk oder persönliche Demo zurück an `demo-leadliste`, nie importieren.
+
+Der zusätzliche Wert ist die belegte Zuordnung eines aktiven Verkäuferprofils zum Betreiber. Ein Markenname, eine Produktkategorie oder ein Versandland genügt nicht. Händlerland, Marktplatz und tatsächliche Verkäuferkategorie getrennt führen. Plattform und Seller-ID identifizieren ein Konto, nicht zwingend eine neue Firma.
 
 ## Schritt 1 — Plattform wählen (eine je Lauf)
 
@@ -46,7 +46,7 @@ SmartScout liefern Umsatz und Marken, aber keine Kontaktdaten; deshalb ist Apify
 
 ## Schritt 3 — Pilot (Pflicht; bei eBay doppelt)
 
-Maximal ~50 Verkäufer, Deckel ≤ 0,50 $, Kosten vorher nennen.
+Mit `datenbeschaffung-pilot` vor der Menge höchstens 50 Verkäufer prüfen, Pilotdeckel höchstens 0,50 $. Den aktuellen Abrechnungstyp prüfen: Werden Produkte, Händlerprofile, Suchseiten oder Kontakte bezahlt? Vor jeder Stufe einschließlich eBay-Test, Etsy-Kontaktabruf, Website-Suche und Fallback den exakten Umfang und harten Teildeckel im Gesamtbudget ausdrücklich bestätigen lassen. Keine Bestellung mit unbegrenzter Zahl von Listings.
 
 Kosten laut Kurshandbuch (Kap. 8, Stand 19.08.2026; Abrechnung je Ergebnis, kein Abo):
 
@@ -64,7 +64,7 @@ Adressen. Ausgewertet wird:
 - Anteil echter Händler im Sinne des ICP (kein Wiederverkäufer-Rauschen, keine Dropshipper)
 - Dubletten je Firma über mehrere Listings hinweg
 
-**Ab ~70 % ICP-Fit skalieren**, darunter Kategorien/Keywords schärfen und den Piloten wiederholen.
+Je Plattform neue kontaktierbare Händler und zusätzliche Belege zu bekannten Firmen getrennt an den Pilotvergleich zurückgeben. Bei hohem Anteil reiner Produktseiten zuerst Kategorie oder Verkäuferfilter ändern, nicht die Menge erhöhen.
 
 **Qualitäts-Einschätzung je Seller** (aus dem Kurs, Kap. 8): Der Amazon-Skill des alten Kurses gab
 jedem Seller einen Quality Score von 0 bis 100 aus drei Merkmalen: **Aktivität** (Verkäufe,
@@ -84,8 +84,7 @@ des Pilotlaufs mit Datum in `apify-actors.md` nachtragen.
 ## Schritt 4 — Skalierung
 
 Eine Plattform, ein Land, Kategorie für Kategorie. Bei Datenbank-Actors zusätzlich das
-Erfassungsdatum eingrenzen, sonst wandern Karteileichen in die Liste. Deckel: kalkulierte Kosten
-+ 50 %.
+Erfassungsdatum eingrenzen, sonst wandern Karteileichen in die Liste. Neues Mengenangebot mit verbindlichem Deckel abwarten, keinen Puffer aufschlagen.
 
 ## Schritt 5 — Roh-CSV bauen
 

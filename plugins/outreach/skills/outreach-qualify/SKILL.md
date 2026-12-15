@@ -24,6 +24,8 @@ Dieser Skill orchestriert die Lead-Qualifizierung via MCP Business Tools. Claude
 
 Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Ausschließlich den fachlichen ICP-/Angebots-Fit bewerten. Allgemeine Werbehinweise aus Website, Impressum, AGB oder Datenschutzerklärung nur als Hinweis mit Quelle in `qualificationSnapshotJson` festhalten (z. B. unter `contactNotices`): deswegen allein weder Score senken noch `not_qualified` setzen. Echte gespeicherte Kontaktstatus (kontaktiert, `do_not_contact` …) sind verbindlich und werden nie aus Website-Text abgeleitet oder entfernt. Opt-in, rechtliche Prüfung und Versandentscheidung bleiben beim Kunden; ein positiver Fit gibt keinen Versand frei.
 
+**Vor dem ersten endgültigen Urteil:** Wunschkunde, Angebotsrelevanz und harte Ausschlüsse aus „Kundengespräch v1“ und „Offer-Briefing v1“ mit `qualificationGeneration.settings` abgleichen. Bei Widerspruch den konkreten Unterschied zeigen und vor dem Schreiben klären. Eine Vermutung aus der Beratung ist kein Ausschlusskriterium. Eine passende Firma belegt weder die Zuständigkeit einer bestimmten Person noch ihren Bedarf. Bei „nur Passung prüfen“ Beispiele mit Beleg und offenen Fragen besprechen, keine Urteile speichern und keine Schreibagenten starten.
+
 **Urteile gelten pro Kampagne und sind final:** Das Urteil wird nur für die angegebene `campaign_id` geschrieben; eine Qualifizierung aus einer anderen Kampagne zählt hier als „nie geprüft". Ein in dieser Kampagne bereits abgeschlossenes Urteil (`qualificationStatus=completed`) lässt sich mit `write_lead_details` nicht mehr ändern oder leeren (`verdict_final`); die Queue (`qualification_status="pending"`) zeigt solche Leads nicht mehr. Positive Urteile werden nie ersetzt.
 
 **Neu urteilen (nur `not_qualified`, nur mit Zustimmung):** Hat der Nutzer die Kriterien geändert, lassen sich aussortierte Leads nach den neuen Kriterien noch einmal urteilen. Erst fragen, dann:
@@ -57,7 +59,7 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Ausschl
 | `/outreach-qualify 80` | Startet direkt für Kampagne 80 |
 | `qualifiziere leads für kampagne 80` | Startet direkt für Kampagne 80 |
 
-**Batch-Größe abfragen** (wie /outreach-generate): Default 10, Optionen 50/100/200.
+**Batch-Größe** nur bei offener Entscheidung abfragen (Default 10, Optionen 50/100/200). Die vereinbarte Gesamtmenge und feste IDs begrenzen alle Batches zusammen. Eine Stichprobe nie aus der offenen Queue auffüllen.
 
 ## Phase 0: Vorprüfung — kein paralleler Server-Lauf
 

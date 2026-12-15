@@ -1,21 +1,19 @@
 ---
 name: demo-anzeigen
-description: Baut fertige Werbeanzeigen-Konzepte für einen Lead (Meta/Instagram oder Google), eine fertige Stellenanzeige oder einen 30-Tage-Content-Plan aus seiner Website. Verwenden bei „Demo-Anzeigen“, „Anzeigen-Konzepte für den Lead“, „Facebook-Anzeigen entwerfen“, „Google-Anzeigen“, „Stellenanzeige erstellen“, „Recruiting-Anzeige“, „Content-Plan“ oder wenn das Offer der Kampagne Anzeigen oder Inhalte sind. Nichts wird geschaltet.
+description: Erstellt lokale Anzeigentexte mit Bildideen, eine Stellenanzeige oder einen Content-Plan als zugesagte Demo. Für „Anzeigenkonzepte für den Lead“, „Recruiting-Anzeige als Demo“ oder „versprochenen Redaktionsplan entwerfen“. Für ein fertig gestaltetes Anzeigenmotiv demo-creative nutzen. Keine Schaltung.
 ---
 
 # Demo-Anzeigen
 
-Drei fertige Anzeigen (oder eine Stellenanzeige, oder ein Content-Plan), die der Lead sofort
-schalten bzw. posten könnte. Geschaltet wird nichts; es gibt kein Werbekonto.
+Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer Antwort“) beachten. Übersicht über `outreach-inbox`, Auswahl eines Falls, danach die tatsächlich gesendete Variante und den Verlauf prüfen. Ohne Plugin den Nutzer auswählen und den Verlauf belegen lassen. Bei Empfänger- oder Postfachwechsel stoppen. Keine Werbekonten öffnen. Bei synthetischen Proben nur die vorgegebenen Testangaben nutzen.
 
 Wissen (alle unter `../fulfillment-referenzen/references/`): `qualitaet.md`, `recht-und-grenzen.md` (Branchen mit
 Werberegeln, Stellenanzeigen), `webseiten-bauplan.md` (Darstellung).
 
 ## Eingaben
 
-- Offer der Kampagne (welche Art: Meta, Google, Stellenanzeige, Content-Plan)
-- Lead: Website und Google-Bewertungen live lesen; Firma, Ort und Telefon aus `list_leads`
-  (`lead-kontext.md`); den Recherche-Bericht nur, wenn der Nutzer ihn aus der App kopiert
+- Zugesagte Art, Anzahl, Format und Detail. Die Mengen unten sind Muster, keine Vorgabe gegen die Zusage.
+- Belegte Angaben zur ausgewählten Firma aus Website, Bewertungen oder vorliegendem Material. Keine Abrufe auf Vorrat.
 - Für Stellenanzeigen: die offene Stelle (Karriereseite, Jobportale, Recherche). Ohne erkennbare
   Stelle: den Nutzer fragen, welche Rolle typisch gesucht wird, und als Beispiel kennzeichnen.
 
@@ -57,13 +55,10 @@ Leistungen, erste Zeile ausformuliert, Bildidee. Mischung aus Wissen, Einblick, 
 
 ## Bilder
 
-Standard ohne Bildgenerierung: Bildideen mit Bezug auf vorhandene Fotos des Leads. Bildgenerierung
-nur, wenn ein Werkzeug vorhanden ist und der Nutzer Kosten und Nutzung freigibt; keine Personen
-erfinden, die als Team des Leads wirken.
+Bildideen mit Bezug auf erlaubte Fotos des Betriebs beschreiben. Keine externe Bildgenerierung starten. Ist ein gestaltetes Motiv zugesagt, `demo-creative` dafür nutzen. Eine Bildidee erfüllt diese Zusage nicht.
 
-## Darstellen und ausliefern
+## Lokal darstellen und prüfen
 
-Eine Seite (HTML, schlicht) mit den Anzeigen als Karten: Bild oder Bildidee oben, Texte darunter,
-Zeichenzahlen klein daneben. Keine Logos oder Oberflächen von Meta oder Google nachbauen; neutral
-„So könnte die Anzeige aussehen“. Prüfen nach `qualitaet.md` (harte Punkte) und Branchenregeln,
-dann `demo-ausliefern`. Alternativ als Dokument zum Verschicken.
+Eine schlichte lokale Seite mit Anzeigen als Karten: Bildidee oben, Texte darunter, Zeichenzahlen klein daneben. Ohne Dateien die Karten als Text im Chat zeigen. Keine Logos oder Oberflächen von Meta oder Google nachbauen. Neutral „So könnte die Anzeige aussehen“.
+
+Die getrennte Empfängerversion anhand von `qualitaet.md` und den Branchenregeln prüfen. Stimmen Firma, Zielgruppe, Zahl der Motive, Zeichenlängen, Bildrechte und zugesagte Formate? Keine internen Prompts oder Fremddaten beilegen. Nur die Checkliste nutzen, danach stoppen. Kein Upload, kein Speichern am Lead oder im Postfach, kein Versand.

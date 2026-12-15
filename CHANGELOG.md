@@ -1,5 +1,11 @@
 # Changelog
 
+## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
+
+- **outreach 0.20.0:** Vor dem Setup Ziel, Leistung und Zielgruppe eingrenzen. Je Zielgruppe konkrete Angebote mit Probe entwickeln. Nach der Kampagnenvorbereitung einen persönlichen Skill anbieten. Antworten zuerst als Übersicht zeigen, den ausgewählten Fall anhand der tatsächlich versandten Fassung bearbeiten und für die Optimierung einen Test empfehlen.
+- **datenbeschaffung 0.7.0:** Vergleichbare Stichproben je Suchweg und Maps-Kategorie planen, bestätigte Einzelangebote in einem Testbudget zusammenfassen und den Zusatznutzen mit dem lokalen Rechner prüfen. Die große Suche bleibt eine eigene Entscheidung.
+- **fulfillment 0.2.0:** Nach Abstimmung der ersten Fassung eigene Skills pro Lieferablauf erzeugen. Lokale Entwürfe für einzelne Empfänger, eine Videoübung und einen optionalen lokalen MP4-Schnitt ergänzen. Veröffentlichung, Speichern und Versand bleiben getrennt.
+
 ## 2026-11-27 – datenbeschaffung 0.6.1 (DealSupply ist der Standardweg, externe Quellen die Ausnahme)
 
 DS-398, Ergänzung von Giuliano vom 26.11.2026: Die Skills lasen sich, als bräuchten Kunden standardmäßig einen Apify-Zugang.

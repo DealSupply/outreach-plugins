@@ -1,17 +1,17 @@
 ---
 name: demo-leadliste
-description: Baut für einen Lead, der Neukunden braucht (Agentur, Berater, Dienstleister, Handwerk), ein kleines Lead-System, das schon 30–50 passende Wunschkunden gefunden hat, als Türöffner „habe dir ein System eingerichtet, das schon … passende Kunden gefunden hat“. Verwenden bei „Demo-Leadliste“, „Lead-System als Demo“, „passende Kunden für … finden“, „Leadliste für den Lead“ oder wenn das Offer der Kampagne ein Outreach- oder Lead-System ist. Nutzt das Plugin datenbeschaffung im Geschenk-Modus.
+description: Erstellt eine lokale Firmenliste mit begründeter Passung als zugesagtes Muster für den ausgewählten Empfänger. Für „Demo-Leadliste“, „Firmenliste als Türöffner“ oder „Wunschkundenliste für den Lead“. Keine eigene Akquiseliste, keine Kampagnensuche und kein Import.
 ---
 
 # Demo-Leadliste
 
-Dem Lead zeigen, dass ein System für ihn passende Kunden findet, mit einer kleinen, sauberen
-Liste als Beweis und einem Satz je Firma, warum sie passt. Gerahmt wird **das System**, nicht
-„ich schicke dir Leads“ (Regel aus `outreach-copy`, `references/marketing-offer.md`).
+Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer Antwort“) beachten. Übersicht über `outreach-inbox`, dann Auswahl und tatsächlich gesendete Variante prüfen. Ohne Plugin die Auswahl und den Verlauf anhand der Nutzerangaben klären. Bei Empfänger- oder Postfachwechsel stoppen.
+
+Die Liste zeigt, welche Firmen zu den Zielkunden **des Empfängers** passen. Pro Firma einen belegten Grund nennen. Anzahl, Region und Art der Zusage übernehmen. Ein eingerichtetes System oder ein früherer Suchlauf darf nur behauptet werden, wenn belegt. Eine Liste allein ersetzt kein versprochenes System. Für Proben ausschließlich klar gekennzeichnete fiktive Einträge verwenden.
 
 Wissen: `../fulfillment-referenzen/references/recht-und-grenzen.md` (nur Firmendaten),
 `../fulfillment-referenzen/references/qualitaet.md`. Beschaffung: Plugin **datenbeschaffung**
-(Einstieg `datenbeschaffung`).
+(Fachreferenzen nur bei Verfügbarkeit).
 
 ## Geschenk-Modus der Datenbeschaffung
 
@@ -24,11 +24,10 @@ von `datenbeschaffung` gilt:
 | Phase 2: Weg wählen | **gilt** |
 | Phase 2b: Datenumfang | **gilt**, nur Firmendaten (siehe unten) |
 | Phase 3: Abgleich mit dem eigenen Bestand | **entfällt** (es sind nicht die Leads des Nutzers) |
-| Phase 4: Kosten nennen, **harter Deckel**, Freigabe | **gilt**: Pilot mit höchstens 50 Treffern, Deckel 2 $ |
+| Phase 4: Kosten nennen, **harter Deckel**, Freigabe | nur bei separatem Beschaffungsauftrag: höchstens 50 Treffer, externe Gesamtkosten höchstens 2 USD und nur nach ausdrücklicher Zustimmung. Kein Kreditbudget aus USD ableiten. |
 | Phase 5: `listen-qualitaet`, Verifizierung, Import | **entfällt**: kein Import in die App des Nutzers, keine Kampagne, keine E-Mail-Verifizierung |
 
-Die Datenbeschaffung endet hier ausnahmsweise bei der bereinigten CSV. **Nie** per `import_leads`
-in das Konto des Nutzers laden und **nie** einer Kampagne zuordnen.
+Die Datenbeschaffung endet bei der bereinigten lokalen Tabelle. **Nie** in die App, eine Kampagne, ein CRM oder eine Versandliste importieren, auch nicht über `import_leads`, `import_people`, `import_prospect_entries`, `add_leads_to_campaign` oder eine automatische Übergabe. Wege mit zwingendem Import ausscheiden. Keine Ansprache der gelisteten Firmen.
 
 ## Ablauf
 
@@ -40,10 +39,9 @@ ICP-Satz nach dem Muster aus `datenbeschaffung` bestätigen lassen:
 
 ### 2. Beschaffen (15 Min., kleiner Pilot)
 
-`datenbeschaffung` im Geschenk-Modus (Tabelle oben) fahren. Kosten nennen, Deckel 2 $ setzen,
-ausdrückliche Freigabe abwarten; die Kosten fallen im Apify-Konto des Nutzers an. Ist das Plugin
-nicht installiert: auf `fulfillment-setup` verweisen oder nach Rücksprache 20–30 Firmen per Websuche
-von Hand zusammenstellen.
+Für die Vorschau nur bereits vorliegende freigegebene Firmendaten prüfen. Fehlende Treffer als Lücke nennen. Nicht zum normalen Einstieg `datenbeschaffung` zurückspringen: die vorstehende Tabelle ist eine Checkliste, keine Übergabe. Keine Datenbankübernahme, keine reguläre Vergleichssuche und keine automatische Ansprache.
+
+Nur bei einem eigenen zusätzlichen Beschaffungsauftrag einen **importfreien** Weg aus dem Katalog wählen. Quellen und Konditionen vorab belegen. Externe Kosten einschließlich Nachproben zusammen auf 2 USD begrenzen. Interne Credits nur bei einem eigenen, präzise begrenzten und bestätigten Angebot für einen importfreien Weg. Jeder weitere Versuch benötigt ein neues Ja innerhalb des Deckels. Keine bezahlte Suche, wenn Kosten unklar oder nicht begrenzbar sind. Unterhalb der Zielmenge lieber die belegte Teilmenge mit Lücke nennen. Bei ausschließlich falschen Treffern Filterkorrektur vorschlagen und stoppen. Keine Firmen erfinden oder fehlende Menge als geliefert markieren.
 
 ### 3. Bereinigen und begründen (10 Min.)
 
@@ -61,15 +59,12 @@ Eine Seite (HTML, schlicht, Grundlage `../fulfillment-referenzen/references/webs
 
 1. „So findet ein Lead-System passende Kunden für [Lead]“, Entwurfs-Hinweis von [Absender]
 2. Der Wunschkunde (ICP-Satz) und woran das System ihn erkennt
-3. Ergebnis des ersten Laufs: Anzahl gefunden, Region, Datum
-4. Die ersten 10 Einträge als Vorschau mit „Warum passend“
+3. Tatsächlich belegte Anzahl, Region und Stand der Daten
+4. Bis zu 10 geprüfte Einträge als Vorschau mit „Warum passend“
 5. Was als Nächstes möglich wäre (mehr Regionen, laufende Suche), nur nach Angaben des Nutzers
 
-Die vollständige Liste (CSV) **nicht** öffentlich mitveröffentlichen; sie geht nach der Antwort per
-Mail an den Lead. Hinweis zur Nutzung: „nur Firmen, öffentlich erreichbare Kontakte; Ansprache nach
-den geltenden Regeln für Werbung“.
+Die vollständige CSV lokal und getrennt von der Vorschauseite halten. Ohne Dateizugriff eine Tabelle im Chat zeigen, nicht als erzeugte CSV bezeichnen. Keine vollständige Liste veröffentlichen oder automatisch anhängen.
 
-### 5. Prüfen und ausliefern
+### 5. Lokal prüfen und stoppen
 
-`qualitaet.md` (harte Punkte) und Stichprobe von 5 Einträgen gegen die Websites, dann
-`demo-ausliefern`.
+`qualitaet.md` nur als Checkliste verwenden. In der getrennten Empfängerversion Spalten, Dubletten, Quellen, tatsächliche Anzahl und mindestens fünf Einträge (bei kürzeren Listen alle) gegen die Belege prüfen. Keine internen Spalten, aktiven Tabellenformeln oder Daten früherer Fälle. Fehlende Prüfungen benennen. Kein Kampagnenimport, kein Upload, kein Speichern am Lead oder im Postfach, kein Versand.

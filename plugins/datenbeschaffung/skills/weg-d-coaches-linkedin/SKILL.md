@@ -16,7 +16,9 @@ aus `../datenbeschaffung-referenzen/references/apify-actors.md`.
 Voraussetzungen vom Master: bestätigter ICP-Satz, Zugriffsweg steht (`../datenbeschaffung-referenzen/references/zugriff.md`),
 Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
-Welcher der fünf Coach-Wege für wen passt und was er je 1.000 Leads kostet, zeigt die Tabelle im Einstieg `datenbeschaffung`, Phase 2. Die Wege finden kaum dieselben Coaches: Wer mehr Menge braucht, kombiniert sie, statt einen Weg zu überdehnen.
+`datenbeschaffung-quellenstrategie` prüft zuerst über `outreach-personensuche` in DealSupply aktuelle Rollen, Titelvarianten und Firmengröße. Nur wenn etwa die selbstständige Tätigkeit nicht ausreichend erkennbar ist, LinkedIn ausdrücklich gewünscht wird oder das DealSupply-Konto fehlt, extern ergänzen. Bei Geschenk oder persönlicher Demo zu `demo-leadliste`, kein Import.
+
+`datenbeschaffung-pilot` zählt neue passende Personen anhand des Profil-Links, nicht der Domain. Ein interner Trainer ist nicht automatisch ein selbstständiger Coach. Aktuelle Rolle und konkretes Angebot belegen, Personenort und Firmensitz trennen. Den Anteil mit eigener Website oder geschäftlicher E-Mail separat an `listen-qualitaet` melden.
 
 ## Schritt 1 — Filter statt Freitext (die wichtigste Regel)
 
@@ -73,9 +75,7 @@ beurteilen, und deutlich billiger als das volle Profil.
 }
 ```
 
-Kosten vorher nennen (Short-Preis je Profil: `kosten.md`), Deckel ≤ 0,50 $. Auswertung: Headline und
-Titel gegen den ICP halten — **ab ~70 % Fit skalieren**, darunter Titelvarianten schärfen oder
-`companyHeadcount` lockern und den Piloten wiederholen.
+Vor Short-Test, segmentierter Menge, Full-Profilen und optionaler E-Mail-Suche den aktuellen Preis, genaue Profile bzw. Filter und Höchstmenge vorlegen. Erst nach ausdrücklicher Bestätigung mit hartem Teildeckel pro Schritt starten (Short-Pilot höchstens 0,50 $). `maxItems` an die vereinbarte Probe anpassen. Bei vielen angestellten Trainern die Titel und Größenfilter nachschärfen. Erst nach Pilotvergleich die Menge anbieten.
 
 ## Schritt 3 — Skalierung
 
@@ -101,8 +101,7 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in linkedin.json \
   --quelle "apify:<actor-id> <datum>" --land <de|at|ch> --out leads-<nische>-<region>-<datum>.csv
 ```
 
-`position`, `headline`, `linkedin_url` und `connections` als Zusatzspalten mitgeben — die Plattform
-liest LinkedIn nicht, ohne Import fehlen sie der Mail. `build_csv.py` übersetzt die Rohfelder
+`position`, `headline`, `linkedin_url` und belegte `connections` als Zusatzspalten mitgeben, damit die Herkunft der Rollenangaben erhalten bleibt. `build_csv.py` übersetzt die Rohfelder
 (`jobTitle`, `linkedinUrl`, `connectionsCount`) selbst; was es nicht kennt, mit `--keep`
 mitnehmen (`csv-spalten.md`).
 

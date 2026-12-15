@@ -1,6 +1,6 @@
 ---
 name: outreach-setup
-description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwenden bei „outreach einrichten“, „setup“, „Plugin einrichten“, „MCP verbinden“, „funktioniert die Verbindung“, „welche Workspaces habe ich“, „Workspace wechseln“, „alte Skills aufräumen“ oder direkt nach der Installation. Führt durch Verbindung, Workspace-Wahl, Prüfung, Aufräumen alter Skill-Kopien und erste Schritte – ohne kostenpflichtige Aktionen.
+description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwenden bei „outreach einrichten“, „setup“, „Plugin einrichten“, „MCP verbinden“, „funktioniert die Verbindung“, „welche Workspaces habe ich“, „Workspace wechseln“, „alte Skills aufräumen“ oder auf Wunsch nach der Installation. Keine Voraussetzung für Beratung oder Demo-Entwürfe. Führt durch Verbindung, Workspace-Wahl, Prüfung, Aufräumen alter Skill-Kopien und erste Schritte: ohne kostenpflichtige Aktionen.
 ---
 
 # Outreach einrichten
@@ -8,6 +8,12 @@ description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwend
 Ziel: Das Plugin ist installiert, die Verbindung zur Outreach-App steht, es gibt keine doppelten
 alten Skills, und der Nutzer weiß, wo er anfängt. **Nichts Kostenpflichtiges** in diesem Ablauf –
 keine Lead-Läufe, kein Scraping, keine Generierung. Nur lesende Prüfungen.
+
+**Beratung zuerst.** Für Zielgruppe, Angebot und eine Demo im Gespräch brauchst du keine Verbindung.
+Erst bei ausdrücklichem Setup-Wunsch oder wenn der vereinbarte nächste Schritt die App braucht,
+den nötigen Abschnitt ausführen. Aus „Kundengespräch v1“ und „Offer-Briefing v1“ Ziel, Datenweg
+und bisherige Entscheidungen übernehmen. Nach einem Verbindungstest zum offenen Punkt zurückkehren.
+Der Test erlaubt weder Aufräumen noch Kampagnenänderungen.
 
 ## 1. Umgebung erkennen
 
@@ -149,7 +155,7 @@ Rufe `list_workspaces` auf (nur lesend). Eine Verbindung gilt für alle Workspac
 
 - **Ein Workspace:** in einem Satz nennen („Du arbeitest im Workspace Muster GmbH.“) und weiter.
 - **Mehrere:** kurz zeigen (Name, Rolle, Plan; den Standard mit `default: true` markieren) und
-  fragen, in welchem gearbeitet wird. Die Wahl gilt für das ganze Gespräch. Ist es nicht der
+  eine bereits getroffene Wahl zuordnen, nur bei Unklarheit nachfragen. Die Wahl gilt für das ganze Gespräch. Ist es nicht der
   Standard, die Kampagnen mit `list_campaigns(workspace=<uuid>)` neu zählen und Guthaben und Plätze
   mit `get_credit_balance(workspace=<uuid>)` neu lesen (Credits gehören zum Workspace). Wie die Skills den
   Workspace mitgeben: Workspace-Regel im Skill `outreach`.
@@ -167,14 +173,15 @@ zusätzlich zum Plugin und sind oft veraltet.
 
 1. Suche Ordner mit den Namen `outreach-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
    `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, `outscraper-bulk`.
-2. Zeige die Liste und frage, ob sie gelöscht werden sollen.
+2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
+   Ordner, die solche Skills enthalten, nie anfassen. Die konkreten Pfade zeigen und nachfragen.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
 
 In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schritt.
 
 ## 4. Datenbeschaffung
 
-Frage: „Willst du neue Leads selbst beschaffen (Apify oder Outscraper im eigenen Konto)?“
+Nur wenn für die Einrichtung relevant und noch offen: „Willst du neue Leads selbst beschaffen (Apify oder Outscraper im eigenen Konto)?“
 
 - **Ja:** Plugin `datenbeschaffung` aus demselben Marketplace installieren und danach
   `datenbeschaffung-setup` ausführen (Apify-Zugang prüfen)

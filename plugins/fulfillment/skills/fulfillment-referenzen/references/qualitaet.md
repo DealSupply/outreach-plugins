@@ -1,7 +1,6 @@
 # Qualitätsprüfung vor dem Veröffentlichen
 
-> Referenz für alle `demo-*`-Skills. Erst wenn alle harten Punkte erfüllt sind, geht die Demo an
-> `demo-ausliefern`. Ergebnis der Prüfung dem Nutzer kurz als Liste zeigen.
+> Für alle Demoarten. Die Prüfung endet bei der lokalen Vorschau. Veröffentlichung und Speicherung am Lead sind zwei separate Aufträge mit jeweils eigener Entscheidung in `demo-ausliefern`. Ergebnis der Prüfung knapp zeigen.
 
 ## Harte Punkte (alle Demo-Arten)
 

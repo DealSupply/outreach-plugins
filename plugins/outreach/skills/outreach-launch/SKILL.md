@@ -19,7 +19,7 @@ DealSupply gehört.
 
 Ausführliche Lehre: `references/technisches-setup.md` (Domains, Zapmail, DNS, Postfächer,
 Warm-up, Versand-Einstellungen, Kosten) und `references/launch-und-optimierung.md` (Einrichten in
-Instantly, Hochfahren, Launch-Check, Nachtelefonieren, KPIs, Stopp-Schwellen, Diagnose, A/B-Tests,
+Instantly, Hochfahren, Launch-Check, Antwortprüfung, Messung, Diagnose, A/B-Tests,
 Antworten). Bei einem Widerspruch zu `outreach-copy` gilt `outreach-copy`; zwischen diesen
 Referenzen und dieser SKILL.md gilt diese SKILL.md.
 
@@ -27,20 +27,18 @@ Referenzen und dieser SKILL.md gilt diese SKILL.md.
 
 | Schritt | Wo | Skill / Werkzeug |
 |---|---|---|
-| Leads beschaffen (eigenes Apify-/Outscraper-Konto), bereinigen, verifizieren, importieren | beim Kunden, Import in DealSupply | `datenbeschaffung`, `listen-qualitaet`, `import_leads` |
+| Leads beschaffen (DealSupply zuerst, extern gezielt ergänzen), bereinigen, verifizieren, importieren | beim Kunden, Import in DealSupply | `datenbeschaffung`, `listen-qualitaet`, `import_leads` |
 | Kampagne mit Sequenz, Variablen-Prompts, Qualifizierung und Research anlegen | DealSupply | `outreach-campaign`, `outreach-copy` |
 | Qualifizieren, recherchieren, Variablen erzeugen | DealSupply | `outreach-pipeline` (`start_lead_run`) |
 | Review und Freigabe | DealSupply | `outreach-verify` (`approve_lead_variables`, `reject_lead_variables`) |
-| Übergabe an Instantly: Push (Verknüpfung, Variablen-Zuordnung, Sequenz-Übertragung, Lead-Push) oder CSV-Export | Push: DealSupply-Oberfläche, Reiter „Instantly" der Kampagne; CSV: Oberfläche oder MCP | Push: kein MCP-Tool; CSV: `outreach-export` (Zweck `sending`) |
+| Übergabe an Instantly: Push (Verknüpfung, Variablen-Zuordnung, Sequenz-Übertragung, Lead-Push) oder CSV-Export | Push: DealSupply-Oberfläche, Reiter „Instantly" der Kampagne; CSV: Oberfläche oder MCP | Push: verfügbare Fachwerkzeuge nach Phase 2; CSV: `outreach-export` (Zweck `sending`) |
 | Domains, Postfächer, DNS, Warm-up | beim Kunden (Domain-Anbieter, Zapmail, Instantly) | `references/technisches-setup.md` |
 | Versand, Zeitplan, Limits, A/B-Varianten | Instantly | `references/launch-und-optimierung.md` |
 | Antworten, Nachtelefonieren, Termine | Postfach, Telefon, CRM | `references/launch-und-optimierung.md` |
 | Angeschriebene Leads ins CRM Close spiegeln (Stufe, Antwort, Briefing; Smart Views für die Caller) | DealSupply → Close-Org des Kunden; einrichten in der App unter Integrationen → Close | Stand per `get_close_status`, je Kampagne an/aus per `set_close_sync` (ab MCP 4.8.0) |
 | Kontaktstatus zurück nach DealSupply (kontaktiert, geantwortet, gesperrt) | DealSupply | Kontaktstatus-Sync der Instantly-Integration, sonst `mark_leads_contacted` |
 
-Der Agent kann weder Instantly noch Zapmail noch einen Domain-Anbieter bedienen. Er erklärt die
-Schritte, prüft Angaben des Nutzers gegen die Checklisten und erledigt die DealSupply-Seite per MCP.
-Käufe und Abos (Domains, Zapmail, Instantly) entscheidet und bezahlt der Kunde.
+Instantly kann bei passendem Zugang über `outreach-instantly` gelesen werden. Für DealSupply-Übertragungen die Fachwerkzeuge verwenden. Bei fehlender Funktion über die App führen. Käufe und Abos entscheidet und bezahlt der Kunde. Alle folgenden Empfehlungen zur Versandkonfiguration sind Richtwerte, keine Zusage oder Aufforderung zur automatischen Änderung. Eine Pause nur empfehlen, nie ungefragt setzen.
 
 ## Regeln
 
@@ -49,8 +47,7 @@ Käufe und Abos (Domains, Zapmail, Instantly) entscheidet und bezahlt der Kunde.
 2. **Mehr Volumen heißt mehr Postfächer, nie mehr Mails pro Postfach.** 30 Mails pro Inbox und Tag,
    immer. Langsam hochfahren über „Campaign slow ramp“ am Postfach (Start 2, jeden Tag 2 mehr, an
    Tag 15 bei 30); die Kampagne bekommt gleich Postfächer mal 30 (300 bei 10 Inboxen).
-3. **Tracking aus.** Open- und Link-Tracking aus, keine Links in den Mails. Einschalten nur, wer
-   Öffnungen nutzt, um in den ersten Minuten anzurufen (selbst oder mit Cold-Calling-Team).
+3. **Tracking aus.** Open- und Link-Tracking aus, keine Links in den Mails. Aus einer Öffnung keinen Anruf ableiten.
 4. **Stopp vor Optimierung.** Beschwerdequote über 0,3 % oder Bounce Rate über 5 %: Versand
    anhalten, nicht weiterlaufen lassen.
 5. **Sperren gelten im ganzen Workspace und dauerhaft.** Abmeldungen und Beschwerden werden in
@@ -80,7 +77,9 @@ abhaken.
    zuerst `outreach-verify`. Ab MCP 4.32.0 nennt `list_lead_views(place="review", campaign_id,
    with_counts=true)` die Zahlen der Review-Reiter der App in einem Aufruf (offen, freigegeben,
    exportiert, abgelehnt), ohne die Leads zu laden.
-3. Übergabe in der Oberfläche: Im Reiter „Instantly" der Kampagne die Instantly-Kampagne verknüpfen
+3. Wenn verfügbar `get_instantly_status` lesen. Bei offener Einrichtung, laufendem Job, fehlender Zuordnung oder unklarem Ziel zuerst stoppen. Eine Verknüpfung (`link_instantly_campaign`), die Variablenzuordnung (`get_instantly_variables`, `set_instantly_variable`) und Auto-Push (`set_instantly_auto_push`) nur über die vorhandenen Werkzeuge und auf konkreten Auftrag ändern. Vor Aktivierung die Versandwirkung erklären und bestätigen lassen. Mit `transfer_mails_to_instantly` zuerst Vorschau ohne Bestätigung zeigen. Erst nach ausdrücklichem Ja `confirm=true`. Bei Remote-Unterschieden den zweiten Vergleich zeigen, Überschreiben nur nach erneutem Ja zu genau diesen Änderungen. Mit `push_leads_to_instantly` gesonderte Vorschau einschließlich Empfängerzahl und ungeprüfter Adressen holen. Eine laufende Kampagne kann sofort senden. Nur nach eigenem Ja mit dem aktuellen Vorschau-Token bestätigen. `confirm_unchecked` nur mit expliziter Zustimmung dazu. Bei `selection_changed` neu vorlegen. Kein Wiederholen eines unklaren Pushes, erst Job und Status prüfen.
+
+   Alternativ in der Oberfläche: Im Reiter „Instantly" der Kampagne die Instantly-Kampagne verknüpfen
    oder anlegen, die Sequenz übertragen, die Variablen-Zuordnung vervollständigen (ungemappte
    Pflicht-Platzhalter blockieren den Push), die Vorschau mit einem freigegebenen Lead ansehen,
    dann die Leads pushen. Auto-Push überträgt Freigaben sofort, aus der Oberfläche wie über den MCP
@@ -105,8 +104,7 @@ abhaken.
      `approve_lead_variables` dann `instantly.unchecked_addresses` und `instantly.only_deliverable`
      (`outreach-verify`); eine Zahl über 0 dem Nutzer vor weiteren Freigaben sagen.
    - Nach einer Übertragung zeigt die App im Reiter „Versand“, wie viele Leads in Instantly angekommen sind
-     und wie viele nicht, je Grund mit dem, was zu tun ist. Über den MCP gibt es diese Zahlen nicht: Fragt
-     der Nutzer, warum Leads in Instantly fehlen, dorthin verweisen. Ein freigegebener Lead, dessen
+     und wie viele nicht, je Grund mit dem, was zu tun ist. Bei vorhandenem `get_instantly_status` zuerst `last_push_outcome` und aktive Jobs prüfen, fehlende Angaben in der App nachsehen. Ein freigegebener Lead, dessen
      Kontaktstatus noch `not_contacted` ist, ist nicht angekommen oder wartet noch.
    Adressen, die erst die Recherche gefunden hat (Leads ohne E-Mail importiert), sind nicht
    verifiziert: vor dem Versand die Verifizierung in Instantly einschalten oder die Adressen
@@ -120,33 +118,19 @@ Kampagne in Instantly einrichten, Launch-Check und Hochfahren nach
 `references/launch-und-optimierung.md`. Kern des Launch-Checks ist die Stichprobe der ersten
 40 AI-Opener: Fallen mehr als 8 durch, nicht starten, sondern in DealSupply nachschärfen (Ablehnung mit
 `reject_lead_variables` plus `set_lead_email_feedback`, Prompt über `outreach-campaign`).
-Ab Tag 1 nachtelefonieren.
+Bei eingehenden Antworten `outreach-inbox` zuerst nur für die Übersicht nutzen. Keine telefonische Ansprache aus einem Öffnungssignal ableiten.
 
-## Phase 4: Auswerten (wöchentlich, ab Woche 4)
+## Phase 4: Auswertung
 
-30 Minuten pro Woche mit den Instantly-Zahlen gegen die KPI-Benchmarks. Diagnose immer in der Kette
-Beschwerden und Bounces → Open Rate → Reply Rate → Termine. Einzelne Tage nicht bewerten.
+Mit `outreach-analytics` nur vergleichbare Kohorten und tatsächliche Erstkontakte auswerten. Öffnungen sind kein Beleg für Interesse. Bei ernsthaften Zustellproblemen zuerst die Ursache klären.
 
-Richtwerte (Stand 17.11.2026, Tabelle in `references/launch-und-optimierung.md`): Antwortrate ab 5 % gut,
-Ziel 10 bis 20 %, hängt stark vom Angebot ab. Positive Antworten mindestens 10 % der Antworten, Ziel 20 bis
-30 %. Die Öffnungsrate ist keine gute Kennzahl mehr; wenn gemessen, über 50 %, Ziel 80 bis 90 %. Die
-Grenzen zum Handeln stehen in der Tabelle unten.
+## Phase 5: Eine Änderung empfehlen
 
-## Phase 5: Optimieren — was ändern?
-
-| Befund | Was ändern | Wo |
-|---|---|---|
-| Beschwerdequote über 0,3 % | Versand stoppen, Betreff und Zielgruppe prüfen | Instantly, dann `outreach-copy` bzw. `datenbeschaffung` |
-| Bounce Rate über 5 % | Versand stoppen, Liste bereinigen und neu verifizieren | `listen-qualitaet`; Bounces landen per Sync als `do_not_contact` |
-| Open Rate unter 40 % (nur messbar, wenn Tracking bewusst an ist) | erst Domain-Reputation und Warm-up, dann Betreffzeilen | `references/technisches-setup.md`, `outreach-copy` |
-| Reply Rate unter 0,5 % nach 200+ Mails je Variante | **Offer** neu (andere Karte, nicht andere Formulierung) | `outreach-copy` (Marketing-Offer), dann `outreach-campaign` |
-| Reply Rate unter 1 %, Mail lang oder generisch | **Copy**: kürzen, `intro`-Prompt schärfen | `outreach-copy`, `outreach-campaign` |
-| viele negative Antworten | **Liste**: Zielgruppe falsch, ICP schärfen | `datenbeschaffung` (ICP), Qualifizierung in `outreach-campaign` |
-| Antworten, aber keine Termine | nachtelefonieren, nicht die Mail ändern | `references/launch-und-optimierung.md` |
+`outreach-optimierung` empfiehlt einen passenden Versuch, ohne ihn selbst zu starten. Für Varianten die Entscheidung der App übernehmen, keine selbst erfundene Mindestgröße und keinen automatischen Gewinner setzen.
 
 Tests sind eine Option für Erfahrene (standardmäßig aus): Varianten von Mail 1 gehören nur in den
 Launch-Check, wenn der Nutzer beim Anlegen Tests gewählt hat. Getestet wird immer nur eine Variable,
-mindestens 100 (besser 200) Mails je Variante und 7 Tage, in
+nach dem Stand der App, möglichst in
 der Reihenfolge Offer → Betreff → Opener-Angle → CTA → FUP-Timing. Einen einzelnen Variablen-Prompt
 (etwa `intro`) ändert `update_ai_variable`. Betreff, Text oder Wartezeit einer einzelnen Mail ändert
 ab MCP 4.27.0 `update_campaign_mail` (Ablauf in `outreach-campaign`, „Gezielt ändern“): Das ist bei
