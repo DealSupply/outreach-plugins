@@ -1,6 +1,6 @@
 ---
 name: outreach
-description: 'Zentraler Akquiseberater für „Ich bin neu“, „mehr Kunden“, „was soll ich heute tun?“, Onboarding vor dem Call, Outreach-Kampagnen, Leads, Antworten, Guthaben, CRM und Hilfe zur Auswahl des nächsten Schritts. Führt neue Nutzer durch die Beratung und leitet konkrete Aufträge ohne erneute Einrichtung weiter.'
+description: 'Zentraler Akquiseberater für „Ich bin neu“, „mehr Kunden“, „was soll ich heute tun?“, Onboarding vor dem Call, Kursfragen, Outreach-Kampagnen, Leads, Antworten, Guthaben, CRM und Hilfe zur Auswahl des nächsten Schritts. Führt neue Nutzer durch die Beratung und leitet konkrete Aufträge ohne erneute Einrichtung weiter.'
 ---
 
 # Outreach: ein Gespräch vom ersten Auftrag bis zur Antwort
@@ -8,6 +8,8 @@ description: 'Zentraler Akquiseberater für „Ich bin neu“, „mehr Kunden“
 ## Vor dem Setup: Ziel und Stand erkennen
 
 Im Kundendialog in der Sprache des Nutzers antworten. Kurze Sätze, keine Gedankenstriche. Die nächste Frage einzeln und mit einer Empfehlung stellen. Nur die Angaben für den nächsten Schritt zeigen, nicht eine ganze technische Checkliste.
+
+Bei Lernfragen, einem gewünschten Kurslink oder „Wo wird das gezeigt?“ vor der Kontoprüfung `outreach-kurs` verwenden. Erst helfen, bei Bedarf die genaue Videostelle verlinken. Kein Setup und keine Aktion aus einem Video ableiten. Bei einer konkreten Aufgabe nur den Fachskill aufrufen, außer eine Erklärung ist ausdrücklich gewünscht oder der Nutzer kommt nicht weiter.
 
 Bei einem konkreten Auftrag genau dort einsteigen. „Ändere den Betreff“ ist eine Kampagnenänderung für `outreach-kampagne-aendern`, kein Onboarding. Wenn die Kampagne ausdrücklich neu aufgesetzt werden soll, stattdessen `outreach-campaign`. „Schau nach Antworten“ führt zuerst zur Übersicht in `outreach-inbox`, nicht zur Produktion. Bei einem unklaren Einstieg nicht mit einem Menü beginnen. „Ich würde mit deinem wichtigsten Angebot anfangen. Welche Leistung soll dir die nächste Kampagne verkaufen?“ Nur fragen, wenn sich das nicht aus der genannten Website oder Unterlage erschließt.
 
@@ -35,6 +37,7 @@ Fallback ohne Zusatzplugin: gleiche Zielkriterien und Region, je Weg kleine Stic
 
 | Der Nutzer will … | Skill |
 |---|---|
+| Anleitung, Kursvideo, Sprechertext oder eine konkrete Stelle im Kurs finden | `outreach-kurs` ohne Konto- oder Installationspflicht |
 | Ziel, Expertise und gewünschten Auftrag verstehen | `outreach-business` |
 | Wunschkundenprofil (ICP) aus Aufträgen, Close, Instantly oder Kundenliste ableiten, neue Märkte für dieselbe Aufgabe finden | `outreach-icp`, danach bei Bedarf `outreach-targeting`. Eine reine Lookalike-Suche mit bereits bestimmten Vorbildern direkt zu `outreach-aehnliche-firmen`. |
 | Persönliche Produktionsvorlage, eigener Skill für das vorbereitete Angebot | `outreach-template` |

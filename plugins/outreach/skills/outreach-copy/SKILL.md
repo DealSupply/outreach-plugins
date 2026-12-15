@@ -5,6 +5,8 @@ description: 'Use when user says "Cold-Mail schreiben", "Cold-Mail prüfen", "Co
 
 # Outreach Copy — Angebot, Blueprint und die Copy-Regeln der App
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 Dieser Skill gilt für alles, was über den Outreach-MCP an Text entsteht: Sequenz (Betreff und Body jedes
 Steps), die Prompts der AI-Variablen `hallo` und `intro` (mit „Angebot je Lead“ dazu
 `angebot_ausfuehrung`) und die pro Lead erzeugten Werte. Er gilt verbindlich für:

@@ -5,6 +5,8 @@ description: Use when user says "ähnliche Firmen", "Ähnliche Firmen", "mehr Fi
 
 # Ähnliche Firmen: mehr Firmen wie die guten Leads
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 > **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `list_similar_companies` läuft von selbst im Workspace des Leads bzw. der Kampagne. `find_similar_companies` bekommt `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist; das Angebot und die Übernahme zu Beispiel-Websites ebenso. Mit `lead_id`, `campaign_id` oder `list_id` gilt der Workspace des Objekts.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.

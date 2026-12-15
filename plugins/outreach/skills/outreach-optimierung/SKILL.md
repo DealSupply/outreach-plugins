@@ -5,6 +5,8 @@ description: 'Für „Meine Kampagne läuft schlecht“, „Was ändere ich als 
 
 # Eine Ursache prüfen, nicht alles gleichzeitig ändern
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 Übernimm eine aktuelle Messung aus `outreach-analytics`. Falls sie fehlt, dort zuerst die nötige Messung holen. Bei unverbundenem Konto eine aggregierte Übersicht erbitten. Keine Rückgabe an die Diagnose auslösen, wenn nur Daten fehlen. Eine Auswahl der wichtigsten Aufgabe treffen, nicht alle Empfehlungen gleichzeitig ausgeben.
 
 | Erster belegter Engpass | Was wäre eine plausible Erklärung? | Kleinster nächster Test |

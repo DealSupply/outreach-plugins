@@ -5,6 +5,8 @@ description: Prüft über DealSupply, was in Instantly tatsächlich versendet wu
 
 # Instantly prüfen
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 ## Zugang und Zuständigkeit
 
 Bestimme den DealSupply-Arbeitsbereich eindeutig und verwende denselben `workspace` für alle zusammengehörigen Abfragen. Kläre Mehrdeutigkeiten vor dem Abruf. Prüfe die benötigten Scopes anhand der Werkzeugbeschreibung. Lies Instantly nur über `instantly_read` in DealSupply. Bei `tunnel_off` oder fehlenden Rechten benenne die Sperre und stoppe. Fordere keine API-Schlüssel an und umgehe den Zugang nicht.

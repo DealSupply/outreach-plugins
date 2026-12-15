@@ -5,6 +5,8 @@ description: 'Für „Wie läuft meine Kampagne?“, „Wie viele echte Antworte
 
 # Was die Zahlen belegen
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 1. Workspace und Kampagne eindeutig zuordnen. In `get_instantly_status` Verbindung, externes Ziel, letzte Synchronisation und Änderungen an der Sequenz prüfen. Bei mehreren Zielen nicht zusammenzählen. Bei fehlendem Zugang nur vom Nutzer mitgebrachte aggregierte Daten auswerten. Unklare Zuordnung zuerst lösen.
 2. `get_instantly_analytics(campaign_id, part="engagement")` für den gespeicherten Stand, `part="daily"` für 7, 30 oder 90 Tage, `part="variants"` für die Zahlen je Schritt und den Testentscheid der App nutzen. `refresh=true` nur für ausdrücklich aktuelle Zahlen. Ein fehlerhafter Teil ist eine Lücke, kein Nullwert. `sync_instantly` ist ein separater Abgleich, kein Teil eines reinen Leseauftrags. Ohne diese Werkzeuge die vorhandenen Berichte oder `outreach-instantly` heranziehen. Keine Vollauszüge aus dem Postfach.
 3. Vor jeder Quote Quelle, Zeitpunkt, Zeitraum, betrachtete Gruppe, Zähler und Nenner klären. Kontaktierte Leads sind weder alle importierten Leads noch die Summe versandter Mails. Nicht tägliche Einzelwerte als eindeutige Firmen summieren. Nur denselben Zeitraum mit gleich langer Antwortchance vergleichen. Bei mehreren Empfängern je Firma die Zähleinheit nennen.
