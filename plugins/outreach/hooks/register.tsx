@@ -49,7 +49,7 @@ let poller: { cancel: () => void } | null = null
 const missedRounds = new Map<string, number>()
 let spinner: { cancel: () => void } | null = null
 
-let base = 'https://app.dealsupply.ai'
+let base = 'https://app.dealsupply.com'
 
 /**
  * Which MCP servers speak the outreach tools. A server is recognised by
@@ -997,7 +997,7 @@ export const register: Register = (on, options) => {
   poller = null
   spinner = null
   missedRounds.clear()
-  base = String(options.appUrl ?? 'https://app.dealsupply.ai')
+  base = String(options.appUrl ?? 'https://app.dealsupply.com')
 
   // A standalone tool row: our card in place of the engine's result block.
   on('ui.render', { component: 'ToolResult' }, async ($, e, next) => {

@@ -29,10 +29,10 @@ Rufe `list_campaigns` auf (nur lesend).
   `4.0.0` lassen sich Leads auch nur mit Website (ohne E-Mail) importieren; darunter (auch auf 3.x)
   braucht jeder Lead eine E-Mail. Nenne die Zahl der Kampagnen und weiter mit Schritt 3.
 - **Kein Outreach-Tool verfügbar oder Anmeldung nötig:** Das Plugin bringt die Verbindung `dealsupply`
-  mit (`app.dealsupply.ai`). Angemeldet wird mit den Zugangsdaten von DealSupply.
+  mit (`app.dealsupply.com`). Angemeldet wird mit den Zugangsdaten von DealSupply.
   **Konto aus Akquise:** Wer bisher nur über Akquise in die App kam, hat oft kein eigenes Passwort,
   und die Anmeldeseite der Verbindung bietet keinen Akquise-Knopf. Dann erst in der App über Akquise
-  anmelden (`https://app.dealsupply.ai/sso/akquise` öffnen oder in Akquise auf den Link zu Outreach
+  anmelden (`https://app.dealsupply.com/sso/akquise` öffnen oder in Akquise auf den Link zu Outreach
   klicken) und danach im selben Browser die Verbindung anmelden. Geht das nicht, auf der Anmeldeseite
   „Passwort vergessen“ wählen und ein Passwort setzen.
   - Claude Code: `/mcp` öffnen → `plugin:outreach:dealsupply` (so heißt die vom Plugin mitgebrachte
@@ -44,7 +44,7 @@ Rufe `list_campaigns` auf (nur lesend).
 - **Zwei Verbindungen zur selben Adresse** (eine von Hand angelegt, eine aus dem Plugin): Eine reicht.
   Dem Nutzer empfehlen, die von Hand angelegte zu entfernen. In Claude Code entsteht sie mit dem
   Befehl aus der App,
-  `claude mcp add --scope user --transport http dealsupply https://app.dealsupply.ai/_mcp/v1`,
+  `claude mcp add --scope user --transport http dealsupply https://app.dealsupply.com/_mcp/v1`,
   und verschwindet mit `claude mcp remove dealsupply` (`claude mcp list` zeigt die Namen). Die
   Verbindung des Plugins (`plugin:outreach:dealsupply`) bleibt dabei bestehen.
 - **Alte Verbindung `akquise`** (`outreach.akquise.de`, bis Plugin 0.5.1): Das Plugin bringt sie nicht

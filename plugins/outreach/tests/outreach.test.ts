@@ -56,8 +56,8 @@ describe('lead preview', () => {
       expect(await ui.find({ text: /Dr\. Huber Zahnmedizin/ })).toBeDefined()
       expect(await ui.find({ text: /3 Leads/ })).toBeDefined()
       const hrefs = (await ui.findAll({ type: 'Link' })).map(l => l.props.href)
-      expect(hrefs).toContain('https://app.dealsupply.ai/campaigns/12/leads/7')
-      expect(hrefs).toContain('https://app.dealsupply.ai/campaigns/12/leads')
+      expect(hrefs).toContain('https://app.dealsupply.com/campaigns/12/leads/7')
+      expect(hrefs).toContain('https://app.dealsupply.com/campaigns/12/leads')
       await ui.unmount()
     }
   })
@@ -175,7 +175,7 @@ describe('which MCP server is ours', () => {
     const hrefs = (await ui.findAll({ type: 'Link' })).map(l => l.props.href)
     expect(hrefs).toContain('https://kunde.example/campaigns/12/leads/7')
     expect(hrefs).toContain('https://kunde.example/campaigns/12/leads')
-    expect(hrefs.some(h => String(h).includes('app.dealsupply.ai'))).toBe(false)
+    expect(hrefs.some(h => String(h).includes('app.dealsupply.com'))).toBe(false)
     await ui.unmount()
   })
 
@@ -745,7 +745,7 @@ describe('local workflow phases', () => {
 describe('imports', () => {
   const jobStatus = (status: string, result: unknown = null) => ({
     job_id: 'job-1',
-    appUrl: 'https://app.dealsupply.ai/jobs',
+    appUrl: 'https://app.dealsupply.com/jobs',
     type: 'lead_bulk_import',
     status,
     result,
@@ -768,7 +768,7 @@ describe('imports', () => {
     expect(await ui.find({ text: /░/ })).toBeUndefined()
     expect(await ui.find({ text: /%/ })).toBeUndefined()
     const hrefs = (await ui.findAll({ type: 'Link' })).map(l => l.props.href)
-    expect(hrefs).toContain('https://app.dealsupply.ai/campaigns/12/leads')
+    expect(hrefs).toContain('https://app.dealsupply.com/campaigns/12/leads')
     await ui.unmount()
   })
 
@@ -804,7 +804,7 @@ describe('imports', () => {
     expect(await done.find({ text: '480 importiert · 20 Duplikate' })).toBeDefined()
     expect(await done.find({ text: 'alle beendet' })).toBeDefined()
     const hrefs = (await done.findAll({ type: 'Link' })).map(l => l.props.href)
-    expect(hrefs).toContain('https://app.dealsupply.ai/campaigns/12/leads')
+    expect(hrefs).toContain('https://app.dealsupply.com/campaigns/12/leads')
     await done.unmount()
     expect(toasts.some(t => /Import 480 importiert/.test(t))).toBe(true)
 
