@@ -166,6 +166,22 @@ class ProviderShapesTest(unittest.TestCase):
         self.assertEqual((lead["website"], lead["instagram_url"], lead["follower"], lead["kategorie"]),
                          ("https://coaching-beispiel.de", "https://www.instagram.com/coach.beispiel", "1200", "Coach"))
 
+    def test_linkedin_profiles_survive_until_company_handover(self) -> None:
+        rows = [{"company": "Muster", "website": "betrieb.example", "linkedinUrl": url} for url in (
+            "https://de.linkedin.com/in/test-a/", "https://linkedin.com/in/test-b",
+            "https://www.linkedin.com/in/test-a?source=demo",
+        )]
+        raw = run(rows)[0]
+        self.assertEqual([r["linkedin_url"] for r in raw], [r["linkedinUrl"] for r in rows[:2]])
+        self.assertEqual(len(run(rows, "--uebergabe", "kontakt")[0]), 1)
+        self.assertEqual(len(run(rows, "--uebergabe", "email")[0]), 0)
+
+    def test_linkedin_company_page_is_not_a_person_key(self) -> None:
+        rows = [{"company": "Muster", "website": "betrieb.example", "linkedinUrl": url} for url in (
+            "https://www.linkedin.com/company/shop", "https://notlinkedin.com/in/shop", "https://www.linkedin.com/company/shop2",
+        )]
+        self.assertEqual(len(run(rows)[0]), 1)
+
     def test_linkedin_person_and_company_shapes(self) -> None:
         person, company = run([
             {"firstName": "Erika", "lastName": "Beispiel", "linkedinUrl": "https://www.linkedin.com/in/erika",

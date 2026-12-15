@@ -10,7 +10,7 @@ kommt. Der Kurs nennt dafür 80–98 % Abdeckung gegenüber 40–60 % bei einem 
 Ergebnis: die persönliche Arbeits-E-Mail des Entscheiders (`vorname.nachname@`) statt der
 Sammeladresse — und, deutlich teurer, seine Mobilnummer bzw. Durchwahl.
 
-**Dieser Skill ist nie der erste Anreicherungsschritt.**
+**Dieser Skill ist nie der erste Anreicherungsschritt.** Bei Geschenk oder persönlicher Demo zurück an `demo-leadliste`, kein Upload oder Import. Im regulären Auftrag zuerst über `datenbeschaffung-quellenstrategie` prüfen, ob die DealSupply-Personensuche mit E-Mail-Suche oder die Recherche die Lücke bereits schließt. Extern nur bei belegter Restlücke, ausdrücklichem Wunsch oder ohne DealSupply. `datenbeschaffung-pilot` misst an einer kleinen Auswahl, wie viele zusätzliche geprüfte Arbeitsadressen zur richtigen Person gefunden werden, nicht wie viele Firmen schon eine Zentrale haben. Keine Mengenbestellung allein aufgrund der Kursquoten.
 
 ## Die Reihenfolge (Kurs-Regel, nicht verhandelbar)
 
@@ -100,21 +100,17 @@ Mobilnummern kommen praktisch keine heraus. Nur bei kleinen Mengen und knappem B
    Rollen-Adresse ist, **und** die im ICP oben stehen. Ohne DealSupply dieselbe Auswahl aus der
    eigenen CSV: Zeilen mit Name aus dem Impressum und Rollen-Adresse (`hinweis` enthält
    `rollen-adresse`). Anzahl nennen — sie ist die Rechengrundlage.
-2. **Kalkulieren und freigeben lassen.** n × 1 Credit für E-Mails, dazu nur bei ausdrücklichem
-   Wunsch m × 10 Credits für Mobilnummern; in Dollar umrechnen, Deckel nennen. Ohne Freigabe des
-   Nutzers kein Lauf (Kostenfreigabe im Master).
+2. **Kalkulieren und freigeben lassen.** Vorab Sperren und bestehende Adressen prüfen. Mit dem aktuellen Tarif je Anbieter die konkrete Personenzahl, nur gewünschte Felder, erwartete Credits und harten Höchstbetrag einschließlich Mindestkosten vorlegen. Erst nach ausdrücklichem Ja zu genau diesem Umfang und technisch gesichertem Deckel starten. Das gilt auch für Pilot, Mobilnummern, weitere Anbieter und Verifizierung (`../datenbeschaffung-referenzen/references/zugriff.md`).
 3. **Input bauen.** Je Zeile Vorname, Nachname, Firma und Domain — mehr braucht das Tool nicht.
    Steht der Name nur in `inhaber`, ihn nur übernehmen, wenn er eindeutig aus Vor- und Nachname
    besteht (dieselbe Regel wie in `instantly_csv.py`), sonst die Zeile weglassen.
 4. **Lauf fahren** mit ausschließlich „Work Email", solange Mobilnummern nicht freigegeben sind.
-5. **Ergebnis mergen.** Die persönliche Adresse ersetzt die Rollen-Adresse, die alte bleibt in der
-   Zusatzspalte `email_rollen` stehen (die info@ zusätzlich anzuschreiben erhöht laut Kurs die
-   Kontaktchance). `quelle` um `+waterfall` ergänzen, `hinweis` um `persoenliche-adresse`, und die
+5. **Ergebnis mergen.** Über Personen-ID oder eindeutige Kombination aus Name und Firma zuordnen, nie allein über die Domain. Die persönliche Adresse als Vorschlag kennzeichnen. Die bisherige Rollen-Adresse bleibt dokumentiert (`email_rollen`), kein automatischer Wechsel oder Doppelversand. `quelle` um `+waterfall` ergänzen, `hinweis` um `persoenliche-adresse`, und die
    Provider-Angabe je Treffer als Zusatzspalte mitführen — sie macht den Lauf nachvollziehbar.
 6. **Zurück an `listen-qualitaet`** (Qualitätsstufe, Import per Oberfläche oder `import_leads`,
    ohne DealSupply die Datei für Instantly). Auch dieser Baustein übergibt nichts selbst. Neue
    Adressen laufen durch die Verifizierung, sofern das Tool keinen eigenen Zustellbarkeits-Status
-   mitliefert. Nur mit DealSupply: Bereits importierte Leads nicht neu importieren (ein Re-Import überschreibt keine Kernfelder), sondern die gefundene Adresse am Lead ergänzen: per `write_lead_details(bestEmail=…)` oder in der App. Bei einem Lead ohne E-Mail wird sie dabei auch seine Identität, und die Sperre `no_contact_email` fällt weg; meldet die Antwort `address_conflict`, gehört die Adresse schon einem anderen Lead. Vorher `check_leads_exist` mit den neuen Adressen.
+   mitliefert. Nur mit DealSupply: Bereits importierte Leads nicht neu importieren (ein Re-Import überschreibt keine Kernfelder), sondern die gefundene Adresse nur nach Prüfung von Sperren und Kontaktstatus sowie ausdrücklichem Änderungsauftrag am richtigen Lead ergänzen: nur bei bestätigter Kampagnenzuordnung per `write_lead_details(campaign_id, lead_id, fields={"bestEmail": "<belegte Adresse>"}, mode="patch")` oder in der App. Ohne Kampagnenzuordnung die App verwenden, nicht zum Schreiben eine Kampagne erfinden. Bei einem Lead ohne E-Mail wird sie dabei auch seine Identität, und die Sperre `no_contact_email` fällt weg; meldet die Antwort `address_conflict`, gehört die Adresse schon einem anderen Lead. Vorher `check_leads_exist` mit den neuen Adressen.
 
 ## Bekannte Fallen
 

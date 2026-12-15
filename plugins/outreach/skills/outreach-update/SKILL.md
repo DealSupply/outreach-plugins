@@ -5,7 +5,14 @@ description: Aktualisiert die Outreach-Plugins (outreach, datenbeschaffung, fulf
 
 # Outreach-Plugins aktualisieren
 
-Nenne dem Nutzer die Schritte für seine Umgebung und führe sie aus, wo du das kannst.
+Bei einer Versionsfrage nur den Stand prüfen. Für ein beauftragtes Update zuerst Umgebung,
+Profil, Installationsort und betroffene Pakete bestimmen. Nur diese Pakete aktualisieren.
+**Persönliche `mo-*`-Skills nie anfassen**, auch nicht beim Neuinstallieren, Aufräumen oder über
+einen gemeinsamen Elternordner. Würde ein Sammelbefehl sie mit ersetzen oder löschen, nicht ausführen.
+
+Nach dem Neuladen je Paket die geladene Version mit der erwarteten vergleichen. Ein aktualisierter
+Marketplace allein belegt kein Plugin-Update. Bei Teilerfolg benennen, welches Paket noch fehlt oder
+nicht geprüft werden konnte. Eine alte Verbindung nur nach gesondertem Auftrag entfernen.
 
 | Umgebung | Aktualisieren |
 |---|---|
@@ -26,10 +33,10 @@ von Hand:
 2. **Plugin aktualisieren, falls nötig:** Zeigt `/plugin` → Reiter „Installed“ bei `outreach` noch die
    alte Version, dort „Update now“ wählen, oder im Terminal
    `claude plugin update outreach@outreach-plugins`. Ebenso `datenbeschaffung@outreach-plugins` und
-   `fulfillment@outreach-plugins`, wenn installiert. Liegt ein Plugin nur in einem Projekt
+   `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Liegt ein Plugin nur in einem Projekt
    (Projekt-Scope), den Befehl in diesem Projekt mit `--scope project` ausführen.
 3. **Laden:** `/reload-plugins` oder eine neue Sitzung starten.
-4. **Auto-Update einschalten:** `/plugin` → Reiter „Marketplaces“ → `outreach-plugins` → Auto-Update
+4. **Auto-Update auf Wunsch einschalten:** `/plugin` → Reiter „Marketplaces“ → `outreach-plugins` → Auto-Update
    einschalten. Danach holt Claude Code neue Versionen selbst.
 
 **Mehrere Profile:** Wer Claude Code mit mehreren Konfigurationsprofilen nutzt (eigene
@@ -54,8 +61,7 @@ der Anmeldeseite „Passwort vergessen“. Anmelden:
 - Claude App / claude.ai: Customize → Plugins → `outreach` → Reiter „Connectors“ → bei `dealsupply` „Connect“.
 - ChatGPT Desktop / Codex: beim ersten Aufruf anmelden, in Codex alternativ `codex mcp login dealsupply`.
 
-Vor dem Prüfen ältere Verbindungen entfernen, sonst antwortet womöglich noch eine von ihnen und
-nichts zeigt, ob die neue steht. Das betrifft eine von Hand angelegte Verbindung zu DealSupply und
+Zum Prüfen gezielt die neue Plugin-Verbindung wählen. Ist sie nicht eindeutig erkennbar, die alten Einträge zuerst zeigen und nur auf ausdrücklichen Auftrag entfernen. Das betrifft eine von Hand angelegte Verbindung zu DealSupply und
 eine alte Verbindung `akquise`:
 
 - Claude Code: `claude mcp list` im Terminal zeigt die Verbindungen. Eine von Hand angelegte mit

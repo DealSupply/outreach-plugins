@@ -115,7 +115,7 @@ describe('lead preview', () => {
 const BAND = {
   plugin: 'outreach',
   component: 'AbovePrompt' as const,
-  props: { hasSurvey: false, isWorking: false, maxRows: 12, bodyColumns: 100, scroll: { offset: 0, bodyRows: 12 }, view: {} },
+  props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 12, bodyColumns: 100, scroll: { offset: 0, bodyRows: 12 }, view: {} },
 }
 
 /** Claude calls a ListM8 tool; the hook beneath answers it as the server would. */

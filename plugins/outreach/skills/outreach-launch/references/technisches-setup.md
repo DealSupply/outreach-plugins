@@ -88,7 +88,7 @@ Warmup heißt: Die Postfächer schreiben sich gegenseitig, öffnen Mails und ant
 - [ ] Sendelimit am Postfach: **Daily campaign limit** 30 Mails pro Inbox pro Tag, immer
 - [ ] **Campaign slow ramp** am Postfach einschalten (Email Accounts → Postfach → **Settings** → **Campaign Settings**, für alle über **Edit Accounts**; Instantly markiert ihn als „Recommended“): Start mit 2 Kampagnenmails am Tag, jeden Tag 2 mehr, an Tag 15 bei 30. Die Kampagne bekommt dann gleich ihr volles Tageslimit (Postfächer mal 30, bei 10 Postfächern 300), die Treppe macht Instantly
 - [ ] Sendefenster: Mo-Fr, 09:00-17:00 mitteleuropäische Zeit, so legt DealSupply die Kampagne an. Wochenenden aus
-- [ ] **Open- und Link-Tracking aus, keine Links in den Mails.** Einschalten nur, wer Öffnungen als Signal nutzt, um sofort (in den ersten Minuten) anzurufen, also selbst Cold Calling macht oder ein Team dafür hat. Neue Instantly-Kampagnen haben Open Tracking aus; Instantly rät für die erste Mail ebenfalls zu „No links, No open tracking“
+- [ ] **Open- und Link-Tracking aus, keine Links in den Mails.** Eine Öffnung allein ist kein Anrufauftrag. Neue Instantly-Kampagnen haben Open Tracking aus; Instantly rät für die erste Mail ebenfalls zu „No links, No open tracking“
 - [ ] Wer Tracking doch einschaltet: eine **eigene** Tracking-Domain verwenden, keine geteilte. Eine Tracking-Domain, über die viele fremde Absender laufen, überträgt deren Reputation auf deine Links
 - [ ] **List-Unsubscribe-Header** im Versandtool aktivieren. Das ist der technische Abmeldeweg, den Mail-Anbieter im Client als Ein-Klick-Abmeldung anzeigen - eine Textzeile im Body allein erfüllt das nicht. Kostet eine Einstellung und senkt die Beschwerdequote messbar
 
@@ -146,7 +146,7 @@ Dazu kommen je nach Vorgehen die Kosten für Leads (beim Datenanbieter) und für
 - [ ] Alle 10 Postfächer nach Instantly exportiert
 - [ ] Warmup für alle 10 aktiv (Flamme grün), mindestens 14 Tage, Health Score über 90 %, am besten 98 bis 100 %
 - [ ] Daily campaign limit 30 je Postfach, Campaign slow ramp an, Tageslimit der Kampagne Postfächer mal 30, Sendefenster Mo-Fr 09:00-17:00
-- [ ] Open- und Link-Tracking aus (außer für sofortiges Anrufen nach Öffnung), keine Links in den Mails
+- [ ] Open- und Link-Tracking aus, keine Links in den Mails
 - [ ] List-Unsubscribe-Header aktiviert
 - [ ] Signatur genau einmal: Die Sequenz trägt unter der Grußformel `{{accountSignature}}` (so baut `outreach-copy` jede Kampagne, wie die App). Jedes Versandpostfach in Instantly braucht deshalb eine schlanke Signatur mit Name, Rolle und Firma, sonst endet die Mail nach der Grußformel. Ältere Kampagnen mit einer Signatur als Klartext in der Sequenz: dann keine Postfach-Signatur, sonst steht sie doppelt
 - [ ] Leadliste verifiziert, Bounce-Prognose unter 3 %

@@ -5,28 +5,21 @@ description: Weg F des Datenbeschaffungs-Pakets: B2B-Software- und SaaS-Firmen m
 
 # Weg F: SaaS- und Software-Firmen in DACH
 
-Für alle, die Software-Anbietern etwas verkaufen: Marketing, SEO und GEO, Vertrieb, Recruiting,
-Finanzierung, Integrationen. Ziel ist nicht eine Stichprobe, sondern **möglichst alle**
-SaaS-Firmen einer Region.
+Für Angebote an Software-Anbieter, etwa Integrationen, Vertrieb oder Recruiting. Bei Geschenk oder persönlicher Demo vor jeder Abfrage an `demo-leadliste` abgeben, kein Import. Sonst über `datenbeschaffung-quellenstrategie` in DealSupply mit `find_companies` nach eigenem Softwareprodukt und Geschäftsmodell suchen, bei passenden Beispielen ähnliche Firmen prüfen. Bei fehlenden Ansprechpartnern zuerst die Personensuche auf den bekannten Domains nutzen.
+
+Nur belegte Lücken wie fehlende Produktkategorien, ausdrücklicher Wunsch oder fehlendes DealSupply-Konto führen zu externen Verzeichnissen. Vor der Menge mit `datenbeschaffung-pilot` je Quelle einen vergleichbaren regionalen Ausschnitt prüfen. Vollabrufe unten sind keine Pilotbefehle. Bei fehlender Begrenzungsmöglichkeit eine kleine vorhandene Auswahl oder einzelne öffentliche Einträge prüfen. Zusatznutzen als neue Anbieter mit belegtem Sitz und als zusätzliche Produktbelege bei bekannten Firmen getrennt ausweisen. Keine Vollständigkeit versprechen.
 
 **Der Kernbefund (Vollerhebung Hamburg, 14.10.2026):** Keine Quelle findet allein mehr als etwa
 ein Viertel. In Hamburg lieferte LinkedIn 387 B2B-SaaS, OMR Reviews 246 Anbieter mit Hamburger
 Impressum und Startbase 135 B2B-SaaS. LinkedIn und OMR teilten sich nur 62 Firmen, LinkedIn und
 Startbase 27. Hochgerechnet gibt es in Hamburg 1.500 bis 2.000 SaaS-Firmen (Lincoln-Petersen
-über beide Paare). Wer nur OMR und Capterra nimmt, erreicht etwa ein Sechstel. Deshalb stapelt
-dieser Weg Quellen und führt sie über die Domain zusammen. Die Überschneidung ist zugleich ein
-Qualitätssignal: Wer in zwei Quellen steht, verkauft sicher ein Produkt.
+über beide Paare). Diese Schätzung ist kein Nachweis der Marktabdeckung. Die Überschneidung hilft beim Abgleich, ersetzt aber weder einen Produktbeleg noch die Prüfung des B2B-Abo-Modells.
 
 Voraussetzungen vom Master: bestätigter ICP-Satz mit Größe und Region, Zugriffsweg steht
 (`../datenbeschaffung-referenzen/references/zugriff.md`), Vorab-Abgleich gelaufen
 (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
-**Was kostet, was nicht:** OMR, Startbase, Sitzprüfung, Zusammenführen und das Einordnen durch
-Claude kosten nichts und brauchen kein Apify. Drei Stufen laufen im eigenen Apify-Konto des Kunden
-und brauchen **je eine eigene Freigabe mit genanntem Preis und hartem Deckel**: LinkedIn-Suche
-(Schritt 3), LinkedIn-Details (Schritt 4), Website-Suche (Schritt 5). Die Skripte brauchen Python 3
-und Internetzugang (Claude Code, Codex, Terminal). Fehlt das, nur die LinkedIn-Stufen über den
-Apify-Zugriffsweg fahren und ausdrücklich sagen, dass OMR und Startbase fehlen.
+**Kosten vor jeder Stufe:** Die Verzeichnisse und lokale Verarbeitung brauchten im Test keine Apify-Credits. Aktuelle Bedingungen prüfen. Vor kostenpflichtigen Zählabfragen, LinkedIn-Suche, Details, Website-Suche und Anreicherung jeweils das konkrete Angebot mit Segment, Höchstmenge und durchsetzbarem Kostenlimit ausdrücklich bestätigen lassen. Auch `maxItems: 1` ist ein bezahlter Test. Parallele Jobs teilen das bestätigte Gesamtbudget. Fehlen Python 3 oder Internetzugang, verfügbare Exporte anbieten und die Abdeckungslücke melden. Nicht still auf eine bezahlte Quelle ausweichen.
 
 ## Schritt 0: ICP in Größe und Region übersetzen
 
@@ -37,7 +30,7 @@ Apify-Zugriffsweg fahren und ausdrücklich sagen, dass OMR und Startbase fehlen.
 | Kategorie | Optional: OMR-Kategorien (z. B. `crm`, `time-tracking`) grenzen den OMR-Teil ein |
 | Anti-ICP | Agenturen, Softwareentwicklung im Auftrag, Systemhäuser, Spielestudios, internationale Konzerne mit Büro in DACH. Sie fallen in Schritt 4 und 6 heraus |
 
-## Schritt 1: OMR Reviews (kostenlos, immer zuerst)
+## Schritt 1: OMR Reviews für Produktkategorien und Bewertungen
 
 OMR Reviews ist das größte deutschsprachige Software-Verzeichnis und hat eine öffentliche
 Schnittstelle ohne Anmeldung. Ein Abruf holt alle Produkte in etwa einer Minute.
@@ -98,7 +91,7 @@ Werte als Maßstab: Sitz in der Stadt 51 bis 93 % je nach Größe, `saas_b2b` 34
 beide deutlich darunter, Region oder Größenklasse prüfen, bevor skaliert wird.
 
 ```json
-{"scraperMode": "short", "maxItems": 1000, "takePages": 20,
+{"scraperMode": "short", "maxItems": 100, "takePages": 2,
  "locations": ["Hamburg"], "industryIds": ["4"], "companySize": ["11-50"]}
 ```
 
@@ -112,12 +105,12 @@ python3 ../datenbeschaffung-referenzen/scripts/linkedin_saas.py vorbereiten --or
 Hamburg: 1.427 Firmen, 1.149 mit Sitz in Hamburg (bei 1 bis 10 Mitarbeitern 93 %, bei über 200
 Mitarbeitern 21 %).
 
-## Schritt 4: SaaS von Agentur trennen (Claude, kostenlos), dann Details (Apify)
+## Schritt 4: SaaS von Agentur trennen, dann Details prüfen
 
-Die Branche „Software Development“ trennt nicht zwischen Produkt und Auftragsarbeit. Claude ordnet
-jede Zeile von `li-<region>.tsv` (Name, Tagline, Follower) einer Klasse zu und schreibt
+Die Branche „Software Development“ trennt nicht zwischen Produkt und Auftragsarbeit. Ordne
+jede Zeile von `li-<region>.tsv` (Name, Tagline, Follower) einer vorläufigen Klasse zu und schreibe
 `klassen.tsv` (`slug<TAB>klasse`). In Blöcken zu 150 Zeilen lesen, keine Zeile auslassen, am
-Ende die Zeilenzahl prüfen. Für mehr als etwa 300 Zeilen einen Subagenten einsetzen.
+Ende die Zeilenzahl prüfen. Unklare Fälle markieren, nicht als bestätigtes SaaS-Angebot zählen.
 
 | Klasse | Bedeutung |
 |---|---|
@@ -136,8 +129,7 @@ python3 ../datenbeschaffung-referenzen/scripts/linkedin_saas.py details --in li-
   --klassen klassen.tsv --bekannt omr.json --out details-input.json
 ```
 
-`details-input.json` ist der Input für den Details-Actor (`apify-actors.md`); Kosten je Firma aus
-`kosten.md` nennen und freigeben lassen. Die schon bekannten Firmen landen ohne Kosten in
+`details-input.json` ist der Input für den Details-Actor (`apify-actors.md`). Vorher alle bereits bekannten Anbieter aus den übrigen Quellen abgleichen und den aktuellen Preis für die verbliebenen Firmen mit hartem Deckel bestätigen lassen. Die vom Skript erkannten Firmen landen ohne Kosten in
 `details-input-bekannt.json` und gehen mit in den Abgleich. Wer `software_produkt_unklar`
 mitnehmen will: `--klassen-behalten saas_b2b,software_produkt_unklar`.
 
@@ -212,9 +204,7 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in geprueft.json \
   --keep produkt,omr_url,kostenlos_testen,quellen,gruendung --out leads-saas-<region>-<datum>.csv
 ```
 
-Mit kommen Kategorie, OMR-Bewertung und Anzahl (`bewertung`, `bewertungen_anzahl`, `plattform`),
-LinkedIn-Seite, Mitarbeiter und Follower. Die Plattform liest weder OMR noch LinkedIn; was nicht
-importiert wird, fehlt der Mail.
+Im Beispiel `--quelle` an die tatsächlich eingesetzten Quellen anpassen. Je Anbieter die konkrete Produktkategorie, OMR-Bewertung und Anzahl (`bewertung`, `bewertungen_anzahl`, `plattform`), LinkedIn-Seite, Mitarbeiter und Follower nur soweit belegt mitführen. `quellen` und `omr_url` für den Abgleich in `listen-qualitaet` erhalten. Produkt, Rechtsträger und Standort nicht gleichsetzen.
 
 **Personalisierungs-Hebel:** OMR-Bewertung und Kategorie, kostenloser Test (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 

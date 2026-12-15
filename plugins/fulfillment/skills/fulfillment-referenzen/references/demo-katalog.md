@@ -5,10 +5,7 @@
 
 ## Maßstab
 
-Ein Offer taugt als Türöffner, wenn der Nutzer selbst nur **5–10 Minuten** pro Lead braucht
-(Prüfen, Abstimmen, Antwort schicken) und die KI den Rest in einem Lauf schafft. Mit Laufzeit der KI
-sind das je nach Demo-Art 10–30 Minuten (Spalte „Aufwand“). Die Cold-Mail verspricht „morgen
-fertig“; der Aufwand fällt erst an, wenn jemand antwortet.
+Fünf bis zehn Minuten eigener Arbeit pro Interessent sind ein Ziel, keine starre Grenze. Wert, Wiederholbarkeit, Produktionszeit und Prüfaufwand getrennt beurteilen. Alle Aufwände und Kosten in der Tabelle sind Beispiele. Vor jeder kostenpflichtigen Produktion das konkrete Angebot prüfen und bestätigen lassen. Liefertermin und tatsächlicher Stand ergeben sich nicht aus dem Katalog.
 
 ## Der Katalog
 
@@ -22,15 +19,18 @@ fertig“; der Aufwand fällt erst an, wenn jemand antwortet.
 | Sichtbarkeit in KI-Suchmaschinen: was ChatGPT & Co. davon abhält, die Firma zu nennen, plus fertige `llms.txt` | `demo-seo` | 10–15 Min. | keine | keine Messung echter KI-Antworten, nur die Voraussetzungen |
 | 3 fertige Werbeanzeigen (Meta oder Google) mit Texten und Bildideen | `demo-anzeigen` | 15–20 Min. | keine; Bildgenerierung optional mit Freigabe | keine Schaltung, kein Werbekonto |
 | Fertige Stellenanzeige / Recruiting-Anzeige | `demo-anzeigen` | 15 Min. | keine | Gehaltsangaben nur vom Lead |
-| Lead-System, das schon 30–50 passende Wunschkunden für den Lead gefunden hat (das System framen, nicht „ich schicke dir Leads“) | `demo-leadliste` | 20–30 Min. | Scraping-Kosten im Konto des Nutzers (harter Deckel 2 $) | nur Firmendaten, keine Privatpersonen |
+| Geprüfte Auswahl passender Firmen mit Begründung, Anzahl nur nach tatsächlichem Ergebnis | `demo-leadliste` | 20–30 Min. | Scraping-Kosten im Konto des Nutzers (harter Deckel 2 $) | nur Firmendaten, keine Privatpersonen |
 | Fertige Akquise-Kampagne: Zielgruppe, Offer, Mail-Sequenz, 3 personalisierte Beispiel-Mails | `demo-kampagne` | 25–30 Min. | keine (optional Leadliste) | nichts wird versendet |
 | 30-Tage-Content-Plan (Social Media, Blog) | `demo-anzeigen` (Abschnitt Content-Plan) | 15 Min. | keine | Themen nur aus belegten Leistungen |
+| Hochformatmotiv oder statisches Anzeigenbild | `demo-creative` | nach Material | lokal oder gesondert beauftragt | Konzept und fertige Bilddatei unterscheiden |
+| Individuelle Erklärung mit eigener Aufnahme | `demo-video` | Schnitt und vollständige Wiedergabe | lokal mit vorhandenen Werkzeugen | Keine neue Aufnahme, MP4 ist nicht interaktiv |
+| Klickbare Prozessprobe | `demo-webseite` | abhängig von der Logik | lokal | nur synthetische Eingaben, keine echte Integration |
 
 ## Nicht als Skill lieferbar (ehrlich sagen)
 
 | Offer | Warum nicht | Was stattdessen |
 |---|---|---|
-| Persönliches Video mit Hebeln (Loom o. Ä.) | Aufnahme macht der Nutzer selbst | Skript mit `demo-seo` oder `demo-webseite` vorbereiten lassen, dann aufnehmen |
+| Neue persönliche Aufnahme ohne Ausgangsmaterial | Der Nutzer nimmt sich selbst auf. | Für eine vorhandene Aufnahme den Schnitt mit `demo-video` vorbereiten. |
 | Passende Bewerber oder Lebensläufe (Shortlist) | nur mit eigenem Kandidatenpool des Nutzers (Recruiting), kein KI-Skill; Personendaten | ohne Pool: `demo-anzeigen` (Stellenanzeige oder Recruiting-Kampagne) |
 | Eingerichtetes Werbekonto / Tracking | braucht Zugang des Leads | `demo-anzeigen` mit Kampagnen-Struktur |
 | Förder-Einschätzung | Fachwissen und Haftung beim Nutzer | nur mit Angaben des Nutzers, nie als Zusage |
@@ -43,7 +43,7 @@ fertig“; der Aufwand fällt erst an, wenn jemand antwortet.
 | kostenlose SEO-Analyse | die 5 Suchbegriffe, bei denen du auf Seite 2 stehst, und was jeweils fehlt | `demo-seo` |
 | Website-Check | ein Entwurf, wie die Startseite aussehen könnte | `demo-webseite` |
 | Ads-Audit | 3 fertige Anzeigen für dein stärkstes Angebot | `demo-anzeigen` |
-| Potenzial-Check Neukunden | ein Lead-System, das schon 40 Firmen in deiner Region gefunden hat, die genau zu dir passen | `demo-leadliste` |
+| Potenzial-Check Neukunden | eine geprüfte Auswahlliste mit Begründung je Firma | `demo-leadliste` |
 | Beratung zur Kaltakquise | eine fertige Mail-Sequenz mit 3 Beispiel-Mails an echte Wunschkunden | `demo-kampagne` |
 
 Die endgültige Formulierung (Karte, Überleitung, Feinheiten-Satz) macht `outreach-copy`.
@@ -56,10 +56,10 @@ Für ein Offer, das in keiner Zeile steht, vier Fragen beantworten:
    ein Gespräch, kein Offer.
 2. **Reichen öffentliche Daten?** Website, Google-Profil, Bewertungen, Social Media, Impressum.
    Braucht es Zugänge oder interne Zahlen des Leads, ist es kein Türöffner.
-3. **Schafft die KI den Großteil, so dass dem Nutzer 5–10 Minuten bleiben?** Text, Struktur, HTML, Tabellen, Bildideen: ja.
-   Fotos vor Ort, Videos mit Gesicht, Messungen im Konto des Leads: nein.
+3. **Ist die wiederholte Produktion wirtschaftlich?** Text, Struktur, HTML, Tabellen, Bildideen: ja.
+   Fotos vor Ort, neuer Kameradreh oder Messungen ohne nötigen Zugang: nein.
 4. **Führt es zur Dienstleistung des Nutzers?** Das Deliverable ist ein Stück dessen, was er
    später verkauft, nicht ein beliebiges Geschenk.
 
-Drei Ja und Frage 4 ja: machbar, mit dem nächstliegenden Bau-Skill bauen (meist `demo-webseite`
+Bei vier Ja: machbar, mit dem nächstliegenden Bau-Skill bauen (meist `demo-webseite`
 als Hülle für die Darstellung). Sonst dem Nutzer eine Alternative aus dem Katalog vorschlagen.

@@ -1,6 +1,6 @@
 ---
 name: demo-webseite
-description: Baut einen Webseiten-Entwurf für einen Lead aus seiner bestehenden Website. Verwenden bei „Demo-Webseite“, „Webseitenentwurf für den Lead“, „Startseite für … bauen“, „Website-Vorschau“, „Landingpage-Entwurf“, „Entwurf wie versprochen“ oder wenn das Offer der Kampagne ein Website-Entwurf ist. Ergebnis ist eine fertige index.html (überall machbar, auch ohne Programmierkenntnisse), danach geht es an demo-ausliefern.
+description: Erstellt eine lokale Webseiten-Demo für eine konkrete Zusage bei „Startseitenentwurf für den Lead“, „versprochene Landingpage“ oder „Website-Vorschau für den ausgewählten Betrieb“. Ergebnis ist eine lokale Vorschau, keine Veröffentlichung.
 ---
 
 # Demo-Webseite
@@ -11,15 +11,17 @@ versprochen hat. Ziel: Der Lead sieht seine eigene Firma, besser dargestellt, in
 Wissen dazu (alle unter `../fulfillment-referenzen/references/`): `webseiten-bauplan.md` (Aufbau, Gestaltung,
 Technik), `qualitaet.md`, `recht-und-grenzen.md`, `umgebungen.md`, `netlify.md`.
 
+## Sonderfall: Prozessprobe
+
+Bei einer interaktiven Prozessdemo nur die vereinbarten Schritte abbilden. Beispiel: fiktive Anfrage auswählen, lokal nach zwei nachvollziehbaren Kriterien zuordnen und die vorgeschlagene Aufgabe anzeigen. Einen zweiten Pfad und fehlende Angaben prüfen. Keine echten Formulare, externen Skripte, Webhooks oder CRM-Schreibvorgänge auslösen. Die folgenden Website-Abschnitte sind dann keine Pflicht. Ohne Dateifunktion die Logik und Beispieldaten liefern, nicht als fertige Integration bezeichnen.
+
 ## Eingaben
 
-- **Offer und On-Top-Detail** aus der Kampagne (über `fulfillment` oder `export_campaign_blueprint`)
-- **Lead:** Firma, Website, Ort, Telefon aus `list_leads` (siehe `lead-kontext.md`) oder Website-Adresse
-  vom Nutzer. Für angeschriebene Leads liefert `get_lead_data` nichts (`contact_gate`).
-- **Absender:** Firma und Name des Nutzers (für die Entwurfs-Leiste)
+Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer Antwort“) beachten. Übersicht über `outreach-inbox`, Auswahl eines Falls, dann die tatsächlich gesendete Variante und den Verlauf prüfen. Ohne Plugin den Nutzer auswählen und den Verlauf belegen lassen. Bei Empfänger- oder Postfachwechsel stoppen. Bei synthetischen Proben nur die vorgegebenen Testangaben nutzen.
 
-Fehlt das Offer, fragen: „Was genau hast du versprochen? Ganze Website, Startseite oder Landingpage,
-und mit welchem Extra?“
+- **Zusage:** Umfang, Format und ausdrücklich genanntes Detail. Bei fehlendem Wortlaut nachfragen, nicht aus dem heutigen Blueprint ableiten.
+- **Firma:** Belegte Angaben zu Website, Ort und Kontakt. Für angeschriebene Leads den `contact_gate` von `get_lead_data` respektieren.
+- **Absender:** Firma und Name des Nutzers für die Entwurfsleiste.
 
 ## Ablauf
 
@@ -44,8 +46,7 @@ Eine `index.html` nach Abschnitt 3 und 4 des Bauplans:
 - Texte neu formuliert aus dem Steckbrief. Die Website spricht die **Kunden des Leads** an, also
   die Anrede, die der Lead auf seiner eigenen Seite nutzt (nicht die Anrede der Kampagne)
 - Farben aus dem Logo abgeleitet, Systemschriften
-- Bilder: in Umgebungen mit Dateisystem herunterladen und verkleinern (`bilder/`); sonst wenige,
-  die der Nutzer ablegt, oder Farbflächen
+- Nur erlaubte Bilder lokal und verkleinert verwenden (`bilder/`), sonst Farbflächen. Keine externen Tracker oder nachgeladenen Fremdinhalte.
 - Bei „Google und KI-Suchmaschinen“ im Offer: Abschnitt 5 des Bauplans vollständig umsetzen
 
 Ablage: Ordner `entwurf-<firma-kurz>/` mit `index.html`, `_headers` (wenn die KI Dateien schreiben
@@ -54,21 +55,15 @@ kann, siehe `netlify.md`), `bilder/` und Logo. Ohne Dateisystem: Datei zum Herun
 
 ### 4. Prüfen (3 Min.)
 
-Alle Punkte aus `../fulfillment-referenzen/references/qualitaet.md` (harte Punkte und Webseiten-Punkte). In Claude Code mit
-Browser-Werkzeug Screenshots bei 375 px und 1280 px ansehen. Ergebnis als kurze Liste zeigen.
+`../fulfillment-referenzen/references/qualitaet.md` nur als Checkliste nutzen. Harte Punkte und Webseiten-Punkte prüfen. Mit lokalem Browser bei 375 px und 1280 px ansehen, alle zugesagten Wege durchspielen und Rücksprünge testen. Ohne Browser die Sichtprüfung als offen kennzeichnen.
 
-### 5. Abstimmen
+### 5. Abstimmen und stoppen
 
-Den Entwurf dem Nutzer zeigen (Screenshot oder lokale Datei öffnen lassen). Korrekturen: **genau
-das ändern, was gesagt wird, sonst nichts**, danach erneut zeigen. Erst nach seinem Okay weiter.
-
-### 6. Übergabe
-
-`demo-ausliefern` laden: veröffentlichen, Link am Lead speichern, Antwort-Text.
+Den Entwurf lokal oder im Chat zeigen. Nur gewünschte Korrekturen einarbeiten, erneut prüfen und zeigen. Die getrennte Empfängerversion enthält nur die Dateien einer Firma, keine Arbeitsnotizen, Testdaten, alten Bilder oder versteckten Fremdangaben. Auch Dateinamen, Metadaten, Links und das sichtbare Detail prüfen. Ein Okay zum Entwurf ist kein Veröffentlichungsauftrag. Kein Upload, kein Speichern am Lead oder im Postfach, kein Versand.
 
 ## Grenzen
 
-- Keine Funktionen (Formulare, Buchung, Shop); alles Interaktive ist als Ansicht gekennzeichnet.
+- Klickbare Vorschau lokal simulieren und als Entwurf kennzeichnen. Keine Datenübermittlung, echte Buchung, Bestellung oder Zahlung. Eine reine Ansicht nicht als funktionierenden Ablauf ausgeben.
 - Kein Klon der alten Seite mit neuen Farben: Struktur und Texte werden neu gedacht.
 - Keine Inhalte, die der Lead nicht hat (Team-Mitglieder, Leistungen, Preise, Auszeichnungen).
 - Mehrseitige Entwürfe nur, wenn das Offer sie verspricht (Bauplan, Abschnitt 4).

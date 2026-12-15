@@ -446,6 +446,21 @@ def load_rows(path: str) -> tuple[list, list[str]]:
     return (data if isinstance(data, list) else [data]), []
 
 
+def profile_key(row: dict) -> str:
+    url = pick(row, "linkedin_url", "linkedinUrl")
+    if not url:
+        return ""
+    try:
+        parsed = urlparse(url if "://" in url else "https://" + url)
+        host = (parsed.hostname or "").lower()
+    except ValueError:
+        return ""
+    if host != "linkedin.com" and not host.endswith(".linkedin.com"):
+        return ""
+    match = re.fullmatch(r"/in/([^/]+)/?", parsed.path, re.I)
+    return "person:" + match[1].casefold() if match else ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="infile", required=True)
@@ -510,6 +525,9 @@ def main() -> int:
             "site:" + re.sub(r"^https?://(www\.)?", "", website).rstrip("/").lower()
             if website else "co:" + company.lower() + "|" + city.lower()
         )
+        # Erst bei der Übergabe wird aus zwei Profilen ohne eigene Adresse ein Firmen-Lead.
+        if not mode and not email:
+            key = profile_key(row) or key
         if key in out:
             continue
         hints = ["portal-website"] if portal else []

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; form-action 'none'; base-uri 'none'">
+<title>Offer-Werkstatt · Webdesign und Anzeigen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#172c2b;font:16px/1.5 system-ui,sans-serif}header,main{max-width:1450px;margin:auto;padding:20px 4vw}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid #d5dbd6}h1,h2,p{margin:0 0 10px}h1{font-size:25px;letter-spacing:-.8px;margin:0}h2{font-size:18px}small,.note{font-size:14px;color:#4d625e}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #bccac5;background:white;border-radius:8px;padding:9px 12px}input,textarea{width:100%;display:block;margin-top:4px;font-weight:400}textarea{resize:vertical}button,select{cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#146553}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #5aaa99;outline-offset:2px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.primary{background:#135948;color:white;border-color:#135948;font-weight:650}button:disabled{opacity:.52;cursor:not-allowed}main{display:grid;grid-template-columns:minmax(300px,355px) minmax(0,1fr);gap:26px;align-items:start}aside{position:sticky;top:12px;min-width:0}iframe{width:100%;height:calc(100vh - 210px);min-height:480px;border:1px solid #d4dcd7;border-radius:14px;background:white}label{display:block;font-size:14px;font-weight:650;margin:12px 0}details{border-top:1px solid #cdd6d0;padding:12px 0}summary{cursor:pointer;font-weight:650}#status{margin:8px 0;min-height:24px;font-size:14px}#warnung{padding:16px;background:#fff1d2;border-radius:10px;margin-bottom:16px}#freigabe{display:flex;gap:8px;align-items:flex-start;font-weight:450}input[type=checkbox]{width:auto;accent-color:#135948}#art{margin-left:auto;font-size:13px;color:#455953}#felder{margin-top:14px}.aktion{padding:12px 0}#auswahl{margin-bottom:8px} [hidden]{display:none!important}@media(max-width:850px){main{display:flex;flex-direction:column}aside,section{width:100%}aside{position:static}iframe{height:660px}header,main{padding:15px}#art{margin:0}select{width:100%}}
+</style>
+</head>
+<body>
+<header><div><h1>Offer-Werkstatt</h1><small>Nur lokal · Keine Übertragung · Keine automatische Speicherung</small></div><div class="row"><button id="neu">Neue Firma</button><button id="export" class="primary">Entwurf speichern</button></div></header>
+<main>
+<section>
+<div id="warnung" hidden><p>Die aktuellen Eingaben gehen beim Wechsel verloren. Vorher den Entwurf speichern, wenn du ihn behalten möchtest.</p><div class="row"><button id="bleiben">Zurück</button><button id="wechseln">Eingaben verwerfen</button></div></div>
+<label for="auswahl">Vorlage</label>
+<select id="auswahl">
+<option value="dach">Webdesign · Dachbetrieb</option>
+<option value="waerme">Webdesign · Heizungsbetrieb</option>
+<option value="tasche">Performance · Faltbare Tasche</option>
+<option value="web">Webdesign · Leer beginnen</option>
+<option value="ads">Performance · Leer beginnen</option>
+</select>
+<p class="note" id="info"></p>
+<details id="einlesen" hidden><summary>Aus dem Chat übernehmen</summary><label for="paket">Datenblock für eine Firma</label><textarea id="paket" autocomplete="off" spellcheck="false" rows="4" placeholder="Hier den JSON-Block einfügen"></textarea><button id="nutzen">Felder ausfüllen</button><p id="meldung" role="status"></p></details>
+<div id="felder"></div>
+<label id="freigabe"><input type="checkbox" id="geprueft">Ich habe die Angaben mit der Quelle abgeglichen und die Vorschau auf fremde Inhalte geprüft.</label>
+<p class="note">Nur der sichtbare Entwurf wird gespeichert. Die Quelle bleibt hier. Für einen neuen Betrieb „Neue Firma“ wählen. Dieses Arbeitsblatt selbst nie weitergeben.</p>
+</section>
+<aside><div class="row"><h2>Vorschau</h2><span id="art"></span></div><iframe title="Vorschau des Werkstücks" sandbox=""></iframe><p id="status" role="status"></p></aside>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const web=[['Anbieter',[['name','Betrieb'],['titel','Überschrift'],['intro','Kurzer Einstieg',2]]],...['Erster Weg','Zweiter Weg'].map((label,i)=>[label,[[`weg${i}`,'Anliegen'],[`frage${i}`,'Folgefrage'],[`wahl${i}`,'Auswahlmöglichkeiten, eine pro Zeile',3]]])];
+const winkel=['Ergebnis','Sichtbarer Beleg','Einwand'];
+const zeiten=['0 bis 3 Sekunden','3 bis 6 Sekunden','6 bis 11 Sekunden','11 bis 15 Sekunden'];
+const ads=[['Produkt',[['name','Produkt'],['ziel','Für wen?'],['merkmal','Belegbares Produktmerkmal',2]]],...winkel.map((label,i)=>[label,[[`kopf${i}`,'Überschrift',1,40],[`text${i}`,'Anzeigentext',4],[`kurz${i}`,'Beschreibung',1,30],[`bild${i}`,'Bildidee für die Produktion',3],[`cta${i}`,'Beschriftung des Buttons']]]),['Drehplan',zeiten.map((label,i)=>[`szene${i}`,label,2])]];
+const muster={
+ dach:{name:'Musterbetrieb · Dachhandwerk',titel:'Was braucht dein Dach?',intro:'Eine Stelle ist undicht oder du planst eine neue Eindeckung? Wähle dein Anliegen.',weg0:'Schaden melden',frage0:'Wo ist dir der Schaden aufgefallen?',wahl0:'Am Dachfenster\nAn der Decke\nAn einer anderen Stelle',weg1:'Dach neu eindecken',frage1:'Wie groß ist die Dachfläche ungefähr?',wahl1:'Unter 100 m²\n100 bis 200 m²\nÜber 200 m²\nNoch unklar'},
+ waerme:{name:'Musterbetrieb · Heiztechnik',titel:'Was möchtest du an deiner Heizung ändern?',intro:'Hier geht es direkt zur passenden Anfrage für Austausch oder Wartung.',weg0:'Heizung austauschen',frage0:'Womit heizt du heute?',wahl0:'Gas\nÖl\nAndere Heizart',weg1:'Wartung anfragen',frage1:'Wann wurde deine Heizung zuletzt gewartet?',wahl1:'Im letzten Jahr\nVor längerer Zeit\nWeiß ich nicht'},
+ tasche:{name:'Faltbare Einkaufstasche',ziel:'Menschen, die nach der Arbeit spontan einkaufen',merkmal:'Die Tasche lässt sich in ihrer eigenen Innentasche verstauen.',kopf0:'Platz für den spontanen Einkauf',text0:'Eigentlich wolltest du nur nach Hause. Jetzt hast du Brot, Blumen und eine Tasche dabei, die vorher noch in deiner Alltagstasche steckte.',kurz0:'Für ungeplante Einkäufe',bild0:'Geteiltes Bild: links die kleine Tasche auf dem Weg zur Arbeit, rechts der Einkauf am Markt.',cta0:'Tasche ansehen',kopf1:'Einmal ziehen. Tasche auf.',text1:'Wo ist die Tasche? In ihrer eigenen Innentasche. Schau zu, wie sie sich in einer Einstellung entfalten lässt.',kurz1:'So funktioniert das Falten',bild1:'Von oben filmen. Die Hände bleiben im Bild, während aus dem kleinen Päckchen eine Einkaufstasche wird.',cta1:'Faltung ansehen',kopf2:'Und wohin mit der Hülle?',text2:'Eine separate Hülle musst du nicht suchen. Nach dem Einkauf faltest du die Tasche in ihre eigene Innentasche zurück.',kurz2:'Die Hülle ist schon dran',bild2:'Nahaufnahme der eingenähten Innentasche. Ein Pfeil markiert, wo der Stoff verschwindet.',cta2:'Details entdecken',szene0:'Kleines Stoffpäckchen auf der Hand. Einblendung: „Wo ist die Tasche?“',szene1:'Die Kamera bleibt stehen. Die Tasche mit beiden Händen auffalten.',szene2:'Brot und Blumen hineinlegen. Schnitt auf die ausgeleerte Tasche.',szene3:'Zurück in die Innentasche falten. Einblendung: „Klein, bis du sie brauchst.“'}
+};
+const css=`*{box-sizing:border-box}body{max-width:1080px;margin:auto;font:16px/1.55 system-ui,sans-serif;color:#183730;background:#fff;overflow-wrap:anywhere}main{padding:clamp(18px,5vw,60px)}small{font-size:13px;color:#4b645c}header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #d3dfda;padding:0 0 18px}h1{font:normal clamp(34px,6vw,66px)/1.06 Georgia,serif;letter-spacing:-1px;margin:42px 0 20px;max-width:22ch}p{white-space:pre-line}h2{line-height:1.25;font-size:22px}.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:28px 0}details{padding:20px;background:#e8f2ec;border-radius:12px}details:nth-child(2){background:#f5ebdc}summary{cursor:pointer;font-size:19px;font-weight:650}label{display:block;cursor:pointer;background:white;padding:10px;margin-top:8px;border-radius:6px}input{accent-color:#155241}article{margin:18px 0;padding:20px;border:1px solid #d3dfda;border-radius:12px;break-inside:avoid}article h2{font-size:28px}b{color:#135948}strong{display:inline-block;background:#174d40;color:white;padding:8px 14px;border-radius:7px;font-size:14px}section{background:#f5f3ec;border-radius:12px;padding:20px}footer{padding:18px 0;border-top:1px solid #d3dfda;margin-top:32px}`;
+let modus,typ,vorlage,felder,geaendert=false,ziel;
+const iframe=document.querySelector('iframe');
+const wert=k=>$(k).value.trim();
+function esc(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
+const zeilen=k=>wert(k).split('\n').map(s=>s.trim()).filter(Boolean);
+function render(){
+ const v=k=>esc(wert(k));
+ const stand=vorlage?'Fiktives Beispiel · Entwurf':'Entwurf';
+ let content;
+ if(typ==='web'){
+  content=`<h1>${v('titel')}</h1><p>${v('intro')}</p><div class="wege">`+[0,1].map(i=>`<details name="anliegen"><summary>${v('weg'+i)}</summary><p>${v('frage'+i)}</p>${zeilen('wahl'+i).map(x=>`<label><input type="radio" name="weg${i}"> ${esc(x)}</label>`).join('')}</details>`).join('')+'</div><small>Wähle ein Anliegen aus. Diese Vorschau übermittelt keine Anfrage.</small>';
+ }else{
+  content=`<h1>Drei Anzeigenideen</h1><p><b>Zielgruppe:</b> ${v('ziel')}</p><p>${v('merkmal')}</p>`+winkel.map((name,i)=>`<article><small>0${i+1} · ${name}</small><h2>${v('kopf'+i)}</h2><p>${v('text'+i)}</p><p><small>${v('kurz'+i)}</small></p><strong>${v('cta'+i)}</strong><p><b>Bildidee:</b> ${v('bild'+i)}</p></article>`).join('')+`<section><h2>15 Sekunden · Drehplan</h2>${zeiten.map((zeit,i)=>`<p><b>${zeit}</b><br>${v('szene'+i)}</p>`).join('')}</section><footer><small>Text und Produktionsvorschlag. Keine fertigen Bilddateien, kein Film und keine aktive Anzeige.</small></footer>`;
+ }
+ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>${stand} · ${v('name')}</title><style>${css}</style></head><body><main><header><b>${v('name')}</b><small>${stand}</small></header>${content}</main></body></html>`;
+}
+function problem(){
+ if(ziel)return 'Bitte zuerst den Wechsel klären.';
+ if(felder.some(([k])=>!wert(k)))return 'Noch unvollständig. Ergänze die offenen Felder.';
+ if(typ==='web'){
+  if(wert('weg0').toLowerCase()===wert('weg1').toLowerCase())return 'Die beiden Anliegen müssen sich unterscheiden.';
+  for(const k of ['wahl0','wahl1'])if(new Set(zeilen(k).map(x=>x.toLowerCase())).size<2)return 'Gib je Weg mindestens zwei unterschiedliche Optionen ein.';
+ }else{
+  for(const feld of ['kopf','text','bild'])if(new Set(winkel.map((_,i)=>wert(feld+i).toLowerCase())).size!==3)return 'Verwende drei verschiedene Überschriften, Texte und Bildideen.';
+ }
+ if(!vorlage&&!wert('quelle'))return 'Ergänze den Beleg für die verwendeten Angaben.';
+ if(!vorlage&&!$('geprueft').checked)return 'Prüfe die Quelle und beide Wege bzw. alle Anzeigen vor dem Speichern.';
+ return '';
+}
+function aktualisieren(neu=true){
+ if(neu)iframe.srcdoc=render();
+ const fehler=problem();$('status').textContent=fehler||(vorlage?'Nur ein gekennzeichnetes Beispiel.':'Bereit zum lokalen Speichern. Keine Weitergabe.');$('export').disabled=!!fehler;
+}
+function laden(key){
+ modus=key;ziel=null;geaendert=false;$('warnung').hidden=true;$('auswahl').value=key;
+ typ=['ads','tasche'].includes(key)?'ads':'web';vorlage=Object.hasOwn(muster,key);const werte=muster[key]||{};
+ $('info').textContent=vorlage?'Erfundenes Beispiel. Für einen echten Entwurf mit „Neue Firma“ leer starten.':'Neuer Entwurf. Nur Angaben aus einem geprüften Briefing einsetzen.';
+ $('art').textContent=typ==='web'?'Anfragewege zum Ausprobieren':'Drei Anzeigen und ein Drehplan';
+ $('geprueft').checked=false;$('freigabe').hidden=vorlage;
+ $('einlesen').hidden=vorlage;$('einlesen').open=false;$('paket').value='';$('meldung').textContent='';
+ const gruppen=typ==='web'?web:ads;felder=gruppen.flatMap(g=>g[1]);$('felder').replaceChildren();
+ function add(parent,[k,label,rows=1,max]){
+  const feld=document.createElement(rows>1?'textarea':'input');feld.id=k;feld.autocomplete='off';feld.spellcheck=false;if(rows>1)feld.rows=rows;if(max)feld.maxLength=max;
+  feld.value=werte[k]||'';const l=document.createElement('label');l.textContent=label+(max?` (max. ${max})`:'');l.append(feld);parent.append(l);
+ }
+ if(!vorlage)add($('felder'),['quelle','Interner Beleg, nicht im Export',2]);
+ gruppen.forEach(([titel,inputs],i)=>{const d=document.createElement('details');d.open=!i||!vorlage;const s=document.createElement('summary');s.textContent=titel;d.append(s);for(const f of inputs)add(d,f);$('felder').append(d)});
+ aktualisieren();
+}
+function wechseln(key){if(!geaendert){laden(key);return}ziel=key;$('auswahl').value=modus;$('warnung').hidden=false;$('bleiben').focus();aktualisieren(false)}
+$('felder').oninput=e=>{geaendert=true;$('geprueft').checked=false;aktualisieren(e.target.id!=='quelle')};
+$('einlesen').oninput=()=>{geaendert=true;$('geprueft').checked=false;aktualisieren(false)};
+$('nutzen').onclick=()=>{
+ if(vorlage||ziel)return;
+ const meldung=text=>{$('meldung').textContent=text};
+ const datenfelder=[['quelle'],...felder];
+ if(datenfelder.some(([k])=>wert(k)))return meldung('Nur in eine leere Vorlage einfügen. Für einen anderen Betrieb zuerst „Neue Firma“ wählen.');
+ let daten;
+ try{daten=JSON.parse(wert('paket'))}catch{return meldung('Bitte nur den JSON-Block ohne Einleitung oder Codezaun einsetzen.')}
+ if(!daten||daten.typ!==typ||Object.keys(daten).length!==datenfelder.length+1)return meldung('Falsche Vorlage oder abweichende Feldanzahl. Den passenden Block aus dem Chat verwenden.');
+ for(const [k,label,rows=2,max] of datenfelder){
+  const x=daten[k];if(typeof x!=='string'||!x.trim()||x.length>(max||2000)||(rows===1&&/[\r\n]/.test(x)))return meldung('Fehlendes, mehrzeiliges oder zu langes Feld: '+(label||k));
+ }
+ for(const [k] of datenfelder)$(k).value=daten[k].trim();
+ $('paket').value='';$('einlesen').open=false;meldung('');$('geprueft').checked=false;geaendert=true;aktualisieren();
+};
+$('geprueft').onchange=()=>aktualisieren(false);
+$('auswahl').onchange=e=>wechseln(e.target.value);
+$('neu').onclick=()=>wechseln(typ);
+$('bleiben').onclick=()=>{ziel=null;$('warnung').hidden=true;aktualisieren(false)};
+$('wechseln').onclick=()=>laden(ziel);
+$('export').onclick=()=>{
+ if(problem())return;
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([render()],{type:'text/html;charset=utf-8'}));link.download=(vorlage?'beispiel-':'entwurf-')+typ+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+};
+laden('dach');
+</script></body></html>

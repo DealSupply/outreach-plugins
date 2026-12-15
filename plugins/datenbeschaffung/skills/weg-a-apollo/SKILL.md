@@ -1,21 +1,17 @@
 ---
 name: weg-a-apollo
-description: Weg A des Datenbeschaffungs-Pakets, Alternative zum Google-SERP-Weg — B2B decision makers straight from the Apollo database, with verified email, company phone and LinkedIn included. Invoked by the datenbeschaffung master; never triggered directly by the user.
+description: Ergänzt nach der Quellenstrategie bei Bedarf B2B-Personen aus Apollo. Prüft aktuelle Rolle, Firma und Status der geschäftlichen E-Mail im Export. Nur über den Datenbeschaffungs-Einstieg, keine automatische Anreicherung.
 ---
 
 # Weg A (Apollo) — B2B-Entscheider mit Kontaktdaten ab Werk
 
 Für B2B-Dienstleister, Agenturen, Kanzleien, Systemhäuser, SaaS, Industrie. Der Unterschied zu
 `weg-a-b2b-google`: Hier wird nicht erst die Domain gefunden und dann das Impressum gescrapt —
-Name, Position, verifizierte E-Mail, Firmennummer, Website und LinkedIn kommen aus einem Zug.
+Name, Position, E-Mail samt Prüfstatus, Firmennummer, Website und LinkedIn können im selben Export stehen. Fehlende Werte als Lücke ausweisen.
 
-**Wann dieser Weg statt Google:** Die Zielgruppe lässt sich über Google Maps und die Google-Suche
-kaum finden, aber über Firmografie gut beschreiben (Industrie, Maschinenbau, Nischen nach Branche,
-Größe oder Technologie), ODER der Kunde hat bereits einen Apollo-Zugang. Kontaktdaten sind nicht
-der Grund: Den Ansprechpartner und seine persönliche Adresse sucht ohnehin die Recherche der
-Plattform (`../datenbeschaffung-referenzen/references/datenumfang.md`). Der Kurs empfiehlt als
-Einstieg weiterhin den Google-Weg (deutlich günstiger, teils aktuellere Daten) — Apollo ist die
-Alternative, nicht der Standard. Credits nur für eine Adresse je Firma, nie für Mobilnummern.
+**Vor Apollo:** Bei Geschenk oder persönlicher Demo zu `demo-leadliste`, kein Kontoabruf oder Import. Sonst über `datenbeschaffung-quellenstrategie` in DealSupply Firmenmerkmale mit `find_companies` prüfen, Rollen gezielt über `outreach-personensuche` auf den Firmendomains suchen. Apollo nur für eine belegte Lücke etwa bei Technologie und Seniorität, auf ausdrücklichen Wunsch oder ohne DealSupply-Konto. Ein bestehender Zugang allein ist kein Auftrag.
+
+`datenbeschaffung-pilot` vergleicht vor der Menge dieselben Rollen, tatsächlichen Branchenfilter und Firmensitze. Personenstandort separat halten. Zusätzliche passende Entscheider und neue Firmen getrennt ausweisen. Ein Profil belegt keine verifizierte E-Mail. Nur eine Adresse je Firma für diesen Test, keine Mobilnummern.
 
 **Für Industrie zuerst Maps prüfen:** `Maschinenbau` in Baden-Württemberg lieferte auf Google Maps
 85 % passende Firmen, 95 % davon mit Adresse, für 0,0036 $ je Firma (Test 11.10.2026).
@@ -26,8 +22,7 @@ Konto nie freigeben; Adressen mit Hinweis `geratene-adresse` nur nach Verifizier
 (im Test waren 23 von 51 unzustellbar). Branchen-Filter im Pilot prüfen: „Mechanical or Industrial
 Engineering“ lieferte Bauingenieure.
 
-Voraussetzungen vom Master: bestätigter ICP-Satz + Anti-ICP, Apollo-Account (Free reicht zum
-Testen), Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
+Voraussetzungen vom Master: bestätigter ICP-Satz + Anti-ICP, passender Apollo- oder Apify-Zugang, Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
 ## Schritt 0 — Zugriffsweg
 
@@ -35,7 +30,9 @@ Ist der **Apollo-MCP-Connector** verbunden, wird Apollo nicht über die eigene O
 Filter, Suche, Anreicherung und Export laufen über den Connector. Ohne Connector dieselben Filter
 in der Apollo-UI setzen und dort als CSV exportieren — die weiteren Schritte sind identisch.
 
-## Schritt 1 — Credit-Ökonomie (vor dem ersten Enrichment nennen)
+## Schritt 1: Credit-Ökonomie vor der ersten Suche
+
+Alle folgenden Preise und Gratisangaben sind historische Kursbeispiele. Aktuellen Tarif für Suche, Export und Anreicherung getrennt prüfen. Vor jeder kostenpflichtigen Stufe genaue Filter, Menge und harten Credit- oder Gelddeckel ausdrücklich bestätigen lassen und technisch begrenzen (`../datenbeschaffung-referenzen/references/zugriff.md`). Kein ungedeckelter Wechsel von Apollo zu Apify.
 
 | Vorgang | Kosten |
 |---|---|
@@ -73,11 +70,11 @@ Nie sofort 1.000 Leads anreichern. Jede Stufe endet mit einem Urteil des Nutzers
 | Stufe | Menge | Credits | Prüfung |
 |---|---|---|---|
 | 1 | 10–25 | 0 | ICP-Check von Hand: Firmen googeln. **Ziel ≥ 8 von 10 passen.** Darunter: Filter schärfen, wiederholen |
-| 2 | dieselben 10 | ≤ 10 | Anreichern, als CSV exportieren, E-Mails und Telefonnummern real testen (Zustellung, Erreichbarkeit) |
-| 3 | 100 | 0, dann ≤ 100 | Erst ohne Credits exportieren und im Bulk gegen den ICP prüfen, dann anreichern |
-| 4 | 500–1.000 | entsprechend | Erst nach bestandener Stufe 3 |
+| 2 | dieselben 10 | ≤ 10 | Rollen, Firmenzuordnung und Adressstatus im Export prüfen. Keine Testmail, kein Anruf. |
+| 3 | 100 | 0, dann ≤ 100 | Nach Pilotentscheidung zuerst die Passung im Export prüfen, dann gezielt anreichern |
+| 4 | 500 bis 1.000 | entsprechend | Erst nach bestandener Stufe 3 und eigenem Angebot |
 
-Die Stufen 1 und 3 kosten nichts — dort wird experimentiert, nicht beim Enrichment.
+Nur tatsächlich kostenlose Vorschauen zum Filtern nutzen. Ein Ja zur Vorschau deckt keine Anreicherung ab.
 
 ## Schritt 4 — Roh-CSV bauen
 
