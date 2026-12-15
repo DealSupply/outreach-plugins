@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests für check_copy.py: python3 -I plugins/outreach/tests/test_check_copy.py
+"""Tests für check_copy.py: python3 -I kern/test_check_copy.py
 
 Die Bodies eines Blueprints tragen Platzhalter: {{ai.hallo}} ist die Anrede, {{ai.intro}} zählt
 wie {{Intro}} mit 30 Wörtern.
@@ -11,7 +11,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills" / "outreach-copy" / "kern" / "check_copy.py"
+SCRIPT = Path(__file__).resolve().parent / "check_copy.py"
+OUTREACH_COPY = SCRIPT.parents[1] / "plugins" / "outreach" / "skills" / "outreach-copy"
 
 BODY = """{{ai.hallo}}
 
@@ -56,7 +57,7 @@ def main() -> None:
     assert "keine Anrede am Anfang" not in out and code == 0, out
 
     # Sequenz in DealSupply: das Beispiel besteht, die typischen Fehler fallen auf.
-    example = (SCRIPT.parents[1] / "references" / "beispiel-sequenz.md").read_text(encoding="utf-8")
+    example = (OUTREACH_COPY / "references" / "beispiel-sequenz.md").read_text(encoding="utf-8")
     example = "## Step 1" + example.split("## Step 1", 1)[1]  # ohne den Vorspann, der die Platzhalter nur nennt
     code, out = run(example, "--dealsupply")
     assert code == 0 and "0 Fehler, 0 Hinweise" in out, out

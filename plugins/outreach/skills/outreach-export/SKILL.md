@@ -12,7 +12,18 @@ liefert `export_leads`, siehe `outreach-lists`.
 Braucht MCP 4.4.0 (`ping`). Kennt der Server `export_campaign_leads` nicht, auf die App verweisen: Kampagne öffnen →
 „Exportieren“.
 
+**Für Instantly erst die Integration prüfen.** Will der Nutzer die Leads für Instantly (Zweck `sending`) und nennt
+`ping.features` `instantly_status`, zuerst `get_instantly_status(campaign_id)` lesen. Ist die Kampagne verknüpft
+(`instantly.linked`), ist die Übertragung über die Integration meist der bessere Weg: Mit `instantly_transfer` überträgt
+`push_leads_to_instantly` die freigegebenen Leads mit Vorschau, `token` und Ja (`outreach-launch`, Phase 2,
+Schritt 3f), DealSupply führt dann den Stand und gleicht Antworten ab. Das anbieten; will der Nutzer trotzdem
+eine Datei, oder fehlen Fähigkeit oder Verknüpfung, gilt der Ablauf unten. Leads einer verknüpften
+Instantly-Kampagne nie per Datei und Tunnel nach Instantly schreiben, wenn sie dort über die Integration
+liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
+
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
+
+**Was soll herauskommen?** Zweck und bereits vereinbarte Auswahl aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen. Für eine Demo mit einzelnen Beispielkunden genau deren bestätigte IDs verwenden, nie alle Freigaben der Kampagne. Ist nur eine Mailansicht gewünscht, nach Möglichkeit `get_lead_mails` nutzen, keine Datei erzeugen. Eine Vorschau der Exportmenge endet bei `dry_run=true`.
 
 ## Ablauf
 
@@ -39,11 +50,11 @@ Braucht MCP 4.4.0 (`ping`). Kennt der Server `export_campaign_leads` nicht, auf 
 5. **Markieren nur auf Wunsch:** `mark_exported=true` stempelt die Freigaben in der Datei beim ersten Download als
    exportiert, damit ein späterer `approved_new`-Export sie auslässt. Typisch beim Zweck `sending`, sonst nicht.
    Fragen, wenn unklar.
-6. **Starten:** derselbe Aufruf ohne `dry_run`. Die Antwort trägt `export_id` und `download_url`.
+6. **Starten:** Nur für den beauftragten Export im geprüften Workspace. Schon beim Probelauf dieselben `lead_ids`, Spalten, Format und Optionen verwenden. Bei Änderungen neu zählen, bei abweichendem Umfang erst klären. Dann derselbe Aufruf ohne `dry_run`. Die Antwort trägt `export_id` und `download_url`.
 7. **Warten:** `get_lead_export(export_id)` alle paar Sekunden, bis `status` = `ready`
-   (`failed`: `error` nennen; `expired`: neu starten).
+   (`failed`: `error` nennen; `expired`: neuen Export anbieten). Bei mehreren Dateien je Teil den Stand berichten, fertige Teile nicht erneut erstellen.
 8. **Ausliefern:**
-   - Mit Shell (Claude Code): `curl -fLo "<filename>" "<download_url>"` ins Arbeitsverzeichnis, Pfad nennen.
+   - Mit Shell nur bei gewünschtem lokalem Download: `curl -fLo "<filename>" "<download_url>"` ins Arbeitsverzeichnis, Pfad nennen. Bei `mark_exported=true` löst bereits dieser Abruf die Markierung aus. Für einen reinen Linkauftrag auch zum Testen nicht abrufen.
    - Ohne Shell (Claude Desktop, claude.ai): den Link zeigen.
    - Antwortet der Link trotz `ready` mit 404: Das war ein Fehler des Servers vor MCP 4.42.1 bei manchen Konten.
      Dann den Export in der App anbieten und nach der Melde-Regel fragen, ob das gemeldet werden soll.
@@ -53,7 +64,7 @@ Braucht MCP 4.4.0 (`ping`). Kennt der Server `export_campaign_leads` nicht, auf 
 - Der Link braucht keine Anmeldung und gilt 24 Stunden. Er gehört nur dem Nutzer: nicht in Tickets, Mails oder
   geteilte Dokumente kopieren.
 - `get_lead_export` wiederholt den Link nicht. Ihn aus der Antwort von Schritt 6 nehmen.
-- KI-Variablen und Mails stehen nur bei freigegebenen Leads. Fehlen Freigaben, zuerst `outreach-verify`.
+- KI-Variablen und Mails stehen nur bei freigegebenen Leads. Fehlende Freigaben melden, nicht nachholen. Mit Datei oder Link endet der Auftrag. Weder `sending` noch `crm` erlaubt Übertragung, Versand, Statuswechsel auf kontaktiert oder weitere Verarbeitung.
 - Spalten nur ändern, wenn der Nutzer es will: `dry_run` nennt in `columns` die Schlüssel; `columns` oder `preset`
   (`full`, `sending`, `crm`) überschreiben den Zweck, ebenso `format` (`xlsx`, `csv`) und `sendable_only`.
 - Ungeprüfte Adressen: Der Export prüft keine Adressen und hält dafür nichts zurück. Die Einstellung „Nur
@@ -73,7 +84,7 @@ Braucht MCP 4.4.0 (`ping`). Kennt der Server `export_campaign_leads` nicht, auf 
 - Wie viele Leads in welchem Review-Reiter stehen (offen, freigegeben, exportiert, abgelehnt), nennt ab MCP 4.32.0
   `list_lead_views(place="review", campaign_id, with_counts=true)` in einem Aufruf; `dry_run` bleibt die Zahl, die
   für die Datei gilt.
-- `mark_exported` braucht `leads:write`; ohne das Recht ohne Markieren exportieren.
+- `mark_exported` braucht `leads:write`; fehlt das Recht bei gewünschter Markierung, einen Export ohne Markierung nur als Alternative anbieten.
 - Zwei Personen je Firma (ab MCP 4.11.0): In solchen Kampagnen trägt die Datei die Spalten
   `second_person_email`, `_first_name`, `_last_name`, `_role` und `_status`. `rows_per_person=true` (nur CSV)
   gibt Person 2 eine eigene Zeile; für Instantly fragen, ob der Nutzer das will (jede Person ein eigener

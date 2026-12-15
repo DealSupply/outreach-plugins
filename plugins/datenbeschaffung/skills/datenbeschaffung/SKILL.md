@@ -1,295 +1,96 @@
 ---
 name: datenbeschaffung
-description: Dieser Skill wird bei „Datenbeschaffung“, „Leads beschaffen“, „Leadliste aufbauen“, „Leads scrapen“, „Liste bauen“, „Liste für Instantly“ oder „wo finde ich Leads“ verwendet. Einziger Einstieg des Plugins datenbeschaffung. Standard ist DealSupply selbst: Mit verbundenem DealSupply führt er zuerst zu Leads finden, Personensuche und ähnlichen Firmen, ohne eigenes Apify-Konto. Externe Quellen (eigenes Apify- oder Outscraper-Konto, Bereinigung, CSV) nur als Ausnahme, wenn DealSupply die Zielgruppe nicht abdeckt oder der Pilot dort schlecht liefert, und für alle ohne DealSupply-Konto (Ende mit einer Datei für Instantly). weg-* nicht direkt starten.
+description: >-
+  Einstieg bei „Datenbeschaffung“, „Leads beschaffen“, „Leadliste aufbauen“, „Leads scrapen“, „Liste für Instantly“ oder „Wo finde ich Leads?“. Plant mit dem Kunden kleine Vergleichsproben zuerst in DealSupply und ergänzt gezielt externe Quellen. Geschenklisten und persönliche Demos vor der normalen Beschaffung an demo-leadliste geben. Weg-Skills nicht direkt starten.
 ---
 
-# Datenbeschaffung: DealSupply zuerst, externe Quellen als Ausnahme
+# Datenbeschaffung: Welche Firmen passen zum Angebot?
 
-Vom bestätigten Zielkundenprofil zur geprüften Lead-Liste führen. Dieser Skill gehört zum eigenen
-Plugin **„datenbeschaffung“** aus dem Marketplace `outreach-plugins`.
+## Vor Phase 0: Geschenk oder reguläre Beschaffung?
 
-**Der Standardweg ist DealSupply selbst** (ab MCP 4.16.0, Skills im Plugin `outreach`): lokale
-Betriebe über `outreach-leads-finden`, Entscheider nach Rolle über `outreach-personensuche`, mehr
-Firmen wie die guten Leads über `outreach-aehnliche-firmen`. Dafür braucht der Nutzer kein eigenes
-Apify-Konto und zahlt in Credits. Eine externe Quelle empfiehlt dieser Skill nur, wenn DealSupply
-die Zielgruppe nicht abdeckt oder ein Pilot dort schlecht liefert (Weiche in Phase 0). Sonst zahlt
-der Nutzer doppelt.
+Bei einer **geschenkten Leadliste**, einer **Firmenliste als Demo** oder dem ausdrücklichen Modus `demo-leadliste` sofort an `demo-leadliste` übergeben und hier stoppen. Noch kein `ping`, keine Kontoprüfung und kein regulärer Pilot. Für das Geschenk gibt es **keinen Import, keine Skalierung und keinen Versand**. Fehlt der Demo-Skill, die Grenze erklären und stoppen. Eine kleine Probe für die eigene Kampagne ist nicht automatisch ein Geschenk. Ist der Zweck offen, zuerst klären, für wen die Liste ist.
 
-Der externe Weg läuft mit **eigenem Apify- (bzw. Outscraper-)Konto und eigenem Token**: scrapen,
-bereinigen, übergeben.
+## Kundengespräch v1
 
-- **Mit DealSupply-Konto:** Import in DealSupply (MCP-Tool `import_leads` oder Oberfläche).
-- **Ohne DealSupply-Konto** (etwa aus einem Kurs): Das Plugin funktioniert auch dann. Es holt
-  Adresse und Geschäftsführer selbst, gleicht gegen eine eigene Sperrliste ab und endet mit einer
-  Datei für Instantly (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
+Bekannte Angaben aus dem Gespräch übernehmen, nichts erneut abfragen. In der Sprache des Kunden bleiben, keine Werkzeugnamen oder internen Abläufe erklären. Erst das Angebot verstehen, dann gemeinsam Gebiet, Ziel und geeignete Suchwege bestimmen. Eine begründete Empfehlung geben und nur die nächste offene Entscheidung erfragen. Ein Beratungswunsch löst keine Ausführung aus.
 
-Kosten des externen Wegs fallen beim Anbieter an, nicht in DealSupply.
+> „Du bietest Wartung für gewerbliche Kühlanlagen an. Ich würde zuerst Betriebe mit eigener Kühltechnik suchen und reine Büros ausschließen. Sollen wir in Köln anfangen oder ist ein anderes Gebiet für dich wichtiger?“
 
-## Leitsätze
+Im laufenden Gespräch die Schritte als kurze Lernnotiz festhalten: Ziel, Ausgangsweg und Filter, beobachtetes Hindernis, geänderte Kategorie oder alternative Quelle, gemessene zusätzliche Treffer, Kosten und verbleibende Lücke. Nur ausdrücklich geäußerte Unzufriedenheit separat kennzeichnen, nie aus einer schwachen Probe ableiten. Keine Rohdaten, kein externes Protokoll und kein Ticket für jeden Suchversuch. Bei einem Hindernis im Chat **Problem, Alternative und Ergebnis** nennen: Was fehlt, was wäre stattdessen sinnvoll, was wurde tatsächlich erreicht und was ist noch offen? Nicht still die Quelle wechseln. Fehler oder Wünsche nie still melden. Erst fragen, ob der Nutzer genau das an DealSupply melden möchte. `report_feedback` nur nach ausdrücklichem Ja dazu.
 
-1. **Trichter-Prinzip.** Beschaffung liefert Kandidaten, keine garantierten Wunschkunden. Die
-   fachliche Qualifizierung und der spätere Review bleiben mit DealSupply eigene Schritte. Ohne
-   DealSupply gibt es sie nicht: Dann sind Pilot und 20er-Stichprobe die einzigen Prüfungen, ob ein
-   Lead passt, und der Anti-ICP gehört streng in Query und Filter.
-2. **Mit DealSupply nur beschaffen, was die Plattform nicht selbst findet.** Die Recherche liest
-   Website und Impressum, findet den Ansprechpartner und dessen persönliche Adresse. Die
-   Beschaffung liefert die Liste, je Lead eine Adresse (info@ reicht) **oder** die eigene Website
-   (ab MCP 4.0.0: fehlt die Adresse, sucht die Recherche sie; ein Profil-Link wie Instagram oder
-   Linktree reicht nicht) und das, was nur auf der Quelle steht: Google-Bewertung und
-   Rezensionen, Follower, Plattform-Bewertung, Shop-Technologie. Details je Quelle:
-   `../datenbeschaffung-referenzen/references/datenumfang.md`. **Ohne DealSupply** gibt es keine
-   Recherche: Jede Zeile braucht eine Adresse, und der Geschäftsführer kommt aus dem Impressum
-   (`ohne-dealsupply.md`). Nie von „der Recherche der Plattform“ sprechen, wenn kein DealSupply da
-   ist.
-3. **Kosten vorab bestätigen lassen.** Vor jedem kostenpflichtigen Lauf beim Anbieter die erwarteten
-   Kosten nennen, einen harten Deckel setzen und die ausdrückliche Freigabe des Nutzers einholen.
-   Gilt auch für Piloten und Wiederholungen.
-4. **Pilot vor Skalierung.** Mit einer Stadt und etwa 50 Treffern beginnen. Ab rund 70 bis 80 %
-   ICP-Fit hochskalieren; darunter Query oder Filter schärfen.
-5. **Kontaktstatus respektieren.** `do_not_contact` niemals überschreiben oder umgehen. Auch andere
-   kontaktierte Bestandsleads nicht ungeprüft erneut anschreiben. Ein Listenmitglied ist keine
-   Versandfreigabe. Ohne DealSupply übernimmt das die eigene Sperrliste (Kunden, Ex-Kunden,
-   Abmeldungen, Beschwerden).
-6. **Deutsch mit korrekten Umlauten.** Keine Gedankenstriche in Kunden-Copy verwenden.
-7. **Token bleiben beim Kunden.** Apify- oder Outscraper-Token nicht im Chat abfragen, ausgeben oder
-   an einen anderen Dienst senden.
+## Phase 0: Zugang und Rahmen klären
 
-## Phase 0: Weiche: DealSupply oder externe Quelle
+Bei einem regulären Kontoauftrag zuerst `ping`, dann den Ziel-Workspace klären, bei Bedarf über `list_workspaces`. Erst danach `get_credit_balance` für diesen Workspace prüfen, außerhalb des Standards mit `workspace=<uuid>`. Ohne Verbindung keine Kontowerkzeuge aufrufen. Für alle Schritte denselben Arbeitsbereich verwenden. Signaturen, Rechte und Workspace-Regeln: `../datenbeschaffung-referenzen/references/dealsupply-mcp.md`.
 
-Zuerst `ping` aufrufen und, wenn er antwortet, `get_credit_balance` lesen (nur lesend). Für die
-Weiche reicht die Zielgruppe in einem Halbsatz („Elektriker in Stuttgart“, „Shopify-Shops für
-Tierbedarf“). Den genauen ICP-Satz klärt danach der DealSupply-Skill bzw. beim externen Weg
-Phase 1.
+- **Mit DealSupply:** Die im Arbeitsbereich tatsächlich verfügbaren Funktionen, Plan, Abrechnungsmodus und Serverversion beachten. Bei `billing_mode: byok`, älteren Versionen oder fehlenden Rechten keine gesperrte Funktion versprechen. Ist `account.subscription_required` wahr, vor einer Beschaffung mit Importziel den fehlenden Plan klären. Eine einzelne fehlende Funktion macht nicht alle internen Wege unbrauchbar.
+- **Keine Verbindung:** Erst klären, ob ein Konto besteht. Bei vorhandenem Konto `datenbeschaffung-setup` anbieten. Ein Verbindungsfehler ist kein Beleg für fehlende Abdeckung. Bei gewünschter manueller CSV-Übergabe den fehlenden Bestandsabgleich klar benennen.
+- **Ohne DealSupply-Konto:** Externe Beschaffung mit eigener Sperrliste und geprüfter Datei für Instantly nach `../datenbeschaffung-referenzen/references/ohne-dealsupply.md`. Keine nachgelagerte Recherche in DealSupply versprechen.
 
-**1. DealSupply verbunden, Konto rechnet in Credits** (`billing_mode` nicht `byok`, ein aktiver
-Plan): Erst klären, ob DealSupply die Zielgruppe selbst findet. Ist das so, dorthin führen und
-diesen Skill hier beenden; der Nutzer braucht kein Apify.
+Den Modus an alle Folgeschritte weitergeben. Für externe CSVs gilt ab `ping.version` 4.0.0 der Übergabemodus `kontakt` (E-Mail oder eigene Website). Bei älteren oder unbekannten Versionen und ohne DealSupply gilt `email` (jede Zeile braucht eine Adresse). Ein Profil auf einer Plattform ist keine eigene Website. Die Importfähigkeit einer Zeile ist kein Nachweis, dass sie bereits anschreibbar ist.
 
-| Zielgruppe | Zuerst in DealSupply | Extern nur, wenn |
-|---|---|---|
-| Lokale Betriebe mit Google-Maps-Eintrag in Deutschland, Österreich, Schweiz (Handwerk, Praxen, Gastro, Kanzleien, Agenturen, auch Industrie und Hersteller) | `outreach-leads-finden` | der Pilot dort schlecht liefert (siehe unten), mehr als 50 Gebiete in einer Suche nötig sind oder sehr große Mengen gewünscht sind (`outscraper-bulk`) |
-| Entscheider nach Rolle in Firmen (Geschäftsführer, Marketingleitung, Vertrieb), auch B2B-Coaches und Berater mit Firma, auch in Software-Firmen | `outreach-personensuche` | die Probe der Suche zu wenig passende Personen zeigt; für eine möglichst vollständige Liste aller SaaS-Firmen einer Region `weg-f-saas` |
-| Mehr Firmen wie die besten Kunden oder wie Leads, die geantwortet haben | `outreach-aehnliche-firmen` | dafür gibt es im Plugin keinen externen Weg; DealSupply findet ähnliche Firmen nur in Deutschland, Österreich, Schweiz |
-| Onlineshops ohne Maps-Eintrag | nicht abgedeckt | extern: `weg-b-ecom-google`, `weg-b-storeleads` |
-| B2C-Coaches und Personal Brands, vor allem auf Instagram | nicht abgedeckt | extern: Weg D (Tabelle in Phase 2) |
-| Händler auf Amazon, Etsy, eBay | nicht abgedeckt | extern: `weg-e-plattform` |
-| Ziele außerhalb von Deutschland, Österreich und der Schweiz | Leads finden und ähnliche Firmen nicht; ob die Personensuche Orte im Zielland kennt, mit `search_people_filter_values` prüfen (kostet nichts) | extern mit `ausserhalb-dach.md` |
+## Phase 1: Wunschkunden und Ausschlüsse bestätigen
 
-**Schlecht geliefert** heißt: Das Angebot nennt deutlich weniger Betriebe als gebraucht, die
-Probe der Personensuche zeigt überwiegend Unpassende, oder die 20er-Stichprobe der in DealSupply
-gefundenen Leads liegt unter 16 von 20 und lässt sich mit anderen Branchen oder Filtern nicht
-beheben. Dann sagen, was DealSupply geliefert hat, und den externen Weg mit Kosten vorschlagen.
-Auch ein ausdrücklicher Wunsch des Nutzers nach einer eigenen Quelle zählt; dann einmal sagen,
-dass DealSupply dieselbe Zielgruppe ohne eigenes Konto abdeckt.
+`../datenbeschaffung-referenzen/references/icp.md` nutzen. Einen konkreten Satz mit erkennbaren Merkmalen und Ausschlüssen vorschlagen. Bei unklarer Zielgruppe helfen die zehn Wunschkunden aus der Referenz.
 
-**2. DealSupply verbunden, aber `billing_mode: byok`** (eigener KI-Schlüssel), ohne aktiven Plan
-oder mit einem Server unter MCP 4.16.0: Leads finden, Personensuche und ähnliche Firmen gehen dort
-nicht. Bei fehlendem Plan erst einen Plan wählen lassen; sonst den externen Weg nehmen, Import in
-DealSupply.
+> „Wir suchen [Rolle] in [Branche und Größe] in [Gebiet], erkennbar an [Merkmal]. [Ausschlüsse] zählen nicht. Ziel sind [Anzahl] neue Firmen mit [erforderlicher Kontaktweg].“
 
-**3. Kein DealSupply-MCP:** fragen, ob der Nutzer ein DealSupply-Konto hat. Mit Konto zuerst die
-Verbindung einrichten (`datenbeschaffung-setup`), dann Weiche 1. Ohne Konto: Modus **ohne
-DealSupply**, externer Weg, Ende mit einer Datei für Instantly.
+Für Sperrlisten, Volumen und weitere Qualitätsfragen gilt `../datenbeschaffung-referenzen/references/listen-und-icp.md`. Außerhalb Deutschlands, Österreichs und der Schweiz vor der Wegwahl `../datenbeschaffung-referenzen/references/ausserhalb-dach.md` lesen. Die Messwerte aus DACH nicht auf andere Länder übertragen.
 
-Erst wenn der externe Weg feststeht, geht es hier weiter.
+## Phase 2: Suchwege gemeinsam auswählen
 
-## Phase 0b: Voraussetzungen für den externen Weg
+`datenbeschaffung-quellenstrategie` laden. Bei verbundenem DealSupply zuerst passende interne Wege gegenüberstellen: Personensuche, Firmensuche nach Beschreibung oder Filtern (`find_companies`), lokale Suche mit **jeder Maps-Kategorie getrennt**, ähnliche Firmen und Signale nach Verfügbarkeit. Die vorhandenen Fachskills führen die Suchen aus. Für interne Wege braucht der Nutzer kein eigenes Apify-Konto.
 
-Erstes Mal oder Zweifel am Zugang? `datenbeschaffung-setup` ausführen (prüft Apify-Zugang samt
-Preisstufe, sobald ein externer Weg gewählt ist, und optional Outscraper, ohne Kosten). Sonst kurz:
+Gemeinsam ein aussagekräftiges Testgebiet, dieselben Prüfkriterien und kleine vergleichbare Stichproben festlegen, etwa 20 verschiedene Firmen je Weg. Noch **keine Suche** ausführen. Auch bei mehreren passenden Wegen bleibt es ein gemeinsamer Plan. Die Probe endet mit einem Vergleich, nicht beim ersten Treffer eines Fachskills.
 
-- **Modus nennen** (Tabelle in `../datenbeschaffung-referenzen/references/ohne-dealsupply.md`):
-  mit DealSupply (Bestandsabgleich und Import; ohne Verbindung als CSV über die Oberfläche, dann
-  den fehlenden Bestandsabgleich ausdrücklich melden) oder ohne DealSupply (Datei für Instantly).
-  Den Modus in einem Satz nennen und an alle folgenden Skills weitergeben.
-- **Workspace** (nur mit DealSupply): Abgleich, Liste und Import laufen im gewählten Workspace der App. Vor dem ersten
-  Abgleich klären, welcher es ist (Regel: `../datenbeschaffung-referenzen/references/dealsupply-mcp.md`,
-  Abschnitt „Workspace“).
-- **Server-Version merken:** `ping.version` ab `4.0.0` heißt Übergabemodus `kontakt` (E-Mail oder
-  eigene Website je Lead), darunter, ohne Version und **immer ohne DealSupply** `email` (jede Zeile
-  braucht eine Adresse). Den Modus an `listen-qualitaet` weitergeben (`build_csv.py --uebergabe …`).
-- **Scraping-Zugang:** erst nach der Wahl des Wegs (Phase 2) prüfen und nur, wenn der Weg ihn
-  braucht. Fast alle Wege laufen über ein eigenes Apify-Konto samt Token (Details:
-  `../datenbeschaffung-referenzen/references/setup.md`); Apollo mit eigenem Zugang und StoreLeads
-  brauchen ihn nicht. Fehlt er, Setup durchgehen, nicht improvisieren. Im kostenlosen
-  Apify-Plan kostet das Prüfen der Adressen ein Vielfaches (`kosten.md`, Preisfalle): Das vor dem
-  ersten Lauf sagen.
-- Scopes (nur mit DealSupply): Lesen (`check_leads_exist`, `export_leads`, `list_lists`, `get_list`, `search_leads`,
-  `get_job_status`) braucht `leads:read`; Importieren, Listen anlegen/löschen und Zuordnen braucht
-  `leads:write`.
+### Externe Ergänzung nur bei begründetem Bedarf
 
-Signaturen und Felder der DealSupply-Tools stehen in
-`../datenbeschaffung-referenzen/references/dealsupply-mcp.md`.
+Bei zu wenigen oder falschen Treffern zuerst die Ursache benennen und intern nachbessern. Erst für die verbleibende Lücke eine externe Quelle vorschlagen. Ist intern nachweislich kein geeigneter Weg verfügbar, fehlt ein Konto oder wünscht der Nutzer ausdrücklich eine eigene Quelle, dies erklären und direkt eine externe Probe planen. Nicht allein anhand der Branche nach außen wechseln. Doppelte Beschaffung vermeiden.
 
-## Phase 1: ICP und Anti-ICP bestätigen
-
-`../datenbeschaffung-referenzen/references/icp.md` lesen. Ergebnis als einen Satz mit Ausschlüssen
-bestätigen lassen, bevor gescrapt wird:
-
-> „[Rolle] in [Branche] mit [Größe] in [Region], erkennbar an [Trigger]. Nicht: [Anti-ICP].“
-
-Bei unklarer Zielgruppe die 10-Wunschkunden-Frage aus der Referenz verwenden. Was die Liste über
-den ICP hinaus versandfähig macht (Quellen außerhalb der Weg-Skills, Datenqualität, Sperrliste,
-Volumenplanung), steht in `../datenbeschaffung-referenzen/references/listen-und-icp.md`.
-
-Liegt die Region außerhalb von Deutschland, Österreich und der Schweiz, vor der Wegwahl
-`../datenbeschaffung-referenzen/references/ausserhalb-dach.md` lesen und dem Nutzer sagen, was dort
-belegt ist und was nicht: Alle Messwerte des Plugins stammen aus DACH, ohne Impressumspflicht
-kommen weniger Adressen.
-
-## Phase 2: Externen Weg auswählen
-
-Die Kernfrage: **Wo trifft man diese Zielgruppe am wahrscheinlichsten?** Dem Nutzer die Wahl mit
-einem Satz Begründung vorlegen, nicht den ganzen Baum erklären. Mit DealSupply-Konto gilt die
-Tabelle nur für Zielgruppen, die die Weiche in Phase 0 nach außen geschickt hat: Lokale Betriebe
-und Entscheider in DACH laufen dann über DealSupply, die Zeilen dafür sind der Weg ohne
-DealSupply-Konto oder nach einem schwachen Pilot.
-
-| Zielgruppe | Weg-Skill |
+| Verbleibende Aufgabe | Vorhandener Weg-Skill |
 |---|---|
-| Lokale Betriebe, Handwerk, Praxen, Gastro, auch Agenturen und Kanzleien mit Google-Maps-Eintrag | `weg-c-local-maps` (bringt Bewertung und Rezensionen mit, deshalb erste Wahl, wo ein Maps-Eintrag üblich ist) |
-| B2B-Firmen ohne typischen Maps-Eintrag (Beratungen, IT-Dienstleister, Web-präsent) | `weg-a-b2b-google` |
-| Software- und SaaS-Firmen, auch „alle SaaS in DACH“ | `weg-f-saas` (OMR Reviews und Startbase kostenlos, dazu LinkedIn-Firmen; keine Quelle allein findet mehr als etwa ein Viertel) |
-| Industrie, Hersteller, Maschinenbau | zuerst `weg-c-local-maps` mit deutschem Branchenwort und Bundesland (Test: 85 % passend, 95 % mit Adresse); trägt Maps nicht, LinkedIn-Firmensuche plus `impressum-enrichment` oder `weg-a-apollo` (Datenbank) |
-| E-Commerce, Onlineshops | `weg-b-ecom-google`; Beratung ohne Scrape: `weg-b-storeleads` |
-| Coaches und Personal Brands | `weg-d-coaches-google`, `weg-d-coaches-linkedin`, `weg-d-instagram-google`, `weg-d-instagram-hashtag` (welcher für wen: Tabelle unten) |
-| Plattform-Verkäufer (Amazon, Etsy, eBay) | `weg-e-plattform` |
-| Sehr große Volumina (>10.000, Laufzeit egal) | `outscraper-bulk`, nie als Erstes anbieten (Jobs dauern 12 bis 24 h) |
+| Lokale Betriebe, Praxen, Handwerk, Industrie mit Maps-Eintrag | `weg-c-local-maps` |
+| B2B-Firmen über Websites oder Datenbanken | `weg-a-b2b-google` oder `weg-a-apollo` |
+| Software- und SaaS-Firmen | `weg-f-saas` |
+| Onlineshops | `weg-b-ecom-google`, für die Beratung zu StoreLeads `weg-b-storeleads` |
+| Coaches mit Website oder beruflichem Profil | `weg-d-coaches-google` oder `weg-d-coaches-linkedin` |
+| Personenmarken über Instagram-Profile oder Beiträge | `weg-d-instagram-google` oder `weg-d-instagram-hashtag` |
+| Plattform-Verkäufer, etwa auf Amazon, Etsy oder eBay | `weg-e-plattform` |
+| Sehr große externe Mengen mit längerer Laufzeit | `outscraper-bulk` erst für die gesondert geplante große Suche |
 
-### Coaches: welcher der fünf Wege für wen
+Für Sonderfälle ohne passenden Weg `datenbeschaffung-individuell` laden. Auch dort zuerst nur planen. **Kein Mini-Pilot vor der Kostenfreigabe**, auch nicht mit kleinem Deckel. Spezielle Suchtechniken, Anbieter und Datenfelder bleiben beim jeweiligen Weg-Skill.
 
-Aus dem Kurshandbuch, Kap. 7 (Kosten je 1.000 Leads Stand 19.08.2026, Richtwert; vor dem Lauf mit
-`kosten.md` und dem Actor-Preis rechnen). Zuerst klären: B2B-Coach (tritt als Firma auf, Kunden sind
-Unternehmen) oder B2C-Coach (Personenmarke, Kunden sind Privatpersonen)?
+Erst nach der Wegwahl mit `datenbeschaffung-setup` den nötigen Zugang und die Preisstufe prüfen. Kosten externer Anbieter laufen über das eigene Konto des Nutzers. Auf teurere Adressprüfungen im kostenlosen Apify-Plan vorab hinweisen. Token nie im Chat erfragen, ausgeben oder weiterreichen. Details: `../datenbeschaffung-referenzen/references/setup.md`.
 
-| Weg | Für | Quelle | Skill | Kosten je 1.000 Leads |
-|---|---|---|---|---|
-| Google | B2B-Coaches | Google und Impressum | `weg-d-coaches-google` (Segment B2B) | ca. 10 bis 15 $ |
-| LinkedIn | B2B-Coaches | LinkedIn-Profile | `weg-d-coaches-linkedin` | ca. 5 bis 10 $ |
-| Google-Website | B2C-Coaches mit eigener Website | Google und Impressum | `weg-d-coaches-google` (Segment B2C) | ca. 10 bis 15 $ |
-| Google-Instagram | B2C-Coaches auf Instagram | Google mit `site:instagram.com` | `weg-d-instagram-google` | ca. 5 bis 8 $ |
-| Instagram-Hashtag | B2C-Coaches, die posten, aber nirgends ranken | Instagram-Beiträge | `weg-d-instagram-hashtag` | ca. 3 bis 5 $ |
+## Phase 2b: Welche Daten brauchen wir wirklich?
 
-Die Wege finden kaum dieselben Coaches, weil jeder eine andere Quelle anzapft (Kap. 7). Wer mehr
-Menge braucht, kombiniert deshalb die Wege seines Segments, statt einen Weg zu überdehnen, und
-führt die Listen danach über die Domain zusammen (`build_csv.py` dedupliziert). Coaches nur auf
-Instagram haben oft keine Website: Ohne Website und ohne Adresse sind sie für Cold Mail verloren.
+Den Mindestkontakt für alle Wege gleich festlegen. Nach `../datenbeschaffung-referenzen/references/datenumfang.md` und `../datenbeschaffung-referenzen/references/personalisierung.md` erklären, was die Quelle belegt und was erst später recherchiert wird. Für einen persönlichen Einstieg geeignete Merkmale samt Herkunft erhalten, etwa Rezensionen, Sortiment oder Shop-Technologie. Kostenpflichtige Zusatzfelder vorab ins Angebot aufnehmen.
 
-Passt kein Weg, **Recherchemodus:** Apify-Store durchsuchen, Kandidaten nach den Kriterien in
-`../datenbeschaffung-referenzen/references/apify-actors.md` bewerten, Mini-Pilot mit hartem Deckel
-(höchstens 0,50 $) fahren, Ergebnis vorlegen und den Fund mit Datum in `apify-actors.md`
-eintragen. Findet Apify nichts, Outscraper prüfen (Laufzeitwarnung). Auch dann leer: zurück zur
-10-Wunschkunden-Frage.
+- **Mit DealSupply:** Für externe Listen reicht im Modus `kontakt` eine E-Mail, auch eine allgemeine Adresse, oder die eigene Website. Fehlende Ansprechpartner und persönliche Adressen können in einer späteren Recherche gesucht werden. Das ist keine Trefferzusage. Ist die Zielperson schon für den Vergleich nötig, auf allen Wegen gleichwertig prüfen oder die Lücke sichtbar lassen. Bei Websites ohne E-Mail die Zahl nennen und Vorabanreicherung gegen spätere Recherche mit aktuellen Kosten und Platzbedarf abwägen. Die Entscheidung liegt beim Nutzer. Keine ungefragte Anreicherung.
+- **Ohne DealSupply:** Adressen und Ansprechpartner nach `ohne-dealsupply.md` beschaffen. Domains ohne Adresse über `impressum-enrichment` und bei Bedarf `kontaktseiten-fallback` bearbeiten. Wer keine E-Mail hat, fällt aus der Datei. Anreicherung und Verifizierung gehören ins Budget.
 
-## Phase 2b: Datenumfang festlegen
+## Phase 3: Bestand und Sperren vor dem ersten bezahlten Lauf prüfen
 
-`../datenbeschaffung-referenzen/references/datenumfang.md` lesen und dem Nutzer in einem Satz sagen,
-was dieser Weg mitbringt und was bewusst nicht beschafft wird, z. B. mit DealSupply: „Wir holen
-Firma, Website, eine Adresse, Google-Bewertung und die neuesten Rezensionen. Ansprechpartner und
-persönliche Adresse sucht danach die Recherche in DealSupply.“ Ohne DealSupply: „Wir holen Firma,
-Website, Google-Bewertung und Rezensionen, die Adresse und den Geschäftsführer aus dem Impressum.
-Wer danach keine Adresse hat, fällt aus der Liste.“
+- **Mit DealSupply:** `export_leads(format="index")` bzw. `check_leads_exist` und bei Bedarf `list_lists` nach `../datenbeschaffung-referenzen/references/outreach-uebergabe.md`, Schritt 0. Bekannte Domains soweit passend schon in der Suche ausschließen. Mehrere Personen derselben Firma sind nicht automatisch derselbe Lead. Lesen braucht `leads:read`, Listenänderungen und Import brauchen `leads:write`. Vor einem geplanten Import `account.free_slots` mit der Zahl neuer Leads abgleichen (`null` bedeutet unbegrenzt). Bei Platzmangel Umfang oder Plan klären, nichts eigenmächtig löschen.
+- **Ohne DealSupply:** Der Nutzer exportiert seine Sperrliste mit Kunden, Ex-Kunden, Abmeldungen und Beschwerden aus dem CRM. Nach `ohne-dealsupply.md` die Domains ausschließen und vor jeder bezahlten Anreicherung `sperrliste.py --in … --out …` nutzen.
+- **Immer:** `do_not_contact` niemals überschreiben oder umgehen. Kontaktierte Bestandsleads nicht als neu behandeln. Ein fehlender Abgleich bleibt offen. Listenmitgliedschaft ist keine Versandfreigabe.
 
-Dazu den Personalisierungs-Hebel dieses Wegs nennen
-(`../datenbeschaffung-referenzen/references/personalisierung.md`): was als Spalte mitkommt und was
-der Nutzer sich beim Ansehen der Leads selbst notiert (bei Shops das Sortiment oder die
-Bewertungen, bei Betrieben vor Ort die Region).
+## Phase 4: Probe vergleichen, große Suche separat entscheiden
 
-- Was die Quelle im Preis oder für einen kleinen Aufschlag mitliefert und einen Einstieg trägt,
-  kommt mit (bei Google Maps immer Bewertung und Rezensionen).
-- Entscheider-Namen, persönliche Adressen, Register- und Mobilnummern werden nicht beschafft.
-  Wünscht der Nutzer sie trotzdem, den Grund nennen (die Recherche findet und prüft sie) und erst
-  nach ausdrücklichem Ja einen Anreicherungs-Lauf planen.
-- Der Weg-Skill schreibt die Spalten über `build_csv.py`; nur Rohfelder mit Einstieg zusätzlich
-  per `--keep`.
-- **Kontaktlücke** (Leads mit eigener Website, aber ohne Adresse): ab MCP 4.0.0 entscheidet der
-  Nutzer, ob vorab angereichert wird oder die Recherche sucht. Entscheidungstabelle in
-  `datenumfang.md`, Abschnitt „Die Kontaktlücke“. Dem Nutzer sinngemäß sagen: „N Leads haben eine
-  eigene Website, aber keine Adresse. Ich kann sie so importieren, dann sucht die Recherche in
-  DealSupply die Kontaktadresse; findet sie keine, scheidet der Lead aus und bekommt keine Mail. Bis
-  dahin kostet er im Server-Lauf etwa 2 bis 3 Cent bzw. Abo-Kontingent und einen Platz im
-  Lead-Kontingent. Vorab das Impressum über dein Apify-Konto auszulesen kostet rund 0,2 Cent je
-  Domain, lohnt ab etwa 50 Domains und liefert geprüfte Adressen vor dem Import. Vorab anreichern
-  oder direkt importieren?“
+1. `datenbeschaffung-pilot` laden. Für den abgestimmten Plan alle konkreten Angebote in **einem Testbudget** zeigen, mit Obergrenzen getrennt nach Credits und jeder Währung. Auch eine Suche selbst kann kosten (`search_cost`). Externe Preise aktuell prüfen, `../datenbeschaffung-referenzen/references/kosten.md` nur zur Kalkulation nutzen. Vor dem ausdrücklichen Ja keine kostenpflichtige Probe. Verpflichtende Einzelbestätigungen bleiben bestehen. Neue Angebote separat bestätigen lassen.
+2. Nur die vereinbarten Schritte über die jeweiligen Fachskills ausführen. Externe Suchläufe liefern zunächst Rohdaten nach `../datenbeschaffung-referenzen/references/csv-spalten.md`. Für den Zugriff gilt `../datenbeschaffung-referenzen/references/zugriff.md`. Nur vereinbarte Zusatzfelder über `build_csv.py --keep` bewahren. `enrichment-waterfall` ist eine Ausnahme für einzelne wertvolle Leads mit bekanntem Ansprechpartner, keine allgemeine Lückenfüllung.
+3. Im Chat Menge, Passung, Ansprechpartner, neue nutzbare Firmen, zusätzlichen Nutzen gegenüber allen anderen Wegen und tatsächliche Kosten vergleichen. Keine automatische Entscheidung nach einer Trefferquote. Bei Lücken zurück zu Phase 2. Auch Wiederholungen und externe Ergänzungen brauchen ein neues Angebot und ein eigenes Ja.
+4. Bei ausreichendem Ergebnis mit einer Empfehlung stoppen. Für die **große Suche** Gebiet, Zielmenge, gewählte Wege, Kapazität und aktuelle Angebote erneut vorlegen. Erst nach separater Freigabe ausführen. Der Pilot erlaubt weder Skalierung noch Import.
 
-**Ohne DealSupply** gelten die letzten beiden Punkte nicht: Die Kontaktlücke wird immer
-geschlossen (`impressum-enrichment` ist Pflicht für Domains ohne Adresse), der Geschäftsführer aus
-dem Impressum ist der Ansprechpartner, und Leads ohne Adresse fallen aus der Liste
-(`ohne-dealsupply.md`). Die Kosten dafür gehören in die Freigabe in Phase 4.
+## Phase 5: Geprüfte Liste übergeben
 
-## Phase 3: Vorab-Abgleich
+Pilot-Treffer können bereits in der jeweiligen Testliste liegen. Die betroffenen Listen vor dem Test benennen. Eine Liste nicht nachträglich ungefragt löschen oder nochmals importieren. Bei einem Listenauftrag die Ergebnisse vor der Übergabe prüfen. Für externe Dateien `listen-qualitaet` vollständig durchlaufen: Format (`build_csv.py --uebergabe …`), Dubletten, Bestand bzw. Sperrliste, E-Mail-Prüfung und manuelle Stichprobe. **16 von 20** ist der spätere Listencheck, keine Schwelle für den Quellenvergleich. Keine Roh-CSV als fertige Liste übergeben. Ohne DealSupply endet der Auftrag mit der geprüften Datei und der Anleitung für Instantly.
 
-**Ohne DealSupply:** Die eigene Sperrliste aus dem CRM bauen (`sperrliste.py`, Ablauf in
-`ohne-dealsupply.md`): Den Export zieht der Nutzer selbst. Die Domains gehen in die
-Query-Ausschlüsse, und die Liste läuft vor jeder bezahlten Anreicherung einmal durch
-`sperrliste.py --in … --out …`. Das Folgende gilt nur mit MCP.
+Mit DealSupply nur nach bestätigtem Importauftrag in den gewählten Workspace übernehmen. Bei internen Suchen die vorgesehenen Übernahmewege und Preisbestätigungen des jeweiligen Fachskills verwenden, keinen zweiten CSV-Import auslösen. Externe Daten über `import_leads` oder die Oberfläche übergeben. Herkunft an der Liste (`source` bei `create_list`) bzw. in der CSV (`quelle`) erhalten.
 
-VOR dem ersten kostenpflichtigen Lauf den Bestand ziehen und bekannte Domains in die
-Query-Ausschlüsse geben: `export_leads(format="index")` bzw. `check_leads_exist`, Ablauf in
-`../datenbeschaffung-referenzen/references/outreach-uebergabe.md`, Schritt 0. Bekannte Leads sollen
-gar nicht erst Geld kosten. `list_lists` zeigt außerdem, was bereits gescrapt und importiert wurde
-(Herkunft steht in `source` der Liste).
+Erst auf separaten Verarbeitungsauftrag die bestätigte Kampagne nach `outreach-campaign`, Phase 4, auf Wunschkunde, Angebot, Kriterien, Ausschlüsse und Agentenanweisungen prüfen. Bei einer neuen Kampagne schon vor der Beschaffung im Setup klären. Für die Recherche je nach Datenlage `basis` bei aussagekräftigen Websites und Rezensionen oder `smart` bei vielen fehlenden Adressen empfehlen. Änderungen entscheidet der Nutzer.
 
-Mit MCP auch `get_credit_balance` lesen (nur lesend): Die geplante Zahl **neuer** Leads muss in
-`account.free_slots` passen (`null` = unbegrenzt; bekannte Adressen belegen keinen Platz), sonst
-lehnt der Import ab. Das vor dem bezahlten Scrape klären: kleinere Menge, nicht benötigte Leads
-löschen (gibt Plätze sofort frei) oder Plan wechseln. Steht `account.subscription_required` auf
-`true`, gibt es kein aktives Abo und es lässt sich nichts importieren: erst einen Plan wählen, dann
-scrapen. Import und Listen kosten in DealSupply keine Credits.
+Erst dann die vereinbarten Leads über `add_leads_to_campaign` zuordnen. Für `qualification`, `research` und `email` den Outreach-Workflow mit eigenem Preisangebot über `quote_lead_run` und bestätigtem `start_lead_run` oder den vereinbarten Abo-Lauf nutzen. Keine erfundene `list_id`, nicht automatisch alle Kampagnenleads auswählen. Beschaffung und Import starten weder Verarbeitung noch Versand.
 
-## Phase 4: Kosten nennen, Freigabe einholen, Weg-Skill ausführen
+## Abschluss im Chat
 
-1. Erwartete Kosten aus `../datenbeschaffung-referenzen/references/kosten.md` kalkulieren und mit
-   Actor-Preis (aktuell im Apify-Store prüfen) nennen: „Das kostet etwa X $ beim Anbieter, harter
-   Deckel Y $. Ok?“ Die Abrechnung läuft über das eigene Konto des Kunden. Ohne DealSupply
-   gehören die Anreicherung aller Domains ohne Adresse und die Prüfung der Adressen mit in die
-   Summe.
-2. Ausdrückliche Freigabe abwarten. Ohne Freigabe kein kostenpflichtiger Lauf. Die Schätzung ist
-   keine Preisgarantie; den Deckel nie still erhöhen.
-3. Den gewählten Weg-Skill laden und fahren. Er endet IMMER mit einer Roh-CSV im Format aus
-   `../datenbeschaffung-referenzen/references/csv-spalten.md`, nie mit einer Übergabe und nie mit
-   einem eigenen Qualitätsurteil. Zugriffsschicht (Apify-MCP, REST, CLI):
-   `../datenbeschaffung-referenzen/references/zugriff.md`.
-4. Bei Leads ohne Adresse `impressum-enrichment` (DACH) bzw. `kontaktseiten-fallback` nutzen:
-   mit DealSupply **optional** und nur für die Adresse, nach der Entscheidung aus Phase 2b (auf
-   Servern unter 4.0.0 ist das der einzige Weg, sie zu importieren); **ohne DealSupply Pflicht**,
-   und der Geschäftsführer aus dem Impressum kommt mit. Immer mit Kostenfreigabe.
-   `enrichment-waterfall` ist keine Lückenfüllung, sondern eine Ausnahme für wenige wertvolle
-   Leads, deren Ansprechpartner schon bekannt ist (siehe dort).
-
-## Phase 5: Pflicht-Endstation
-
-`listen-qualitaet` laden und vollständig durchlaufen: Format prüfen, gegen den Bestand bzw. die
-eigene Sperrliste abgleichen, E-Mails verifizieren, 20er-Stichprobe, Import in DealSupply bzw. Datei
-für Instantly. Kein Lauf endet mit einer Roh-CSV. Dem Nutzer ehrlich sagen, was dabei Handarbeit
-bleibt: die 20 Leads selbst ansehen und, ohne DealSupply, den CRM-Export für die Sperrliste.
-
-**Ohne DealSupply** endet der Lauf hier mit der Datei für Instantly und der Anleitung zum Import
-(`ohne-dealsupply.md`). Der Rest dieser Phase gilt nur mit DealSupply.
-
-Danach auf ausdrücklichen Verarbeitungsauftrag die Liste einer bestätigten Kampagne zuordnen
-(`add_leads_to_campaign`) und über den Outreach-Workflow `start_lead_run` für `qualification`,
-`research` und `email` verwenden. Vor dem Zuordnen ist der Agenten-Check aus `outreach-campaign`,
-Phase 4, Pflicht: Wunschkunde, Angebot, Passt-Kriterien, Ausschlusskriterien und Hinweise sowie die
-Recherche- und E-Mail-Anweisung müssen für diese Zielgruppe gesetzt sein. Ist die Kampagne neu,
-gehört das schon in ihr Setup, bevor gescrapt wird. Das ist ein separater Lauf mit eigenem Preis in
-Credits (vorher `quote_lead_run`) oder ein Abo-Lauf ohne Credits.
-Keine erfundene `list_id` an `start_lead_run` übergeben und nicht automatisch alle Kampagnenleads
-auswählen. Beschaffung und Import allein starten keine Qualifizierung und versenden keine E-Mails.
-
-Bei der Übergabe eine Recherche-Stufe für die Kampagne empfehlen (Tabelle in `datenumfang.md`):
-lokale Betriebe mit Website und Rezensionstexten kommen meist mit `basis` aus, das senkt die
-Recherchekosten deutlich; mit vielen Leads ohne Adresse `smart` (eine gezielte Impressum-Suche,
-wenn die Website keine Adresse zeigt). Die Einstellung ändert der Nutzer in der Kampagne
-(`outreach-campaign`). Den Credit-Preis je Lead im Server-Lauf bestimmt die Recherche-Stufe;
-verbindlich ist `quote_lead_run`.
-
-## Berichtsform
-
-Nach jedem Lauf ein kompakter Block: Modus (mit oder ohne DealSupply), Weg, Query und Filter,
-Pilot-Trefferquote, Anteil mit Bewertung,
-Rezensionstext bzw. Plattform-Einstieg (aus dem Bericht von `build_csv.py`), Stückzahlen je Stufe
-(roh, nach Dedup bzw. Sperrliste, nach Verifizierung, übergeben, davon ohne E-Mail mit Website,
-ohne DealSupply: davon mit Vorname, verworfen je Grund), reale Kosten beim Anbieter und was beim
-nächsten Lauf anders gemacht würde. Die Herkunft steht mit DealSupply dauerhaft an der Liste
-(`source` bei `create_list`), ohne DealSupply in der Spalte `quelle` der eigenen CSV.
+Zuerst Ergebnis und Empfehlung nennen. Kompakt belegen: Gebiet, Suchwege und Filter, Rohmenge, eindeutige Firmen, Passung, Zielpersonen, verworfene Treffer je Grund, neue nutzbare Firmen, Überschneidungen, tatsächliche Kosten je Einheit und offene Prüfungen. Bei Übergabe zusätzlich verifizierte und übergebene Zeilen, Anteil mit persönlichem Einstieg, Websites ohne Adresse bzw. ohne DealSupply den Anteil mit Vornamen nennen. Klar sagen, was der Nutzer noch selbst prüfen muss und welche Schritte nicht erfolgt sind.

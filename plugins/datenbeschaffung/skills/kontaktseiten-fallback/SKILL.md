@@ -9,9 +9,7 @@ Ein Impressum-Actor liest die Impressumsseite. Viele Websites führen E-Mail und
 auf einer separaten Kontaktseite — oder haben gar kein Impressum, weil sie nicht der deutschen
 Impressumspflicht unterliegen. Dieser Baustein crawlt gezielt die typischen Kontaktseiten-Pfade
 und füllt **ausschließlich leere Zellen**. Alles, was schon in der CSV steht, bleibt unberührt.
-Der Lauf findet beim Anbieter statt (Apify, eigenes Konto des Kunden) — DealSupply selbst crawlt keine
-Kontaktseiten. Das Ergebnis wandert als CSV über `listen-qualitaet` in den Import bzw. ohne
-DealSupply in die Datei für Instantly.
+Bei Geschenk oder persönlicher Demo an `demo-leadliste` zurückgeben, kein Import. Sonst zuerst mit `datenbeschaffung-quellenstrategie` prüfen, ob die Recherche in DealSupply die Kontaktseite bereits abdeckt. Extern nur bei belegter Lücke, ausdrücklichem Wunsch oder ohne Konto. Vor der Menge in `datenbeschaffung-pilot` offene, nicht gesperrte Domains testen. Zusätzliche geschäftliche E-Mails und Rufnummern getrennt zählen. Eine Telefonzentrale ersetzt keine E-Mail. Die ergänzte CSV geht an `listen-qualitaet`.
 
 Was zu erwarten ist: Nach einem Impressum-Lauf bringt die zweite Runde laut Kurshandbuch
 typischerweise 5 bis 15 % zusätzliche Treffer (Kap. 10). Hinter einem Maps-Lauf mit
@@ -35,8 +33,7 @@ Die wichtigste Regel steht am Anfang, weil sie am häufigsten verletzt wird:
   Abschnitt „Die Kontaktlücke“. Ohne DealSupply gibt es diese Recherche nicht: Was hier keine
   Adresse bekommt, fällt aus der Liste.
 
-Passend ist er genau dann: **Nicht-DACH-Domains** (`.com`, `.co.uk`, `.nl` — kein Impressum
-vorhanden; Erwartung und Grenzen in `../datenbeschaffung-referenzen/references/ausserhalb-dach.md`),
+Passend ist er genau dann: **Internationale Websites ohne Impressum** (nach Inhalt und Firmensitz prüfen, nicht anhand der Domainendung; Grenzen in `../datenbeschaffung-referenzen/references/ausserhalb-dach.md`),
 **moderne Onepager und Baukasten-Seiten**, deren Kontaktdaten nur im Kontaktbereich stehen, und
 Zeilen, die der Impressum-Actor ohne Ergebnis zurückgegeben hat.
 
@@ -48,8 +45,7 @@ lohnt kein Apify-Lauf (Mindestdeckel des Actors, `apify-actors.md`):
 
 - Mit DealSupply ab Server 4.0.0: die Lücke ohne Anreicherung an die Recherche geben (Zeilen mit
   eigener Website), sonst Lücke akzeptieren.
-- Ohne DealSupply: Die KI öffnet die Kontaktseiten dieser Zeilen selbst (Pfade aus Schritt 2, in
-  Claude Code mit dem Web-Abruf), kostenlos. Funde wie in Schritt 5 zurückschreiben, `quelle` um
+- Ohne DealSupply: die Seiten selbst öffnen (Pfade aus Schritt 2), sofern der Abruf nachweislich kostenlos ist. Sonst erst Schritt 3 anwenden. Funde wie in Schritt 5 zurückschreiben, `quelle` um
   `+kontaktseiten-selbst` ergänzen; sie sind ungeprüft und laufen durch die Prüfung der Adressen.
 
 Danach zurück an den rufenden Weg-Skill.
@@ -68,8 +64,7 @@ Ausbeute kaum. Für Shopify-Shops lohnt `/pages/contact` zusätzlich, für engli
 
 ## Schritt 3 — Kosten nennen, Deckel setzen
 
-Kalkulation: `Anzahl Lücken-Zeilen × Pfade × Preis je gecrawlter Seite` — Preise ausschließlich
-aus `../datenbeschaffung-referenzen/references/kosten.md` und `../datenbeschaffung-referenzen/references/apify-actors.md`, nie schätzen.
+Kalkulation je Test und Folgelauf: maximale Zahl verschiedener URLs × aktueller Seitenpreis plus Startgebühr und Extras. Tarif und harte Begrenzung beim Anbieter prüfen (`../datenbeschaffung-referenzen/references/zugriff.md`).
 Betrag nennen, ausdrückliche Bestätigung genau dieses Umfangs abwarten, harten Deckel setzen. Ohne
 diesen Schritt kein Lauf.
 
@@ -77,8 +72,7 @@ diesen Schritt kein Lauf.
 
 Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`** — für die reine E-Mail- und
 Telefon-Lücke ist der Kontaktdaten-Extraktor aus der Impressum-Kategorie (Fallback B) der
-passende Eintrag. Steht für einen Sonderfall dort noch kein Actor, gilt der Recherchemodus des
-Masters, und der Fund wird in `apify-actors.md` mit Datum eingetragen.
+passende Eintrag. Fehlt ein passender Actor, den konkreten Sonderfall an `datenbeschaffung-individuell` geben.
 
 Alle URLs in EINEM Lauf, Crawl-Tiefe 0 (nur die genannten Seiten, kein Weiterlaufen), Seitenlimit
 gleich der Anzahl der URLs. Der schnelle HTML-Modus reicht; der JS-Rendering-Modus ist teurer und
@@ -101,9 +95,7 @@ Zeilen, die leer bleiben, aus der Liste: die Zahl nennen.
 
 ## Schritt 6 — Cloudflare-geschützte Adressen (optional)
 
-Meldet der Lauf verschleierte E-Mail-Adressen (Cloudflare-Obfuskierung), einen zweiten, kleinen
-Batch nur für diese URLs im JS-Rendering-Modus fahren — das Rendering löst die Verschleierung auf.
-Deutlich teurer je URL, deshalb nur für die betroffene Teilmenge und mit eigenem Deckel.
+Meldet der Lauf verschleierte E-Mail-Adressen, für diese URLs einen separaten Test mit regulärer Browserdarstellung anbieten. Erst nach ausdrücklicher Bestätigung von Umfang, Preis und eigenem Deckel ausführen. Bleibt der Zugriff gesperrt, die Lücke offen ausweisen.
 
 ## Schritt 7 — Übergabe
 

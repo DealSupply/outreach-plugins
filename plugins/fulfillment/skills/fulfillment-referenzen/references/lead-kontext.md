@@ -3,6 +3,8 @@
 > Referenz zu `fulfillment`. Welche Daten die Outreach-App liefert und wofür eine Demo sie nutzt.
 > Alle Tools hier sind lesend, außer `bulk_set_lead_attributes` (siehe `demo-link.md`).
 
+Bei eingegangenen Antworten zuerst `outreach-inbox` verwenden. Kontaktstatus und Blueprint ergänzen die Zuordnung, ersetzen aber weder Auswahlschritt noch aktuelle tatsächlich versandte Fassung. Bei abweichenden Daten gilt `fulfillment`, Abschnitt „Nach einer Antwort“. Keine pauschale Liste aller Kontakte nach der Auswahl abrufen.
+
 ## Kampagne: `export_campaign_blueprint(campaign_id)`
 
 Die Antwort steckt unter `blueprint`.
@@ -38,7 +40,7 @@ list_leads(campaign_id, contact_status="replied", fit_level="", research_status=
   Abgleich, nennt der Nutzer den Lead (Firma oder E-Mail); dann `search_leads(query="<Firma oder Domain>")`,
   außerhalb des Standard-Workspaces mit `workspace=<uuid>` aus der Antwort zur Kampagne (`workspace.uuid`).
 - Weitere Werte: `contacted`, `all`.
-- Den Lead immer mit dem Nutzer bestätigen; eine Antwort kann auch eine Absage sein.
+- Den Lead bei offener Zuordnung mit dem Nutzer bestätigen, eine eindeutige Auswahl nicht wiederholen; eine Antwort kann auch eine Absage sein.
 
 Jede Zeile liefert `id`, `company`, `website`, `city`, `phoneNumber`, `email`, `contactStatus`
 und `appUrl`. Das sind die Grunddaten der Demo.

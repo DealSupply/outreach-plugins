@@ -12,8 +12,9 @@ zuverlässig, aber die ersten Seiten gehören strukturell Amazon, Otto und Ideal
 Voraussetzungen vom Master: bestätigter ICP-Satz, Zugriffsweg steht (`../datenbeschaffung-referenzen/references/zugriff.md`),
 Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
-Will der Nutzer nach Shop-Technologie, Umsatzklasse oder Traffic filtern statt nach Nische:
-`weg-b-storeleads` erwähnen — das ist Beratung ohne Scrape. Sonst hier weiter.
+Zuerst in `datenbeschaffung-quellenstrategie` die Firmensuche in DealSupply nach Produktsortiment und Direktvertrieb prüfen, bei passenden Beispielen auch ähnliche Firmen. Fehlende Maps-Einträge allein sind keine Lücke. Google nur für belegte Lücken, auf ausdrücklichen Wunsch oder ohne DealSupply-Konto. Für ein Geschenk oder eine persönliche Demo direkt an `demo-leadliste`, kein Import.
+
+In `datenbeschaffung-pilot` vor der Menge je Nische neue aktive Shops gegen bekannte Betreiber abgleichen. Zehn Produktseiten desselben Shops sind kein Zuwachs. Shop-Domain, sichtbares Sortiment, Warenkorb und Betreiber belegen. Für Tech-Stack, Umsatzklasse oder Traffic statt Produktnische `weg-b-storeleads` als Beratung ohne Scrape prüfen.
 
 ## Schritt 1 — Query-Strategie je Nische
 
@@ -82,7 +83,7 @@ Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`
 python3 ../datenbeschaffung-referenzen/scripts/process_serp.py --in serp-pilot.json --out shops-pilot.csv --report
 ```
 
-**Ab ~70 % Shop-Fit skalieren**, darunter Queries schärfen. Der `--report` zeigt, welche Portale
+Unter rund 70 % Shop-Fit Queries schärfen. Darüber entscheidet der Pilotvergleich, keine automatische Skalierung. Der `--report` zeigt, welche Portale
 durchgerutscht sind — die gehören in `noise-domains.md`, bevor skaliert wird. Genau daran wächst
 die Ausbeute dieses Wegs von Lauf zu Lauf.
 
@@ -122,7 +123,7 @@ Weitere Nischen-Varianten und, falls regional gewollt, die Städte aus `staedte.
 Lauf (der Länder-Code gilt pro Lauf); DE/AT/CH getrennt, gern parallel. Shops außerhalb DACH:
 Suchbegriffe in der Landessprache und Ländercode des Ziellands (`ausserhalb-dach.md`). Alle
 Datasets danach zusammenführen und einmal durch `process_serp.py` — der Dedup auf Root-Domain
-wirkt so über alle Queries hinweg. Deckel: kalkulierte Kosten + 50 %.
+wirkt so über alle Queries hinweg. Eigene Shop-Subdomains getrennt prüfen. Nur ausdrücklich bestätigte Varianten, Länder und Seiten mit aktuellem Preis und hartem Teildeckel je Lauf innerhalb des Gesamtbudgets starten. Die Pilotfreigabe gilt nicht für die Menge oder spätere Anreicherung.
 
 **Kosten** laut Kurshandbuch (Kap. 5, Stand 19.08.2026): eine typische Nischen-Suche rund 0,02 $,
 eine komplette DACH-Suche rund 1,60 $, **500 Shops mit Impressum-Daten insgesamt rund 4 bis 5 $**.
@@ -140,8 +141,7 @@ geben (`--in domains.csv`), dann sucht die Recherche die Adresse. Ohne DealSuppl
 Schritt Pflicht, denn die Google-Suche liefert keine einzige Adresse.
 
 **Personalisierungs-Hebel** (Kap. 5): Sortiment, Plattform, fehlende Technologie, eine
-Kundenbewertung zitieren, Saisonalität. Dieser Weg liefert davon nur die Nische (`kategorie`) und,
-aus der Stichprobe, die Plattform; den Rest notiert der Nutzer beim Ansehen der Shops
+Kundenbewertung zitieren, Saisonalität. `kategorie` nur mit tatsächlich belegter Warengruppe befüllen, die Suchnische in der Herkunft führen. Eine nicht erkannte Technologie ist kein Beleg für ihr Fehlen. Die Plattform und weitere Merkmale notiert der Nutzer beim Ansehen der Shops
 (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 
 ## Schritt 6 — Roh-CSV bauen

@@ -1,12 +1,11 @@
 ---
 name: fulfillment-setup
-description: Richtet das Plugin fulfillment ein und prüft die Voraussetzungen. Verwenden bei „Fulfillment einrichten“, „Demos einrichten“, „Netlify verbinden“, „RankM8 verbinden“, „funktioniert mein Fulfillment“ oder direkt nach der Installation des Plugins. Prüft Outreach-Verbindung, die Plugins outreach und datenbeschaffung, Netlify, optional RankM8, räumt alte Skill-Kopien auf – ohne kostenpflichtige Schritte.
+description: Prüft auf Wunsch die Voraussetzungen bei „Fulfillment einrichten“, „Demos einrichten“, „Netlify verbinden“, „RankM8 verbinden“ oder „funktioniert mein Fulfillment?“. Nur lesende Prüfung, keine automatische Installation persönlicher Skills oder Bereinigung.
 ---
 
 # Fulfillment einrichten
 
-Ziel: Alles steht, damit `fulfillment` und die `demo-*`-Skills ohne Hänger durchlaufen. **Nichts
-Kostenpflichtiges** in diesem Ablauf; nur lesende Prüfungen.
+Nur die ausdrücklich gewünschten Verbindungen prüfen. Für lokale Muster reichen Gespräch und Textausgabe, ohne Konto, Dateisystem oder Zusatzplugin. Die folgenden Einrichtungswege nur erklären, nichts installieren oder kostenpflichtig starten. Bei echten Antworten ist `outreach-inbox` der erste Schritt, nicht diese Verbindungsprüfung.
 
 ## 1. Umgebung erkennen
 
@@ -20,19 +19,15 @@ Desktop / Codex oder ein anderes KI-Werkzeug. In einem Satz nennen; was je Umgeb
   - **Antwort kommt:** Verbindung steht, Anzahl der Kampagnen nennen. Gibt es `list_workspaces` und
     mehr als einen Workspace, sie kurz nennen (Name, Rolle); welcher gilt, fragt `fulfillment` beim
     Liefern.
-  - **Kein Outreach-Tool:** Das Plugin `outreach` aus demselben Marketplace installieren (bringt die
-    Verbindung mit) und dort `outreach-setup` ausführen. Ohne Verbindung geht Fulfillment trotzdem,
-    aber Offer und Lead-Daten kommen dann vom Nutzer, und der Demo-Link wird von Hand eingetragen.
-- Schreibrecht für den Demo-Link: Der Link wird über `bulk_set_lead_attributes` gespeichert
-  (Berechtigung `leads:write`, im Workspace des Leads nicht als `viewer`). Nicht testweise
-  schreiben; erst beim ersten echten Link zeigt sich, ob das Recht fehlt.
+  - **Kein Outreach-Tool:** Die Verbindung ist optional. Für einen echten Fall anhand einer knappen Übersicht des Nutzers auswählen und den gesendeten Wortlaut samt aktueller Antwort erfragen. Keine automatische Speicherung.
+- Ein Schreibrecht für `bulk_set_lead_attributes` ist für Vorschauen unnötig. Nie testweise schreiben.
 
-## 3. Plugins im selben Marketplace
+## 3. Optionale Plugins im selben Marketplace
 
-| Plugin | Gebraucht von | Fehlt es |
+| Plugin | Zweck | Ohne Plugin |
 |---|---|---|
-| `outreach` | `demo-kampagne` (Regeln aus `outreach-copy`), Offer-Formulierung | installieren: `outreach@outreach-plugins` |
-| `datenbeschaffung` | `demo-leadliste` | nur nötig, wenn Leadlisten als Offer geplant sind |
+| `outreach` | Übersicht mit `outreach-inbox`, Vorlagen, Copy-Regeln | Gespräch und belegter Verlauf, ohne App-Regeln nur fachliches Briefing |
+| `datenbeschaffung` | Quellen für `demo-leadliste` | bereitgestellte öffentliche Firmendaten, kein Import |
 
 ## 4. Netlify (für das Veröffentlichen)
 
@@ -49,8 +44,7 @@ Frage: „Hast du ein Netlify-Konto?“ Ohne Konto werden Demos nach einer Stund
 ## 5. RankM8 (optional, für `demo-seo`)
 
 Nur nötig für Suchbegriffe, Positionen und lokale Suche. Erkennbar an den Tools `domain_keywords`
-und `serp_search`; mit dem Tool `quick_check` (Schnellcheck mit fertigem Report-Link) geht
-`demo-seo` am schnellsten.
+und `serp_search`. `quick_check` ist eine Messung, kein Veröffentlichungsauftrag. `share_quick_check` erzeugt einen zugänglichen Link und gehört nicht zur Einrichtung oder Vorschau.
 
 - **Kein RankM8-Konto:** `demo-seo` liefert dann nur die Bausteine ohne Messdaten (Titel,
   KI-Suchmaschinen). Ein Konto gibt es auf rankm8.com.
@@ -60,14 +54,9 @@ und `serp_search`; mit dem Tool `quick_check` (Schnellcheck mit fertigem Report-
   - Claude Code: `claude mcp add --transport http rankm8 https://app.rankm8.com/_mcp/v1`, dann `/mcp`.
 - Prüfen ohne Kosten: `list_projects` aufrufen. Antwort kommt = verbunden.
 
-## 6. Alte Skill-Kopien aufräumen (nur Claude Code, Codex, Cursor)
+## 6. Doppelte Skill-Kopien erkennen
 
-Frühere Installationen per `npx skills add` liegen als Kopien z. B. in `~/.claude/skills/`,
-`~/.agents/skills/`, `~/.codex/skills/` oder im Projektordner unter `.claude/skills/`.
-
-1. Ordner mit den Namen `fulfillment*` und `demo-*` suchen.
-2. Liste zeigen und fragen, ob sie gelöscht werden sollen.
-3. Erst nach Bestätigung löschen, danach in Claude Code `/reload-plugins`.
+Frühere Installationen können als Kopien in `~/.claude/skills/`, `~/.agents/skills/`, `~/.codex/skills/` oder `.claude/skills/` im Projekt liegen. Bei Bedarf nur die betroffenen Namen und Unterschiede zeigen. Keine Kopien löschen oder überschreiben. Persönliche `mo-*`-Skills und Produktionsprofile gehören getrennt vom aktualisierbaren Plugin in einen eigenen Bereich. Skillbau und Installation sind getrennte Aufträge.
 
 ## 7. Updates
 
@@ -76,6 +65,4 @@ Marketplaces → `outreach-plugins` → Auto-Update einschalten. Sonst `fulfillm
 
 ## Abschluss
 
-Kurz berichten: Umgebung, Outreach-Verbindung ja/nein, Plugins outreach/datenbeschaffung ja/nein,
-Netlify-Konto und Weg (Connector, CLI oder Drop), RankM8 ja/nein, aufgeräumte Kopien, Auto-Update.
-Danach weiter mit dem Einstieg `fulfillment`.
+Kurz berichten, welche gewünschten Wege verfügbar sind, was ungeprüft blieb und wie der Nutzer ohne fehlende Werkzeuge weiterarbeiten kann. Keine anschließende Produktion oder Installation starten.

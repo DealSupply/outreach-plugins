@@ -5,8 +5,9 @@ description: Dieser Skill wird nach jedem Datenbeschaffungs-Lauf oder bei „Lis
 
 # Listen-Qualität: die Pflicht-Endstation
 
-Nimmt die Roh-CSV eines Weg-Skills (Format: `../datenbeschaffung-referenzen/references/csv-spalten.md`) und macht daraus
-eine übergebene, rückverfolgbare Liste. Kein Weg endet ohne diesen Skill.
+**Zuerst den Auftrag prüfen.** Geschenk-Modus oder persönliche Demo: vor jedem Kontoabruf direkt an `demo-leadliste` zurückgeben. Nie importieren, keine Liste oder Kampagne anlegen, nichts an Instantly übertragen. Bei reiner Listenprüfung nur Befund und bereinigte Datei liefern, keine Suche starten.
+
+Bei regulärer externer Beschaffung die Entscheidung aus `datenbeschaffung-quellenstrategie` übernehmen: DealSupply zuerst, extern nur für die belegte Lücke, auf Wunsch oder ohne Konto. `datenbeschaffung-pilot` erhält die Prüfung der Probe vor der Menge zurück, ohne Import. Native Suchergebnisse bleiben im zuständigen Outreach-Skill, kein CSV-Reimport. Für externe Rohdaten aus dem Weg-Skill gilt `../datenbeschaffung-referenzen/references/csv-spalten.md`.
 
 Trichter-Prinzip beachten: Diese Stufe sortiert MECHANISCH (Duplikate, Sperren, kaputte Daten) und
 prüft per Stichprobe. Sie beurteilt NICHT die inhaltliche Passung einzelner Leads: das macht mit
@@ -37,20 +38,18 @@ Adressen verifizieren. Dieser Modus ist keine abgeschlossene Übergabe.
 `build_csv.py` hat das meiste erledigt; hier nur verifizieren:
 
 - Header exakt wie `csv-spalten.md`, UTF-8, korrekte Umlaute
-- `quelle`-Spalte gefüllt (Actor + Datum): ohne Herkunft keine Übergabe. **Aktualität:** Stammt
+- `quelle` mit tatsächlicher Quelle und Datum, dazu im Begleitnachweis Suchfilter, echte Kategorie, Beleg und Datentyp. Suchwort nicht als Kategorie ausgeben. Standorte, Firmen, Personen, Profile und Produkte getrennt führen. Mehrere Personen einer Firma nicht allein über die Domain zusammenlegen. **Aktualität:** Stammt
   die Liste oder ihr Rohscrape aus einer Zeit vor mehr als sechs Monaten, nicht übergeben, sondern
   frisch beschaffen oder mindestens alle Adressen neu prüfen (Kurshandbuch Kap. 2 und FAQ: Personen
   wechseln, Firmen schließen, Adressen verfallen)
 - Einstiegsdaten prüfen (`../datenbeschaffung-referenzen/references/datenumfang.md`): Bei einer
   Google-Maps-Liste müssen `rating`, `reviews_count` und `google_rezensionstexte` als Spalten da
-  sein. Fehlen sie ganz, wurden sie beim Bauen verloren: CSV mit `build_csv.py` neu bauen, nicht
-  ohne sie importieren. Anteil mit Rezensionstext berichten. Bei LinkedIn, Instagram,
+  sein. Fehlende, aber erhobene Felder aus den Rohdaten mit `build_csv.py` wiederherstellen. Nicht erhobene Werte als unbekannt ausweisen, nie erfinden oder ungefragt nachkaufen. Anteil mit Rezensionstext berichten. Bei LinkedIn, Instagram,
   Verkaufsplattformen und StoreLeads entsprechend die Plattformspalten.
 - Auffälligkeiten aus `hinweis` zusammenfassen: Anteil `rollen-adresse` (info@ ist ok, mit
   DealSupply sucht die Recherche die persönliche Adresse; ohne DealSupply bleibt info@ die
   Versandadresse, bei kleinen Betrieben unter 20 bis 30 Mitarbeitern liest der Chef sie oft selbst,
-  Kurshandbuch FAQ; berichten), Anteil `keine-website` (die bekommen zwangsläufig den schwächsten
-  Personalisierungs-Anker: bei > 30 % dem Nutzer anbieten, sie in eine eigene Datei abzuspalten),
+  Kurshandbuch FAQ; berichten), Anteil `keine-website` (alternative Belege etwa aus Rezensionen oder Profilen prüfen, bei > 30 % eine eigene Datei anbieten),
   Anteil `keine-email` (mit eigener Website sucht ab 4.0.0 die Recherche die Adresse; ohne
   DealSupply erst `impressum-enrichment`, sonst fallen sie weg) und `nur-plattform-url` (ohne
   E-Mail nicht importierbar)
@@ -101,11 +100,7 @@ die nach der Anreicherung immer noch keine E-Mail haben, in `leads-…-ohne-emai
 
 ## Schritt 3: Verifizierung
 
-Verifizierung ist ein eigener Schritt mit dem gepinnten E-Mail-Verifier aus
-`../datenbeschaffung-referenzen/references/apify-actors.md` (Actor-ID und Preis NUR von dort,
-nie aus dem Gedächtnis): **außer** der Weg hat schon validiert (Impressum-Primär liefert
-`email_status` mit; dann nur UNDELIVERABLE aussortieren). Kosten vorher nennen (Freigabe
-im Master, Zahlen aus `kosten.md`; Abrechnung beim Anbieter). Ergebnis: nur zustellbare Adressen bleiben; Bounce-Ziel < 3 %.
+Nur ungeprüfte Adressen prüfen. Verlässliche vorhandene Ergebnisse wie `email_status` übernehmen, unbekannte Statuswerte nicht als gültig zählen. Verifier aus `../datenbeschaffung-referenzen/references/apify-actors.md` oder die unten genannte Alternative wählen. Auch vor einer kleinen Probe oder Instantly-Prüfung aktuellen Tarif, genaue Anzahl, Kosten und durchsetzbaren Deckel ausdrücklich bestätigen lassen (`zugriff.md`). Fehlt die Bestätigung, ungeprüfte Zeilen getrennt ausweisen, nie als versandbereit melden.
 
 So wird das Ergebnis des Verifiers gelesen (Test vom 11.10.2026, 200 Adressen):
 
@@ -113,7 +108,7 @@ So wird das Ergebnis des Verifiers gelesen (Test vom 11.10.2026, 200 Adressen):
 |---|---|
 | `good` | behalten |
 | `bad` | Adresse verwerfen. Ab MCP 4.0.0: Zeile mit eigener Website ohne Adresse behalten (Hinweis `adresse-verworfen`, die Recherche sucht neu), ohne Website verwerfen. Darunter und ohne DealSupply: Zeile verwerfen |
-| `risky` + `catch_all_domain` | behalten, wenn die Adresse zur eigenen Domain gehört (bei Maps-Adressen ein Drittel; die Domain nimmt alles an, info@ kommt an) |
+| `risky` + `catch_all_domain` | Als unsicher separat führen. Die Annahme durch die Domain belegt kein einzelnes Postfach. |
 | `risky` + `smtp_unreachable` | wie `bad` |
 | Hinweis `geratene-adresse` | nur `good` behalten (geratene Adressen: 23 von 51 unzustellbar) |
 
@@ -130,12 +125,14 @@ lässt dort prüfen und überspringt den Verifier; sonst den Verifier hier. Adre
 Im kostenlosen Apify-Plan kostet der Verifier 0,10 $ je Adresse statt 0,0006 $ (200 Adressen 20 $
 statt 0,12 $ im höchsten Tarif). Dort den Preis nennen und nur die riskanten Gruppen prüfen: geratene Adressen,
 fremde Domains, Adressen aus Datenbanken, Funde von Kontaktseiten. Von den Maps-Adressen waren im
-Test nur 7 % unzustellbar. Für laufende Beschaffung einen bezahlten Apify-Plan empfehlen
-(`datenbeschaffung-setup`).
+Test nur 7 % unzustellbar. Für laufende Beschaffung
+`datenbeschaffung-setup` zur Tarifprüfung nutzen. Beide Preisangaben sind Beispiele aus dem damaligen Tarif. Bei Teilprüfung die übrigen Adressen als ungeprüft ausweisen.
 
-## Schritt 4: 20er-Sample (die eine strenge Prüfung)
+## Schritt 4: 20er-Stichprobe für die fertige Liste
 
-20 zufällige Leads von Hand prüfen: Website öffnen ist erlaubt und erwünscht. Je Lead eine Frage:
+Im Pilot stattdessen nach `datenbeschaffung-pilot` auf gleicher Basis vergleichen, keine starre Schwelle anwenden und vor Schritt 5 zurückgeben.
+
+20 zufällige Leads von Hand prüfen, bei kleineren Listen alle mit tatsächlichem Nenner berichten. Keine 20er-Quote vortäuschen und aus einer kleinen Probe keine Mengenfreigabe ableiten. Website und Quellenbeleg prüfen. Je Lead eine Frage:
 **Ist das plausibel ein potenzieller Kunde laut ICP-Satz?**
 
 - **≥ 16 / 20 passen** → Liste ist gut. Weiter.
@@ -149,6 +146,8 @@ fragen, welcher Personalisierungs-Hebel bei diesen Leads trägt
 (`../datenbeschaffung-referenzen/references/personalisierung.md`), und das notieren.
 
 ## Schritt 5: Übergabe
+
+Vor der Übergabe je Quelle und Kategorie den Zusatznutzen nach Überschneidungen zeigen: neue passende Firmen, neue Personen, ergänzte Felder im Bestand, offene Kontaktlücken und Kosten. Bei einer Probe hier an `datenbeschaffung-pilot` zurückgeben. Nur bei ausdrücklichem Importauftrag für die geprüfte Auswahl und den bestätigten Ziel-Workspace eine Liste anlegen oder importieren. Sonst bleibt es bei Bericht und Datei. Keine Kontaktstatus ändern.
 
 Mit DealSupply `../datenbeschaffung-referenzen/references/outreach-uebergabe.md` folgen, ohne
 DealSupply den letzten Punkt:

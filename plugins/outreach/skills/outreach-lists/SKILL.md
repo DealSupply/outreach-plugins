@@ -21,6 +21,8 @@ Ansichten (Abschnitt „Filter und Ansichten“).
 
 Scope: `leads:read` fürs Lesen/Exportieren/Zählen, `leads:write` für Anlegen/Löschen/Verlinken und für Ansichten.
 
+Für die Auswahl Zielgruppe und Ausschlüsse aus „Kundengespräch v1“ und „Offer-Briefing v1“ verwenden. Bei „nur neue Firmen“ auch für Zeilen mit E-Mail die Firmendomains prüfen: `company_known` schließt die Firma für dieses Ziel aus, bei „weitere Kontakte“ aber nicht. Datensätze ohne belastbare Firmenzuordnung oder mit gekapptem Abgleich separat als ungeklärt nennen. `total` zählt Leads, nicht eindeutige Firmen. Eine Pilotliste kann auch bekannte, neu verknüpfte Leads enthalten. Für eine bestätigte Teilmenge genau die geprüften `lead_ids` verwenden, nicht die ganze `list_id`.
+
 ## Die Werkzeuge und wann welches
 
 | Aufgabe | Tool | Hinweise |
@@ -248,7 +250,7 @@ Gleichstand beide nennen. Gezählt sind alle Leads der Kampagne, nicht nur die m
 Bestätigung → `add_leads_to_campaign(campaign_id, list_id)` → Report (added / already / dnc-skipped).
 Bei > 1000 Leads in der Liste: IDs paginiert holen (`get_list` mit limit max. 200 oder `export_leads(format="json", list_id=…, limit=1000, offset hochzählen)`), je 1000 als
 `lead_ids`-Chunk verlinken, Reports aufsummieren — `list_id` direkt würde `limit_reached` werfen.
-Danach startet `start_lead_run` die Verarbeitung (vorher `list_lead_runs(active_only=true)` prüfen).
+Bei Teilfehlern erledigte Pakete und offene IDs trennen, unklare Mitgliedschaften mit `get_list` prüfen. Die Verknüpfung endet mit dem Report. Nur bei eigenem Laufauftrag zu `outreach-pipeline` wechseln, vor `start_lead_run` den Stand mit `list_lead_runs(active_only=true)` prüfen. `quote_lead_run` vorlegen und vor dem Start die Zustimmung zum konkreten Angebot abwarten.
 
 ## Grenzen (ehrlich benennen)
 
