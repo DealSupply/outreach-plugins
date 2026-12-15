@@ -1,5 +1,13 @@
 # Changelog
 
+## Unveröffentlicht – outreach (Intro-Regeln ab MCP 4.93.0, DS-456)
+
+Begleitpatch zu ListM8 PR #500. Mit älteren Servern verhalten sich die Skills wie bisher.
+
+- `lead-agent`, `outreach-generate` → Der Server schlägt je Lead keinen Einstieg und keinen Schluss mehr vor (Blöcke `EINSTIEG DES OPENERS` und `SCHLUSS DES OPENERS` entfallen); `FOLGESATZ` nennt den Satz nach dem Intro. Die optionalen Planfelder `__kandidaten`, `__ausschluss` und `__wahl` sind Notizen, nie Mailtext. Ohne Variante A schreibt jede Variante ohne passenden Beleg einen sachlichen Ersatzsatz statt eines leeren Rückfalls.
+- `outreach-generate` → Die feste Reaktion hinter Firmengeschichte („das hab ich richtig gern gelesen“, E54) und `server_adjusted.history_reaction` gibt es ab MCP 4.93.0 nicht mehr; zwei selbst geschriebene Varianten mit gleichem Schluss lehnt der Server ohne Ausnahme ab.
+- `verify-agent` → Prüft nach den aktuellen Intro-Blöcken (`FOLGESATZ`, `INTRO-TAGS`, `FESTE GRENZEN`, englisch `FOLLOW-UP SENTENCE`, `INTRO TAGS`, `HARD LIMITS`); fehlende Vorschläge für Einstieg und Schluss sind kein Befund. Die Regeln für `POSITIVER SCHLUSS` und E54 gelten nur noch für ältere Prompts.
+
 ## 2026-12-14 – outreach 0.19.0, datenbeschaffung 0.6.2, fulfillment 0.1.7 (Sammelstand bis MCP 4.76.0)
 
 Abgleich aller Server-Versionen bis MCP 4.76.0 gegen die Skills, dazu die offenen Punkte aus dem Review der Stände 0.15.0 bis 0.18.0. Mit älteren Servern verhalten sich die Skills wie 0.18.0.

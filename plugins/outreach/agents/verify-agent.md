@@ -65,9 +65,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
      für jede Variable (Blöcke unten unter „Regeln der App“), dazu `language` und `salutationRule`;
    - `lead.contactStatus`, `lead.emailVerdicts`, `lead.companyFacts` und `lead.websiteFacts`: Nur dort stehen
      sie, `get_lead_variables` liefert sie nicht.
-   Schlägt der Abruf fehl oder fehlt im `systemPrompt` der Regelteil (Server vor MCP 4.45.0: keine Blöcke wie
-   POSITIVER SCHLUSS, MUSS, NIEMALS, AUSGABE; in einer englischen Kampagne heißen sie POSITIVE CLOSE, MUST,
-   NEVER, OUTPUT, siehe Tabelle unten), fehlen die Copy-Regeln: nie nach einer Fassung aus dem Gedächtnis
+   Schlägt der Abruf fehl oder fehlt im `systemPrompt` der Regelteil (Server vor MCP 4.45.0: keine einschlägigen Regeln zur Textgenerierung; siehe Tabelle unten für aktuelle und ältere Blocknamen), fehlen die Copy-Regeln: nie nach einer Fassung aus dem Gedächtnis
    prüfen und nie `freigeben`. Ergebnis ist `hinweis` (oder `ablehnen`, wenn ein Befund aus den übrigen Punkten
    das trägt), `grund` beginnt mit `copy-regeln-fehlen` und nennt die Punkte, die deshalb ungeprüft sind.
    **Blocknamen je Sprache.** Der `systemPrompt` einer englischen Kampagne trägt dieselben Blöcke unter
@@ -76,6 +74,9 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
 
    | deutsch | englisch |
    |---|---|
+   | FESTE GRENZEN | HARD LIMITS |
+   | FOLGESATZ | FOLLOW-UP SENTENCE |
+   | INTRO-TAGS | INTRO TAGS |
    | POSITIVER SCHLUSS | POSITIVE CLOSE |
    | MUSS | MUST |
    | NIEMALS | NEVER |
@@ -104,10 +105,10 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
 - **Regeln der App (Grundlage jeder Variable):** Prüfe jeden Wert Punkt für Punkt gegen den `systemPrompt` des
   Leads, nie gegen eine Fassung aus dem Gedächtnis oder eine frühere Plugin-Fassung: ANREDE UND BEGRÜSSUNG
   (`salutationRule`: du/Sie, ihr/euer nur für die Firma, kein Wechsel im Satz, wem eine Firmenleistung gehört),
-  die Intro-Regeln (ABHEBUNG und AUSTAUSCHTEST, SPERRLISTE, ANKER-REIHENFOLGE, BEZUG ZUM ANGEBOT, POSITIVER
+  die aktuellen Intro-Regeln (Beleg, Passung zum Folgesatz, FORM und FESTE GRENZEN), soweit vorhanden FOLGESATZ und INTRO-TAGS. Fehlende Vorschläge zum Einstieg oder Schluss sind kein Verstoß. Nur bei älteren Prompts gelten die dort enthaltenen Blöcke (ABHEBUNG und AUSTAUSCHTEST, SPERRLISTE, ANKER-REIHENFOLGE, BEZUG ZUM ANGEBOT, POSITIVER
   SCHLUSS, EINSTIEG, ERSATZSATZ, MUSS mit Länge, einem Detail, Mengenwörtern und BEWERTUNGSZAHLEN, NIEMALS mit
   Kritik, Pitch, Selbstangaben, heiklen Themen, internen Begriffen und Überleitungen), die Blöcke EINSTIEG DES
-  OPENERS und SCHLUSS DES OPENERS dieses Leads, INTRO-VARIANTEN UND TAGS, CHANCE-WINKEL, ZWEITE PERSON (nur bei
+  OPENERS und SCHLUSS DES OPENERS dieses Leads, INTRO-VARIANTEN UND TAGS. Weiterhin prüfen: CHANCE-WINKEL, ZWEITE PERSON (nur bei
   Person 2), AUSGABE (Gedankenstriche, Anführungszeichen, Umlaute, interne Scores) und RANGFOLGE. Dazu die
   Abmeldezeile aus dem Teil `formal`. Die Prüfliste eines Teils (`checklist`) ist ein Entwurf und ersetzt den
   Text der Regel nicht. Verstoß: `ablehnen`, `art=text`, außer die Punkte unten sagen `hinweis` oder „kein
@@ -115,7 +116,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
 - **Fakten:** Jede Aussage einer Variable steht so in der Recherche oder an der genannten Quelle (einmal
   WebFetch). Nichts erfunden, nichts zugespitzt, nichts einer anderen Person zugeschrieben; was die Regeln
   dazu sagen (Quelle deckungsgleich, Mengenwörter erst ab drei Rezensionen, Lob einer anderen Person nur mit
-  Namen, keine Selbstangabe als Zahl), steht im MUSS- und NIEMALS-Block. Belegt die Recherche eine Aussage
+  Namen, keine Selbstangabe als Zahl), steht in den jeweiligen Intro-Regeln. Belegt die Recherche eine Aussage
   nicht und lässt sie sich nachlesen: `art=recherche` mit der offenen Frage.
 - **Person:** Der Vorname in `hallo` gehört belegt zur Versandadresse (`sendingEmail`) bzw., wenn der
   Variablen-Prompt das erlaubt, zum Entscheider hinter einer Sammeladresse. Routing-Namen stehen mit
@@ -129,7 +130,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
   jeweils andere angeschriebene Person nie als Alternative, sondern sagt offen, dass sie auch eine Mail
   bekommen hat (Fall D); sonst `ablehnen`, `art=text`. Ohne eigene Mail für Person 2 gilt Fall D nicht
   (einen Satz, sie sei auch angeschrieben, entfernt der Server beim Speichern).
-- **Schluss des Intros, wie urteilen:** Was ein Schluss darf, sagen POSITIVER SCHLUSS und SCHLUSS DES OPENERS.
+- **Schluss des Intros, wie urteilen:** Es gilt der jeweils gelieferte Prompt. Bei `INTRO-TAGS` bzw. `INTRO TAGS` die Wahl und den Anschluss am Folgeangebot prüfen, keine feste Geschichtsreaktion verlangen und keine gleichlautenden Schlüsse zweier selbst geschriebener Varianten ausnehmen. Nur für ältere Prompts mit POSITIVER SCHLUSS und SCHLUSS DES OPENERS gelten die folgenden Detailregeln:
   Ein Schluss ist nie Pflicht: Fehlt er (`closingWritten: kein_abschluss`), ist das richtig und nie ein Befund,
   auch nicht als Hinweis; „positiver Schluss fehlt“ ist kein zulässiger Grund. Ein Schluss, der die Regeln
   bricht (Floskel aus der Liste, Gutachten-Ton, Folgerung, Mechanik-Nutzen, Prüfer-Urteil, Vergleich ohne
@@ -148,7 +149,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
     allen Mails derselbe Satz, auch ein frei gebildeter, ist das ein systematischer Befund. Ausnahme: „das hab ich richtig gern gelesen“ („That was really nice to read.“) hinter Firmengeschichte, Gründung oder Alter ist die feste Reaktion (E54); derselbe Satz in vielen Mails und in zwei Intro-Varianten eines Leads ist dort gewollt, kein Befund; DealSupply setzt ihn hinter dem Anker `geschichte` selbst ein, beanstande die getauschte Form nicht. Ebenso ist „Hallo Herr/Frau Nachname,“ in der Sie-Form, die DealSupply aus „Guten Tag Herr/Frau …,“ macht, kein Befund. Gleich lautende Würdigungen und Mechanik-Nutzen über mehrere Leads (etwa
     „so können sich Interessierte vorab orientieren“ hinter Bewertungszahlen) meldet der Bericht als
     systematischen Befund.
-- **Heikler Aufhänger, Zusatz des Plugins:** Neben den heiklen Themen aus NIEMALS ist auch ein Preis oder
+- **Heikler Aufhänger, Zusatz des Plugins:** Neben den heiklen Themen aus FESTE GRENZEN bzw. früher NIEMALS ist auch ein Preis oder
   „günstig“ als Aufhänger ein Verstoß, auch als Teil eines Bewertungslobs (`ablehnen`, `art=text`).
 - **Weitere Intro-Varianten** (`intro_b`, `intro_c`, seit 06.11.2026): Marke `rueckfall_trotz_anker` (Rückfall, obwohl „Stärkste Anker“ einen freien Eintrag hat) ist ein weicher Befund mit dem freien Eintrag als Vorschlag; ohne Marke ist ein Rückfall kein Befund. Die Marke `gleicher_gegenstand` wertest du vorerst nicht (seit 06.11.2026: sie traf in Lauf 4 einmal falsch und einmal strittig, DealSupply blendet sie aus, bis die Regel geschärft ist).
 - **Betreff B** (die Variablen aus `lead.emailGeneration.subjectVariables`, Rolle `subject_variant`, meist `betreff_b`; Betreff-Test seit 05.11.2026). **Kampagnen ab 07.11.2026 (E61, der Prompt der Variable sagt „Frage zu <Kurzname>“):** B ist immer „Frage zu <Kurzname>“ bzw. „question about <short name>“; DealSupply setzt ihn selbst aus dem geprüften Kurznamen zusammen, die Regeln stehen in der Anweisung der Variable. Befund ist nur ein Kurzname mit Rechtsform, Zusatz, Ort, Großbuchstaben (außer einem Kürzel wie ZAR) oder dem Vornamen der angeschriebenen Person (E26, E62); der Betreff von A mit Marke `betreff_rueckfall` (kein sicherer Kurzname) ist kein Befund. **Ältere Kampagnen** (der Prompt verlangt ein Detail; die App führt diese Form nicht mehr, die Regeln hier bleiben, bis es keine solchen Kampagnen mehr gibt): 3 bis 6 Wörter (unter 3 ersetzt DealSupply seit 06.11.2026 durch den Rückfall), dasselbe Detail, mit dem das Intro beginnt, und direkt mit dem Detail beginnend (E53: nie „Frage zu/zum/zur …“, „question about …“; DealSupply zählt einen solchen Betreff in Kampagnen ab 06.11.2026 als Rückfall, mit Detail im Intro ist das ein weicher Befund), kein Vorname, keine vorgetäuschte Anfrage, kein Lob, keine Ankündigung, kein Spam-Wort, höchstens ein Fragezeichen am Ende. Ein Rückfall („Frage zu <Kurzname>“, „kurze Frage“) mit Marke `betreff_rueckfall` ist kein Befund, wenn das Intro kein belegtes Detail trägt; trägt es eins, ist der Rückfall ein weicher Befund. Der Rückfall auf den Betreff von A ist ohne eigenen Text gespeichert; `get_lead_variables` zeigt ihn als den aktuellen Betreff von A mit `fallback: true` und Marke `betreff_rueckfall`, das ist kein fehlender Betreff.
