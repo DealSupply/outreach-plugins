@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: DS-608 (Quoten ohne Bewertung)
+
+- **outreach:** `outreach-analytics` und `outreach-launch` nennen Antwort- und Positivquote mit ihren absoluten Zahlen, ohne Richtwert und ohne Urteil wie „gut“ oder „noch nicht aussagekräftig“ (Xeno, 17.12.2026). Ab MCP 4.97.0 liefern `get_instantly_status`, `get_instantly_analytics` und `get_instantly_workspace_analytics` in `reply_rates` weder `meaningful`, `meaningful_from`, `benchmark` noch `meets_benchmark`; liefert ein älterer Server sie noch, bleiben sie unerwähnt. Bounce- und Beschwerdegrenzen für die Versandpause bleiben.
+
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
 - **outreach 0.20.0:** Vor dem Setup Ziel, Leistung und Zielgruppe eingrenzen. Mit `outreach-icp` gewünschte Aufträge von offenen Chancen und Antworten unterscheiden. Beispiele oder gezielt freigegebene Bestände für Suchkriterien und neue Branchen nutzen. Reziprozität bei der Auswahl voranstellen: persönliches Geschenk, Geschäftschance und überraschenden Lösungsweg vergleichen. Die Probe am Wunschkunden und dem späteren Auftrag ausrichten. Nach der Kampagnenvorbereitung einen persönlichen Skill anbieten. Antworten zuerst als Übersicht zeigen, den ausgewählten Fall anhand der tatsächlich versandten Fassung bearbeiten und für die Optimierung einen Test empfehlen.
