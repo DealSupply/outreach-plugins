@@ -53,6 +53,16 @@ class Kompatibilitaet(unittest.TestCase):
         self.assertIn('`lead_value_edit`', text('outreach-verify'))
         self.assertIn('ohne den Namen den Parameter nie senden', text('outreach-pipeline'))
 
+    def test_quoten_ohne_bewertung(self):
+        # DS-608 (Xeno 17.12.2026): no skill rates the reply rates for the customer, nor reads the rating fields.
+        for datei in PLUGIN.rglob('*.md'):
+            inhalt = datei.read_text(encoding='utf-8')
+            with self.subTest(datei=datei.relative_to(ROOT)):
+                self.assertNotRegex(inhalt, r'10 % Antworten, davon 10 % positiv')
+                self.assertNotRegex(inhalt, r'Messung mit wenigen Kontakten als vorläufig')
+                self.assertNotRegex(inhalt, r'`(meets_benchmark|meaningful_from)`')
+        self.assertIn('nicht bewerten', text('outreach-analytics'))
+
     def test_maps_konto_und_versionsgrenzen(self):
         maps = text('outreach-leads-finden')
         ohne = maps.split('### 10.')[1].split('### 11.')[0]
