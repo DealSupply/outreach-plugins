@@ -341,8 +341,8 @@ Form des Landes ohne eigene Felder), `proposal` (ein offener Vorschlag mit `vari
 Versand durch die Grußformel der Form. Sie nicht von Hand ans Land anpassen.
 
 Ändert ein Aufruf die Form (`country`, eigene Felder, `mail_form_proposal`) und sind Leads schon in Instantly,
-lehnt der Server mit `confirm_mail_form_instantly` ab: Diese Leads behalten ihre wartenden Mails in der alten
-Form. Das der Person sagen und erst nach ihrem Ja denselben Aufruf mit `confirm_instantly: true` wiederholen.
+lehnt der Server mit `confirm_mail_form_instantly` ab: Die Werte dieser Leads in Instantly bleiben, wie sie sind,
+die Vorlage wechselt mit der nächsten Übertragung, ihre Mails können beide Formen mischen. Das der Person sagen und erst nach ihrem Ja denselben Aufruf mit `confirm_instantly: true` wiederholen.
 
 ### Anrede oder Sprache umstellen
 
@@ -374,10 +374,11 @@ Ab MCP 4.100.0. Ein Aufruf mit Vorbereitung. Gesperrt, solange die Kampagne Mail
 1. **Vorher lesen:** `part="settings"` (`country`, `mail_form`) und `part="variables"`. Im `hallo`-Prompt die Sätze
    suchen, die Komma, ss oder ß oder ein Grußwort festschreiben (etwa „Die Zeile endet immer mit einem Komma.“).
    Sie stehen gegen die Form des neuen Landes.
-2. **Sagen, was wirkt:** Komma, groß oder klein weiter, ss und die Grußformel der App gelten beim Versand, auch
-   für schon geschriebene Mails. Ein anderes Grußwort erreicht nur Mails, die danach geschrieben werden. Eigene
-   Felder der Kampagne bleiben und gehen dem Land vor. Mit `leads_in_instantly` über 0: Diese Leads behalten
-   ihre wartenden Mails in der alten Form.
+2. **Sagen, was wirkt:** Komma weg, groß weiter, ss und die Grußformel von Land oder eigener Form gelten beim
+   Versand, auch für schon geschriebene Mails. Ein Komma zurück, klein weiter und ein anderes Grußwort erreichen
+   nur Mails, die danach geschrieben werden; ohne Land bleibt die Grußformel, wie sie in der Mail steht. Eigene
+   Felder der Kampagne bleiben und gehen dem Land vor. Mit `leads_in_instantly` über 0: Die Werte dieser Leads
+   in Instantly bleiben, die Vorlage wechselt mit der nächsten Übertragung, ihre Mails können beide Formen mischen.
 3. **Umstellen:** `update_campaign_setting(campaign_id, setting="country", value=<Code oder null>)`, mit
    `change_preview` zuerst mit `preview: true`. Bei `confirm_mail_form_instantly` fragen und nach dem Ja mit
    `confirm_instantly: true` wiederholen.
@@ -491,7 +492,7 @@ einen Vollersatz.
 | `variants_locked` | Instantly hält die Variante: abschalten statt löschen |
 | `variants_full`, `sequence_full`, `ai_variables_full`, `cards_full` | Grenze erreicht; erst etwas löschen, nach Ja |
 | `confirm_instantly`, `confirm_pushed_sequence_change`, `confirm_own_prompt` | eigene Rückfrage an den Nutzer, erst nach Ja wiederholen |
-| `confirm_mail_form_instantly` | Leads schon in Instantly behalten ihre wartenden Mails in der alten Form. Die Person fragen, nach dem Ja denselben Aufruf mit `confirm_instantly: true` wiederholen |
+| `confirm_mail_form_instantly` | Die Werte der Leads schon in Instantly bleiben, die Vorlage wechselt mit der nächsten Übertragung, ihre Mails können beide Formen mischen. Die Person fragen, nach dem Ja denselben Aufruf mit `confirm_instantly: true` wiederholen |
 | `setting_replaced` | Die Einstellung gibt es nicht mehr. `swiss_spelling` heißt jetzt `country` = `CH` (Ablauf „Land umstellen“) |
 | `mail_form_no_proposal` | Der Vorschlag hat sich geändert oder ist weg: Teil `settings` neu lesen, zum neuen Vorschlag neu fragen |
 | `offer_per_lead_unavailable` | `unavailable_reason` nennen |
