@@ -348,7 +348,9 @@ was der Server ohnehin mitgibt, wird nicht kopiert.
 
 Der `hallo`-Prompt MUSS enthalten:
 
-- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz, endet mit Komma;
+- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz. Grußwort, Komma am Ende und ss oder ß
+  schreibt der Prompt nicht vor: Das regelt die Form der Mail der Kampagne (Land der Empfänger oder eigene
+  Form, `update_campaign_setting`, ab MCP 4.100.0), die vor jedem Prompt gilt;
 - das Format passend zur `salutation` samt Fallback, wie es der Teil `salutation` der Regeln der App
   nennt (`get_copy_rules(campaign_id, parts=["salutation"])`);
 - die Namensquelle: die Person, der die Versandadresse gehört; bei generischen Adressen

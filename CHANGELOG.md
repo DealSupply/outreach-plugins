@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: DS-617 (Land je Kampagne)
+
+- **outreach 0.21.0:** Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (`mail_form` aus `get_campaign_part` Teil `settings`, `mail_form_rule` aus `get_copy_rules`, ab MCP 4.100.0): Land der Empfänger (DE, AT, CH, LI bringen Regeln) und eigene Form der Kampagne. Die Skills schreiben Komma, Kleinschreibung und „Viele Grüße“ nicht mehr selbst vor, sie folgen dem Block FORM DER MAIL. `update_campaign_setting` mit `country`, `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` steht in der Liste der Einstellungen; `swiss_spelling` gibt es nicht mehr. Schlägt `update_ai_variable` eine Form vor (`mail_form_proposal`), fragt der Skill, bevor er sie übernimmt. Ersetzt den Stand von DS-615 (#56).
+
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
 - **outreach 0.20.0:** Vor dem Setup Ziel, Leistung und Zielgruppe eingrenzen. Mit `outreach-icp` gewünschte Aufträge von offenen Chancen und Antworten unterscheiden. Beispiele oder gezielt freigegebene Bestände für Suchkriterien und neue Branchen nutzen. Reziprozität bei der Auswahl voranstellen: persönliches Geschenk, Geschäftschance und überraschenden Lösungsweg vergleichen. Die Probe am Wunschkunden und dem späteren Auftrag ausrichten. Nach der Kampagnenvorbereitung einen persönlichen Skill anbieten. Antworten zuerst als Übersicht zeigen, den ausgewählten Fall anhand der tatsächlich versandten Fassung bearbeiten und für die Optimierung einen Test empfehlen.
