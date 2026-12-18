@@ -2,7 +2,7 @@
 
 ## In Vorbereitung: DS-615 (Schweizer Schreibweise)
 
-- **outreach 0.20.1:** Schreiben, Prüfen und Ändern beachten den Schalter „Schweiz“ einer Kampagne (`swiss_spelling` aus `get_campaign_part` Teil `settings`, ab MCP 4.98.0): `hallo` ohne Komma, der Text darunter groß, ss statt ß außer in Namen des Leads und Adressen. Die Prüfung wertet diese Form nicht als Verstoß. `update_campaign_setting(swiss_spelling)` steht in der Liste der Einstellungen.
+- **outreach 0.20.1:** Schreiben, Prüfen und Ändern beachten den Schalter „Schweiz“ einer Kampagne (`swiss_spelling` aus `get_campaign_part` Teil `settings`, ab MCP 4.98.0): `hallo` ohne Komma, der Text darunter groß, ss statt ß außer in Namen von Personen und Firmen und in Adressen. Die Prüfung wertet diese Form nicht als Verstoß. `update_campaign_setting(swiss_spelling)` steht in der Liste der Einstellungen.
 
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
