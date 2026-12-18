@@ -348,13 +348,15 @@ was der Server ohnehin mitgibt, wird nicht kopiert.
 
 Der `hallo`-Prompt MUSS enthalten:
 
-- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz, endet mit Komma;
+- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz, endet mit Komma (in einer Kampagne mit
+  `swiss_spelling` ohne Komma, ab MCP 4.98.0);
 - das Format passend zur `salutation` samt Fallback, wie es der Teil `salutation` der Regeln der App
   nennt (`get_copy_rules(campaign_id, parts=["salutation"])`);
 - die Namensquelle: die Person, der die Versandadresse gehört; bei generischen Adressen
   (info@, kontakt@ …) der Entscheider/Inhaber aus der Recherche; ggf. Custom-Attribut mit dem
   Vornamen. Dazu das Verbot, Namen, Titel oder Rollen zu erfinden;
-- das Verbot von Platzhaltern in Klammern, Gedankenstrichen und Emojis; echte Umlaute.
+- das Verbot von Platzhaltern in Klammern, Gedankenstrichen und Emojis; echte Umlaute (mit `swiss_spelling`: ss
+  statt ß).
 
 Der `intro`-Prompt enthält nur Kampagnenspezifisches, wie der Prompt der App
 (`intro-station.md`) und der Blueprint-Guide es verlangen. Die allgemeinen Opener-Regeln (Abhebung,

@@ -113,6 +113,9 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
   Abmeldezeile aus dem Teil `formal`. Die Prüfliste eines Teils (`checklist`) ist ein Entwurf und ersetzt den
   Text der Regel nicht. Verstoß: `ablehnen`, `art=text`, außer die Punkte unten sagen `hinweis` oder „kein
   Befund“. `grund` nennt Variable, Block und Defekt (`grund=intro: POSITIVER SCHLUSS, Mechanik-Nutzen`).
+- **Schweizer Schreibweise (ab MCP 4.98.0): Steht die Kampagne auf „Schweiz“ (`get_campaign_part` Teil `settings`, `swiss_spelling: true`; im `systemPrompt` der Block SCHWEIZER SCHREIBWEISE):** `hallo` ohne Komma, darunter groß weiter, ss statt ß (Namen des Leads und Adressen behalten ihr ß).
+  Das ist kein Verstoß gegen „Komma“, „klein weiter“ oder „echte Umlaute“; ein Komma oder ein ß in einem
+  anderen Wort schon (`ablehnen`, `art=text`).
 - **Fakten:** Jede Aussage einer Variable steht so in der Recherche oder an der genannten Quelle (einmal
   WebFetch). Nichts erfunden, nichts zugespitzt, nichts einer anderen Person zugeschrieben; was die Regeln
   dazu sagen (Quelle deckungsgleich, Mengenwörter erst ab drei Rezensionen, Lob einer anderen Person nur mit
