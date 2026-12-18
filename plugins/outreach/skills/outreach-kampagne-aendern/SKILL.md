@@ -319,8 +319,9 @@ Je Aufruf genau eine Einstellung, `preview` wie oben.
 |---|---|---|
 | `name` | 3 bis 255 Zeichen | |
 | `language` | `de` oder `en` | Feste Texte, Prompts und geschriebene Mails behalten ihre Sprache (`fixed_texts_keep_language`): Ablauf „Anrede oder Sprache umstellen“ |
-| `country` | ISO-3166-1-Code (`DE`, `AT`, `CH`, `LI` …) oder `null` (ab MCP 4.100.0) | Land der Empfänger. Regeln für deutsche Mails haben DE, AT, CH und LI, jedes andere Land wirkt nicht. Komma, Großschreibung, ss und Grußformel setzt die App sofort beim Versand; Leads, die schon in Instantly sind, behalten ihre Werte: Die App lehnt mit `confirm_mail_form_instantly` ab, bis die Person zustimmt (`confirm_instantly: true`) |
-| `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` | Text bis 60 Zeichen, `true`/`false`, `lower`/`upper`, Text; `null` folgt wieder dem Land (ab MCP 4.100.0) | Eigene Form der Kampagne über dem Land. Das Grußwort ist nur eine Anweisung an die KI. Ein Wunsch im Begrüßungs-Prompt allein ändert nichts: `update_ai_variable` nennt ihn unter `mail_form_proposal`, übernommen wird er nur nach einem Ja der Person |
+| `country` | ISO-Code (`DE`, `AT`, `CH`, `LI` …) oder `null` (ab MCP 4.100.0) | Land der Empfänger: Ablauf „Land umstellen“. Regeln hat die App nur für deutsche Mails an DE, AT, CH und LI. Ohne ein solches Land schreibt die KI wie bisher (Grußformel „Viele Grüße“, auch bei Sie). Ersetzt `swiss_spelling`: Das lehnt der Server mit `setting_replaced` ab, stattdessen `country` = `CH` |
+| `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` | Text bis 60 Zeichen in einer Zeile, `true`/`false`, `lower`/`upper`, Text, Text; `null` folgt wieder dem Land (ab MCP 4.100.0) | Eigene Form der Kampagne über dem Land, nur auf Wunsch der Person. Das Grußwort ist eine Anweisung an die KI und erreicht nur neu geschriebene Mails. Komma, groß oder klein weiter und Grußformel setzt die App beim Versand, auch in schon geschriebenen Mails |
+| `mail_form_proposal` | `accept` oder `decline`, dazu `proposal_hash` (ab MCP 4.100.0) | Übernimmt oder verwirft den Vorschlag aus einem Begrüßungs-Prompt in einem Aufruf (Abschnitt „KI-Variablen“). `mail_form_no_proposal`: Der Vorschlag hat sich geändert oder ist weg, Teil `settings` neu lesen |
 | `salutation` | `du` oder `sie`, nur deutsche Kampagnen | Feste Texte und Prompts mit eigener Anrede behalten sie (`fixed_texts_keep_salutation`): Ablauf „Anrede oder Sprache umstellen“ |
 | `research_tier` | `basis`, `smart`, `deep` oder `null` (wie im Konto) | Ändert den Preis (`price_changes`), den neuen zeigt `quote_lead_run`. `research_tier_locked`: Werkzeuge oder Agent legen die Stufe fest; `research_tier_unavailable`: `deep` gibt es im Test nicht. Gilt für neue Recherchen, bestehende bleiben |
 | `research_instruction` | Text bis 20.000 Zeichen; leer oder `null` entfernt ihn | Das ist der Recherche-Auftrag. Die Sperrliste steht gleichlautend im `intro`-Prompt: beide ändern. Der Aufruf stellt die Werkzeuge der Recherche auf den Standard des Agenten, wie der Reiter Einstellungen; das vorher sagen |
@@ -329,6 +330,19 @@ Je Aufruf genau eine Einstellung, `preview` wie oben.
 
 Ton der Mails (`emailTone`), Zusatzanweisung der Mails, Seitenbudget und Ziele der Recherche und Agenten haben
 kein Werkzeug: Vollersatz (`outreach-campaign`) oder App.
+
+**Form der Mail lesen (ab MCP 4.100.0).** `get_campaign_part(part="settings")` nennt `country` und `mail_form`:
+die eigenen Felder (`greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie`; `null`
+folgt dem Land), `resolved` (die Form, die gilt: `greeting_word`, `greeting_comma`, `after_greeting`,
+`ss_instead_of_sharp_s`, `closing` mit `du` und `sie`, `sign_off`, `country_has_rules`, `own_form`), `base` (die
+Form des Landes ohne eigene Felder), `proposal` (ein offener Vorschlag mit `variable`, `sentence`,
+`greeting_word`, `greeting_comma`, `after_greeting`, `hash`, sonst `null`) und `leads_in_instantly`. Die Zeile
+„Viele Grüße“ über `{{accountSignature}}` in den Mails ist die Grußformel der App. Die App ersetzt sie beim
+Versand durch die Grußformel der Form. Sie nicht von Hand ans Land anpassen.
+
+Ändert ein Aufruf die Form (`country`, eigene Felder, `mail_form_proposal`) und sind Leads schon in Instantly,
+lehnt der Server mit `confirm_mail_form_instantly` ab: Diese Leads behalten ihre wartenden Mails in der alten
+Form. Das der Person sagen und erst nach ihrem Ja denselben Aufruf mit `confirm_instantly: true` wiederholen.
 
 ### Anrede oder Sprache umstellen
 
@@ -353,12 +367,39 @@ pauschal und ist kein Befund.
    (`outreach-copy` → `../outreach-copy/references/routing-baustein.md`); ein eigener Routing-Prompt wird nur angepasst.
 5. **Danach noch einmal lesen** und bestätigen, dass keine Stelle übrig ist. Dann Leads mit altem Stand.
 
+### Land umstellen
+
+Ab MCP 4.100.0. Ein Aufruf mit Vorbereitung. Gesperrt, solange die Kampagne Mails schreibt (`campaign_is_writing`).
+
+1. **Vorher lesen:** `part="settings"` (`country`, `mail_form`) und `part="variables"`. Im `hallo`-Prompt die Sätze
+   suchen, die Komma, ss oder ß oder ein Grußwort festschreiben (etwa „Die Zeile endet immer mit einem Komma.“).
+   Sie stehen gegen die Form des neuen Landes.
+2. **Sagen, was wirkt:** Komma, groß oder klein weiter, ss und die Grußformel der App gelten beim Versand, auch
+   für schon geschriebene Mails. Ein anderes Grußwort erreicht nur Mails, die danach geschrieben werden. Eigene
+   Felder der Kampagne bleiben und gehen dem Land vor. Mit `leads_in_instantly` über 0: Diese Leads behalten
+   ihre wartenden Mails in der alten Form.
+3. **Umstellen:** `update_campaign_setting(campaign_id, setting="country", value=<Code oder null>)`, mit
+   `change_preview` zuerst mit `preview: true`. Bei `confirm_mail_form_instantly` fragen und nach dem Ja mit
+   `confirm_instantly: true` wiederholen.
+4. **Prompt anbieten:** Die Sätze aus Schritt 1 als Änderung des `hallo`-Prompts anbieten (`update_ai_variable`),
+   nur nach Ja. Den Rest des Prompts wörtlich lassen.
+5. **Danach lesen:** `part="settings"` und `mail_form.resolved` zeigen. Einen offenen `mail_form.proposal` wie
+   unter „KI-Variablen“ behandeln.
+
 ### KI-Variablen
 
 - **Prompt, Titel, Beschreibung:** `update_ai_variable(campaign_id, name, prompt?, title?, description?,
   preview?)`. Der Prompt (10 bis 10.000 Zeichen) ersetzt den alten ganz; ein neuer `intro`-Prompt geht an jede
   Intro-Variante, die noch den alten trägt (`also_changed`). Titel (höchstens 80) und Beschreibung (höchstens
   200) erreichen keinen Prompt und sind nicht gesperrt. Server vor MCP 4.27.0 ändern nur den Prompt.
+- **Vorschlag zur Form** (`mail_form_proposal`, ab MCP 4.100.0): Verlangt ein Begrüßungs-Prompt eine andere
+  Form (Grußwort, Komma, groß oder klein weiter), ändert der Prompt allein die Form nicht. Die Antwort von
+  `update_ai_variable` trägt dann `mail_form_proposal` mit `variable`, `sentence`, `message`, `hash` und
+  `take_over`. Der Person den Wunsch zeigen (`sentence`, `message`) und fragen, ob die Kampagne diese Form
+  bekommt. Dann genau ein Aufruf: `update_campaign_setting(campaign_id, setting="mail_form_proposal",
+  value=<"accept" oder "decline">, proposal_hash=<hash>)`. Nicht in einzelne Felder zerlegen. Bei
+  `confirm_mail_form_instantly` eigens fragen, dann mit `confirm_instantly: true` wiederholen. Bei
+  `mail_form_no_proposal` Teil `settings` neu lesen und zum neuen `mail_form.proposal` neu fragen.
 - **Anlegen** (`campaign_manage`): `create_ai_variable(campaign_id, name, prompt, title?, description?)`, ans
   Ende der Reihenfolge, höchstens 25 je Kampagne. Neu schreiben: ganze Regeln. Die Variable wirkt erst, wenn
   `{{ai.<name>}}` in einer Mail steht (`update_campaign_mail`); Leads mit Mails haben noch keinen Wert.
@@ -450,6 +491,9 @@ einen Vollersatz.
 | `variants_locked` | Instantly hält die Variante: abschalten statt löschen |
 | `variants_full`, `sequence_full`, `ai_variables_full`, `cards_full` | Grenze erreicht; erst etwas löschen, nach Ja |
 | `confirm_instantly`, `confirm_pushed_sequence_change`, `confirm_own_prompt` | eigene Rückfrage an den Nutzer, erst nach Ja wiederholen |
+| `confirm_mail_form_instantly` | Leads schon in Instantly behalten ihre wartenden Mails in der alten Form. Die Person fragen, nach dem Ja denselben Aufruf mit `confirm_instantly: true` wiederholen |
+| `setting_replaced` | Die Einstellung gibt es nicht mehr. `swiss_spelling` heißt jetzt `country` = `CH` (Ablauf „Land umstellen“) |
+| `mail_form_no_proposal` | Der Vorschlag hat sich geändert oder ist weg: Teil `settings` neu lesen, zum neuen Vorschlag neu fragen |
 | `offer_per_lead_unavailable` | `unavailable_reason` nennen |
 | `research_tier_locked`, `research_tier_unavailable` | dem Nutzer sagen, nicht wiederholen |
 | `use_campaign_tool` | das genannte Werkzeug nehmen statt des Tunnels |
