@@ -5,6 +5,8 @@ description: Prüft über DealSupply den Kontaktstand in Close, etwa für „Hat
 
 # Kontaktstand in Close prüfen
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 ## Zugang und Abgrenzung
 
 Lies Close ausschließlich über `close_read` in DealSupply. Beide Leserechte `campaigns:read` und `leads:read` sind nötig. Kläre den `workspace`, bei Bedarf mit `list_workspaces`, und prüfe die erforderlichen Scopes. Halte den Arbeitsbereich über alle Quellen hinweg gleich. Bei `tunnel_off` oder fehlenden Rechten benenne die Sperre und stoppe die betroffene Prüfung. Nicht auf ein anderes Konto ausweichen und keine API-Schlüssel anfordern.

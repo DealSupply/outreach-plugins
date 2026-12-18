@@ -1,6 +1,11 @@
 # Changelog
 
-## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
+## In Vorbereitung: outreach 0.21.0 (Kursberatung)
+
+- **15.12.2026:** `outreach-kurs` ergänzt den Einstieg und die Fachskills um Antworten mit direkten Videostellen. Der Themenindex umfasst die Sprechertexte von 15 Grundkursvideos, 33 Anleitungen und dem separaten Onboarding. Die Suche arbeitet lokal. Die Regeln der App behalten Vorrang vor älteren Kursbeispielen.
+- Beim Abgleich wichen unter anderem die Kapitelverweise und die Kostenpassage der Einführungsfassung von einzelnen Drehbüchern ab. Grundlage ist die öffentlich abrufbare Aufnahme. `scripts/kursstand.py` prüft Kapitel, Zeitlinks und Textstand sowie auf Wunsch Änderungen am öffentlichen Kurs.
+
+## 15.12.2026: DS-557 (Marketing-Offer und personalisierte Demo)
 
 - **outreach 0.20.0:** Vor dem Setup Ziel, Leistung und Zielgruppe eingrenzen. Mit `outreach-icp` gewünschte Aufträge von offenen Chancen und Antworten unterscheiden. Beispiele oder gezielt freigegebene Bestände für Suchkriterien und neue Branchen nutzen. Reziprozität bei der Auswahl voranstellen: persönliches Geschenk, Geschäftschance und überraschenden Lösungsweg vergleichen. Die Probe am Wunschkunden und dem späteren Auftrag ausrichten. Nach der Kampagnenvorbereitung einen persönlichen Skill anbieten. Antworten zuerst als Übersicht zeigen, den ausgewählten Fall anhand der tatsächlich versandten Fassung bearbeiten und für die Optimierung einen Test empfehlen.
 - **datenbeschaffung 0.7.0:** Vergleichbare Stichproben je Suchweg und Maps-Kategorie planen, bestätigte Einzelangebote in einem Testbudget zusammenfassen und den Zusatznutzen mit dem lokalen Rechner prüfen. Die große Suche bleibt eine eigene Entscheidung.

@@ -5,6 +5,8 @@ description: 'Use when user says "ändere Mail 2", "Betreff ändern", "Satz in M
 
 # Kampagne gezielt ändern
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 > **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. Alle Werkzeuge hier tragen eine `campaign_id` und laufen von selbst im Workspace der Kampagne; nie `workspace` mitgeben. Die Antwort nennt den Workspace: ihn vor dem Schreiben nennen.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`. Will der Nutzer etwas ändern, wofür es kein Werkzeug gibt (Tabelle `references/wuensche.md`, Spalte „ohne Werkzeug“), das sagen und anbieten, es als Wunsch zu melden.

@@ -25,6 +25,10 @@ Der Server meldet mit `ping` seinen Stand und unterstützte Funktionen. Eine neu
 
 Die Verbindung stellt keinen Chat in der App bereit. Die Kampagnenanleitung prüft `campaign_setup` und alle sechs benötigten Werkzeuge. Ohne diesen vollständigen Zugang bleibt für neue Kampagnen der Blueprint. Einen vorhandenen Entwurf nicht neu anlegen. [Einrichtungsweg und Wiedereinstieg](plugins/outreach/skills/outreach-campaign/references/einrichtung.md).
 
+## Im Kurs nachschlagen
+
+„Wo ordne ich die Felder für Close zu?“ oder „Wie finde ich einen passenden Türöffner?“ Der [Kursberater](plugins/outreach/skills/outreach-kurs/SKILL.md) erklärt den Schritt und öffnet auf Wunsch die passende Videostelle über einen Link. Im [Themenindex](plugins/outreach/skills/outreach-kurs/references/index.md) stehen die öffentlichen Kapitel des Grundkurses und der Anleitungen sowie das gesonderte Onboarding. Die Videotexte lassen sich ohne Konto, Netzwerk oder zusätzliches Plugin lesen. Nur zur Wiedergabe des Videos ist die Kursseite nötig.
+
 ## Vor dem ersten Call
 
 „Welche unserer bisherigen Kunden sollten wir als Vorbild nehmen?“ Der [Wunschkunden-Skill](plugins/outreach/skills/outreach-icp/SKILL.md) nutzt auf Wunsch Beispiele, eine lokale Liste oder gezielt freigegebene Daten aus Close und Instantly. Eine positive Antwort ist kein gewonnener Auftrag. Aus den Gemeinsamkeiten entstehen Suchkriterien für ähnliche Firmen, andere Branchen mit derselben Aufgabe und passende Anlässe. Ohne Bestand beginnt die Beratung mit dem gewünschten Auftrag.
@@ -105,6 +109,7 @@ plugins/
     types/  tests/                  Typen und Tests der Live-Ansicht
     skills/
       outreach            Einstieg, leitet weiter, Workspace-Regel für alle Skills
+      outreach-kurs       Fragen aus dem Kurs beantworten, Text und Videostelle finden
       outreach-business   Expertise und gewünschte Aufträge verstehen
       outreach-icp        Gute Aufträge vergleichen und neue Suchrichtungen ableiten
       outreach-targeting  Wunschkunden und Ausschlüsse festlegen
@@ -167,6 +172,8 @@ plugins/
 ```
 
 ## Lokal prüfen
+
+- Kursindex und vollständige Kapiteltexte: `python3 -I -B scripts/kursstand.py`. Die [Pflegeanleitung](scripts/kursstand.md) erklärt den gesonderten Vergleich mit dem öffentlichen Kurs.
 
 - [Zehn synthetische Kundenreisen](tests/kundenreisen.md) und `python3 -I -B -m unittest discover -s tests` für die Übergaben und Kompatibilitätsprüfungen, den lokalen [Pilotvergleich](plugins/datenbeschaffung/skills/datenbeschaffung-pilot/scripts/README.md) und den [Generator für persönliche Skills](plugins/fulfillment/skills/fulfillment-skill-builder/scripts/README.md).
 - `python3 -I -B plugins/outreach/tests/test_offer.py` für die Beratung. Mit bereits vorhandenem Playwright und Chromium prüft `node plugins/outreach/tests/offer-vorlagen.cjs` den Editor offline. Keine Installation erforderlich, wenn das Modul für Node erreichbar ist.

@@ -5,6 +5,8 @@ description: Zeigt und adaptiert Muster für Marketing-Offers bei „zeig mir ei
 
 # Ein Marketing-Offer als Vorlage zeigen
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 ## Worum geht es?
 
 Nutze die Angaben im Gespräch. Ein Satz wie „Ich gestalte Websites für Handwerksbetriebe“ genügt. Keine Datenblockpflicht, keine Kampagnen-ID, keine Datei und kein zusätzliches Plugin voraussetzen. Wenn die Leistung ganz fehlt, nach einem Beispiel fragen. Wer erst sein Angebot finden will, kann mit `outreach-offer` beginnen. Wer echte Antworten sichten will, startet mit `outreach-inbox`, nicht mit einer Vorlage.

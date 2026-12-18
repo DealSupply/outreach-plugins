@@ -5,6 +5,8 @@ description: 'Entwickelt aus Kundengespräch v1, Website, Angebotsdokument oder 
 
 # Reziprozität: zuerst etwas Wertvolles geben
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 **Leitfrage für die Beratung:** „Wenn du morgen deinen Traumkunden treffen würdest, was würdest du heute Abend ganz persönlich für diesen Betrieb vorbereiten?“ Zuerst selbst aus dem Gespräch beantworten. Nur fragen, wenn die Antwort die Empfehlung verändert. Nicht mit der einfachsten automatisierbaren Aufgabe beginnen. Erst das beste Geschenk entwerfen, dann prüfen, wie sich der Aufwand für weitere Firmen reduzieren lässt.
 
 Der Empfänger soll etwas bekommen, das er auch ohne späteren Auftrag nutzen kann. Zeigen, worin die persönliche Arbeit steckt. Eine bloße Behauptung von Aufwand, ein versprochener Termin oder ein ausgetauschtes Logo ersetzen keinen Nutzen. Eine Antwort ist freiwillig, keine Gegenleistung, die der Empfänger schuldet. Kein Fragebogen, keine Kampagne voraussetzen, keine Abfrage von Konten, keine Schreibaktionen. Ohne Installation funktioniert der kopierbare Einstieg in `references/start.md`, kein automatischer Skill-Aufruf.

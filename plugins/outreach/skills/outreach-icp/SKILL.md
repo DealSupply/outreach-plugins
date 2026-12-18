@@ -5,6 +5,8 @@ description: 'Leitet ein Wunschkundenprofil (ICP) aus bisherigen Aufträgen, Kun
 
 # Welche Kunden wollen wir noch einmal gewinnen?
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 Das Ziel ist eine Empfehlung für den nächsten Auftrag, keine möglichst genaue Kopie des bisherigen Kundenstamms. Das Profil im bestehenden `Kundengespräch v1` führen, nicht als dauerhafte Speicherung in der App ausgeben.
 
 ## 1. Mit einer Frage beginnen

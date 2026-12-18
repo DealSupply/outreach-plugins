@@ -5,6 +5,8 @@ description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwend
 
 # Outreach einrichten
 
+> **Kursfrage:** Bei Erklärbedarf die passende Stelle über `outreach-kurs` heranziehen. Reine Lernfragen ohne Kontozugriff beantworten. Für die Ausführung gelten die Regeln dieses Skills.
+
 Ziel: Das Plugin ist installiert, die Verbindung zur Outreach-App steht, es gibt keine doppelten
 alten Skills, und der Nutzer weiß, wo er anfängt. **Nichts Kostenpflichtiges** in diesem Ablauf –
 keine Lead-Läufe, kein Scraping, keine Generierung. Nur lesende Prüfungen.
