@@ -184,9 +184,9 @@ Dieser Schritt kann einen großen Teil des Budgets kosten. Fang mit der einen zu
 
 **Ergebnis nachlesen:** `versandadressen` zählt die Ausgänge, nicht die gefüllten Spalten. `gesetzt` und `vorhanden` getrennt berichten. Nach Probe und Lauf `get_list` seitenweise lesen und `sendingEmail` je Lead mit dem bestätigten Postfach und dem Ausgangsstand vergleichen. Bei Abweichung nichts überschreiben oder zum Versand freigeben. Person gefunden, Adresse gefunden, Postfach bestätigt und Versandadresse neu gesetzt sind vier verschiedene Ergebnisse.
 
-**Geschäftskontakt statt persönlicher Adresse:** Nur bei einem Firmen-Lead ohne persönliche Vorgabe kommt auch eine ausdrücklich als Geschäftskontakt belegte und für genau dieses Postfach bestätigte Funktions- oder Sammeladresse auf der Firmendomain infrage. Auch hier gelten der gesonderte Schreibauftrag und die genannten Sperren. Die Hauptsitzung prüft Fundstelle, unveränderte Auswahl und fehlende Versandadresse nach `outreach-research`, Abschnitt „Fehlende Adresse übernehmen“. Nie eine Sammeladresse als persönliche ausgeben. Persönliche Adressen brauchen den aktuellen Personenbezug.
-
 ## Schritt 8: Qualität und Übergabe
+
+**Geschäftskontakt statt persönlicher Adresse:** Nur bei einem Firmen-Lead ohne persönliche Vorgabe kommt auch eine ausdrücklich als Geschäftskontakt belegte und für genau dieses Postfach bestätigte Funktions- oder Sammeladresse auf der Firmendomain infrage. Auch hier gelten der gesonderte Schreibauftrag und die genannten Sperren. Die Hauptsitzung prüft Fundstelle, unveränderte Auswahl und fehlende Versandadresse nach `outreach-research`, Abschnitt „Fehlende Adresse übernehmen“. Nie eine Sammeladresse als persönliche ausgeben. Persönliche Adressen brauchen den aktuellen Personenbezug.
 
 Vor der Übergabe eine zufällige Stichprobe von 20 Zeilen, bei kleinen Listen alle: Passt die Firma, stimmt die Website, gehört die Person dazu, ist die Adresse geprüft? Als Richtwert gilt eine Liste als gut, wenn 16 von 20 passen. Die Faustregeln stehen in `references/listenqualitaet.md`.
 
