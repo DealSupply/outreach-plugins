@@ -109,6 +109,40 @@ class Skill(unittest.TestCase):
         self.assertNotIn('`phone`, `email`', importweg)
         self.assertIn('Eine E-Mail allein reicht', importweg)
 
+    def test_folgeseiten_trennen_vorschau_uebernahme_und_kauf(self):
+        text = skill('outreach-data')
+        ziel = text.split('**Neue Zielgruppe, kein Rezept?**')[1].split('## Schritt 3:')[0]
+        self.assertIn('benötigten Ergebnis', ziel)
+        self.assertIn('collect_until', ziel)
+        for begriff in ('passendem Schema', 'erste Seite sofort', 'zweiten Ja', 'nicht neue Leads'):
+            self.assertIn(begriff, text.split('**Weitere Suchseiten:**')[1].splitlines()[0])
+        ablauf = self.seitensammlung()
+        vorschau, rest = ablauf.split('**Erstes Ja zur sofortigen Übernahme.')
+        uebernahme, kauf = rest.split('**Zweites Ja zu Folgeseiten.')
+        for feld in ('ds.companies.search', 'ds.people.search', 'ohne `mapping` und ohne `collect_until`',
+                     'seitenzeiger_vorhanden', 'next_cursor', 'keine Karten'):
+            self.assertIn(feld, vorschau)
+        for feld in ('offset: 0', '1 bis 10.000', 'sofort bis zum Ziel', 'warnung_kosten', 'validation_failed'):
+            self.assertIn(feld, uebernahme)
+        self.assertNotIn('apply_data_tool(order_id, run_id)', vorschau + uebernahme)
+        start = kauf.index('apply_data_tool(order_id, run_id)')
+        for feld in ('filtervergleich', 'deckel_credits_je_seite', 'rest_credits', 'ausdrücklichem Ja'):
+            self.assertLess(kauf.index(feld), start)
+
+    def test_seitensammlung_zaehlt_zeilen_und_stoppt_bei_quellenwechsel(self):
+        text = self.seitensammlung()
+        for feld in ('erste_seite_credits', 'kosten_credits', 'in_der_liste', 'doppelt_in_der_antwort',
+                     'nicht_uebernehmbar', 'cancel_run: true', 'stoppt_noch', 'run_stopping', 'abruf_offen',
+                     'obergrenze', 'kontolimit', 'run_finished', 'Kein `max_credits_per_row`', 'beendet_wegen',
+                     'keine_folgeseite', 'quelle_unbekannt', 'zeiger_wiederholt', 'quellenwechsel',
+                     'letzter_auftrag', 'letzter_abruf', 'mehr_als_angefragt'):
+            self.assertIn(feld, text)
+
+    @staticmethod
+    def seitensammlung():
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        return text.split('### Weitere Suchseiten sammeln')[1].split('## Ein Werkzeug auf eine Liste anwenden')[0]
+
     def test_fund_und_pruefung_ohne_optionale_nebenquellen(self):
         text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
         ablauf = text.split('**Regelfall für Listen:')[1].split('## Eingaben richtig senden')[0]

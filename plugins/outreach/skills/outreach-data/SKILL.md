@@ -48,7 +48,7 @@ Ein Werkzeug, das nicht in der Liste steht, nie raten oder erzwingen. Kennungen 
 - **Wo:** Land, Region oder Orte.
 - **Wie groß:** nur wenn es wirklich zählt (siehe Kniffe: Größe ist ein Band).
 - **Pflichtmerkmal:** das eine Merkmal, ohne das eine Firma nicht passt, und woran man es von außen erkennt.
-- **Menge und Budget:** wie viele Leads fürs Erste, wie viele Credits höchstens.
+- **Ergebnis und Budget:** Was zählt für den Nutzer: neue passende Firmen, konkrete Personen, geprüfte Postfächer oder ein ergänztes Merkmal im Bestand? Welche Menge braucht er davon und wie viele Credits darfst du höchstens einsetzen?
 
 Dann ordnest du jedes Merkmal ein. Das ist der Kern der Arbeit:
 
@@ -80,7 +80,7 @@ Zuerst der passende Weg von „Leads finden“: Er bringt den Abgleich mit dem B
 
 **Rezepte je Zielgruppe** mit Messwerten (bester Weg, Trefferquote, Credits je 100 Leads, Grenzen) stehen in `references/rezepte.md`. Sie sind Beratung aus Messungen, keine Vorschrift.
 
-**Neue Zielgruppe, kein Rezept?** Dann so:
+**Neue Zielgruppe, kein Rezept?** Beginne beim benötigten Ergebnis. Beispiel: „50 neue Betreiber mit eigener Kühlanlage“ verlangt 50 verschiedene Betreiber und einen Beleg je Anlage. 50 Standorte oder 50 Suchzeilen reichen nicht. Übersetze das Ziel nicht blind in `collect_until`. Wenn nur eine bestehende Liste ergänzt werden soll, brauchst du keine weiteren Suchseiten.
 
 1. Such das nächste Rezept: gleiche Art, wie man die Firma findet (Ort, Firmenmerkmal, Person, Anlass, Netzwerk), nicht gleiche Branche.
 2. Probier den kostenlosen Weg zuerst: `find_companies` kostet nichts, ein Angebot der Kartensuche auch nicht. Der Katalog der Kartensuche zeigt, ob es eine Branche gibt (drei Wortformen suchen).
@@ -104,7 +104,7 @@ Berichte je Weg die geprüfte Zahl, Passung, Überschneidung mit dem Ausgangsbes
 
 ## Schritt 4: Kosten nennen und freigeben lassen
 
-Vor der Menge nennst du in einem Block: Weg, erwartete Zahl der Leads als Spanne (bei einer Signal-Suche nur die Obergrenze, dort gibt es keine Schätzung), Kosten als Höchstbetrag, und was danach noch kostet (Spalte, Ansprechpartner). Zahlen kommen aus dem Angebot, aus der Preisangabe des Werkzeugs oder aus deiner Probe, nie aus dem Gedächtnis. Die Messwerte der Rezepte sind Richtwerte zur Einordnung, kein Preis.
+Vor der Menge nennst du Weg, Kostenobergrenze und mögliche Folgekosten für Spalten und Ansprechpartner. Schätze die Zahl nutzbarer Ergebnisse nur, wenn Angebot oder Probe das tragen. Bei Signalen gibt es nur Obergrenzen. Bei Folgeseiten ist das Zeilenziel keine Trefferzusage. Zahlen kommen aus dem Angebot, aus der Preisangabe des Werkzeugs oder aus deiner Probe, nie aus dem Gedächtnis. Die Messwerte der Rezepte sind Richtwerte zur Einordnung, kein Preis.
 
 - **Wege von „Leads finden“:** Angebot holen, zeigen, Ja abwarten, starten. Ablauf im jeweiligen Skill. Bei der Kartensuche immer ein Budget vorschlagen.
 - **Datenkatalog:** Zeige vor jeder bezahlten Probe Menge, Preisregel, Höchstbetrag und Schreibwirkung. Prüfe `available`, `reserved`, Abo und `account.free_slots`. Kontostand ist keine Freigabe. `open_data_order(purpose, max_credits)` öffnet einen Auftrag, die App reserviert erst bei Freigabe. Gib `freigabe_link`, Zweck und feste Obergrenze weiter. Prüfe mit `get_data_order` die `freigabe`: nur bei `erteilt` fortfahren, bei `offen` oder `approval_required` warten, bei Ablehnung stoppen. Arbeite nur im bestätigten Rahmen. Eine Hochrechnung ist keine feste Grenze. Bei neuer Aufgabe, höherem Budget oder geänderter Auswahl erst neu abstimmen. Eine Probe erlaubt nicht die Menge, eine Datenfreigabe weder Import noch Kampagne.
@@ -130,7 +130,8 @@ Wie eine Liste entsteht, hängt am Weg:
 
 Was du bei `import_data_rows` wissen musst:
 
-- **Es übernimmt alle gespeicherten Zeilen des Abrufs, nicht eine Auswahl.** Das können mehr sein, als die Antwort im Chat gezeigt hat (`hinweis_limit`). Einzelne Zeilen lassen sich nicht abwählen. Halte deshalb den Abruf selbst sauber (genauer Suchbegriff, passende Filter, kleines `limit`), bevor du übernimmst. Für eine Teilauswahl nur die bestätigten Firmen über `outreach-import` übernehmen. Personen ohne Adresse nicht wie Firmen importieren.
+- **Gespeicherte Antwort:** Vorschau ohne `mapping` und ohne `collect_until`. Nach Zustimmung zur Übernahme verarbeitet der normale Import die gespeicherten Zeilen in Blöcken, auch wenn im Chat nur ein Ausschnitt zu sehen war (`hinweis_limit`). Einzelne Zeilen lassen sich nicht abwählen. Für eine Teilauswahl nur die bestätigten Firmen über `outreach-import` übernehmen. Personen ohne Adresse nicht wie Firmen importieren.
+- **Weitere Suchseiten:** Nur bei `ds.companies.search` oder `ds.people.search` und passendem Schema von `import_data_rows` ist `collect_until` eine Option. Mit bestätigtem `mapping`, Zielliste und `offset: 0` schreibt der Aufruf die erste Seite sofort bis zum Zeilenziel. Erst nach einem zweiten Ja zu Kosten und automatischer Übernahme der Folgeseiten mit `apply_data_tool(order_id, run_id)` starten. Ohne echten `next_cursor` keine Folgeseite kaufen. `collect_until` zählt Zeilen einschließlich Dubletten und Ablehnungen, nicht neue Leads. Lies vor der Übernahme den Abschnitt „Weitere Suchseiten sammeln“ in `references/datenkatalog.md`.
 - **Bekannte und gesperrte Leads stehen danach mit in der Liste.** Ein bekannter Lead wird nicht doppelt angelegt, sondern in die Liste gehängt (`schon_bekannt`). Ein Lead mit Kontaktsperre steht in der Liste und bleibt gesperrt (`gesperrt`). Nenn dem Nutzer beide Zahlen.
 - **Vor einem bezahlten Lauf**, auch bei einer bestehenden Liste, `get_list` seitenweise lesen. `schon_bekannt` ist nur eine Zahl. Vergleiche die Identitäten mit dem Ausgangsbestand, in der Liste `contactStatus` und `personKey` prüfen. Gesperrte nie, bekannte unkontaktierte Leads nur bei ausdrücklichem Bestandsauftrag anreichern. Für eine gemischte Liste nach Schreibfreigabe nur erlaubte IDs mit `bulk_set_lead_attributes` in einer neuen, auftragsspezifischen Auswahlspalte markieren. `where` auf genau diesen Wert setzen. Ist das nicht möglich, nur einzeln arbeiten. Keine stillen Löschungen.
 - **E-Mail aus einer Suche:** Bei Firmen und Personen nur als Zusatzspalte über `mapping.columns` sichern, nie als `mapping.email`. Ein Verzeichnisfund ist keine Postfachprüfung. Firmen brauchen eine eigene Website oder `place_id`. Den Schutz auch bei einer Teilauswahl oder einem älteren Importweg nicht umgehen.
