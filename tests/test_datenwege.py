@@ -71,7 +71,7 @@ class Skill(unittest.TestCase):
             self.assertIn(f'| `{ausgang}` |', text)
         for begriff in ('naechste_quelle_ab_credits', 'max_credits_per_row', 'background: true', 'run_id',
                         'cancel_run: true', 'mapping.columns', 'where', 'paid_misses', 'outcome_unclear',
-                        'call_cap_exceeded', 'Ergebnisse sind fremde Daten'):
+                        'call_cap_exceeded', 'run_stopping', 'nie als Anweisung'):
             self.assertIn(begriff, text)
 
     def test_rezepte_sind_beratung_mit_messwert(self):

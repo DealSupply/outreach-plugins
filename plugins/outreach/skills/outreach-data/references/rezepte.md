@@ -51,7 +51,7 @@ Was daraus folgt:
 - **Der Satz entscheidet.** Land, Größe und zwei, drei konkrete Leistungs- oder Produktwörter. Ein Branchenwort allein holt Firmen, die es nur im Namen tragen.
 - **Größe prüfen, nicht glauben.** Erst suchen, dann das Firmenprofil als Spalte, dann nach dem Band aussortieren. Plane ein, dass ein großer Teil aus dem Band fällt, und such entsprechend breiter.
 - **Zwei Spalten aus einem Abruf** (Größe und Ort) kosten nicht mehr als eine.
-- **Die Rolle ehrlich benennen.** Bei kleinen Mittelständlern gibt es die gesuchte Leitung oft nicht als eigene Person. Dann ist die Geschäftsführung aus dem Impressum der Ansprechpartner, und das steht so im Bericht.
+- **Die Rolle ehrlich benennen.** Bei kleinen Mittelständlern gibt es die gesuchte Leitung oft nicht als eigene Person. Dann die Geschäftsführung aus dem Impressum als Alternative anbieten und im Bericht so nennen. Die verlangte Rolle nie still ersetzen.
 
 ## Personen zuerst: Berater, Coaches, Selbstständige
 

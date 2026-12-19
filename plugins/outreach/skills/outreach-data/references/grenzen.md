@@ -4,7 +4,7 @@ Stand der Messungen vom Dezember 2026. Den Stand von heute nennt `get_data_catal
 
 | Der Nutzer will … | Stand | Was du anbietest |
 |---|---|---|
-| **Alle Shops mit einem bestimmten Shop-System** | Kein Weg. Der Katalog liefert keine Liste nach Shop-System, und die Abfrage der Technik einer Website war in den Messungen teuer und unzuverlässig | Shops nach ihrem Angebot suchen (Google-Suche des Katalogs, `find_companies`), dann an wenigen Shops auf der Seite selbst nachsehen, ob das System erkennbar ist. Hat der Nutzer eine Liste aus eigener Quelle: importieren (`outreach-import`) |
+| **Alle Shops mit einem bestimmten Shop-System** | Keine vollständige Liste belegt. Der Katalog liefert keine Liste nach Shop-System, und die Abfrage der Technik einer Website war in den Messungen teuer und unzuverlässig | Kostenloser Versuch, nicht gemessen: `find_companies` ohne Satz, mit den Filtern `technologies` (zum Beispiel `shopify`) und `countries`, und die Treffer an wenigen Shop-Seiten nachprüfen. Sonst Shops nach ihrem Angebot suchen (Google-Suche des Katalogs) und auf der Seite nachsehen, ob das System erkennbar ist. Hat der Nutzer eine Liste aus eigener Quelle: importieren (`outreach-import`) |
 | **Technik einer Website als Spalte** (Tracking, CRM, Baukasten) | Nur über Einzelquellen, teuer und unzuverlässig. Kein Weg für eine ganze Liste | Erst an einer Domain proben. Trägt es nicht, ein Merkmal nehmen, das auf der Seite steht |
 | **Verkäufer auf eBay** | Kein Weg zu einer Liste von Verkäufern | Kennt der Nutzer Firmennamen, die Websites dazu suchen. Sonst Händler über ihr Angebot und ihre eigene Website finden |
 | **Verkäufer auf Etsy mit Verkaufszahl** | Nur über einen Umweg: Die Produktsuche nennt Shops, die Verkaufszahl steht nicht im Treffer und muss je Shop-Seite geprüft werden. Vollständig ist das nicht | Shops über die Produktsuche, dann eine kleine Auswahl einzeln prüfen. Vor der Menge sagen, was eine Zeile kostet |
@@ -33,7 +33,7 @@ Nicht verwechseln: `own_ai_key: true` bei `billing_mode: credits` ist ein Credit
 
 ## Datenkatalog nicht freigeschaltet
 
-Steht `search_data_tools` nicht in der Tool-Liste, hat das Konto den Datenkatalog nicht. Dann gibt es die Wege von „Leads finden“ und den Import. Nicht möglich sind dann: Spalten auf einer Liste ergänzen, Seiten und Impressen über den Katalog lesen, Werbebibliothek, Stellen, Profile in Netzwerken, Marktplätze, die Kartensuche mit freiem Suchbegriff.
+Steht `search_data_tools` nicht in der Tool-Liste, hat das Konto den Datenkatalog nicht. Dann gibt es die Wege von „Leads finden“ und den Import. Es entfallen die Datenquellen des Katalogs: Spalten über ein Katalog-Werkzeug ergänzen, Seiten und Impressen über den Katalog lesen, Werbebibliothek und Stellensuche des Katalogs, Profile in Netzwerken, Marktplätze, die Kartensuche mit freiem Suchbegriff. Es bleiben: die Signal-Suche von „Leads finden“ für Firmen, die werben oder einstellen (wenn das Konto sie hat), und eigene Spalten über den Import oder `bulk_set_lead_attributes`.
 
 Was trotzdem geht: Die Recherche der Kampagne liest die Website jedes Leads und sucht die Kontaktadresse. Die E-Mail-Suche der Personensuche findet Adressen zu Personen. Die Kartensuche bringt auf Wunsch Rezensionstexte mit. Sag dem Nutzer, was sein Konto heute kann, und versprich nicht, wann der Katalog kommt.
 
