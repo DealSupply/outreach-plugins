@@ -1,6 +1,6 @@
 ---
 name: outreach-update
-description: Aktualisiert die Outreach-Plugins (outreach, datenbeschaffung, fulfillment). Verwenden bei „outreach aktualisieren“, „Plugin updaten“, „gibt es eine neue Version“, „Skills sind veraltet“ oder wenn ein Skill ein Tool aufruft, das es nicht gibt.
+description: Aktualisiert die Outreach-Plugins (outreach, fulfillment). Verwenden bei „outreach aktualisieren“, „Plugin updaten“, „gibt es eine neue Version“, „Skills sind veraltet“ oder wenn ein Skill ein Tool aufruft, das es nicht gibt.
 ---
 
 # Outreach-Plugins aktualisieren
@@ -32,8 +32,10 @@ von Hand:
    `claude plugin marketplace update outreach-plugins`). Immer mit dem Namen `outreach-plugins`.
 2. **Plugin aktualisieren, falls nötig:** Zeigt `/plugin` → Reiter „Installed“ bei `outreach` noch die
    alte Version, dort „Update now“ wählen, oder im Terminal
-   `claude plugin update outreach@outreach-plugins`. Ebenso `datenbeschaffung@outreach-plugins` und
-   `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Liegt ein Plugin nur in einem Projekt
+   `claude plugin update outreach@outreach-plugins`. Ebenso `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Das frühere Plugin
+   datenbeschaffung bekommt keine Updates mehr: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`.
+   Ist es noch installiert, vorschlagen, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins`),
+   nur nach Bestätigung. Liegt ein Plugin nur in einem Projekt
    (Projekt-Scope), den Befehl in diesem Projekt mit `--scope project` ausführen.
 3. **Laden:** `/reload-plugins` oder eine neue Sitzung starten.
 4. **Auto-Update auf Wunsch einschalten:** `/plugin` → Reiter „Marketplaces“ → `outreach-plugins` → Auto-Update

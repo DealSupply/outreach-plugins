@@ -23,14 +23,14 @@ def beispiele(name):
     return [json.loads(block) for block in re.findall(r'```json\n(.+?)```', text, re.S)]
 
 
-PILOT = programm('datenbeschaffung-pilot', 'vergleich.py')['auswerten']
+PILOT = programm('outreach-data', 'vergleich.py')['auswerten']
 BAU = programm('fulfillment-skill-builder', 'erstellen.py')
 FILM = programm('demo-video', 'render.py')['schnitt']
 
 
 class Pilot(unittest.TestCase):
     def setUp(self):
-        self.plan, = beispiele('datenbeschaffung-pilot')
+        self.plan, = beispiele('outreach-data')
         self.a, self.b = self.plan['wege']
 
     def test_dokumentiertes_beispiel(self):
@@ -181,8 +181,8 @@ class Uebergaben(unittest.TestCase):
             self.assertIn(name,SKILLS)
         for name in ['demo-creative','demo-video','fulfillment-skill-builder']:
             self.assertIn(name,skill('fulfillment'))
-        self.assertIn('datenbeschaffung-individuell',skill('datenbeschaffung'))
-        self.assertIn('datenbeschaffung-pilot',skill('datenbeschaffung-quellenstrategie'))
+        self.assertIn('`scripts/vergleich.py`', skill('outreach-data'))
+        self.assertFalse((ROOT / 'plugins' / 'datenbeschaffung').exists())
         self.assertNotIn('outreach-fulfillment',skill('outreach-inbox'))
         self.assertLess(skill('outreach-inbox').index('Hier anhalten'),skill('outreach-inbox').index('## 2.'))
         self.assertIn('gesendete Variante',skill('fulfillment'))

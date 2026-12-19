@@ -10,44 +10,45 @@ Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer A
 Die Liste zeigt, welche Firmen zu den Zielkunden **des Empfängers** passen. Pro Firma einen belegten Grund nennen. Anzahl, Region und Art der Zusage übernehmen. Ein eingerichtetes System oder ein früherer Suchlauf darf nur behauptet werden, wenn belegt. Eine Liste allein ersetzt kein versprochenes System. Für Proben ausschließlich klar gekennzeichnete fiktive Einträge verwenden.
 
 Wissen: `../fulfillment-referenzen/references/recht-und-grenzen.md` (nur Firmendaten),
-`../fulfillment-referenzen/references/qualitaet.md`. Beschaffung: Plugin **datenbeschaffung**
-(Fachreferenzen nur bei Verfügbarkeit).
+`../fulfillment-referenzen/references/qualitaet.md`. Beschaffung: nur über DealSupply und nur auf Wegen,
+die keine Leads anlegen (Abschnitt „Beschaffen“).
 
-## Geschenk-Modus der Datenbeschaffung
+## Geschenk-Modus
 
-Die Liste ist ein Geschenk an den Lead, kein Bestand des Nutzers. Gegenüber dem normalen Ablauf
-von `datenbeschaffung` gilt:
+Die Liste ist ein Geschenk an den Lead, kein Bestand des Nutzers. Gegenüber dem normalen Ablauf der
+Beschaffung (Skill `outreach-data` im Plugin outreach) gilt:
 
-| Schritt in `datenbeschaffung` | Im Geschenk-Modus |
+| Schritt der Beschaffung | Im Geschenk-Modus |
 |---|---|
-| Phase 1: ICP mit Rolle, Branche, Größe, Region, Trigger, Anti-ICP | **gilt**, für die Kunden des Leads |
-| Phase 2: Weg wählen | **gilt** |
-| Phase 2b: Datenumfang | **gilt**, nur Firmendaten (siehe unten) |
-| Phase 3: Abgleich mit dem eigenen Bestand | **entfällt** (es sind nicht die Leads des Nutzers) |
-| Phase 4: Kosten nennen, **harter Deckel**, Freigabe | nur bei separatem Beschaffungsauftrag: höchstens 50 Treffer, externe Gesamtkosten höchstens 2 USD und nur nach ausdrücklicher Zustimmung. Kein Kreditbudget aus USD ableiten. |
-| Phase 5: `listen-qualitaet`, Verifizierung, Import | **entfällt**: kein Import in die App des Nutzers, keine Kampagne, keine E-Mail-Verifizierung |
+| Zielgruppe in Suchmerkmale übersetzen: Rolle, Art der Firma, Größe, Region, Merkmal, Ausschlüsse | **gilt**, für die Kunden des Leads |
+| Weg wählen | **gilt**, aber nur Wege, die keine Leads anlegen |
+| An wenigen Zeilen proben | **gilt**, nur Firmendaten (siehe unten) |
+| Abgleich mit dem eigenen Bestand | **entfällt** (es sind nicht die Leads des Nutzers) |
+| Kosten nennen, **harte Obergrenze**, Freigabe | nur bei separatem Beschaffungsauftrag: höchstens 50 Treffer, ein eigener Datenauftrag mit kleiner Obergrenze, den der Nutzer in der App freigibt. Keine Obergrenze aus früheren Angaben ableiten. |
+| Liste in DealSupply bauen, Spalten ergänzen, Adressen suchen und prüfen, Übergabe | **entfällt**: kein Import in die App des Nutzers, keine Kampagne, keine Adressprüfung |
 
-Die Datenbeschaffung endet bei der bereinigten lokalen Tabelle. **Nie** in die App, eine Kampagne, ein CRM oder eine Versandliste importieren, auch nicht über `import_leads`, `import_people`, `import_prospect_entries`, `add_leads_to_campaign` oder eine automatische Übergabe. Wege mit zwingendem Import ausscheiden. Keine Ansprache der gelisteten Firmen.
+Die Beschaffung endet bei der bereinigten lokalen Tabelle. **Nie** in die App, eine Kampagne, ein CRM oder eine Versandliste importieren, auch nicht über `import_leads`, `import_people`, `import_prospect_entries`, `import_data_rows`, `apply_data_tool`, `add_leads_to_campaign` oder eine automatische Übergabe. Wege mit zwingendem Import ausscheiden. Keine Ansprache der gelisteten Firmen.
 
 ## Ablauf
 
 ### 1. Wunschkunde des Leads bestimmen (5 Min.)
 
 Aus der Website des Leads: Wem verkauft er? Referenzen, Branchenseiten, Fallstudien, Leistungen.
-ICP-Satz nach dem Muster aus `datenbeschaffung` bestätigen lassen:
+Den Zielgruppen-Satz bestätigen lassen:
 „[Rolle] in [Branche] mit [Größe] in [Region], erkennbar an [Trigger]. Nicht: [Anti-ICP].“
 
 ### 2. Beschaffen (15 Min., kleiner Pilot)
 
-Für die Vorschau nur bereits vorliegende freigegebene Firmendaten prüfen. Fehlende Treffer als Lücke nennen. Nicht zum normalen Einstieg `datenbeschaffung` zurückspringen: die vorstehende Tabelle ist eine Checkliste, keine Übergabe. Keine Datenbankübernahme, keine reguläre Vergleichssuche und keine automatische Ansprache.
+Für die Vorschau nur bereits vorliegende freigegebene Firmendaten prüfen. Fehlende Treffer als Lücke nennen. Nicht zum normalen Einstieg der Beschaffung zurückspringen: die vorstehende Tabelle ist eine Checkliste, keine Übergabe. Keine Datenbankübernahme, keine reguläre Vergleichssuche und keine automatische Ansprache.
 
 Bei gesonderter Beschaffung bleibt `demo-leadliste` selbst für die Ausführung zuständig. **Kein Rücksprung** in den regulären Suchprozess oder Weg-Skills. Wähle einen importfreien Weg:
 
-- Mit freigegebener öffentlicher Websuche kleine Stichproben passender Fachverzeichnisse oder Firmenwebsites von Hand prüfen. Je Betrieb die eigene Website, das belegte Merkmal, die Fundstelle und das Datum in der lokalen Arbeitstabelle dokumentieren. Keine privaten Kontakte. Nur kostenlose Abfragen ohne Upload von Kundenmaterial.
-- Wenn verfügbar `find_companies` mit Land, Zielmerkmal und Größe im Suchsatz sowie kleinem `limit` verwenden, im richtigen Workspace. Nur Firmendaten prüfen und nie übernehmen. Keine Suche mit automatischer Listenanlage. Für einen externen, explizit beauftragten Anbieter nur bei nachweislich importfreier Rückgabe und durchsetzbarem Kostendeckel die Datenbeschaffungsreferenz für den jeweiligen Anbieter benutzen, nicht den normalen Einstieg starten.
+- Nutze für die lokale Prüfung nur freigegebene Auszüge oder Ergebnisse aus DealSupply. Notiere je Betrieb Website, Merkmal, Fundstelle und Datum. Keine privaten Kontakte.
+- Wenn verfügbar `find_companies` mit Land, Zielmerkmal und Größe im Suchsatz sowie kleinem `limit` verwenden, im richtigen Workspace. Nur Firmendaten prüfen und nie übernehmen. Keine Suche mit automatischer Listenanlage (die Kartensuche, die Personenübernahme und die Signal-Suche von „Leads finden“ legen Leads an und scheiden aus).
+- Mit Datenkatalog (`search_data_tools` in der Tool-Liste) und eigenem Beschaffungsauftrag: Ein Abruf über `run_data_tool` liefert Firmenzeilen in den Chat, ohne Leads anzulegen. Auftrag mit kleiner Obergrenze öffnen, Freigabe des Nutzers abwarten, Bedienung nach `outreach-data`. `import_data_rows` und `apply_data_tool` nie verwenden.
 - Ohne brauchbaren Zugang nur vorhandene Materialauszüge auswerten. Bei fehlender Abdeckung eine gezielte Änderung der Kategorie und die Restlücke zeigen. Keine automatische Nachprobe.
 
-Nur bei einem eigenen zusätzlichen Beschaffungsauftrag einen **importfreien** Weg aus dem Katalog wählen. Quellen und Konditionen vorab belegen. Externe Kosten einschließlich Nachproben zusammen auf 2 USD begrenzen. Interne Credits nur bei einem eigenen, präzise begrenzten und bestätigten Angebot für einen importfreien Weg. Jeder weitere Versuch benötigt ein neues Ja innerhalb des Deckels. Keine bezahlte Suche, wenn Kosten unklar oder nicht begrenzbar sind. Unterhalb der Zielmenge lieber die belegte Teilmenge mit Lücke nennen. Bei ausschließlich falschen Treffern Filterkorrektur vorschlagen und stoppen. Keine Firmen erfinden oder fehlende Menge als geliefert markieren.
+Nur bei einem eigenen zusätzlichen Beschaffungsauftrag einen **importfreien** Weg aus dem Katalog wählen. Quellen und Konditionen vorab belegen. Kosten einschließlich Nachproben in einem Datenauftrag mit kleiner, bestätigter Obergrenze halten. Credits nur bei einem eigenen, präzise begrenzten und bestätigten Auftrag für einen importfreien Weg. Jeder weitere Versuch benötigt ein neues Ja innerhalb des Deckels. Keine bezahlte Suche, wenn Kosten unklar oder nicht begrenzbar sind. Unterhalb der Zielmenge lieber die belegte Teilmenge mit Lücke nennen. Bei ausschließlich falschen Treffern Filterkorrektur vorschlagen und stoppen. Keine Firmen erfinden oder fehlende Menge als geliefert markieren.
 
 ### 3. Bereinigen und begründen (10 Min.)
 

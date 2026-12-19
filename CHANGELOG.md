@@ -1,5 +1,22 @@
 # Changelog
 
+## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
+
+**outreach 0.22.0, fulfillment 0.2.1, datenbeschaffung entfällt**
+
+Baut auf outreach 0.21.0 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
+
+- Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.
+- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (Shops nach Shop-System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
+- `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
+- `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
+- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README führt es nicht mehr.
+- fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
+
+**Reihenfolge beim Ausliefern:** Die App bietet das alte Paket noch als ZIP an und liest es aus diesem Repo. Fehlt der Ordner, schlägt der Download fehl. Die App zuerst umstellen oder beides zusammen ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
+
+**Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
+
 ## In Vorbereitung: DS-630 (Datenbeschaffung über DealSupply)
 
 **outreach 0.21.0**

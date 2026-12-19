@@ -1,0 +1,70 @@
+# Ablösung des Plugins „datenbeschaffung“
+
+Entwurf vom 19.12.2026 (DS-630). Nach der Umstellung läuft die geführte Datenbeschaffung nur noch über DealSupply: über die Wege von „Leads finden“ und den Datenkatalog, geführt vom Skill `outreach-data` im Plugin `outreach`. Ein eigenes Konto bei einem Datenanbieter braucht dafür niemand mehr. Das Plugin `datenbeschaffung` (zuletzt 0.7.0, 23 Skills) entfällt.
+
+Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablösung gibt und was außerhalb dieses Repos nachzuziehen ist.
+
+## Alter Weg, neuer Weg
+
+„Beleg“ nennt die Messung vom Dezember 2026: Je Zielgruppe wurden Wege an wenigen Zeilen verglichen und mit dem besseren eine Liste gebaut. Die unabhängige Prüfung bewertet je acht Zeilen, nicht die Zustellbarkeit. Die Zahlen stehen in `plugins/outreach/skills/outreach-data/references/rezepte.md`.
+
+| Alter Skill | Was er tat | Weg in DealSupply | Stand | Beleg |
+|---|---|---|---|---|
+| `datenbeschaffung` | Einstieg: Zielgruppe, Weg, Qualität | `outreach-data` (Schritte 0 bis 8) | abgelöst | 21 Wegeproben mit Konto. Ohne Konto entfällt der eigenständige Ablauf |
+| `datenbeschaffung-quellenstrategie` | planen, wo die Zielgruppe zu finden ist | `outreach-data`, Schritte 1 und 2 | abgelöst | wie oben |
+| `datenbeschaffung-pilot` | kleine Stichproben mehrerer Wege vergleichen | `outreach-data`, Schritt 3; der lokale Rechner liegt jetzt unter `outreach-data/scripts/` | abgelöst | Rechner mit Tests übernommen |
+| `datenbeschaffung-setup` | Konten bei Datenanbietern prüfen | entfällt, es ist nichts einzurichten; `outreach-setup` sagt, welche Wege das Konto hat | abgelöst | Einrichtung und Werkzeugprüfung im Skill `outreach-setup` |
+| `datenbeschaffung-update` | Plugin aktualisieren | `outreach-update` | abgelöst | Aktualisierung über den gemeinsamen Marketplace |
+| `datenbeschaffung-referenzen` | geteilte Referenzen und Skripte | `outreach-data/references/` (Listenqualität, Suchbegriffe, Grenzen, Rezepte) | eingeschränkt | Suchbegriffe und Faustregeln bleiben, lokale Bereinigungs- und Sperrskripte entfallen |
+| `weg-c-local-maps` | lokale Betriebe über Karten | Kartensuche in „Leads finden“ (`outreach-leads-finden`) | abgelöst | 11 Zielgruppen |
+| `weg-a-b2b-google` | B2B-Dienstleister über die Google-Suche | `find_companies`, Firmensuche des Katalogs, Kartensuche | abgelöst | Gegenprüfung: Agenturen 5 von 8, IT 8 von 8, Büros 5 von 8 klar passend. Größe nicht durchgehend belegt |
+| `weg-a-apollo` | Entscheider aus einer Personendatenbank | Personensuche in „Leads finden“ (`outreach-personensuche`), Personensuche des Katalogs | abgelöst | Vergleich mit dem direkten Weg und Wegetest |
+| `impressum-enrichment` | Adresse und Vertretung aus dem Impressum | Seite lesen über den Katalog; die Recherche der Kampagne sucht die Kontaktadresse | abgelöst | 33 von 40 Impressen lesbar, 25 nennen die Vertretung |
+| `kontaktseiten-fallback` | Kontaktseiten als zweite Runde | Seite lesen über den Katalog | eingeschränkt | Seitenlesen verfügbar, Kontaktseiten als zweite Runde nicht separat gemessen |
+| `enrichment-waterfall` | persönliche Adresse über mehrere Anbieter | E-Mail-Suche des Katalogs als Sammelweg, Prüfung als zweiter Schritt; E-Mail-Suche der Personensuche | abgelöst | Vergleich mit dem direkten Weg |
+| `listen-qualitaet` | Dubletten, Sperren, Prüfung, Stichprobe, Übergabe | `outreach-data`, Schritt 8 und `references/listenqualitaet.md`; Abgleich und Sperren macht der Server, die Adressprüfung der Katalog oder die Kampagne | eingeschränkt | Import und Bestandsprüfung im Workspace, kein lokaler Sperrlistenbau oder Versandexport ohne Konto |
+| `weg-b-ecom-google` | Onlineshops über die Google-Suche | Google-Suche des Katalogs, Shop-Seite lesen | abgelöst, bleibt ein Umweg | Gegenprüfung: 5 von 8 klar passend, 1 teilweise, 2 nicht prüfbar |
+| `weg-d-coaches-google` | Coaches über die Google-Suche | Personensuche in „Leads finden“, Google-Suche des Katalogs, Impressum | abgelöst | Gegenprüfung: 4 von 8 klar passende Business-Coaches, 3 teilweise, 1 nicht prüfbar |
+| `weg-d-instagram-google` | Coaches über Instagram-Profile | Profilsuche des Katalogs, dann Impressum der verlinkten Website | abgelöst | Gegenprüfung mit Followerband: 7 von 8 klar passend, Followerzahl nicht unabhängig belegt |
+| `weg-d-instagram-hashtag` | Coaches über Hashtags | Hashtag-Beiträge, Profil, Website über den Katalog | eingeschränkt, umständlich | 7 Coaches aus 10 geprüften Profilen |
+| `weg-d-coaches-linkedin` | Berater über die Suche nach Profilen | Personensuche in „Leads finden“; die Profilsuche des Katalogs trug kaum | eingeschränkt | Liste kam über Google und Impressum, 7 von 8 passend |
+| `weg-f-saas` | Softwarefirmen einer Region, möglichst vollständig | `find_companies`, Firmensuche und Stellensuche des Katalogs | eingeschränkt: gute Stichprobe, keine Vollständigkeit | 200 Zeilen mit eingehaltenem Land und Größenband |
+| `outscraper-bulk` | sehr große Kartenmengen in einem Zug | Kartensuche in „Leads finden“ Gebiet für Gebiet; der Katalog liefert bis zu 100 Betriebe je Suchbegriff | eingeschränkt | ein Pilot über den Katalog blieb unvollständig |
+| `weg-e-plattform` | Händler auf Marktplätzen | Amazon über die Produktsuche des Katalogs (eingeschränkt), Etsy nur über einen Umweg, eBay nicht | Ausnahme | Gegenprüfung: 6 von 8 klar passende Marken, kein Nachweis des Verkäufers allein durch die Marke |
+| `weg-b-storeleads` | Shops nach Shop-System aus einer Shop-Datenbank | kein belegter Ersatz; als kostenloser Versuch `find_companies` mit dem Filter `technologies` | Ausnahme | über den Katalog zweimal als Lücke gemessen, der Filter ist nicht gemessen |
+| `datenbeschaffung-individuell` | Sonderquellen und eigene Dateien des Kunden | Quellen im Katalog über `outreach-data`; eine eigene Datei bleibt ein Import (`outreach-import`) | Ausnahme | nicht gemessen |
+
+**In Zahlen:** 13 abgelöst, 7 eingeschränkt, 3 Ausnahmen.
+
+## Ausnahmen
+
+| Ausnahme | Begründung | Was der Skill anbietet |
+|---|---|---|
+| Shops nach Shop-System | Der Katalog liefert keine Liste aller Shops eines Systems. Die Abfrage der Technik einer Website war teuer und unzuverlässig | kostenloser Versuch mit `find_companies` und dem Filter `technologies` (nicht gemessen), Treffer an Shop-Seiten nachprüfen; Shops nach ihrem Angebot suchen; eine Liste aus eigener Quelle importieren |
+| Verkäufer auf eBay | Kein Weg zu einer Liste von Verkäufern | zu bekannten Firmennamen die Websites suchen |
+| Verkäufer auf Etsy | Nur über einen Umweg: Die Produktsuche nennt Shops, die Verkaufszahl muss je Shop-Seite geprüft werden | kleine Auswahl einzeln prüfen, Kosten je Zeile vorher nennen |
+| Konten mit eigenem KI-Schlüssel | Nur `billing_mode: byok` hat keine Credits. `own_ai_key: true` bei `billing_mode: credits` behält Credits für Daten. „Leads finden“ und der Datenkatalog rechnen in Credits ab und lehnen ab | eigene Datei importieren; die Recherche der Kampagne sucht die Kontaktadresse auf der Website |
+| Fremde CSV-Dateien | Eine Liste aus eigener Quelle beschafft der Skill nicht, sie bleibt ein Import | `outreach-import`, vorher bereinigen nach `references/listenqualitaet.md` |
+
+Der Skill sagt eine Lücke, bevor Geld fließt (`plugins/outreach/skills/outreach-data/references/grenzen.md`).
+
+## Was mit dem Plugin entfällt
+
+- **Der Weg ohne DealSupply-Konto.** Das alte Plugin führte auch ohne Konto zu einer geprüften Datei für das Versandwerkzeug: Suche über ein eigenes Konto bei einem Datenanbieter, Impressum auslesen, Sperrliste aus dem eigenen CRM, Prüfung der Adressen, Datei mit passenden Spalten. Neue Daten über die Credit-Wege setzen ein Konto mit Credits voraus. Beratung, lokale Dateivorbereitung und der Import in ein berechtigtes Konto bleiben davon getrennt. Wer keines hat, bekommt von den Plugins keine geführte Beschaffung mehr.
+- **Die lokalen Skripte:** Rohdaten in ein einheitliches Format bringen, Abgleich gegen den Bestand, Sperrliste aus CRM-Exporten samt Sperrdatei für das Versandwerkzeug, Datei für das Versandwerkzeug, Filter für Suchtreffer, Bau von Suchbegriffen, Sitzprüfung im Impressum, Zusammenführen mehrerer Quellen. Der Server gleicht beim Import bekannte Identitäten ab und berücksichtigt Kontaktsperren. Die Erreichbarkeit und die Zuordnung einer Website zum richtigen Betrieb müssen separat geprüft werden. Eine Sperrliste aus einem CRM-Export, in dem Firmen stehen, die nie ein Lead in DealSupply waren, gibt es nicht mehr als Skript: Der Nutzer nennt diese Firmen, und der Skill nimmt sie aus der Liste.
+- **Anleitungen je fremdem Werkzeug:** feste Kennungen, Eingaben, Preise und Fallen einzelner Anbieter.
+- **Vollerhebung von Softwarefirmen** aus öffentlichen Verzeichnissen mit Sitzprüfung.
+
+Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenqualität, zum Bereinigen einer Datei, zu Suchbegriffen, Branchen und typischen Fehltreffern (`outreach-data/references/`), und der Rechner für den Probenvergleich (`outreach-data/scripts/`).
+
+## Nachzuziehen außerhalb dieses Repos
+
+Die App kennt das Plugin `datenbeschaffung` an mehreren Stellen. **Reihenfolge beachten:** Solange die App das Paket noch als ZIP anbietet, schlägt der Download fehl, sobald der Ordner `plugins/datenbeschaffung` im Repo fehlt. Die App zuerst umstellen oder beides zusammen ausliefern.
+
+1. In „MCP & Skills“ den Download und die Installationsanleitung umstellen. Den neuen Download auch ohne das alte Verzeichnis prüfen, bevor es entfernt wird.
+2. Im Skill-Katalog `outreach-data` unter `outreach` aufnehmen. Einträge und Zähler des alten Pakets in beiden Sprachen ersetzen.
+3. Kurse, Hilfe und Beispiele zur Listenherkunft aktualisieren. Für Teilnehmende ohne Konto vor der Umstellung klären, wie sie weiterarbeiten können.
+
+## Für Nutzer mit installiertem altem Plugin
+
+Ein installiertes `datenbeschaffung` bekommt keine Updates mehr und bleibt auf seinem letzten Stand liegen. `outreach-setup` und `outreach-update` nennen es als alte Kopie und schlagen vor, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins` bzw. in der App unter Customize, Plugins). Entfernt wird nur nach Bestätigung.

@@ -149,5 +149,42 @@ class Einbindung(unittest.TestCase):
                 self.assertNotIn(name, text, (datei.parent.name, name))
 
 
+class Abloesung(unittest.TestCase):
+    """The plugin datenbeschaffung is gone; no remaining skill names an account at a data provider."""
+
+    def test_plugin_ist_entfernt(self):
+        self.assertFalse((ROOT / 'plugins' / 'datenbeschaffung').exists())
+        for rel in ('.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'):
+            self.assertNotIn('datenbeschaffung', (ROOT / rel).read_text(encoding='utf-8'), rel)
+        self.assertTrue((DATA / 'scripts' / 'vergleich.py').is_file())
+
+    def test_kein_verbleibender_skill_nennt_ein_fremdes_konto(self):
+        for datei in (ROOT / 'plugins').rglob('*'):
+            if datei.suffix not in ('.md', '.py', '.json', '.html') or not datei.is_file():
+                continue
+            text = datei.read_text(encoding='utf-8').lower()
+            for name in FREMDE_KONTEN:
+                self.assertNotIn(name, text, (str(datei.relative_to(ROOT)), name))
+
+    def test_alter_name_nur_zum_aufraeumen(self):
+        # Lower case is the name of the old plugin; the German noun is capitalised.
+        for datei in (ROOT / 'plugins').rglob('*.md'):
+            if 'datenbeschaffung' in datei.read_text(encoding='utf-8'):
+                self.assertIn(datei.parent.name, ('outreach-setup', 'outreach-update'), str(datei.relative_to(ROOT)))
+
+    def test_tabelle_nennt_alle_23_skills(self):
+        text = (ROOT / 'docs' / 'abloesung-datenbeschaffung.md').read_text(encoding='utf-8')
+        tabelle = text.split('## Alter Weg, neuer Weg')[1].split('## Ausnahmen')[0]
+        zeilen = [z for z in tabelle.splitlines() if z.startswith('| `')]
+        self.assertEqual(len(zeilen), 23)
+        stand = [z.split('|')[4].strip() for z in zeilen]
+        self.assertEqual(sum(s.startswith('abgelöst') for s in stand), 13)
+        self.assertEqual(sum(s.startswith('eingeschränkt') for s in stand), 7)
+        self.assertEqual(sum(s.startswith('Ausnahme') for s in stand), 3)
+        for abschnitt in ('## Ausnahmen', '## Was mit dem Plugin entfällt', '## Nachzuziehen außerhalb dieses Repos',
+                          '## Für Nutzer mit installiertem altem Plugin'):
+            self.assertIn(abschnitt, text)
+
+
 if __name__ == '__main__':
     unittest.main()

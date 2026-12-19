@@ -100,6 +100,8 @@ Prüf zuerst den Bestand: Was schon als Lead da ist, muss niemand neu kaufen (`o
 - **Kostenlos zuerst:** `find_companies` und ein Angebot der Kartensuche kosten nichts. Die Probe der Personensuche (`one_per_company`) kann kosten, wenn sie neu zählt: vorher `get_people_search` lesen und nach `outreach-personensuche` vorgehen. Eine bezahlte Probe im Katalog braucht einen kleinen Auftrag (Schritt 4), den Preis am konkreten Werkzeug prüfen.
 - **Eine Kartensuche von „Leads finden“ legt ihre Treffer immer in eine Liste.** Für eine reine Probe beim Angebot bleiben oder ein kleines Budget und ein enges Gebiet nehmen und das vorher sagen.
 
+Bei mehr als zwei Wegen oder überlappenden Treffern rechnet `scripts/vergleich.py` den Vergleich lokal und ohne Abfragen: neue nutzbare Firmen je Weg, was nur ein Weg findet, was ein Weg zusätzlich zu den vorherigen bringt, und der Preis je neuer nutzbarer Firma. Eingabe und Beispiel stehen in `scripts/README.md`. In die Eingabe gehören nur Firmenkürzel, keine Namen, Adressen oder Kontakte.
+
 Berichte je Weg die geprüfte Zahl, Passung, Überschneidung mit dem Ausgangsbestand und den anderen Wegen, zusätzlichen Nutzen und tatsächlich gezahlte Credits pro neuem nutzbarem Ergebnis. Gemeinsame Kosten nur einmal zählen. Ohne Treffer kein Stückpreis. Empfiehl die Kombination mit dem besten Ergebnis, nicht automatisch die meisten Quellen.
 
 ## Schritt 4: Kosten nennen und freigeben lassen
