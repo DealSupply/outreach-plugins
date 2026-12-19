@@ -75,7 +75,7 @@ class Wunschkunden(unittest.TestCase):
             self.assertIn('`outreach-icp`', (SKILLS / name / 'SKILL.md').read_text())
         for regel in ('Ohne bisherige Kunden', 'keine Leseerlaubnis', 'Kundengespräch v1',
                       'Mehr wie die besten Kunden', 'Gleiche Aufgabe, andere Branche',
-                      'Konkreter Kaufanlass', 'keine Suchfreigabe', 'datenbeschaffung-pilot'):
+                      'Konkreter Kaufanlass', 'keine Suchfreigabe', '`outreach-data`'):
             self.assertIn(regel, text)
         quelle = (ICP / 'references/quellen.md').read_text()
         for eintrag in ('tunnel_off', 'close_read', 'instantly_read', 'list_similar_companies',

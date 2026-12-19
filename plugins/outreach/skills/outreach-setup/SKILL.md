@@ -191,13 +191,16 @@ In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schrit
 
 ## 4. Datenbeschaffung
 
-Nur wenn für die Einrichtung relevant und noch offen: „Willst du neue Leads selbst beschaffen (Apify oder Outscraper im eigenen Konto)?“
+Dafür ist nichts einzurichten: Leads beschafft das Plugin `outreach` selbst, über DealSupply und ohne
+eigenes Konto bei einem Datenanbieter. Nur prüfen und in einem Satz sagen, was dieses Konto kann:
 
-- **Ja:** Plugin `datenbeschaffung` aus demselben Marketplace installieren und danach
-  `datenbeschaffung-setup` ausführen (Apify-Zugang prüfen)
-  (Claude Code: `/plugin install datenbeschaffung@outreach-plugins`; Claude App: Customize →
-  Plugins → `datenbeschaffung`; Codex: `/plugins`).
-- **Nein:** überspringen. Leads lassen sich jederzeit per CSV importieren (`outreach-import`).
+- **Wege von „Leads finden“:** stehen `quote_prospect_search`, `create_people_search` und
+  `find_companies` in der Tool-Liste? Bei `billing_mode: byok` gehen sie nicht (keine Credits).
+- **Datenkatalog:** steht `search_data_tools` in der Tool-Liste? Dann lassen sich auch Listen
+  anreichern und Zielgruppen finden, die „Leads finden“ nicht kennt. Fehlt es, ist der Katalog für das
+  Konto nicht freigeschaltet: nichts versprechen.
+- Weiter mit `outreach-data`, sobald der Nutzer eine Liste will. Eine eigene Datei importiert
+  `outreach-import`.
 
 ## 5. Updates einschalten (Claude Code)
 
@@ -217,5 +220,5 @@ In Claude Code sind Updates fremder Marketplaces standardmäßig aus. Empfehlen:
 
 Kurz berichten: Umgebung, Verbindung (ja/nein, Anzahl Kampagnen, Server-Version), Workspace (Name
 und Rolle, bei mehreren der gewählte), Abrechnungsmodus (Credits mit verfügbarem Guthaben, Credits mit eigenem
-KI-Schlüssel oder eigener OpenRouter-Key), Leads im Account, aufgeräumte Kopien, Datenbeschaffung installiert ja/nein,
+KI-Schlüssel oder eigener OpenRouter-Key), Leads im Account, aufgeräumte Kopien, Datenbeschaffung (Leads finden und Datenkatalog verfügbar ja/nein),
 Auto-Update ja/nein.

@@ -75,7 +75,7 @@ Die Freischaltung dauert laut Zapmail bei Google bis rund 3, bei Microsoft bis r
 - [ ] Warmup-Werte so lassen, wie Instantly sie vorschlägt (für alle über **Edit Accounts**): Increase per day 1, Daily warmup limit 10, Reply rate 30 %, **Disable slow warmup** aus
 - [ ] **Mindestens 14 Tage warten** bevor die erste Kampagne startet
 - [ ] Freigabe zusätzlich am **Health Score** festmachen (Spalte in **Email Accounts**): über 90 %, am besten 98 bis 100 %
-- [ ] Während dem Warmup: Listen bauen (`datenbeschaffung`) und die Kampagne in DealSupply vorbereiten (`outreach-campaign`, danach `outreach-pipeline`)
+- [ ] Während dem Warmup: Listen bauen (`outreach-data`) und die Kampagne in DealSupply vorbereiten (`outreach-campaign`, danach `outreach-pipeline`)
 
 Warmup heißt: Die Postfächer schreiben sich gegenseitig, öffnen Mails und antworten. Für den Provider sieht das aus wie ein normal genutztes Postfach mit echter Interaktion. Ein Postfach, das an Tag 1 plötzlich 30 Mails an Fremde schickt, sieht aus wie ein gekapertes Konto.
 
@@ -102,7 +102,7 @@ Wer die Limits pro Inbox erhöht, statt Inboxen hinzuzufügen, verbrennt Domains
 
 Eine hohe Bounce Rate zerstört die Reputation schneller als schlechte Copy. Deshalb gehört Verifizierung zum Setup, nicht zur Optimierung:
 
-- [ ] Alle Adressen vor dem Import verifizieren: im Datenbeschaffungs-Paket ist das Schritt 3 von `listen-qualitaet` (Verifier im eigenen Konto beim Anbieter), sonst in Instantly
+- [ ] Alle Adressen vor dem Versand prüfen: in DealSupply über die Adressprüfung der Kampagne (`outreach-launch`, Phase 2) oder beim Bau der Liste (`outreach-data`, Schritt 7), sonst in Instantly
 - [ ] Zielwert: Bounce Rate unter 3 %, besser unter 1 %
 - [ ] Adressen ohne klares Ergebnis („unknown", „risky") aussortieren, nicht mitsenden
 - [ ] Rollen-Adressen wie info@, kontakt@, office@ nur bewusst nutzen - sie bouncen selten, landen aber oft bei niemandem

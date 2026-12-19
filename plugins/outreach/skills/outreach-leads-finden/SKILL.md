@@ -13,7 +13,9 @@ DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutsc
 
 `search_leads` durchsucht nur den Bestand. Für neue lokale Firmen Branche, Ausschlüsse und Gebiet aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen. Geht es um Ansprechpartner bei schon feststehenden Firmen, stattdessen `outreach-personensuche` mit deren Domains anbieten.
 
-**Kleiner Suchtest:** Mit `datenbeschaffung-pilot` ein enges Gebiet, passende Kategorien, Credit-Grenze und Prüfkriterien festlegen. Vor dem Ja die automatische Ablage der Treffer in der konkreten Liste nennen. Ist nur eine Vorschau ohne Anlage gewollt, beim Angebot stoppen. Sonst nach Schritt 6 einige Treffer anhand der vereinbarten Kriterien beurteilen, Standorte von neuen Firmen unterscheiden und stoppen. Keine Gebietserweiterung, Kampagnenübergabe oder Verarbeitung aus der Pilotfreigabe ableiten.
+Ist offen, welcher Weg zur Zielgruppe passt, oder soll die Liste danach angereichert werden, führt `outreach-data` durch die ganze Beschaffung; dieser Skill ist die Kartensuche darin.
+
+**Kleiner Suchtest:** Für eine Probe (`outreach-data`, Schritt 3) ein enges Gebiet, passende Kategorien, Credit-Grenze und Prüfkriterien festlegen. Vor dem Ja die automatische Ablage der Treffer in der konkreten Liste nennen. Ist nur eine Vorschau ohne Anlage gewollt, beim Angebot stoppen. Sonst nach Schritt 6 einige Treffer anhand der vereinbarten Kriterien beurteilen, Standorte von neuen Firmen unterscheiden und stoppen. Keine Gebietserweiterung, Kampagnenübergabe oder Verarbeitung aus der Pilotfreigabe ableiten.
 
 ## Die eine Regel
 
@@ -238,6 +240,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 
 ## Verwandt
 
+- `outreach-data`: den Weg wählen, proben, die Liste anreichern (Spalten, Ansprechpartner, Adressen) und Zielgruppen, die keine Branche im Katalog haben.
 - `outreach-personensuche`: Entscheider in Firmen finden statt lokaler Betriebe.
 - `outreach-aehnliche-firmen`: Firmen finden, die guten Leads oder Beispiel-Websites ähneln.
 - `outreach-campaign`, `outreach-pipeline`: Kampagne einrichten und die Leads verarbeiten.

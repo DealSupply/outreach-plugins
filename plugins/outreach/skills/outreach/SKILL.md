@@ -20,9 +20,9 @@ Für Wiederaufnahme, Chatwechsel, getrennt installierte Plugins und konkurrieren
 
 ## Quellenvergleich vor Menge
 
-Bei offener Quellenwahl mit `datenbeschaffung-quellenstrategie` und `datenbeschaffung-pilot` arbeiten, falls geladen. Ohne das Zusatzplugin im gleichen Workspace Bestand, Firmensuche (`find_companies`), Personensuche, einzelne tatsächlich verfügbare Maps-Kategorien und ähnliche Firmen auf Eignung prüfen. Weitere Signale nur bei vorhandenen Werkzeugen. Für die Firmensuche Land und Größe im Satz oder strukturierte Filter ohne Satz; bei Satzsuche nicht blind über Offset blättern. Treffer sind Firmen, nicht verifizierte Ansprechpartner.
+Für jede Beschaffung mit offener Quellenwahl `outreach-data` nutzen: Es übersetzt die Zielgruppe in Suchmerkmale, wählt zwischen den Wegen von „Leads finden“ (Kartensuche, Firmensuche mit `find_companies`, Personensuche, ähnliche Firmen, Signale) und dem Datenkatalog und probt vor der Menge. Im gleichen Workspace Bestand und einzelne tatsächlich verfügbare Maps-Kategorien auf Eignung prüfen. Signale und Datenkatalog nur bei vorhandenen Werkzeugen. Für die Firmensuche Land und Größe im Satz oder strukturierte Filter ohne Satz; bei Satzsuche nicht blind über Offset blättern. Treffer sind Firmen, nicht verifizierte Ansprechpartner.
 
-Fallback ohne Zusatzplugin: gleiche Zielkriterien und Region, je Weg kleine Stichprobe, vorhandene Firmen und Dubletten abziehen. Passung, Rolle, nutzbare Adresse, zusätzliche Abdeckung und Kosten getrennt ausweisen. Vor jeder potenziell berechneten neuen Zählung `get_people_search` und `search_cost` prüfen. Auch `paid: false` beschreibt nur den letzten Aufruf. Jede neue Filterkombination braucht einen ausdrücklich freigegebenen, begrenzten Testposten. Ohne belegte Kostenobergrenze nicht kostenpflichtig ausprobieren. Für klar begrenzte Tests die exakten Angebote mit Maxima je Währung gemeinsam zeigen; Zustimmung gilt nur für diese Positionen und ersetzt keine vorgeschriebene Einzelfreigabe. Bei geänderten Angeboten neu fragen. Erst nach Auswertung die große Suche gesondert anbieten. Bei Lücken gezielt ergänzen, nicht still nach außen melden.
+Für jeden Vergleich: gleiche Zielkriterien und Region, je Weg kleine Stichprobe, vorhandene Firmen und Dubletten abziehen. Passung, Rolle, nutzbare Adresse, zusätzliche Abdeckung und Kosten getrennt ausweisen. Vor jeder potenziell berechneten neuen Zählung `get_people_search` und `search_cost` prüfen. Auch `paid: false` beschreibt nur den letzten Aufruf. Jede neue Filterkombination braucht einen ausdrücklich freigegebenen, begrenzten Testposten. Ohne belegte Kostenobergrenze nicht kostenpflichtig ausprobieren. Für klar begrenzte Tests die exakten Angebote mit Maxima je Währung gemeinsam zeigen; Zustimmung gilt nur für diese Positionen und ersetzt keine vorgeschriebene Einzelfreigabe. Bei geänderten Angeboten neu fragen. Erst nach Auswertung die große Suche gesondert anbieten. Bei Lücken gezielt ergänzen, nicht still nach außen melden.
 
 ## Erst prüfen, wenn die Aufgabe Kontozugriff braucht
 
@@ -48,6 +48,7 @@ Fallback ohne Zusatzplugin: gleiche Zielkriterien und Region, je Weg kleine Stic
 | mit dem Start-Satz aus der App eine Kampagne einrichten („Richte mit outreach die Kampagne #123 ein.“) | `outreach-campaign`, Ablauf „Genannte leere Kampagne füllen“: genau diese Kampagne füllen, nie eine neue anlegen |
 | aus einer Dienstleistung einen Türöffner entwickeln, Varianten vergleichen, eine Probe sehen | `outreach-offer` |
 | Cold-Mail-Copy schreiben oder prüfen, ein gewähltes Marketing-Offer formulieren | `outreach-copy` (ab MCP 4.45.0 mit den Copy-Regeln der App aus `get_copy_rules`) |
+| eine Liste für eine Zielgruppe bauen („ich brauche Leads“, „wen kann ich anschreiben?“, „welcher Weg ist der beste?“), eine Liste anreichern (Spalte ergänzen, Ansprechpartner und Adresse finden und prüfen), wissen, welche Daten es gibt („Datenkatalog“) | `outreach-data`: übersetzt die Zielgruppe in Suchmerkmale, wählt den Weg (zuerst „Leads finden“, dann der Datenkatalog), probt an wenigen Zeilen, nennt die Kosten vor jedem bezahlten Schritt und baut die Liste. Die einzelnen Suchen laufen in den drei Skills der folgenden Zeilen |
 | neue lokale Betriebe als Leads finden, nach Branche und Gebiet über Google Maps („Leads finden“, „Friseure in Freiburg“) | `outreach-leads-finden` (ab MCP 4.16.0): Angebot zeigen, nach Zustimmung starten, Stand abfragen, an eine Kampagne übergeben |
 | Betriebe ohne eigene Website finden („Betriebe ohne Website“, etwa für ein Website-Angebot) | `outreach-leads-finden`, Abschnitt „Betriebe ohne eigene Website“ (ab MCP 4.76.0): eigene Suche mit `only_without_website`; die Leads kommen ohne E-Mail, die Adresse sucht die Qualifizierung des Server-Laufs mit eingeschaltetem Power-up E-Mail |
 | Firmen mit aktuellem Anlass finden („Firmen, die gerade einstellen“, „wer wirbt gerade bei Google oder Meta“) | `outreach-leads-finden`, Abschnitt „Signal-Suchen“ (ab MCP 4.69.0): nur wenn die Signal-Werkzeuge in der Tool-Liste stehen; Zahlen im Angebot sind Obergrenzen, nie Schätzungen |
@@ -66,7 +67,7 @@ Fallback ohne Zusatzplugin: gleiche Zielkriterien und Region, je Weg kleine Stic
 | einen Abo-Lauf direkt ausführen oder fortsetzen („Abo-Lauf“, „im Abo“, „ohne Server“, „als Workflow“) | `outreach-abo-lauf` |
 | Leads einer Kampagne als Excel oder CSV herunterladen (Freigaben, für Instantly, fürs CRM) | `outreach-export` |
 | Versand vorbereiten: Domains, Postfächer, Warm-up, Instantly-Übergabe | `outreach-launch` |
-| neue Leads mit eigenem Konto bei Apify oder Outscraper beschaffen | `datenbeschaffung` – gehört zum Plugin **datenbeschaffung**; ist es nicht installiert, auf `outreach-setup` verweisen |
+| Zielgruppen, die „Leads finden“ nicht kennt (Coaches auf Instagram, Onlineshops, Marken auf Marktplätzen, Firmen, die zu einem Thema werben oder für eine Rolle einstellen) | `outreach-data` mit dem Datenkatalog, wo `search_data_tools` in der Tool-Liste steht. Was DealSupply heute nicht liefert, sagt der Skill, bevor Geld fließt |
 | Ausgewählte Zusage für eine konkrete Firma erfüllen | `fulfillment` wenn vorhanden, sonst nur den belegten Teil als Chatentwurf liefern. Keine Veröffentlichung. |
 | Guthaben, Credits, Preise, Limits, freie Plätze im Account, Nachkauf | kein eigener Skill: direkt `get_credit_balance` (nur lesend) aufrufen und erklären, siehe unten |
 | eine in der App eingerichtete Kampagne freigeben (`setup_state: open`, `start_lead_run` meldet `setup_open`) | `outreach-campaign`, Schritt „Freigeben“: `release_campaign` nur nach ausdrücklichem Ja (ab MCP 4.9.0) |
@@ -158,13 +159,16 @@ Nicht jeder Versand erzeugt sofort einen Eintrag in Close. Die App spiegelt Lead
   (`quote_lead_run`), Leads finden (`quote_prospect_search`), die Übernahme von Personen
   (`quote_people_import`), die E-Mail-Suche (`quote_people_email_search`) und die Übernahme ähnlicher
   Firmen (`quote_similar_companies_import`).
+- Der Datenkatalog hat kein Angebot je Schritt, sondern einen Auftrag mit Zweck und Obergrenze
+  (`open_data_order`), den der Nutzer in der App freigibt. Vorher wird nichts abgerufen, danach nur
+  innerhalb der Obergrenze. Ablauf in `outreach-data`.
 - Eine bereits beantwortete Einstiegsfrage nicht wiederholen. Für reine Angebotsberatung ohne App-Zugriff entfallen Versions- und Workspace-Prüfung.
 
 ## Versions-Regel
 
 **Beispiel einer älteren Verbindung:** Bei MCP 4.69.0 sind Kampagnenänderungen, Verknüpfen und Übertragen mit den gemeldeten Fähigkeiten möglich. Keine neue Instantly-Kampagne per MCP anlegen, keine Sammelfreigabe, keine Direkteingriffe in einzelne Leadwerte und keine Adressprüfung über neuere Werkzeuge anbieten, wenn die jeweilige Fähigkeit fehlt. Eine reine Place ID reicht hier nicht zum Import. Keine Suche nur nach Firmen ohne Website. Signal-Suchen brauchen die dafür freigeschalteten Werkzeuge. Für kostenpflichtige Vorschläge, Bestandsänderungen oder fehlende Funktionen gelten die jeweiligen Fachwege; nichts über den freien Schreibzugang umgehen.
 
-Ein `ping` ist kein Nachweis für Zugriff auf alle Funktionen. Wo `ping.features` vorliegt, für neue Wege den passenden Eintrag **und** das konkrete Werkzeug prüfen. `campaign_part_edit`, `change_preview`, `edit_lock`, `stale_leads`, `way_out`, `campaign_manage`, `variant_edit`, `sequence_edit`, `lead_mails`, `instantly_status`, `instantly_link` und `instantly_transfer` sind unterschiedliche Fähigkeiten. Für optionale Funktionen ohne eigenen Eintrag wie Signale ist die verfügbare Werkzeugliste entscheidend. Fehlt der Weg, keinen Parameter ausprobieren, sondern den beschriebenen älteren Weg oder die Oberfläche anbieten. Fehlende Rechte, abweichende Konten und `tunnel_off` nicht umgehen.
+Ein `ping` ist kein Nachweis für Zugriff auf alle Funktionen. Wo `ping.features` vorliegt, für neue Wege den passenden Eintrag **und** das konkrete Werkzeug prüfen. `campaign_part_edit`, `change_preview`, `edit_lock`, `stale_leads`, `way_out`, `campaign_manage`, `variant_edit`, `sequence_edit`, `lead_mails`, `instantly_status`, `instantly_link` und `instantly_transfer` sind unterschiedliche Fähigkeiten. Für optionale Funktionen ohne eigenen Eintrag wie Signale und den Datenkatalog ist die verfügbare Werkzeugliste entscheidend. Fehlt der Weg, keinen Parameter ausprobieren, sondern den beschriebenen älteren Weg oder die Oberfläche anbieten. Fehlende Rechte, abweichende Konten und `tunnel_off` nicht umgehen.
 
 Gilt für jeden Outreach-Skill. Viele Stellen sagen „ab MCP x“. So wird das geprüft, ohne doppelte Aufrufe:
 
@@ -197,7 +201,7 @@ Workspace, auch der Bestand für den Dubletten-Abgleich.
    `search_id`, `list_prospect_searches` (auch mit `kind="people"`), `list_prospect_area_postal_codes`,
    `create_people_search`, `find_similar_companies` und für `quote_similar_companies_import` und
    `import_similar_companies` mit `example_domains`; Werkzeuge mit `search_id` laufen im Workspace der
-   Suche, die ähnlichen Firmen eines Leads oder einer Kampagne im Workspace des Objekts. Eine unbekannte uuid lehnt der Server mit `workspace_not_found` ab.
+   Suche, die ähnlichen Firmen eines Leads oder einer Kampagne im Workspace des Objekts. Vom Datenkatalog bekommen `search_data_tools`, `get_data_tool` und `open_data_order` den Workspace; alles mit `order_id` läuft im Workspace des Auftrags. Eine unbekannte uuid lehnt der Server mit `workspace_not_found` ab.
 3. **Aufrufe mit Objekt-ID** (`campaign_id`, `lead_id`, `lead_ids`, `list_id`, `lead_run_id`,
    `job_id`) nie mit `workspace`, auch nicht `import_leads` oder `export_leads` mit `list_id`: Sie
    laufen von selbst im Workspace des Objekts. Passen Angabe und Objekt nicht zusammen, lehnt der
