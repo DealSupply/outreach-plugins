@@ -1,5 +1,25 @@
 # Changelog
 
+## In Vorbereitung: DS-630 (Datenbeschaffung über DealSupply)
+
+**outreach 0.21.0**
+
+- `outreach-data` prüft jedes gefundene Postfach anhand der Eingabe derselben Zeile. Die Spalte `status` zeigt nur den Rohstatus. Eine Bestätigung braucht das Urteil des Katalogs zur eingegebenen Adresse. Die gekoppelte Suche verwendet Person und Firmendomain desselben Leads.
+
+- Bei unterstützten Firmen- und Personensuchen erklärt `outreach-data`, wie `collect_until` die erste Seite nach Zustimmung sofort übernimmt. Für den Kauf und die automatische Übernahme der Folgeseiten fragt der Skill gesondert. Ohne Seitenzeiger endet die Sammlung. Der Bericht trennt Suchzeilen, neue Leads und das tatsächlich benötigte Ergebnis.
+
+- Bei Anreicherungen trennt `outreach-data` die Kosten der Probe, die Schätzung für den Rest, den Höchstfall und die verbleibenden Credits des Auftrags. Quellen, die auch leere Zeilen berechnen, brauchen eine ausdrückliche Entscheidung. Eine berechnete, aber unlesbare Antwort wird nicht erneut bestellt.
+
+- `outreach-data` trennt die erste Einschätzung von der Gegenprüfung an acht Zeilen je Zielgruppe. Vor bezahlten Ergänzungen zählen tatsächliche Betreiber, erreichbare Websites, schon vorhandene Felder und Kontaktsperren. Auftragsgrenze und Schätzung bleiben getrennt. Maßgeblich für die Adressprüfung ist `adresse_urteil`, für die tatsächliche Versandadresse `sendingEmail`.
+
+- Neuer Skill `outreach-data`: führt von der Zielgruppe zur fertigen Liste. Er übersetzt die Zielgruppe in Suchmerkmale, wählt den Weg (zuerst der passende Weg von „Leads finden“, der Datenkatalog dort, wo er besser ist oder „Leads finden“ nichts hat), probt an wenigen Zeilen und vergleicht zwei Wege, wenn der Ausgang offen ist, nennt die Kosten vor jedem bezahlten Schritt, baut die Liste, ergänzt Spalten, findet und prüft Ansprechpartner und Adressen und übergibt an die Kampagne. Ein eigenes Konto bei einem Datenanbieter braucht der Nutzer dafür nicht.
+- Der Skill bedient den Datenkatalog (`search_data_tools`, `get_data_tool`, `open_data_order`, `run_data_tool`, `apply_data_tool`, `get_data_order`, dazu `import_data_rows` und den Wegweiser `get_data_catalog_guide`), aber nur, wo diese Werkzeuge in der Tool-Liste des Kontos stehen. Wege, Preise und Lücken liest er zur Laufzeit aus dem Wegweiser der App; ohne ihn gelten die Rezepte des Skills. Bezahlt wird im Datenkatalog in einem Auftrag mit Zweck und Obergrenze, den der Nutzer in der App freigibt.
+- `import_data_rows` nimmt E-Mail-Funde nur als Zusatzspalte mit. Wo das Schema von `apply_data_tool` es anbietet, kann ein bestätigtes Postfach auf der Firmendomain eine fehlende Versandadresse ergänzen. Dafür ist schon vor der Probe ein eigenes Ja nötig. Der Skill prüft die Adresszähler und die tatsächliche Versandadresse je Lead. Ohne diese Option bleibt der gesondert beauftragte Kampagnenschritt. Bestehende Versandadressen bleiben unverändert.
+- Referenzen: `rezepte.md` (Rezepte je Zielgruppe mit Messwerten als Beratung: bester Weg, Trefferquote, Credits je 100 Leads, Grenzen, und das Vorgehen bei einer neuen Zielgruppe), `datenkatalog.md` (Ausgang einer Antwort, Deckel, Sammelweg und Einzelquelle, Listenlauf sofort und im Hintergrund, Übernahme als Liste, Fehler), `suchbegriffe.md` (Branchen, Sätze, Begriffe, typische Fehltreffer), `listenqualitaet.md` (Stichprobe, Bestand und Sperren, Adressen, eine fremde Datei bereinigen) und `grenzen.md` (was DealSupply heute nicht liefert und was der Skill dann anbietet).
+- `outreach`, `outreach-leads-finden`, `outreach-personensuche`, `outreach-aehnliche-firmen`, `outreach-icp`, `outreach-targeting`, `outreach-optimierung`, `outreach-import`, `outreach-lists`, `outreach-setup`, `outreach-launch` → verweisen für Beschaffung, Quellenvergleich, Proben, Anreicherung und Adressprüfung auf `outreach-data` statt auf das Plugin datenbeschaffung. `outreach-setup` richtet für die Beschaffung nichts mehr ein, sondern sagt, welche Wege das Konto hat.
+
+Offen: Der Skill-Katalog der App (Seite „MCP & Skills“) kennt `outreach-data` noch nicht. Ein Lauf des Skills in Claude gegen einen Server mit eingeschaltetem Datenkatalog steht aus.
+
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
 - **outreach 0.20.0:** Vor dem Setup Ziel, Leistung und Zielgruppe eingrenzen. Mit `outreach-icp` gewünschte Aufträge von offenen Chancen und Antworten unterscheiden. Beispiele oder gezielt freigegebene Bestände für Suchkriterien und neue Branchen nutzen. Reziprozität bei der Auswahl voranstellen: persönliches Geschenk, Geschäftschance und überraschenden Lösungsweg vergleichen. Die Probe am Wunschkunden und dem späteren Auftrag ausrichten. Nach der Kampagnenvorbereitung einen persönlichen Skill anbieten. Antworten zuerst als Übersicht zeigen, den ausgewählten Fall anhand der tatsächlich versandten Fassung bearbeiten und für die Optimierung einen Test empfehlen.

@@ -11,7 +11,7 @@ description: Use when user says "outreach:import", "mcp:import", "importiere lea
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
-Dieser Skill lädt Lead-Listen über das MCP-Tool `import_leads` (Scope `leads:write`) in DealSupply, aus CSV-Dateien (z. B. Apify- oder Outscraper-Exporte), JSON oder Inline-Daten. Dieser Skill importiert fertige Listen, die der Nutzer mitbringt, etwa aus einem eigenen Konto bei Apify oder Outscraper. Wer noch keine Liste hat, findet neue Leads auch direkt in DealSupply: lokale Betriebe über `outreach-leads-finden`, Entscheider in Firmen über `outreach-personensuche` (beide ab MCP 4.16.0); diese Leads landen ohne Import in einer Liste. Mit `campaign_id` werden die Leads der Kampagne zugeordnet (Status `processing`); ohne entstehen unkategorisierte Leads im globalen Bestand. Der Import startet KEINE Verarbeitung: anschließend `/outreach-pipeline` (serverseitiger Lauf via `start_lead_run`) oder die Einzel-Skills.
+Dieser Skill lädt Lead-Listen über das MCP-Tool `import_leads` (Scope `leads:write`) in DealSupply, aus CSV-Dateien (z. B. Apify- oder Outscraper-Exporte), JSON oder Inline-Daten. Dieser Skill importiert fertige Listen, die der Nutzer mitbringt, etwa aus einem eigenen Konto bei Apify oder Outscraper. Wer noch keine Liste hat, beschafft sie direkt in DealSupply: `outreach-data` wählt den Weg und baut die Liste, lokale Betriebe über `outreach-leads-finden`, Entscheider in Firmen über `outreach-personensuche` (beide ab MCP 4.16.0); diese Leads landen ohne Import in einer Liste. Wie eine mitgebrachte Datei vor dem Import bereinigt wird, steht in `../outreach-data/references/listenqualitaet.md`, Abschnitt „Eine fremde Datei bereinigen“. Mit `campaign_id` werden die Leads der Kampagne zugeordnet (Status `processing`); ohne entstehen unkategorisierte Leads im globalen Bestand. Der Import startet KEINE Verarbeitung: anschließend `/outreach-pipeline` (serverseitiger Lauf via `start_lead_run`) oder die Einzel-Skills.
 
 ## Aufruf
 
@@ -53,7 +53,7 @@ Keine Dateipfade oder URLs an den Server übergeben: `import_leads` erhält ein 
 
 ## Phase 2: Import
 
-**Vor `create_list` oder `import_leads`:** Herkunft, vereinbarten Ausschnitt und Ausschlüsse aus „Kundengespräch v1“, „Offer-Briefing v1“ und ggf. dem Ergebnis von `datenbeschaffung-pilot` abgleichen. Bei „nur neue Firmen“ auch bei vorhandener E-Mail die Domain prüfen, bekannte Firmen herausnehmen und ungeklärte Fälle zurückstellen. Weitere Ansprechpartner bekannter Firmen nur beim entsprechenden Kontaktauftrag mitzählen. `created` zählt neue Leads, keine eindeutigen Firmen.
+**Vor `create_list` oder `import_leads`:** Herkunft, vereinbarten Ausschnitt und Ausschlüsse aus „Kundengespräch v1“, „Offer-Briefing v1“ und ggf. dem Ergebnis einer Probe aus `outreach-data` abgleichen. Bei „nur neue Firmen“ auch bei vorhandener E-Mail die Domain prüfen, bekannte Firmen herausnehmen und ungeklärte Fälle zurückstellen. Weitere Ansprechpartner bekannter Firmen nur beim entsprechenden Kontaktauftrag mitzählen. `created` zählt neue Leads, keine eindeutigen Firmen.
 
 Workspace, Zeilenzahl, Mapping und Ziel zeigen. Nur die konkret vereinbarte Auswahl importieren. Die Zustimmung zum Suchtest oder zur Dateiprüfung erlaubt keinen Import, die zur Liste keine Zuordnung per `campaign_id`. Bei vorhandener Zielliste deren ID verwenden statt eine zweite anzulegen.
 
@@ -101,11 +101,12 @@ Erwartete Tool-Fehler sind MCP-Tool-Results mit `isError: true`; ihr Text beginn
 ## Hinweise
 
 - `secondaryEmails` wird vom Bulk-Import-Pfad nicht verarbeitet (nur via `write_lead_details`).
-- **Kosten bei Leads ohne E-Mail:** Sie durchlaufen Qualifizierung und Recherche, auch wenn am Ende keine Adresse gefunden wird (im Server-Lauf Credits nach dem Angebot von `quote_lead_run`, im Abo-Lauf das eigene Kontingent), und belegen einen Platz im `max_leads`-Kontingent. Bei großen Listen dem Nutzer anbieten, die Adressen vorab zu beschaffen (Plugin `datenbeschaffung`, `impressum-enrichment`).
+- **Kosten bei Leads ohne E-Mail:** Sie durchlaufen Qualifizierung und Recherche, auch wenn am Ende keine Adresse gefunden wird (im Server-Lauf Credits nach dem Angebot von `quote_lead_run`, im Abo-Lauf das eigene Kontingent), und belegen einen Platz im `max_leads`-Kontingent. Bei großen Listen dem Nutzer anbieten, Ansprechpartner und Adressen vorab über den Datenkatalog zu ergänzen und zu prüfen (`outreach-data`, Schritte 6 und 7), wo das Konto ihn hat.
 - Bei einem gesonderten Folgeauftrag vor Verarbeitung `list_lead_runs(active_only=true)` prüfen, keinen Parallelstart auslösen. Bei mehreren Paketen `job_id` und ursprüngliche Zeilen je Paket zuordnen. Ablehnungen aus Aufruf und Job getrennt berichten, bei unklarem Stand erst Job und Zielliste prüfen, kein ganzes Paket erneut senden. Nach dem Report stoppen. Nur bei gesondertem Laufauftrag zu `outreach-pipeline` wechseln.
 
 ## Verwandt
 
+- `/outreach-data` (Liste in DealSupply beschaffen, anreichern, Adressen prüfen)
 - `/outreach-lists` (Vorab-Dedup, Listen-Verwaltung, Liste→Kampagne)
 - `/outreach-campaign` (Kampagne zuerst), `/outreach-pipeline` (nächster Schritt)
 - die Tool-Beschreibungen des MCP-Servers
