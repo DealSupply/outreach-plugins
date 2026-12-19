@@ -31,7 +31,7 @@ Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablös
 | `weg-f-saas` | Softwarefirmen einer Region, möglichst vollständig | `find_companies`, Firmensuche und Stellensuche des Katalogs | eingeschränkt: gute Stichprobe, keine Vollständigkeit | 200 Zeilen mit eingehaltenem Land und Größenband |
 | `outscraper-bulk` | sehr große Kartenmengen in einem Zug | Kartensuche in „Leads finden“ Gebiet für Gebiet; der Katalog liefert bis zu 100 Betriebe je Suchbegriff | eingeschränkt | ein Pilot über den Katalog blieb unvollständig |
 | `weg-e-plattform` | Händler auf Marktplätzen | Amazon über die Produktsuche des Katalogs (eingeschränkt), Etsy nur über einen Umweg, eBay nicht | Ausnahme | Gegenprüfung: 6 von 8 klar passende Marken, kein Nachweis des Verkäufers allein durch die Marke |
-| `weg-b-storeleads` | Shops nach Shop-System aus einer Shop-Datenbank | kein belegter Ersatz; als kostenloser Versuch `find_companies` mit dem Filter `technologies` | Ausnahme | über den Katalog zweimal als Lücke gemessen, der Filter ist nicht gemessen |
+| `weg-b-storeleads` | Shops nach Shop-System aus einer Shop-Datenbank | Begrenzte Kandidatensuche für Shopify und WooCommerce über DealSupply, kein gleichwertiger Ersatz für eine vollständige Shop-Datenbank | Ausnahme | Vier Direktproben vom 19.12.2026 mit je 5 eindeutigen Domains und passender Technik. Kein Nachweis aktiver Shops, keine bezahlte Abnahme über die App. |
 | `datenbeschaffung-individuell` | Sonderquellen und eigene Dateien des Kunden | Quellen im Katalog über `outreach-data`; eine eigene Datei bleibt ein Import (`outreach-import`) | Ausnahme | nicht gemessen |
 
 **In Zahlen:** 13 abgelöst, 7 eingeschränkt, 3 Ausnahmen.
@@ -40,7 +40,7 @@ Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablös
 
 | Ausnahme | Begründung | Was der Skill anbietet |
 |---|---|---|
-| Shops nach Shop-System | Der Katalog liefert keine Liste aller Shops eines Systems. Die Abfrage der Technik einer Website war teuer und unzuverlässig | kostenloser Versuch mit `find_companies` und dem Filter `technologies` (nicht gemessen), Treffer an Shop-Seiten nachprüfen; Shops nach ihrem Angebot suchen; eine Liste aus eigener Quelle importieren |
+| Alle Shops eines Systems | Keine Vollständigkeit belegt. Technik allein belegt weder Shopbetrieb, Betreiber noch Umsatz. Für Shopware fehlt eine Probe. | Für Shopify und WooCommerce über DealSupply: DataForSEO mit Länderfilter DE (je 1,26 Credits für 5 Domains), PredictLeads ohne Länderbeleg (je 20 Credits für 5 Domains). Messwerte, keine Festpreise. Vor jedem Kauf Preis und Freigabe prüfen. Eingaben und Grenzen in `outreach-data/references/rezepte.md`. |
 | Verkäufer auf eBay | Kein Weg zu einer Liste von Verkäufern | zu bekannten Firmennamen die Websites suchen |
 | Verkäufer auf Etsy | Nur über einen Umweg: Die Produktsuche nennt Shops, die Verkaufszahl muss je Shop-Seite geprüft werden | kleine Auswahl einzeln prüfen, Kosten je Zeile vorher nennen |
 | Konten mit eigenem KI-Schlüssel | Nur `billing_mode: byok` hat keine Credits. `own_ai_key: true` bei `billing_mode: credits` behält Credits für Daten. „Leads finden“ und der Datenkatalog rechnen in Credits ab und lehnen ab | eigene Datei importieren; die Recherche der Kampagne sucht die Kontaktadresse auf der Website |

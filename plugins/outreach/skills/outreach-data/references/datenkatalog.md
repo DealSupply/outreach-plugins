@@ -113,7 +113,7 @@ Die gekoppelte Option `verify` und die Variante `:pro` können bei gesperrten Ne
 
 - Die Obergrenze des Auftrags ist eine Obergrenze, kein Ziel. Gib nur aus, was die Aufgabe braucht.
 - Billigste taugliche Quelle zuerst. Die Google-Suche kostet einen Bruchteil der Websuche mit Seitentext. Nimm die teurere Form nur, wenn du den Seitentext wirklich brauchst.
-- Was auf der Website der Firma steht, lies dort: Impressum, Team, Karriere, Leistungen, auch Hinweise auf das Shop-System im Seitenaufbau. Eine teure Einzelquelle für Website-Technik erst, wenn die Seite selbst keine Antwort gibt, und dann zuerst an EINER Domain prüfen, ob sie brauchbar antwortet.
+- **Domain bekannt:** Prüfe zuerst vorhandene oder über DealSupply beschaffte Website-Belege zu Impressum, Team, Karriere, Leistungen und Shop-System. Eine teure Technikabfrage erst bei offener Frage an einer Domain erproben. **Technik bekannt, Domains gesucht:** Für Shopify und WooCommerce die Kandidatensuche in `rezepte.md` nutzen, nicht wahllos einzelne Domains prüfen.
 - Was in der Suche als `teuer` markiert ist, kostet ab einem halben Credit je Abruf: erst billigere Wege prüfen.
 - Setz `max_credits` am Aufruf knapp über den Preis, den du erwartest. Ein Sammelweg geht sonst bis zum Deckel zu teureren Quellen weiter. Zu knapp ist auch falsch: Dann wird die brauchbare Quelle nicht gefragt (`gedeckelt`).
 - Such eine E-Mail-Adresse zuerst für die eine zuständige Person je Firma, nicht auf Verdacht für mehrere Kandidaten. Sind mehrere Rollen gewünscht, ist das eine eigene, eigens bepreiste Aufgabe.

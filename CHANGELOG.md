@@ -10,7 +10,7 @@ Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSup
 - Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
 - Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
 - Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.
-- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (Shops nach Shop-System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
+- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
 - `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
 - `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
 - `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README führt es nicht mehr.
@@ -23,6 +23,8 @@ Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSup
 ## In Vorbereitung: DS-630 (Datenbeschaffung über DealSupply)
 
 **outreach 0.23.0**
+
+- `outreach-data` zeigt zwei Wege für Shopify und WooCommerce. Die vier Direktproben belegen Domains mit passendem Technikmerkmal, keine vollständige Liste aktiver Shops. Das Rezept trennt Länderfilter, Kosten und Nachweise für einen Systemwechsel.
 
 - `outreach-data` prüft jedes gefundene Postfach anhand der Eingabe derselben Zeile. Die Spalte `status` zeigt nur den Rohstatus. Eine Bestätigung braucht das Urteil des Katalogs zur eingegebenen Adresse. Die gekoppelte Suche verwendet Person und Firmendomain desselben Leads.
 
