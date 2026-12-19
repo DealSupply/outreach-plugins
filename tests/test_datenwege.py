@@ -1,4 +1,5 @@
 """Prüft den Skill outreach-data und seine Einbindung, ohne Netz oder Konto."""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -90,6 +91,39 @@ class Skill(unittest.TestCase):
             gesamt = [a + b for a, b in zip(gesamt, werte)]
             self.assertGreater(int(felder[5]), 0)
         self.assertEqual(gesamt, [111, 26, 14, 17])
+
+    def test_shop_proben_sind_einzelobjekte_mit_unterschiedlichem_laenderbezug(self):
+        text = (DATA / 'references/rezepte.md').read_text(encoding='utf-8')
+        rezept = text.split('## Shop-System:')[1].split('\n## ')[0]
+        deutsch, weltweit = rezept.split('`predictleads.technologies.users`')
+        self.assertIn('`dataforseo.x.domain-analytics-technologies-domains-by-technology-live`', deutsch)
+
+        def beispiele(abschnitt):
+            return [json.loads(objekt) for objekt in re.findall(r'```json\n(.*?)\n```', abschnitt, re.S)]
+
+        systeme = ('Shopify', 'WooCommerce')
+        self.assertEqual(beispiele(deutsch), [
+            {'technologies': [system], 'filters': [['country_iso_code', '=', 'DE']],
+             'limit': 5, 'order_by': ['last_visited,desc']} for system in systeme])
+        self.assertEqual(beispiele(weltweit), [
+            {'technology_id_or_fuzzy_name': system.lower(), 'limit': 5} for system in systeme])
+        for regel in ('1,26 Credits', '3,84 Credits bei `limit: 10`', 'separate Schätzung',
+                      'Vorschau', 'ohne `mapping`', 'tasks.0.result.0.items'):
+            self.assertIn(regel, deutsch)
+        for regel in ('20 Credits', '`included`', 'kein Länderbeleg', '7 von 10', '`.de`'):
+            self.assertIn(regel, weltweit)
+
+    def test_shop_kandidaten_sind_keine_vollerhebung_oder_wechselbelege(self):
+        rezept = (DATA / 'references/rezepte.md').read_text(encoding='utf-8').split('## Shop-System:')[1]
+        for regel in ('Direktproben', 'keine bezahlte Abnahme über die App', 'ausschließlich über DealSupply',
+                      'Vor jedem Kauf', 'Freigabe des Auftrags', 'keine vollständige Shop-Datenbank',
+                      'Shopware liegt keine Probe vor', 'ob die Shops aktiv waren', 'weder Identität noch Umsatz',
+                      '`last_visited` ist kein Wechseldatum'):
+            self.assertIn(regel, rezept)
+        for text in (skill('outreach-data'), (DATA / 'references/grenzen.md').read_text(encoding='utf-8')):
+            self.assertIn('Shopify', text)
+            self.assertIn('WooCommerce', text)
+            self.assertNotIn('keine Liste nach Shop-System', text)
 
     def test_freigaben_und_adressen(self):
         text = skill('outreach-data')

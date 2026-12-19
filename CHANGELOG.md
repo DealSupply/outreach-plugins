@@ -4,6 +4,8 @@
 
 **outreach 0.23.0**
 
+- `outreach-data` zeigt zwei Wege für Shopify und WooCommerce. Die vier Direktproben belegen Domains mit passendem Technikmerkmal, keine vollständige Liste aktiver Shops. Das Rezept trennt Länderfilter, Kosten und Nachweise für einen Systemwechsel.
+
 - `outreach-data` prüft jedes gefundene Postfach anhand der Eingabe derselben Zeile. Die Spalte `status` zeigt nur den Rohstatus. Eine Bestätigung braucht das Urteil des Katalogs zur eingegebenen Adresse. Die gekoppelte Suche verwendet Person und Firmendomain desselben Leads.
 
 - Bei unterstützten Firmen- und Personensuchen erklärt `outreach-data`, wie `collect_until` die erste Seite nach Zustimmung sofort übernimmt. Für den Kauf und die automatische Übernahme der Folgeseiten fragt der Skill gesondert. Ohne Seitenzeiger endet die Sammlung. Der Bericht trennt Suchzeilen, neue Leads und das tatsächlich benötigte Ergebnis.

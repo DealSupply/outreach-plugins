@@ -74,7 +74,8 @@ Zuerst der passende Weg von „Leads finden“: Er bringt den Abgleich mit dem B
 | wie bekannte gute Kunden | Ähnliche Firmen (`outreach-aehnliche-firmen`) | Firmensuche nach Beschreibung |
 | über einen Anlass bestimmt: wirbt gerade, stellt gerade ein | Für einzelne Städte die passenden Signale in `outreach-leads-finden`, wenn freigeschaltet | Werbebibliothek und für bundesweite Stellen die Stellensuche des Katalogs |
 | nur über ein Netzwerk oder einen Marktplatz zu finden: Instagram, Amazon, Etsy | kein Standardweg | Profilsuche, Produktsuche des Katalogs |
-| Onlineshops | `find_companies` als kostenloser Versuch, trägt oft nicht | Google-Suche des Katalogs mit kurzen Begriffen, Shop-Seite lesen |
+| Onlineshops nach Sortiment | `find_companies` als kostenloser Versuch, trägt oft nicht | Google-Suche des Katalogs mit kurzen Produktbegriffen, Shop-Seite prüfen |
+| Shops nach Shop-System | `find_companies` mit `technologies` und `countries` ohne `query` als kostenloser, nicht gemessener Versuch | Für Shopify oder WooCommerce gezielt Domains suchen. Bei Deutschland zuerst den Weg mit Länderfilter prüfen. Nur Kandidaten, keine vollständige Shop-Datenbank. Lies „Shop-System“ in `references/rezepte.md` vor der Probe. |
 
 **Wege zur Laufzeit lesen.** Steht `get_data_catalog_guide` in der Tool-Liste, lies es einmal, bevor du mit dem Katalog planst: Es liefert die Wege je Zielgruppe (`routes`), Grundregeln (`rules`), was sich als Spalte bewährt hat (`columns`), bekannte Lücken (`gaps`) und alle Plattformen mit Zahl der Werkzeuge und Einstiegspreis. Mit `platform` (ein `key` aus `platforms[]`) zeigt es alle Aufgaben einer Plattform. Der Wegweiser berät, er ist kein Angebot: `price.basis: measured` ist ein Messwert, `counted: false` heißt, die Zahlen fehlen gerade. Preis und Eingaben eines Werkzeugs liest du vor dem Kauf in `get_data_tool`. Das ist dieselbe Quelle, die der Nutzer in der App unter „MCP & Skills“ sieht. Widerspricht sie einem Rezept dieses Skills, gilt die App: Sie ist neuer.
 
@@ -222,7 +223,7 @@ Die Übergabe an eine Kampagne ist ein eigener Auftrag: `outreach-lists` (Liste 
 
 ## Ehrliche Grenzen
 
-DealSupply liefert nicht alles. Die bekannten Lücken und was du dann anbietest, stehen in `references/grenzen.md`: Shops nach Shop-System, Verkäufer auf eBay, Etsy nur über einen Umweg, vollständige Erhebung einer Region, verlässliche Größe kleiner Betriebe, Konten mit eigenem KI-Schlüssel und fremde Dateien. Der Wegweiser der App nennt unter `gaps` den Stand von heute.
+DealSupply liefert nicht alles. Die bekannten Lücken und was du dann anbietest, stehen in `references/grenzen.md`: vollständige Listen aller Shops eines Systems, Verkäufer auf eBay, Etsy nur über einen Umweg, vollständige Erhebung einer Region, verlässliche Größe kleiner Betriebe, Konten mit eigenem KI-Schlüssel und fremde Dateien. Der Wegweiser der App nennt unter `gaps` den Stand von heute.
 
 Sag eine Lücke, bevor Geld fließt, nicht danach. Biete den nächsten brauchbaren Ausschnitt an. Will der Nutzer etwas, das es nicht gibt, biete nach der Melde-Regel an, es als Wunsch an DealSupply zu melden.
 

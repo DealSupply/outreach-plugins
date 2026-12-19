@@ -30,6 +30,38 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 | Softwarefirmen mit offener Vertriebsstelle | Stellensuche über den Katalog | 21 | gut die Hälfte der deutschen Firmen | 4 / 3 / 0 / 1 | 36 | Titelvarianten kombinieren. Vier Stellen auf Karriereseiten bestätigt. Keine Vermittler als Arbeitgeber zählen. |
 | Marken auf einem Marktplatz mit Firma dahinter | Produktsuche des Marktplatzes über den Katalog | 11 | rund ein Drittel der Marken | 6 / 2 / 0 / 0 | 98 | Produkt, Marke, Verkäufer und Betreiber getrennt belegen. Ein Beleg zeigte eine fremde Marke. |
 
+## Shop-System: Domains für Shopify oder WooCommerce finden
+
+**Für Deutschland zuerst DataForSEO prüfen.** Vier Direktproben vom 19.12.2026 belegen eine begrenzte Kandidatensuche, keine vollständige Shop-Datenbank. Sie gehören nicht zur Gegenprüfung der 21 Listen und sind keine bezahlte Abnahme über die App. Für Shopware liegt keine Probe vor.
+
+Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_tool` Verfügbarkeit, Eingaben und aktuellen Preis prüfen. Preise sind variabel. Nenne Umfang, Einzeldeckel und Auftragsgrenze. Auch die Probe erst nach ausdrücklichem Ja und Freigabe des Auftrags starten. Kein automatischer Zweitkauf. Jedes Beispiel zeigt `params` für **einen** Abruf als einzelnes Objekt, ohne äußere Liste.
+
+**DataForSEO mit Länderfilter:** `dataforseo.x.domain-analytics-technologies-domains-by-technology-live`
+
+```json
+{"technologies":["Shopify"],"filters":[["country_iso_code","=","DE"]],"limit":5,"order_by":["last_visited,desc"]}
+```
+
+```json
+{"technologies":["WooCommerce"],"filters":[["country_iso_code","=","DE"]],"limit":5,"order_by":["last_visited,desc"]}
+```
+
+Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Länderangabe DE. Tatsächliche Kosten je Probe: 1,26 Credits (0,0126 USD). Die 3,84 Credits bei `limit: 10` waren eine separate Schätzung, kein abgerechneter Preis. Vor der Übernahme die gespeicherte Antwort und die Vorschau von `import_data_rows` ohne `mapping` prüfen. Die Zeilen können unter `tasks.0.result.0.items` innerhalb von `ergebnis` liegen. Den Pfad nicht voraussetzen.
+
+**PredictLeads ohne belegten Länderfilter:** `predictleads.technologies.users`
+
+```json
+{"technology_id_or_fuzzy_name":"shopify","limit":5}
+```
+
+```json
+{"technology_id_or_fuzzy_name":"woocommerce","limit":5}
+```
+
+Je Probe 5 eindeutige Domains für 20 Credits. Die Technik über die verknüpften Einträge in `included` je Treffer zuordnen, nicht nach Reihenfolge. In beiden Proben passte sie jeweils bei allen 5 Domains. Kein DE-Filter und kein Länderbeleg: 7 von 10 Domains endeten auf `.de`. Das belegt keinen Firmensitz.
+
+**Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Prüfe mit zugeordneten DealSupply-Belegen Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
+
 ## Was du mit diesen Ergebnissen machst
 
 - **Lokale Betriebe:** Die Kartensuche in „Leads finden“ kennt Gebiete, Bestand und Ketten. Eine freie Kartenabfrage im Katalog lohnt sich bei fehlender Kategorie. In der Probe lieferte sie bis zu 100 Betriebe ohne Blättern. Google-Note und Bewertungszahl aus der Kartensuche übernehmen. Die Note wurde in sechs Zielgruppen für zusammen rund 20 Credits unnötig ein zweites Mal gekauft.
