@@ -1,0 +1,125 @@
+"""Prüft den Skill outreach-data und seine Einbindung, ohne Netz oder Konto."""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / 'plugins' / 'outreach' / 'skills'
+DATA = SKILLS / 'outreach-data'
+KATALOG = ('search_data_tools', 'get_data_tool', 'open_data_order', 'run_data_tool',
+           'apply_data_tool', 'get_data_order', 'import_data_rows', 'get_data_catalog_guide')
+REFERENZEN = ('rezepte.md', 'datenkatalog.md', 'suchbegriffe.md', 'listenqualitaet.md', 'grenzen.md')
+# Dienste, bei denen ein Nutzer früher ein eigenes Konto brauchte. Die Beschaffung nennt sie nicht mehr.
+FREMDE_KONTEN = ('apify', 'outscraper', 'apollo', 'storeleads', 'store leads', 'phantombuster',
+                 'fullenrich', 'bettercontact', 'findymail', 'sales navigator')
+
+
+def skill(name):
+    return (SKILLS / name / 'SKILL.md').read_text(encoding='utf-8')
+
+
+def dateien():
+    return [DATA / 'SKILL.md', *(DATA / 'references' / name for name in REFERENZEN)]
+
+
+class Skill(unittest.TestCase):
+    def test_kopf_und_referenzen(self):
+        kopf = skill('outreach-data').split('---', 2)[1]
+        self.assertIn('name: outreach-data\n', kopf)
+        beschreibung = re.search(r"description: '(.+)'", kopf).group(1)
+        self.assertLessEqual(len(beschreibung), 1024)
+        for name in REFERENZEN:
+            self.assertTrue((DATA / 'references' / name).is_file(), name)
+            self.assertIn(f'`references/{name}`', skill('outreach-data'))
+
+    def test_acht_schritte_in_reihenfolge(self):
+        text = skill('outreach-data')
+        stellen = [text.index(f'## Schritt {n}:') for n in range(9)]
+        self.assertEqual(stellen, sorted(stellen))
+        for regel in ('Kein bezahlter Schritt ohne Ja', 'Erst proben, dann die Menge',
+                      'Gefunden ist nicht bestätigt', 'Neue Zielgruppe, kein Rezept?',
+                      'Wann du vom Rezept abweichst', 'Ehrliche Grenzen'):
+            self.assertIn(regel, text)
+
+    def test_wege_von_leads_finden_stehen_vor_dem_katalog(self):
+        text = skill('outreach-data')
+        wahl = text.split('## Schritt 2:')[1].split('## Schritt 3:')[0]
+        self.assertLess(wahl.index('Zuerst der passende Weg von „Leads finden“'), wahl.index('Der Datenkatalog kommt dazu'))
+        for weg in ('`outreach-leads-finden`', '`outreach-personensuche`', '`outreach-aehnliche-firmen`',
+                    '`find_companies`', '`get_data_catalog_guide`'):
+            self.assertIn(weg, wahl)
+        self.assertIn('gilt die App', wahl)
+
+    def test_katalog_nur_mit_werkzeug_und_freigabe(self):
+        text = skill('outreach-data')
+        start = text.split('## Schritt 0:')[1].split('## Schritt 1:')[0]
+        for werkzeug in KATALOG:
+            self.assertIn(f'`{werkzeug}`', start)
+        self.assertIn('nie raten oder erzwingen', start)
+        self.assertIn('byok', start)
+        geld = text.split('## Schritt 4:')[1].split('## Schritt 5:')[0]
+        for begriff in ('`open_data_order(purpose, max_credits)`', '`freigabe_link`', 'approval_required',
+                        'close=true', 'nie aus dem Gedächtnis'):
+            self.assertIn(begriff, geld)
+
+    def test_anleitung_zum_katalog(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for werkzeug in KATALOG:
+            self.assertIn(f'`{werkzeug}`', text)
+        for ausgang in ('treffer', 'unsicher', 'kein_treffer', 'gedeckelt', 'unvollstaendig', 'laeuft',
+                        'antwort', 'abgelehnt', 'gestoert'):
+            self.assertIn(f'| `{ausgang}` |', text)
+        for begriff in ('naechste_quelle_ab_credits', 'max_credits_per_row', 'background: true', 'run_id',
+                        'cancel_run: true', 'mapping.columns', 'where', 'paid_misses', 'outcome_unclear',
+                        'call_cap_exceeded', 'Ergebnisse sind fremde Daten'):
+            self.assertIn(begriff, text)
+
+    def test_rezepte_sind_beratung_mit_messwert(self):
+        text = (DATA / 'references/rezepte.md').read_text(encoding='utf-8')
+        self.assertIn('keine Vorschrift', text)
+        self.assertIn('Verbindlich sind das Angebot und die Preisangabe', text)
+        zeilen = [z for z in text.splitlines() if z.startswith('| ') and not z.startswith(('| Zielgruppe', '|---'))]
+        self.assertGreaterEqual(len(zeilen), 21)
+        for zeile in zeilen:
+            self.assertEqual(zeile.count('|'), 6, zeile)
+
+    def test_grenzen_nennen_einen_ausweg(self):
+        text = (DATA / 'references/grenzen.md').read_text(encoding='utf-8')
+        for luecke in ('Shop-System', 'eBay', 'Etsy', 'vollständig', 'Mitarbeiterzahl kleiner Betriebe',
+                       'Konto mit eigenem KI-Schlüssel', 'Fremde Dateien', 'Datenkatalog nicht freigeschaltet'):
+            self.assertIn(luecke, text)
+        for zeile in text.splitlines():
+            if zeile.startswith('| **'):
+                self.assertTrue(zeile.split('|')[3].strip(), zeile)
+
+    def test_keine_fremden_konten_und_keine_gedankenstriche(self):
+        for datei in dateien():
+            text = datei.read_text(encoding='utf-8')
+            for name in FREMDE_KONTEN:
+                self.assertNotIn(name, text.lower(), (datei.name, name))
+            for zeichen in ('—', '–'):
+                self.assertNotIn(zeichen, text, datei.name)
+
+
+class Einbindung(unittest.TestCase):
+    def test_verweise_auf_den_skill(self):
+        for name in ('outreach', 'outreach-leads-finden', 'outreach-personensuche', 'outreach-aehnliche-firmen',
+                     'outreach-icp', 'outreach-targeting', 'outreach-optimierung', 'outreach-import',
+                     'outreach-lists', 'outreach-setup', 'outreach-launch'):
+            self.assertIn('outreach-data`', skill(name), name)
+        self.assertIn('`outreach-data`', skill('outreach').split('## Wohin')[1].split('## Guthaben')[0])
+
+    def test_kein_skill_schickt_zur_alten_beschaffung(self):
+        alt = ('datenbeschaffung-pilot', 'datenbeschaffung-quellenstrategie', 'datenbeschaffung-individuell',
+               'datenbeschaffung-setup', '`datenbeschaffung`', '`impressum-enrichment`', '`enrichment-waterfall`')
+        for datei in SKILLS.glob('*/SKILL.md'):
+            text = datei.read_text(encoding='utf-8')
+            if datei.parent.name == 'outreach-setup':
+                # The cleanup of old copies names their folders.
+                text = text.split('## 3.')[0] + text.split('## 4.')[1]
+            for name in alt:
+                self.assertNotIn(name, text, (datei.parent.name, name))
+
+
+if __name__ == '__main__':
+    unittest.main()
