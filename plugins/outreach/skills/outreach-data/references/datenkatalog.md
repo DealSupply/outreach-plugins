@@ -16,7 +16,7 @@ Es gibt ihn nur, wenn `search_data_tools` in der Tool-Liste steht. Fehlt das Wer
 | `open_data_order` | Auftrag mit Zweck und Obergrenze öffnen. Gilt nach der Freigabe in der App | nichts |
 | `run_data_tool` | Ein Werkzeug im Auftrag abrufen, mit Deckel je Abruf | Credits je Abruf |
 | `import_data_rows` | Zeilen eines bezahlten Abrufs als Leads einer Liste übernehmen | nichts |
-| `apply_data_tool` | Ein Werkzeug auf die Leads einer Liste anwenden, Ergebnis als Spalte | Credits je Lead |
+| `apply_data_tool` | Listenspalten ergänzen. Nur bei passendem Schema und ausdrücklichem Auftrag auch fehlende Versandadressen setzen | Credits je Abruf |
 | `get_data_order` | Stand, Kostenbuch, lange Antworten in Teilen, Stand eines Listenlaufs. Mit `close: true` den Auftrag beenden | nichts |
 
 Nicht jeder Server hat alle acht. Was fehlt, steht nicht in der Tool-Liste und wird nicht versucht.
@@ -70,7 +70,7 @@ So läuft ein Sammelweg:
 - Die Option `verify` kann bei der Suche zusätzlich kosten, auch ohne klares Ergebnis. Ausschlaggebend sind `adresse_urteil` und `adresse_urteil_grund`, weder `verified` noch `_ds.verification.verdict` allein. `davon_pruefung_credits` ist bereits im Abrufpreis enthalten.
 - **Für eine Liste** ist die Prüfung als eigener Schritt oft günstiger. An der Probe prüfen, wie viele eindeutige Urteile entstehen. Keine Garantie für ein nachträgliches Urteil.
 - Nur `adresse_urteil: bestaetigt` bestätigt das Postfach. `andere_domain`, `unbestaetigt`, `ungeprueft`, `ungueltig` und fehlendes Urteil nicht als bestätigt übernehmen. Auch bei separater Prüfung immer mit der ursprünglichen Firmendomain abgleichen. Ein gültiges Postfach belegt keine Rolle. Keine geratenen Adressen verwenden.
-- Meldet eine Antwort `hinweis_pruefung`, hat die Prüfung kein Urteil gebracht („unknown“, „pending“). Wiederhol nicht die Suche. Prüf genau diese Adresse einmal mit dem Prüf-Werkzeug (Option `decisive: true` fragt bis zu zwei weitere Prüfer). Bleibt das Urteil offen, gib die Adresse als unbestätigt weiter.
+- `hinweis_pruefung` oder `pruefung_offen`: nicht erneut suchen. Bei einem Hintergrundlauf erst die Nachlese abwarten. Bleibt das Urteil offen, ist die Adresse unbestätigt. Falls sinnvoll, nach Preisprüfung und Freigabe genau diese Adresse einmal separat prüfen. Keine parallele Zweitbestellung.
 - Prüf jede Adresse, bevor sie jemand benutzt, auch Zeilen aus einer Personen- oder Domainsuche.
 - Kauf denselben Fund nie zweimal.
 
@@ -134,14 +134,15 @@ Weitere Hinweise in Antworten:
 1. Aufruf mit `order_id` und `call` (der `abruf` aus `run_data_tool`), ohne `mapping`: Nichts wird übernommen. Die Antwort zeigt die Zeilenzahl, die Art (`art`: `firmen` oder `personen`), einen Vorschlag der Zuordnung, die Abdeckung je Feld und drei Beispiele. Findet das Werkzeug die Zeilen nicht von selbst (`rows_not_found`), nennt `path` die Stelle, wie `get_data_order` sie unter `aufbau` zeigt. Erkennt es die Art falsch, gibst du `kind` mit (`companies` oder `people`).
 2. Beispiele ansehen, Zuordnung korrigieren, wo ein Beispiel falsch aussieht. Dann derselbe Aufruf mit `mapping` und `list_id` oder `list_name`.
 
-- Felder einer Firma: `website`, `company`, `city`, `phone`, `email`, `place_id`. Felder einer Person: `full_name` (oder `first_name` und `last_name`), `job_title`, `website` (die Domain des Arbeitgebers), `company`, `city`.
+- Felder einer Firma: `website`, `company`, `city`, `phone`, `place_id`. Felder einer Person: `full_name` (oder `first_name` und `last_name`), `job_title`, `website` (die Domain des Arbeitgebers), `company`, `city`.
 - Weitere Felder werden nur Spalten, wenn `mapping.columns` sie nennt, in der Form `{"Spaltenname": "Feld der Zeile"}` (höchstens zwölf Textspalten). Nimm mit, was du später zum Aussortieren oder für die Mail brauchst (Note, Kategorie, Größe).
-- Eine Firma braucht eine eigene Website, eine E-Mail oder eine Google-Place-ID. Eine Person braucht Name und Firmendomain. Was nicht übernehmbar ist, zählt die Antwort unter `nicht_uebernehmbar`.
+- Eine Firma braucht eine eigene Website oder `place_id`. Eine Person braucht Name und Firmendomain. Eine E-Mail allein reicht bei `import_data_rows` nicht. Ungeeignete Zeilen unter `nicht_uebernehmbar` ausweisen.
+- **Keine ungeprüfte Versandadresse importieren.** `mapping.email` ist nicht zulässig (`validation_failed`). Auch wenn eine ältere Vorschau es vorschlägt oder die Quelle `verified` meldet: Feld entfernen. Als Zusatzspalte sichern, etwa `mapping: {"website":"domain","columns":{"Fund":"email"}}` bei einer Firmenzeile mit genau diesen Feldern. Keine Umgehung über `import_leads`. Eine bestehende Adresse eines bekannten Leads bleibt bestehen.
 - Übernommen werden alle Zeilen des Abrufs. Eine Auswahl einzelner Zeilen gibt es nicht: den Abruf vorher sauber halten oder wenige geprüfte Zeilen über `import_leads` nehmen.
 - Es gelten die Regeln des Imports: `schon_bekannt` (nicht doppelt angelegt, aber in die Liste gehängt), `gesperrt` (der Lead steht in der Liste und bleibt gesperrt), `ueber_kontolimit` (kein Platz mehr, nicht angelegt), `doppelt_in_der_antwort`. Diese Zähler nennst du dem Nutzer.
 - Die Übernahme kostet keine Credits und geht auch aus einem beendeten Auftrag. Je Aufruf gehen höchstens 1.000 Zeilen: Danach derselbe Aufruf mit `offset` aus `weiter_offset` und mit der `list_id` aus der ersten Antwort (`liste.id`), nicht noch einmal mit `list_name`.
 - `mapping_incomplete`: Die Zuordnung reicht nicht für einen Lead, mit der Vorschau korrigieren. `call_not_finished`: Der Abruf hat noch keine Antwort, erst ihn zu Ende bringen. `lead_limit_reached`: Kein Platz für einen neuen Lead, nichts wurde übernommen. `ueber_kontolimit` in der Antwort heißt dagegen: Ein Teil blieb draußen.
-- Eine Person wird über Name und Firmendomain als eigener Lead erkannt. Sie hat danach `email=null`. Name, Rolle, Adresse und Beleg derselben Zeile bewusst als zusätzliche Felder sichern. Vor Übernahme mit dem Ausgangsbestand und vor bezahlter Ergänzung mit der berechtigten Auswahl abgleichen (Schritt 5).
+- Eine neue Person wird über Name und Firmendomain als eigener Lead erkannt und hat `email=null`. Name, Rolle, Fund und Beleg aus derselben Zeile als verknüpfte Zusatzspalten sichern. Vor Übernahme mit dem Ausgangsbestand und vor bezahlter Ergänzung mit der berechtigten Auswahl abgleichen (Schritt 5).
 
 Fehlt `import_data_rows` in der Tool-Liste, übernimmst du die geprüften Zeilen mit `import_leads` (`outreach-import`), in kleinen Paketen. Das passt für Firmen mit Website. Mehrere Personen derselben Firma ohne E-Mail lassen sich so nicht als getrennte Leads anlegen: Dafür ist die Personensuche von „Leads finden“ der Weg.
 
@@ -161,10 +162,30 @@ Fehlt `import_data_rows` in der Tool-Liste, übernimmst du die geprüften Zeilen
 - **Ältere Verbindungen:** Prüfe die aktuelle Werkzeugbeschreibung. Vor der Umstellung konnten `prefer` oder eine fehlende Alternative trotz `paid_misses: false` kostenpflichtige Fehltreffer zulassen. Fehlt die ausdrückliche Schutzregel, kläre die Kosten dafür vorab. Nie über einen Probeaufruf herausfinden, ob der Schutz gilt.
 - Erst an einem Lead mit `run_data_tool` proben, dann dem Nutzer Preis je Lead und Summe nennen, dann die Liste.
 - `fehlgeschlagen_lead_ids` nennt fehlgeschlagene Abrufe. Im Sofortlauf erst die Ursache klären, dann bei Bedarf ohne `after_lead_id` gezielt für die offenen Zeilen wieder ansetzen.
-- Eine so geschriebene Adresse ist gefunden, nicht bestätigt. Und sie steht in einer Spalte der Liste, nicht im Adressfeld des Leads: Angeschrieben wird sie erst, wenn sie am Lead steht (Schritt 7 im Skill).
+- Ohne `sending_address` setzt der Listenlauf keine Versandadresse, auch nicht bei einem gültigen Prüfurteil. Ein gefülltes Textfeld sagt nichts über die Versandadresse aus.
 - Der Lauf würde auch bekannte und gesperrte Leads der Liste bearbeiten. Vor der ersten Probe nur die geprüfte Auswahl `not_contacted` mit `where` einschließen. Ohne sichere Auswahl keinen Listenlauf starten.
 
-**Zwei Arten zu laufen:**
+### Fehlende Versandadressen setzen
+
+1. **Verfügbarkeit prüfen.** Nur wenn `apply_data_tool` im aktuellen Schema `sending_address` mit `same_domain` anbietet. Andernfalls die Option weglassen und bei Bedarf den getrennten Kampagnenschritt aus Schritt 7 des Skills anbieten. Der Skill schaltet keine Funktion frei.
+2. **Auswahl vor dem Schreiben.** `get_list` seitenweise lesen. Halte je Lead ID, `sendingEmail`, Website und `contactStatus` fest. Nur `not_contacted` ohne Versandadresse auswählen. `lead.email` ist nicht der Nachweis einer fehlenden Versandadresse. Keine Zuweisung bei unklarem Arbeitgeber, fremder Domain, mehrfach belegtem Postfach, unpassender Rolle oder widersprüchlichen Quellen. Die Domain allein beweist keine Person. Im Zweifel erst ohne Setzen prüfen. Nicht erst nach einem schreibenden Abruf entscheiden.
+3. **Vor der Probe ausdrücklich zustimmen lassen.** Nenne Liste, ausgewählte Leads, Kosten und die Wirkung: Der Abruf kann sofort das geprüfte Postfach als Versandadresse und bei fehlender E-Mail auch als Identität des Leads setzen. Das gilt auch für ein später eintreffendes Urteil. Bei einer reinen Spalten- oder Prüfaufgabe `sending_address` weglassen. Nur mit Ja die Option `sending_address: same_domain` direkt an `apply_data_tool` geben, nicht in `params` oder `options`. Nie selbst auf `any_domain` erweitern. Kein Zuweisen per freiem Ergebnispfad.
+4. **Werkzeug passend zum Fall wählen.** Bestätige die Kennung und Eingaben im aktuellen Detailblatt. Für bereits belegte Kandidaten ist die separate Prüfung der einfachste Weg. Beispiel mit dem vorher bestätigten Spaltenschlüssel `fund`: `tool_id: ds.people.email.verify`, `params: {"email":"{{lead.attr.fund}}"}`, `column: Prüfung`, `result_path: verdict`. Das geprüfte Postfach muss genau der Eingabe entsprechen. Für eine namentlich belegte Zielperson ohne Kandidaten kommt `ds.people.email.find` mit integrierter Prüfung (`options: {"verify":true}`) infrage. Den Aufpreis vorher nennen. Andere Werkzeuge und Varianten nicht für das Setzen verwenden. Nur das tatsächlich geprüfte Postfach auf der Domain der Firmenwebsite kommt infrage, keine geratenen Adressen. Ohne passende Website keine automatische Zuweisung.
+5. **Lauf beachten.** Die Zielspalte für das Prüfergebnis ist nicht die Eingabespalte mit dem Fund. Ist das Ziel bereits gefüllt, kann `only_missing` die Zeile vor der Prüfung überspringen. `schon_gefuellt` sagt nichts über die Versandadresse. Nicht zum Umgehen dieses Schutzes vorhandene Werte überschreiben. Im Sofortlauf gilt die Wahl für den jeweiligen Aufruf. Für einen Hintergrundlauf gehört die Option nur an die Probe mit `background: true`. Der Lauf merkt sich die Wahl. Vor dem Start des Rests erneut Auswahl, Schreibwirkung und Kosten bestätigen lassen. Bei `run_id` nie `sending_address` mitsenden, auch nicht beim Fortsetzen. Keine schreibende Fortsetzung bei geänderter Zustimmung. Bei `pruefung_offen` den Stand mit `get_data_order(order_id, run_id)` verfolgen. Ein spätes Urteil kann den Stand ändern. Nicht parallel nochmals prüfen oder zuweisen.
+
+**Adresse und Spalte getrennt auswerten.** Lies `ergebnisse[].versandadresse` im Sofortlauf, bei der Probe `probe.ergebnisse[].versandadresse` und die Zähler `versandadressen` in der Antwort bzw. im Laufstand. Der letzte Stand ersetzt frühere Zwischenstände. Nie Probe und Abschluss addieren. Ein fehlender Ausgang ist keine erfolgreiche Zuweisung. Auch bei `nicht_geschrieben` die Adresse nachlesen: Der Spaltenpfad entscheidet nicht über das Postfach.
+
+| `versandadresse` | Was du berichtest |
+|---|---|
+| `gesetzt` | Neu gesetzt. Über `get_list` je Lead die tatsächliche `sendingEmail` mit der bestätigten Adresse und dem vorherigen Stand abgleichen. |
+| `vorhanden` | Eine Versandadresse war schon gesetzt. Weder ein neuer Fund noch die Bestätigung dieser vorhandenen Adresse. |
+| `kein_fund`, `nicht_bestaetigt`, `fremde_domain` | Nicht gesetzt. Bei offener Prüfung den Endstand abwarten. Keinen Domainwechsel versuchen. |
+| `do_not_contact`, `address_conflict`, `undeliverable_address`, `unknown_address` | Gesperrt, in Konflikt oder ungeeignet. Keine Zuweisung, kein Statuswechsel, keine Umgehung. |
+| `lauf_aktiv`, `lead_fehlt` | Nicht gesetzt. Lauf oder fehlenden Lead klären, nicht blind wiederholen. |
+
+`versandadressen.gesetzt` zählt nur die gemeldeten Zuweisungen. Weder `geschrieben` noch die Zahl gefüllter `sendingEmail`-Felder ist dafür ein Ersatz. Wenn ein Beleg, die genaue Zuordnung oder der Endstand fehlt, als offen kennzeichnen. Kein Versand und keine Kampagnenfreigabe aus dem Ergebnis ableiten.
+
+### Zwei Arten zu laufen
 
 | | Sofort | Im Hintergrund |
 |---|---|---|

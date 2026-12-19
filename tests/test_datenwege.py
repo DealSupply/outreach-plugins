@@ -101,6 +101,30 @@ class Skill(unittest.TestCase):
                      'preis_ueber_deckel', 'run_finished', 'adresse_urteil_grund', 'andere_domain'):
             self.assertIn(feld, anleitung)
 
+    def test_suchtreffer_ist_keine_versandadresse(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        importweg = text.split('## Ein Suchergebnis als Liste übernehmen')[1].split('## Ein Werkzeug auf eine Liste')[0]
+        self.assertIn('`mapping.email` ist nicht zulässig', importweg)
+        self.assertIn('"columns":{"Fund":"email"}', importweg)
+        self.assertNotIn('`phone`, `email`', importweg)
+        self.assertIn('Eine E-Mail allein reicht', importweg)
+
+    def test_versandadresse_nur_mit_schema_und_ja_vor_der_probe(self):
+        haupt = skill('outreach-data')
+        anleitung = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        teil = anleitung.split('### Fehlende Versandadressen setzen')[1].split('### Zwei Arten zu laufen')[0]
+        for text in (haupt, teil):
+            for regel in ('sending_address: same_domain', 'Nie selbst auf `any_domain` erweitern',
+                          'not_contacted', 'sendingEmail', 'versandadressen', 'vorhanden', 'gesetzt'):
+                self.assertIn(regel, text)
+        self.assertIn('Fehlt der Parameter im Schema', haupt)
+        self.assertIn('write_lead_details', haupt)
+        self.assertLess(teil.index('Vor der Probe ausdrücklich zustimmen lassen'), teil.index('sending_address: same_domain'))
+        for regel in ('ds.people.email.verify', 'ds.people.email.find', 'Bei `run_id` nie `sending_address`',
+                      'ergebnisse[].versandadresse', 'versandadressen.gesetzt', 'pruefung_offen',
+                      'nicht_bestaetigt', 'fremde_domain', 'address_conflict', 'do_not_contact', 'lauf_aktiv'):
+            self.assertIn(regel, teil)
+
     def test_leere_zeilen_und_hochrechnung(self):
         katalog = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
         for text in (skill('outreach-data'), katalog):
