@@ -33,7 +33,7 @@ Die Beschaffung endet bei der bereinigten lokalen Tabelle. **Nie** in die App, e
 
 ### 1. Wunschkunde des Leads bestimmen (5 Min.)
 
-Aus der Website des Leads: Wem verkauft er? Referenzen, Branchenseiten, Fallstudien, Leistungen.
+Aus den vorhandenen Websitebelegen des Leads: Wem verkauft er? Referenzen, Branchenseiten, Fallstudien, Leistungen.
 Den Zielgruppen-Satz bestätigen lassen:
 „[Rolle] in [Branche] mit [Größe] in [Region], erkennbar an [Trigger]. Nicht: [Anti-ICP].“
 
@@ -41,7 +41,7 @@ Den Zielgruppen-Satz bestätigen lassen:
 
 Für die Vorschau nur bereits vorliegende freigegebene Firmendaten prüfen. Fehlende Treffer als Lücke nennen. Nicht zum normalen Einstieg der Beschaffung zurückspringen: die vorstehende Tabelle ist eine Checkliste, keine Übergabe. Keine Datenbankübernahme, keine reguläre Vergleichssuche und keine automatische Ansprache.
 
-Bei gesonderter Beschaffung bleibt `demo-leadliste` selbst für die Ausführung zuständig. **Kein Rücksprung** in den regulären Suchprozess oder Weg-Skills. Wähle einen importfreien Weg:
+Bei gesonderter Beschaffung führt ausschließlich die Hauptsitzung `demo-leadliste` aus. Keine Käufe in Unteraufträgen. **Kein Rücksprung** in den regulären Suchprozess oder Weg-Skills. Wähle einen importfreien Weg:
 
 - Nutze für die lokale Prüfung nur freigegebene Auszüge oder Ergebnisse aus DealSupply. Notiere je Betrieb Website, Merkmal, Fundstelle und Datum. Keine privaten Kontakte.
 - Wenn verfügbar `find_companies` mit Land, Zielmerkmal und Größe im Suchsatz sowie kleinem `limit` verwenden, im richtigen Workspace. Nur Firmendaten prüfen und nie übernehmen. Keine Suche mit automatischer Listenanlage (die Kartensuche, die Personenübernahme und die Signal-Suche von „Leads finden“ legen Leads an und scheiden aus).

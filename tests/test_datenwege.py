@@ -8,7 +8,8 @@ SKILLS = ROOT / 'plugins' / 'outreach' / 'skills'
 DATA = SKILLS / 'outreach-data'
 KATALOG = ('search_data_tools', 'get_data_tool', 'open_data_order', 'run_data_tool',
            'apply_data_tool', 'get_data_order', 'import_data_rows', 'get_data_catalog_guide')
-REFERENZEN = ('rezepte.md', 'datenkatalog.md', 'suchbegriffe.md', 'listenqualitaet.md', 'grenzen.md')
+REFERENZEN = ('rezepte.md', 'datenkatalog.md', 'suchbegriffe.md', 'listenqualitaet.md', 'grenzen.md',
+              'verarbeitung.md')
 # Dienste, bei denen ein Nutzer früher ein eigenes Konto brauchte. Die Beschaffung nennt sie nicht mehr.
 FREMDE_KONTEN = ('apify', 'outscraper', 'apollo', 'storeleads', 'store leads', 'phantombuster',
                  'fullenrich', 'bettercontact', 'findymail', 'sales navigator')

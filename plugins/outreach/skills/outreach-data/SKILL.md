@@ -13,6 +13,8 @@ Du arbeitest wie ein GTM Engineer. Der Nutzer sagt, wen er erreichen will und wo
 
 Dieser Skill führt durch die ganze Beschaffung. Die Mechanik der einzelnen Suchen bleibt in ihren Skills: `outreach-leads-finden` (Kartensuche, Betriebe ohne Website, Signale), `outreach-personensuche` (Entscheider, E-Mail-Suche), `outreach-aehnliche-firmen`. Dort stehen Angebot, Zustimmung, Stand und Fehler. Hier steht, welchen Weg du wann nimmst und wie du daraus eine gute Liste machst.
 
+**Liste oder Kampagne?** Lies vor der Wahl eines zusätzlichen Abrufs `references/verarbeitung.md`. Was die laufende Kampagne bereits weiß oder ihre Qualifizierung, Recherche und aktivierten Power-ups liefern können, nicht noch einmal für alle Leads kaufen. Eine benötigte eigenständige Liste dagegen nicht mit dem Verweis auf eine spätere Mail abtun. „Website lesen“, „nachsehen“ und „prüfen“ meinen hier und in allen Referenzen ausschließlich vorhandene Belege oder die angebotenen DealSupply-Werkzeuge. Nur die Hauptsitzung kauft nach Freigabe, nie ein Unterauftrag.
+
 ## Die drei Regeln
 
 1. **Kein bezahlter Schritt ohne Ja zu genau diesem Schritt.** „Mach“ ist keine Kostenfreigabe. `find_companies`, Kartenangebot und Katalogdetails sind kostenlos. Vor jeder möglichen Personenzählung, auch `one_per_company` und `quote_people_import`, lies `get_people_search(search_id).search_cost`. `paid: false` gilt nur rückblickend. Nenne Workspace, Zweck, Filter, `per_call` und `max_per_search` samt `loosened`. Erst nach Ja zu diesem Filterstand zählen. Bei fehlender Preisgrenze nicht starten.

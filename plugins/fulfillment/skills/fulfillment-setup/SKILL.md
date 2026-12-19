@@ -1,6 +1,6 @@
 ---
 name: fulfillment-setup
-description: Prüft auf Wunsch die Voraussetzungen bei „Fulfillment einrichten“, „Demos einrichten“, „Netlify verbinden“, „RankM8 verbinden“ oder „funktioniert mein Fulfillment?“. Nur lesende Prüfung, keine automatische Installation persönlicher Skills oder Bereinigung.
+description: Prüft auf Wunsch die Voraussetzungen bei „Fulfillment einrichten“, „Demos einrichten“, „Netlify verbinden“, „Daten für SEO-Demos prüfen“ oder „funktioniert mein Fulfillment?“. Nur lesende Prüfung, keine automatische Installation persönlicher Skills oder Bereinigung.
 ---
 
 # Fulfillment einrichten
@@ -40,19 +40,9 @@ Frage: „Hast du ein Netlify-Konto?“ Ohne Konto werden Demos nach einer Stund
   `claude mcp add --transport http netlify https://netlify-mcp.netlify.app/mcp`, dann `/mcp`.
 - **Ohne Connector:** Netlify Drop (Drag & Drop) reicht völlig.
 
-## 5. RankM8 (optional, für `demo-seo`)
+## 5. Daten für `demo-seo`
 
-Nur nötig für Suchbegriffe, Positionen und lokale Suche. Erkennbar an den Tools `domain_keywords`
-und `serp_search`. `quick_check` ist eine Messung, kein Veröffentlichungsauftrag. `share_quick_check` erzeugt einen zugänglichen Link und gehört nicht zur Einrichtung oder Vorschau.
-
-- **Kein RankM8-Konto:** `demo-seo` liefert dann nur die Bausteine ohne Messdaten (Titel,
-  KI-Suchmaschinen). Ein Konto gibt es auf rankm8.com.
-- **Konto vorhanden, Tools fehlen:** Verbindung hinzufügen.
-  - claude.ai / App: Customize → Connectors → eigenen Connector hinzufügen → Adresse
-    `https://app.rankm8.com/_mcp/v1` → anmelden.
-  - Claude Code: `claude mcp add --transport http rankm8 https://app.rankm8.com/_mcp/v1`, dann `/mcp`.
-- Prüfen ohne Kosten: `list_projects` aufrufen. Antwort kommt = verbunden.
-
+Lokale Messauszüge reichen, wenn sie die Zusage belegen. Für neue Messdaten nur die Werkzeugliste der DealSupply-Verbindung und auf Wunsch die vorhandenen Katalogdetails prüfen. Keine Probe und keinen Auftrag starten. Ohne passenden Zugang nur belegte Bausteine anbieten. Keine zusätzliche Datenverbindung einrichten.
 ## 6. Doppelte Skill-Kopien erkennen
 
 Frühere Installationen können als Kopien in `~/.claude/skills/`, `~/.agents/skills/`, `~/.codex/skills/` oder `.claude/skills/` im Projekt liegen. Bei Bedarf nur die betroffenen Namen und Unterschiede zeigen. Keine Kopien löschen oder überschreiben. Persönliche `mo-*`-Skills und Produktionsprofile gehören getrennt vom aktualisierbaren Plugin in einen eigenen Bereich. Skillbau und Installation sind getrennte Aufträge.
