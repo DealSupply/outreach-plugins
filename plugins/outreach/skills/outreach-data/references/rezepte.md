@@ -46,7 +46,9 @@ Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_t
 {"technologies":["WooCommerce"],"filters":[["country_iso_code","=","DE"]],"limit":5,"order_by":["last_visited,desc"]}
 ```
 
-Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Länderangabe DE. Tatsächliche Kosten je Probe: 1,26 Credits (0,0126 USD). Die 3,84 Credits bei `limit: 10` waren eine separate Schätzung, kein abgerechneter Preis. Vor der Übernahme die gespeicherte Antwort und die Vorschau von `import_data_rows` ohne `mapping` prüfen. Die Zeilen können unter `tasks.0.result.0.items` innerhalb von `ergebnis` liegen. Den Pfad nicht voraussetzen.
+Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Länderangabe DE. Tatsächliche Kosten je Probe: 1,26 Credits (0,0126 USD). Die 3,84 Credits bei `limit: 10` waren eine separate Schätzung, kein abgerechneter Preis.
+
+**Domainzeilen importieren:** Die automatische Vorschau erkannte in der Offline-Probe eine Aufgabe statt fünf Domains. Prüfe den gespeicherten Aufbau mit `get_data_order`. Für diese Antwort in `import_data_rows` ausdrücklich `path: tasks.0.result.0.items` setzen. Zuerst mit `order_id`, `call` und diesem Pfad ohne `mapping` die Vorschau lesen. Bei der Fünferprobe `zeilen: 5`, Domainwerte, `uebernehmbar` und die Zuordnung zur Firmenwebsite prüfen. Eine Aufgabenzeile ist kein Shop. Bei Abweichungen stoppen und die gespeicherte Antwort prüfen, kein neuer Kauf. Erst nach dem Ja zur Übernahme denselben `path` für denselben Abruf mit bestätigtem `mapping` und `list_id` oder `list_name` verwenden. Nicht auf PredictLeads übertragen.
 
 **PredictLeads ohne belegten Länderfilter:** `predictleads.technologies.users`
 

@@ -92,6 +92,46 @@ class Skill(unittest.TestCase):
             self.assertGreater(int(felder[5]), 0)
         self.assertEqual(gesamt, [111, 26, 14, 17])
 
+    def test_fehlender_treffer_belegt_nicht_die_abdeckung(self):
+        ref = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        zeile = next(z for z in ref.splitlines() if z.startswith('| `kein_treffer`'))
+        self.assertIn('alle_quellen_gefragt', zeile)
+        self.assertNotIn('Jede Quelle wurde gefragt', ref)
+        for text in (skill('outreach-data'), ref):
+            for wort in ('waterfall: 0', 'alle_quellen_gefragt: false', 'nur die erste Quelle'):
+                self.assertIn(wort, text)
+        for wort in ('hinweis_wasserfall', 'alle_quellen_gefragt: true', 'kein Vollständigkeitsnachweis'):
+            self.assertIn(wort, ref)
+
+    def test_kompakte_plattformen_sind_keine_preisliste(self):
+        weg = next(z for z in skill('outreach-data').splitlines() if z.startswith('**Wege zur Laufzeit'))
+        for wort in ('openTools', 'partial', 'counted: false', 'keine Einstiegspreise', 'get_data_tool'):
+            self.assertIn(wort, weg)
+        self.assertNotIn('und Einstiegspreis', weg)
+
+    def test_shop_import_nutzt_den_domainpfad_in_beiden_schritten(self):
+        ref = (DATA / 'references/rezepte.md').read_text(encoding='utf-8')
+        rezept = ref.split('## Shop-System:')[1].split('**PredictLeads')[0]
+        for wort in ('eine Aufgabe', 'fünf Domains', 'zeilen: 5', 'ohne `mapping`', 'denselben `path`', 'kein neuer Kauf'):
+            self.assertIn(wort, rezept)
+        pfad = re.search(r'`path: ([a-z0-9.]+)`', rezept).group(1)
+        domains = [{'domain': f'shop{i}.example'} for i in range(5)]
+        wert = {'tasks': [{'result': [{'items': domains}]}]}
+        for schritt in pfad.split('.'):
+            wert = wert[int(schritt) if isinstance(wert, list) else schritt]
+        self.assertEqual(wert, domains)
+
+    def test_empfaengerwahl_braucht_mehr_als_gueltige_zusatzspalte(self):
+        ref = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        setzen = ref.split('### Fehlende Versandadressen setzen')[1].split('### Zwei Arten zu laufen')[0]
+        for text in (skill('outreach-data'), setzen):
+            for wort in ('Personenbezug', 'nur als Zusatzfeld', 'keine automatische Empfängerwahl',
+                         'manuell', 'Firmen-Lead', 'Sammeladresse'):
+                self.assertIn(wort, text)
+        self.assertLess(setzen.index('Personenbezug'), setzen.index('sending_address: same_domain'))
+        spaeter = setzen.split('**Späteres Setzen aus einer Listenprüfung:**')[1].split('\n\n')[0]
+        self.assertIn('Personenbezug', spaeter)
+
     def test_shop_proben_sind_einzelobjekte_mit_unterschiedlichem_laenderbezug(self):
         text = (DATA / 'references/rezepte.md').read_text(encoding='utf-8')
         rezept = text.split('## Shop-System:')[1].split('\n## ')[0]
