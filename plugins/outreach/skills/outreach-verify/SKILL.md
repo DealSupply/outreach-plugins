@@ -230,6 +230,7 @@ Die Copy-Regeln für die Werte eines Leads stehen nur in `lead.emailGeneration.s
 
 Nur die tatsächlich gelieferten Regeln prüfen. Planfelder `__kandidaten`, `__ausschluss` und `__wahl` sind optional, kein Mailtext und kein Freigabekriterium. Ohne Hauptvariante A je Variante einen eigenen belegten Text oder sachlichen Ersatz erwarten, keinen leeren Rückfall. Im aktuellen Format Anschluss an `FOLGESATZ` bzw. `FOLLOW-UP SENTENCE` prüfen, keinen festen Schluss und keine Ausnahmereaktion zur Firmengeschichte verlangen. Bei älteren Prompts nur dort ausdrücklich genannte Ausnahmen beachten.
 - [ ] Sprache der Kampagne (`lead.emailGeneration.language`, fehlt es: Deutsch) und Anrede nach `salutationRule`, konsistent über alle Variablen?
+- [ ] Schweizer Schreibweise (ab MCP 4.98.0): Steht die Kampagne auf „Schweiz“ (`get_campaign_part` Teil `settings`, `swiss_spelling: true`; im `systemPrompt` der Block SCHWEIZER SCHREIBWEISE): `hallo` ohne Komma, der Text darunter groß, ss statt ß (Namen von Personen und Firmen sowie Adressen ausgenommen). Das ist dort richtig und kein Befund; ein Komma oder ein ß wäre einer.
 - [ ] `hallo` nach dem Variablen-Prompt der Kampagne und den Anrede-Regeln des `systemPrompt`; `intro` und alle anderen Werte nach den Regeln des `systemPrompt`, Punkt für Punkt?
 - [ ] Ein fehlender Schluss im Intro (`closingWritten: kein_abschluss`) ist nie ein Befund; nur ein vorhandener Schluss wird nach den Regeln geprüft.
 - [ ] Keine Leerzeilen am Anfang oder Ende? Keine sichtbaren Platzhalter ([…], {{…}}) in `hallo`/`intro`?

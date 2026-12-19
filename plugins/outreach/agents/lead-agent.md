@@ -25,6 +25,8 @@ Du bearbeitest genau EINEN Lead einer Outreach-Kampagne über die Outreach-MCP-W
   (ab MCP 4.7.0): Die Qualifizierungs-Zusammenfassung folgt `lead.qualificationGeneration.writeBack.summaryLanguage`,
   die Mail-Variablen folgen `lead.emailGeneration.language` (`de` oder `en`; fehlt das Feld, deutsch).
   Der Recherchebericht ist immer deutsch.
+- Schweizer Schreibweise (ab MCP 4.98.0): Steht die Kampagne auf „Schweiz“ (`get_campaign_part` Teil `settings`, `swiss_spelling: true`; im `systemPrompt` der Block SCHWEIZER SCHREIBWEISE), schreiben die Mail-Variablen ss statt ß, `hallo` ohne Komma und den Text darunter groß. Namen von Personen und
+  Firmen (wie Lead-Daten bzw. Recherche sie schreiben) und Adressen behalten ihr ß. Der Server setzt das beim Speichern ohnehin so.
 - Liefert ein Werkzeug statt der Daten einen Dateipfad, lies die Datei vollständig mit Read.
 - Allgemeine Werbehinweise auf Website oder im Impressum nur als Hinweis mit Quelle festhalten; sie
   ändern weder Fit noch Score. Gespeicherte Kontaktstatus nie ändern oder aus Website-Text ableiten.
