@@ -21,6 +21,8 @@ Baut auf outreach 0.21.0 auf. Die Datenbeschaffung läuft nur noch über DealSup
 
 **outreach 0.21.0**
 
+- `outreach-data` prüft jedes gefundene Postfach anhand der Eingabe derselben Zeile. Die Spalte `status` zeigt nur den Rohstatus. Eine Bestätigung braucht das Urteil des Katalogs zur eingegebenen Adresse. Die gekoppelte Suche verwendet Person und Firmendomain desselben Leads.
+
 - Bei unterstützten Firmen- und Personensuchen erklärt `outreach-data`, wie `collect_until` die erste Seite nach Zustimmung sofort übernimmt. Für den Kauf und die automatische Übernahme der Folgeseiten fragt der Skill gesondert. Ohne Seitenzeiger endet die Sammlung. Der Bericht trennt Suchzeilen, neue Leads und das tatsächlich benötigte Ergebnis.
 
 - Bei Anreicherungen trennt `outreach-data` die Kosten der Probe, die Schätzung für den Rest, den Höchstfall und die verbleibenden Credits des Auftrags. Quellen, die auch leere Zeilen berechnen, brauchen eine ausdrückliche Entscheidung. Eine berechnete, aber unlesbare Antwort wird nicht erneut bestellt.

@@ -147,10 +147,30 @@ class Skill(unittest.TestCase):
         text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
         ablauf = text.split('**Regelfall für Listen:')[1].split('## Eingaben richtig senden')[0]
         self.assertLess(ablauf.index('result_path: email'), ablauf.index('{{lead.attr.fund}}'))
-        self.assertLess(ablauf.index('{{lead.attr.fund}}'), ablauf.index('result_path: verdict'))
+        self.assertLess(ablauf.index('{{lead.attr.fund}}'), ablauf.index('result_path: status'))
+        self.assertNotIn('result_path: verdict', text)
+        self.assertIn('params: {"email":"{{lead.attr.fund}}"}', ablauf)
+        self.assertIn('ergebnis.valid', ablauf)
+        self.assertIn('ergebnis.status', ablauf)
+        self.assertIn('Der Rohstatus in der Zusatzspalte ist kein Prüfurteil', ablauf)
         for hinweis in ('früheren Arbeitgebers', 'pauschales Ja erlaubt keine Fremddomain',
                         'Fehlt der Prüfweg', 'vor der Probe', '`verify`', '`:pro`', 'Nebenquellen fehlen'):
             self.assertIn(hinweis, ablauf)
+
+    def test_einzelpruefung_verlangt_eingabebezug_und_eigenes_urteil(self):
+        for text in (skill('outreach-data'), *(DATA.joinpath('references', datei).read_text(encoding='utf-8')
+                                             for datei in ('datenkatalog.md', 'listenqualitaet.md'))):
+            for regel in ('adresse_urteil_bezug: params.email', 'adresse_urteil: bestaetigt', 'decision.decided=false'):
+                self.assertIn(regel, text)
+            self.assertNotIn('result_path: verdict', text)
+
+    def test_gekoppelte_suche_bindet_person_und_domain_derselben_zeile(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        teil = text.split('### Fehlende Versandadressen setzen')[1].split('### Zwei Arten zu laufen')[0]
+        self.assertIn('params: {"full_name":"{{lead.person_name}}","domain":"{{lead.domain}}"}', teil)
+        self.assertIn('options: {"verify":true}', teil)
+        for regel in ('bezug_fehlt', 'identitaet_geaendert', 'kein_beleg_im_auftrag'):
+            self.assertIn(regel, teil)
 
     def test_versandadresse_nur_mit_schema_und_ja_vor_der_probe(self):
         haupt = skill('outreach-data')
