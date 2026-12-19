@@ -230,9 +230,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
      und wie viele nicht, je Grund mit dem, was zu tun ist; mit `instantly_status` steht dasselbe in
      `get_instantly_status` unter `instantly.last_push_outcome`. Ein freigegebener Lead, dessen Kontaktstatus noch
      `not_contacted` ist, ist nicht angekommen oder wartet noch.
-   Adressen, die erst die Recherche gefunden hat (Leads ohne E-Mail importiert), sind nicht
-   verifiziert: vor dem Versand die Verifizierung in Instantly einschalten oder die Adressen
-   nachprüfen (Adressprüfung der Kampagne mit `quote_address_check`, sonst `outreach-data`, Schritt 7).
+   Bei Adressen aus der Recherche den Prüfstand vor der Übertragung prüfen. Unbestätigte Adressen in DealSupply prüfen (Adressprüfung der Kampagne mit `quote_address_check`, sonst `outreach-data`, Schritt 7).
 4. Übertragene Leads tragen danach den Kontaktstatus `exported_to_instantly` (prüfbar mit
    `search_leads(contact_status="exported_to_instantly")`).
 
@@ -322,4 +320,4 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
 
 - `outreach-copy` — Copy-Regeln, Betreffzeilen, Offer; gilt bei Widersprüchen.
 - `outreach-campaign`, `outreach-pipeline`, `outreach-verify` — die DealSupply-Seite bis zur Freigabe.
-- `outreach-data` — Liste, Zielgruppe, Adressprüfung, Sperren.
+- `outreach-data`: Liste, Zielgruppe, Adressprüfung, Sperren.

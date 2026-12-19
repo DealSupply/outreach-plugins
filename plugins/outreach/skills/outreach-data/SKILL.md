@@ -5,17 +5,17 @@ description: 'GTM Engineer für die Datenbeschaffung in DealSupply: beschafft un
 
 # Datenbeschaffung: von der Zielgruppe zur fertigen Liste
 
-> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `search_data_tools`, `get_data_tool` und `open_data_order` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alles mit `order_id` oder `list_id` läuft im Workspace des Objekts.
+> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `search_data_tools`, `get_data_tool` und `open_data_order` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Prüfe bei `order_id` oder `list_id` die Zugehörigkeit zum gewählten Workspace und folge dem jeweiligen Schema.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`.
 
-Du arbeitest wie ein GTM Engineer. Der Nutzer sagt, wen er erreichen will und wofür. Du findest den besten Weg zu einer Liste, die er anschreiben kann, und sagst ehrlich, was sie kostet und was sie nicht kann. Alle Daten kommen über DealSupply. Ein eigenes Konto bei einem Datenanbieter braucht der Nutzer nicht.
+Du arbeitest wie ein GTM Engineer. Der Nutzer sagt, wen er erreichen will und wofür. Bei einer reinen Ergänzung starte mit der vereinbarten Liste und den Prüfungen in Schritt 5, nicht mit einer Neusuche. Für eine Geschenk-Liste gilt nur `demo-leadliste` im Plugin fulfillment, nie ein automatischer Import. Du findest den besten Weg zu einer Liste, die er anschreiben kann, und sagst ehrlich, was sie kostet und was sie nicht kann. Alle Daten kommen über DealSupply. Ein eigenes Konto bei einem Datenanbieter braucht der Nutzer nicht.
 
 Dieser Skill führt durch die ganze Beschaffung. Die Mechanik der einzelnen Suchen bleibt in ihren Skills: `outreach-leads-finden` (Kartensuche, Betriebe ohne Website, Signale), `outreach-personensuche` (Entscheider, E-Mail-Suche), `outreach-aehnliche-firmen`. Dort stehen Angebot, Zustimmung, Stand und Fehler. Hier steht, welchen Weg du wann nimmst und wie du daraus eine gute Liste machst.
 
 ## Die drei Regeln
 
-1. **Kein bezahlter Schritt ohne Ja zu genau diesem Schritt.** Bei den Wegen von „Leads finden“ ist das das Angebot (`quote_…`), beim Datenkatalog der Auftrag mit Zweck und Obergrenze (`open_data_order`), den der Nutzer in der App freigibt. Im Katalog suchen, Preise lesen, ein Angebot holen und `find_companies` kosten nichts und brauchen kein Ja. Die Personensuche kann schon beim Zählen kosten: Dort gilt die Regel aus `outreach-personensuche` (vor jeder neuen Filterkombination `get_people_search` lesen und bei möglicher Buchung das Ja zu genau dieser Suche abwarten).
+1. **Kein bezahlter Schritt ohne Ja zu genau diesem Schritt.** „Mach“ ist keine Kostenfreigabe. `find_companies`, Kartenangebot und Katalogdetails sind kostenlos. Vor jeder möglichen Personenzählung, auch `one_per_company` und `quote_people_import`, lies `get_people_search(search_id).search_cost`. `paid: false` gilt nur rückblickend. Nenne Workspace, Zweck, Filter, `per_call` und `max_per_search` samt `loosened`. Erst nach Ja zu diesem Filterstand zählen. Bei fehlender Preisgrenze nicht starten.
 2. **Erst proben, dann die Menge.** Jeder Weg läuft zuerst an wenigen Zeilen. Du zählst, wie viele passen, nennst die Kosten für den Rest und holst dann das Ja für die Menge.
 3. **Gefunden ist nicht bestätigt.** Eine Adresse gilt erst mit dem Urteil der Prüfung. Eine Größe gilt erst mit Beleg. „Gedeckelt“ ist nie „kein Treffer“. Was du nicht belegen kannst, heißt im Bericht „unbekannt“.
 
@@ -24,8 +24,8 @@ Dieser Skill führt durch die ganze Beschaffung. Die Mechanik der einzelnen Such
 Einmal je Gespräch, alles lesend:
 
 - `ping` und Workspace nach den Regeln in `outreach`.
-- `get_credit_balance`: Bei `billing_mode: byok` gibt es keine Credits. Dann gehen weder „Leads finden“ noch der Datenkatalog (`byok_account`). Weiter mit `references/grenzen.md`, Abschnitt „Konto mit eigenem KI-Schlüssel“. `own_ai_key: true` ist etwas anderes: Das Konto hat Credits, und sie zahlen die Daten. `account.free_slots` merken, jeder neue Lead belegt einen Platz.
-- Tool-Liste lesen. Sie entscheidet, welche Wege es gibt:
+- `get_credit_balance`: Bei `billing_mode: byok` gibt es keine Credits. Dann gehen weder die Credit-Suchen noch die Katalogabrufe (`byok_account`), der freigeschaltete Wegweiser bleibt lesbar. Weiter mit `references/grenzen.md`, Abschnitt „Konto mit eigenem KI-Schlüssel“. `own_ai_key: true` ist etwas anderes: Das Konto hat Credits, und sie zahlen die Daten. `account.free_slots` merken, jeder neue Lead belegt einen Platz.
+- Lies die Werkzeugliste und die aktuellen Parameterschemas der Verbindung. Prüfe Freischaltung und Rechte, bevor du einen Weg anbietest. Die Namen allein reichen nicht: Fehlen z. B. `background`, `run_id`, `columns`, `where` oder `paid_misses`, sende sie nicht. Ohne durchsetzbare Auswahl nie die ganze Liste bezahlen. Nimm den unterstützten Sofortlauf für freigegebene Listen oder einzelne Abrufe. Bei fehlender Verbindung nur beraten oder mitgebrachte Dateien lokal vorbereiten. Keine echten Daten aus fremden Konten holen.
 
 | Weg | Werkzeuge | Fehlen sie |
 |---|---|---|
@@ -33,10 +33,10 @@ Einmal je Gespräch, alles lesend:
 | Firmen nach Beschreibung | `find_companies` | Server vor MCP 4.51.0: Personensuche oder Katalog |
 | Personensuche | `create_people_search`, `import_people` | wie Kartensuche |
 | Ähnliche Firmen | `list_similar_companies`, `find_similar_companies` | wie Kartensuche; im Konto gesperrt zeigt erst der erste Aufruf (`feature_disabled`) |
-| Signale | `quote_signal_search` | für das Konto nicht freigeschaltet: Datenkatalog |
+| Signale | `quote_signal_search` für unterstützte Städte und Anlässe | Für bundesweite Stellen direkt die Stellensuche des Katalogs prüfen. `hiring` sucht lokale Stellenanzeigen, nicht alle offenen Stellen. |
 | Datenkatalog | `search_data_tools`, `get_data_tool`, `open_data_order`, `run_data_tool`, `apply_data_tool`, `get_data_order` | für das Konto nicht freigeschaltet: nur die Wege von „Leads finden“ und der Import; sagen, was dann nicht geht |
 | Wegweiser zum Katalog | `get_data_catalog_guide` | Rezepte aus `references/rezepte.md` nehmen |
-| Suchergebnis als Liste übernehmen | `import_data_rows` | Zeilen mit `import_leads` übernehmen (`outreach-import`), höchstens einige hundert je Aufruf |
+| Suchergebnis als Liste übernehmen | `import_data_rows` | Geprüfte Firmen mit `import_leads` übernehmen (`outreach-import`), höchstens einige hundert je Aufruf |
 
 Ein Werkzeug, das nicht in der Liste steht, nie raten oder erzwingen. Kennungen von Katalog-Werkzeugen nie aus dem Gedächtnis nehmen: Der Katalog ändert sich, `search_data_tools` nennt die heutige Kennung.
 
@@ -56,7 +56,7 @@ Dann ordnest du jedes Merkmal ein. Das ist der Kern der Arbeit:
 |---|---|---|
 | **suchbar:** eine Quelle filtert danach | Branche in den Karten, Land und Größenband in Firmendaten, Rolle in Personendaten | Es wählt den Weg |
 | **prüfbar:** steht auf der Website oder in einem Profil | Leistung, Inhaberführung, eigene Marke, Follower | Es wird eine Spalte, nach der du aussortierst |
-| **nicht belegbar** | Zimmerzahl, genaue Mitarbeiterzahl kleiner Betriebe, Umsatz | Sag es vor der Suche. Biete eine Näherung an oder lass es als „unbekannt“ stehen |
+| **ohne weiteren Nachweis offen** | Zimmerzahl, genaue Mitarbeiterzahl kleiner Betriebe, Umsatz | Nach einem Beleg auf der Website suchen. Eine Näherung nie als erfülltes Pflichtmerkmal zählen |
 
 Sag dem Nutzer in zwei, drei Sätzen, wie du suchen willst und welches Merkmal du nicht zusagen kannst. Dann handle. Kein Interview, kein Menü.
 
@@ -72,7 +72,7 @@ Zuerst der passende Weg von „Leads finden“: Er bringt den Abgleich mit dem B
 | über Firmenmerkmale bestimmt: Software, Agenturen, IT, Industrie, bundesweit | `find_companies` mit Land, Größe und Leistungswörtern im Satz | Firmensuche des Katalogs mit Größenfilter; Firmenprofil als Spalte, um die Größe zu prüfen |
 | über Personen bestimmt: Berater, Coaches, Selbstständige, eine Rolle in vielen Firmen | Personensuche (`outreach-personensuche`) | Google-Suche und Impressum |
 | wie bekannte gute Kunden | Ähnliche Firmen (`outreach-aehnliche-firmen`) | Firmensuche nach Beschreibung |
-| über einen Anlass bestimmt: wirbt gerade, stellt gerade ein | Signale in `outreach-leads-finden`, wenn freigeschaltet | Werbebibliothek und Stellensuche des Katalogs |
+| über einen Anlass bestimmt: wirbt gerade, stellt gerade ein | Für einzelne Städte die passenden Signale in `outreach-leads-finden`, wenn freigeschaltet | Werbebibliothek und für bundesweite Stellen die Stellensuche des Katalogs |
 | nur über ein Netzwerk oder einen Marktplatz zu finden: Instagram, Amazon, Etsy | kein Standardweg | Profilsuche, Produktsuche des Katalogs |
 | Onlineshops | `find_companies` als kostenloser Versuch, trägt oft nicht | Google-Suche des Katalogs mit kurzen Begriffen, Shop-Seite lesen |
 
@@ -85,7 +85,7 @@ Zuerst der passende Weg von „Leads finden“: Er bringt den Abgleich mit dem B
 1. Such das nächste Rezept: gleiche Art, wie man die Firma findet (Ort, Firmenmerkmal, Person, Anlass, Netzwerk), nicht gleiche Branche.
 2. Probier den kostenlosen Weg zuerst: `find_companies` kostet nichts, ein Angebot der Kartensuche auch nicht. Der Katalog der Kartensuche zeigt, ob es eine Branche gibt (drei Wortformen suchen).
 3. Frag den Katalog nach der Aufgabe, nicht nach dem Werkzeug: `search_data_tools` in kurzen englischen Aufgabenwörtern mit dem Namen der Plattform („google maps businesses“, „instagram profile“, „job postings of a company“). `verdict: none` heißt: anders fragen, eine Aufgabe je Suche. Erst nach zwei, drei Versuchen sagen, dass der Katalog nichts hat.
-4. Vergleiche zwei Wege an wenigen Zeilen (Schritt 3) und nimm den besseren.
+4. Vergleiche zwei tatsächlich geeignete und verfügbare Wege, falls die Wahl offen ist und beide Proben freigegeben sind. Fehlt eine echte Alternative, bewerte nur den einen Weg und benenne die Grenze.
 5. Trägt kein Weg, sag es und nenn den nächsten brauchbaren Ausschnitt (`references/grenzen.md`). Eine schwache Liste ist kein Ergebnis.
 
 **Wann du vom Rezept abweichst:** wenn die Probe es widerlegt, wenn ein Pflichtmerkmal auf dem Weg des Rezepts nicht prüfbar ist, wenn der Katalog heute einen billigeren oder genaueren Weg nennt, oder wenn Region und Menge nicht zum Weg passen (bundesweit passt nicht zur Kartensuche). Sag in einem Satz, dass und warum du abweichst.
@@ -95,22 +95,22 @@ Zuerst der passende Weg von „Leads finden“: Er bringt den Abgleich mit dem B
 Prüf zuerst den Bestand: Was schon als Lead da ist, muss niemand neu kaufen (`outreach-lists`). Ist der Ausgang offen, vergleich zwei geeignete Wege. Ist ein Weg nach Rezept und Zielgruppe klar, reicht eine Probe dieses Wegs.
 
 - **Gleiche Bedingungen:** dieselbe Zielgruppe, dasselbe Gebiet, dieselben Pflichtmerkmale, je Weg 10 bis 25 Zeilen.
-- **Jede Zeile beurteilen:** passt (mit Fundstelle: Kategorie, Name, Website, Impressum), passt nicht (mit Grund), unbekannt. Nicht nach dem Namen raten.
+- **Jede Zeile beurteilen:** passt, teilweise, nein oder nicht prüfbar, jeweils mit Fundstelle. Gleiche Auswahlregel und gleicher Mindestkontakt, keine handverlesenen Spitzentreffer. Vor dem Kauf weiterer Daten den Betreiber über Domain, Telefon und Impressum abgleichen, Dubletten zusammenführen und Portale, Ketten oder Filialbetriebe nach den vereinbarten Kriterien aussortieren. Prüfe, ob die Website erreichbar ist und zur Firma gehört. Belege „inhabergeführt“, „selbstständig“, „ohne Ketten“ und die gesuchte Rolle an Team-, Standort- oder Impressumsseiten. Ein Größenband, die Bewertungszahl und ein Titel sind Hinweise, keine Beweise. Fehlt der Nachweis, zählt das Musskriterium nicht als erfüllt. Braucht schon der Beleg einen bezahlten Abruf, erst Schritt 4.
 - **Zählen, was der Auftrag braucht:** je nach Ziel neue passende Firmen, Personen in der gewünschten Rolle oder bestätigte Adressen, die noch nicht im Bestand sind, und was eine davon kostet. Meist heißt „passend“ auch: mit eigener Website. Sucht der Nutzer Betriebe ohne Website, zählt die Place-ID. Viele Treffer sind kein Vorteil, wenn die Hälfte nicht passt.
-- **Kostenlos zuerst:** `find_companies` und ein Angebot der Kartensuche kosten nichts. Die Probe der Personensuche (`one_per_company`) kann kosten, wenn sie neu zählt: vorher `get_people_search` lesen und nach `outreach-personensuche` vorgehen. Eine bezahlte Probe im Katalog braucht einen kleinen Auftrag (Schritt 4), meist reichen wenige Credits.
+- **Kostenlos zuerst:** `find_companies` und ein Angebot der Kartensuche kosten nichts. Die Probe der Personensuche (`one_per_company`) kann kosten, wenn sie neu zählt: vorher `get_people_search` lesen und nach `outreach-personensuche` vorgehen. Eine bezahlte Probe im Katalog braucht einen kleinen Auftrag (Schritt 4), den Preis am konkreten Werkzeug prüfen.
 - **Eine Kartensuche von „Leads finden“ legt ihre Treffer immer in eine Liste.** Für eine reine Probe beim Angebot bleiben oder ein kleines Budget und ein enges Gebiet nehmen und das vorher sagen.
 
-Dann der Vergleich in drei Zeilen an den Nutzer: je Weg gesehen, passend, Kosten je passender Firma, und deine Empfehlung mit Grund. Ergänzen sich zwei Wege (einer findet Firmen, die der andere nicht hat), sag das, statt einen zu streichen.
+Berichte je Weg die geprüfte Zahl, Passung, Überschneidung mit dem Ausgangsbestand und den anderen Wegen, zusätzlichen Nutzen und tatsächlich gezahlte Credits pro neuem nutzbarem Ergebnis. Gemeinsame Kosten nur einmal zählen. Ohne Treffer kein Stückpreis. Empfiehl die Kombination mit dem besten Ergebnis, nicht automatisch die meisten Quellen.
 
 ## Schritt 4: Kosten nennen und freigeben lassen
 
 Vor der Menge nennst du in einem Block: Weg, erwartete Zahl der Leads als Spanne (bei einer Signal-Suche nur die Obergrenze, dort gibt es keine Schätzung), Kosten als Höchstbetrag, und was danach noch kostet (Spalte, Ansprechpartner). Zahlen kommen aus dem Angebot, aus der Preisangabe des Werkzeugs oder aus deiner Probe, nie aus dem Gedächtnis. Die Messwerte der Rezepte sind Richtwerte zur Einordnung, kein Preis.
 
 - **Wege von „Leads finden“:** Angebot holen, zeigen, Ja abwarten, starten. Ablauf im jeweiligen Skill. Bei der Kartensuche immer ein Budget vorschlagen.
-- **Datenkatalog:** `open_data_order(purpose, max_credits)` einmal je Aufgabe. Der Zweck ist ein Satz, den der Nutzer versteht. Die Obergrenze ist das, was die Aufgabe nach deiner Probe braucht, mit etwas Luft. Gib dem Nutzer den `freigabe_link`, nenn Zweck und Obergrenze und warte auf sein Ja in der App (`approval_required` heißt: noch nicht freigegeben). Danach arbeitest du innerhalb der Obergrenze frei, für genau diesen Zweck. Sie ist eine Grenze, kein Ziel. Kommt eine andere Aufgabe dazu (neue Zielgruppe, eine weitere Spalte über die ganze Liste, Adressen für alle statt für eine Auswahl), sag es und öffne dafür einen eigenen Auftrag.
-- **Ohne Freigabe geht:** im Katalog suchen, Preise und Eingaben lesen, den Wegweiser lesen, einen Auftrag ansehen und beenden.
+- **Datenkatalog:** Zeige vor jeder bezahlten Probe Menge, Preisregel, Höchstbetrag und Schreibwirkung. Prüfe `available`, `reserved`, Abo und `account.free_slots`. Kontostand ist keine Freigabe. `open_data_order(purpose, max_credits)` öffnet einen Auftrag, die App reserviert erst bei Freigabe. Gib `freigabe_link`, Zweck und feste Obergrenze weiter. Prüfe mit `get_data_order` die `freigabe`: nur bei `erteilt` fortfahren, bei `offen` oder `approval_required` warten, bei Ablehnung stoppen. Arbeite nur im bestätigten Rahmen. Eine Hochrechnung ist keine feste Grenze. Bei neuer Aufgabe, höherem Budget oder geänderter Auswahl erst neu abstimmen. Eine Probe erlaubt nicht die Menge, eine Datenfreigabe weder Import noch Kampagne.
+- **Ohne Freigabe geht:** Wegweiser, Katalogsuche, Preise und Stand im berechtigten Workspace lesen. Den eigenen Auftrag nur nach Abschluss beenden.
 - **Grenzen:** Ein Auftrag hat eine Höchstgrenze und das Konto ein Monatslimit, beide nennt der Server (`monthly_limit_reached` sagt, was im Monat noch geht). Reicht ein Auftrag nicht, sag, was gefunden wurde, und öffne nur auf Wunsch einen neuen.
-- **Am Ende:** `get_data_order(order_id, close=true)`. Der Rest der Reservierung wird frei. Nenn dem Nutzer, was der Auftrag wirklich gekostet hat.
+- **Am Ende:** Offene Abrufe und Läufe klären. Dann `get_data_order(order_id, close=true)` separat aufrufen. Verbrauch aus `verbraucht_credits` und freigegebenen Rest nennen, nicht Reservierung und Abrufkosten addieren.
 
 Alles zum Bedienen des Katalogs (Ausgang einer Antwort, Deckel, Sammelweg und Einzelquelle, Fehler) steht in `references/datenkatalog.md`. Lies es vor dem ersten bezahlten Abruf.
 
@@ -120,26 +120,27 @@ Wie eine Liste entsteht, hängt am Weg:
 
 | Weg | So werden daraus Leads einer Liste |
 |---|---|
-| Kartensuche, Signal-Suche | Die Suche legt ihre Treffer selbst als Leads in eine Liste, mit Abgleich gegen den Bestand |
+| Kartensuche, Signal-Suche | Automatische Ablage vor dem Ja nennen. Für Proben nur eine bestätigte Liste als Ziel, keine Kampagne. Wenn keine Anlage gewünscht ist, beim Angebot stoppen. |
 | Personensuche | Übernahme nach Angebot (`import_people`), die Personen landen in einer Liste |
 | Ähnliche Firmen | Übernahme nach Angebot (`import_similar_companies`) in das gewählte Ziel |
 | `find_companies` | Legt **keine** Leads an. Entweder die Domains in die Personensuche geben (`lists.domains.include`, bis zu 50 je Suche), wenn du die Entscheider willst. Oder die ausgewählten Firmen mit ihrer Website über `import_leads` in eine Liste nehmen (`outreach-import`, kostet nichts) |
 | Datenkatalog | `import_data_rows(order_id, call)` übernimmt die Zeilen eines bezahlten Abrufs auf dem Server. Erst ohne `mapping` aufrufen: Die Antwort zeigt Vorschlag, Abdeckung je Feld und drei Beispiele. Dann mit `mapping` und `list_id` oder `list_name` |
 
-Vor jeder Übernahme zeigst du Workspace, Ziel-Liste, Zahl der Zeilen, freie Plätze und Zuordnung und wartest auf das Ja. Eine freigegebene Probe erlaubt noch keine Übernahme.
+**Vor jeder Übernahme**, auch vor automatischer Ablage, im gewählten Workspace einen Ausgangsbestand festhalten (`outreach-lists`, `export_leads(format="index")`, `check_leads_exist`, bei Personen zusätzlich Name und Firmendomain). Identitäten statt nur Summen sichern. Zeige Workspace, Ziel, Umfang, freie Plätze, Zuordnung und mögliche Teilübernahme. Eine Probe allein erlaubt keinen Import. Bei unklarem Bestand keine Firma als neu zählen. Vorher und nachher Sperren und Kontaktstatus prüfen, nur `not_contacted` weiterverarbeiten. Kontaktstatus nie ändern, auch nicht über eine neue Adresse umgehen.
 
 Was du bei `import_data_rows` wissen musst:
 
-- **Es übernimmt alle gespeicherten Zeilen des Abrufs, nicht eine Auswahl.** Das können mehr sein, als die Antwort im Chat gezeigt hat (`hinweis_limit`). Einzelne Zeilen lassen sich nicht abwählen. Halte deshalb den Abruf selbst sauber (genauer Suchbegriff, passende Filter, kleines `limit`), bevor du übernimmst. Willst du nur eine Handvoll geprüfter Zeilen, nimm sie stattdessen einzeln über `import_leads`.
+- **Es übernimmt alle gespeicherten Zeilen des Abrufs, nicht eine Auswahl.** Das können mehr sein, als die Antwort im Chat gezeigt hat (`hinweis_limit`). Einzelne Zeilen lassen sich nicht abwählen. Halte deshalb den Abruf selbst sauber (genauer Suchbegriff, passende Filter, kleines `limit`), bevor du übernimmst. Für eine Teilauswahl nur die bestätigten Firmen über `outreach-import` übernehmen. Personen ohne Adresse nicht wie Firmen importieren.
 - **Bekannte und gesperrte Leads stehen danach mit in der Liste.** Ein bekannter Lead wird nicht doppelt angelegt, sondern in die Liste gehängt (`schon_bekannt`). Ein Lead mit Kontaktsperre steht in der Liste und bleibt gesperrt (`gesperrt`). Nenn dem Nutzer beide Zahlen.
-- **Vor einem bezahlten Lauf über die Liste nachsehen** (`get_list`): Was Fehltreffer, bekannt oder gesperrt ist, soll keine Spalte und keine Adresssuche kosten. Markiere die Leads, die weiterlaufen sollen, in einer eigenen Spalte (`bulk_set_lead_attributes`) und gib dem Lauf die Bedingung mit (`where`). Gesperrte Leads reicherst du nie an, bekannte nur auf Wunsch. Still gelöscht wird nichts.
+- **Vor einem bezahlten Lauf**, auch bei einer bestehenden Liste, `get_list` seitenweise lesen. `schon_bekannt` ist nur eine Zahl. Vergleiche die Identitäten mit dem Ausgangsbestand, in der Liste `contactStatus` und `personKey` prüfen. Gesperrte nie, bekannte unkontaktierte Leads nur bei ausdrücklichem Bestandsauftrag anreichern. Für eine gemischte Liste nach Schreibfreigabe nur erlaubte IDs mit `bulk_set_lead_attributes` in einer neuen, auftragsspezifischen Auswahlspalte markieren. `where` auf genau diesen Wert setzen. Ist das nicht möglich, nur einzeln arbeiten. Keine stillen Löschungen.
+- **Personen:** Name plus Firmendomain identifiziert die Person, nicht die Domain allein. `import_data_rows` übernimmt Personen mit `email=null`. Der Name ist nicht automatisch `lead.decision_maker`. Nimm Name, Rolle, gefundene Adresse und Beleg derselben Person, soweit vorhanden, gemeinsam über `mapping.columns` als Textspalten mit. Nie Rollen und Adressen unterschiedlicher Personen verbinden. Fehlende Werte offenlassen. Für die Suche den tatsächlichen Namensschlüssel in `{{lead.attr.<Schlüssel>}}` verwenden.
 - Nie Zeilen von Hand durch den Chat tragen, wenn es `import_data_rows` gibt und die ganze Antwort gemeint ist.
 
 Mehrere Quellen in eine Liste sind in Ordnung. Halte in der Liste fest, woher sie kommt (`source` von `create_list`).
 
 ## Schritt 6: Spalten ergänzen
 
-Eine Spalte lohnt sich, wenn sie die Auswahl ändert (Größe, Pflichtmerkmal) oder der Mail einen ehrlichen Aufhänger gibt (Bewertung, offene Stelle, Anzeige). Sonst kostet sie nur.
+Prüfe vor jedem Abruf, welche Felder der Import oder die Suche schon liefert. Google-Note und Bewertungszahl aus Karten nicht nachkaufen. `get_list` liefert keine eigenen Spalten. Sieh in der gespeicherten Antwort oder, wo zugänglich, in `get_lead_data` nach. Bei `hinweis_schon_vorhanden` und `schon_vorhanden_in` erst die vorhandenen Werte prüfen. Bezahle nur für echte Lücken, die Auswahl oder Ansprache ändern.
 
 1. Werkzeug wählen: `get_data_catalog_guide` nennt unter `columns`, was sich bewährt hat. Sonst `search_data_tools`.
 2. An einem Lead mit `run_data_tool` proben. In `_ds` steht, welche Quelle geliefert hat und was sie gekostet hat. Daraus folgen der Deckel je Zeile und der Pfad des Felds.
@@ -149,7 +150,7 @@ Eine Spalte lohnt sich, wenn sie die Auswahl ändert (Größe, Pflichtmerkmal) o
 
 ## Schritt 7: Ansprechpartner und Adresse
 
-Das ist der teuerste Schritt. Fang mit der einen zuständigen Person je Firma an, und oft erst für die Firmen, die die Qualifizierung bestanden haben. Will der Nutzer mehrere Rollen je Firma, plane und bepreise sie getrennt.
+Dieser Schritt kann einen großen Teil des Budgets kosten. Fang mit der einen zuständigen Person je Firma an, und oft erst für die Firmen, die die Qualifizierung bestanden haben. Will der Nutzer mehrere Rollen je Firma, plane und bepreise sie getrennt.
 
 | Firma | Person finden | Adresse |
 |---|---|---|
@@ -158,7 +159,7 @@ Das ist der teuerste Schritt. Fang mit der einen zuständigen Person je Firma an
 | Bestimmte Rolle (Vertriebsleitung, Marketing) | Personensuche von „Leads finden“ mit den Domains der Firmen (`lists.domains`) und einer Liste von Titeln, sonst die Personensuche des Katalogs | wie oben. Findet sich die Rolle nicht, sag es, statt eine andere Rolle auszugeben |
 | Personen sind schon Leads (Personensuche von „Leads finden“) | steht am Lead | E-Mail-Suche nach Angebot (`outreach-personensuche`) |
 
-- **Prüfen:** als eigener Schritt über die Spalte, nicht im selben Abruf wie die Suche. Das ist billiger und bringt je Adresse ein Urteil. Nur „valid“ bestätigt. „catch_all“, „risky“ und „unknown“ sind unbestätigt und werden so berichtet. Vor dem Versand prüft auch `outreach-launch` die Adressen der Kampagne (`quote_address_check`).
+- **Prüfen:** Bei einer Liste zuerst Adressen finden, dann die belegten Kandidaten gesondert prüfen. Im Katalog zählt nur `adresse_urteil: bestaetigt` für genau diese Adresse, nicht `verified` oder ein Quellfeld. Bei fehlendem Urteil, Sammeldomain oder unklarer Zuordnung nicht als persönlichen Kontakt zählen. Eine bestätigte Sammeladresse bleibt eine Sammeladresse. Die gewünschte Person, Funktion und Firmenzugehörigkeit separat belegen. Bei der Kampagnenprüfung die mögliche automatische Übertragung vorab nach `outreach-launch` klären.
 - **Eine Adresse auf einer anderen Domain** als der Firma (`adresse_unsicher`) ist keine Firmenadresse, auch wenn die Prüfung sie gültig nennt.
 
 **Eine Adresse in einer Spalte ist noch keine Versandadresse.** `apply_data_tool` schreibt in Spalten der Liste, nicht in das Adressfeld des Leads. Angeschrieben wird nur, was am Lead selbst steht. Dorthin führen drei Wege:
@@ -166,10 +167,10 @@ Das ist der teuerste Schritt. Fang mit der einen zuständigen Person je Firma an
 | Weg | Wann | Was passiert |
 |---|---|---|
 | E-Mail-Suche der Personensuche (`quote_people_email_search`, `outreach-personensuche`) | Die Leads sind Personen aus der Personensuche | Die bestätigte Adresse wird am Lead gesetzt. Für Mengen der einfache Weg |
-| Recherche der Kampagne (`outreach-pipeline`) | Firmen-Leads mit eigener Website | Die Recherche sucht die Kontaktadresse auf der Website und setzt sie am Lead. Wer ohnehin einen Lauf plant, braucht hier keine eigene Adresssuche |
+| Recherche der Kampagne (`outreach-pipeline`) | Firmen-Leads mit eigener Website | Die Recherche sucht die Kontaktadresse auf der Website und setzt sie am Lead. Vor einem separaten Kauf prüfen, ob die Recherche reicht |
 | Adresse aus dem Datenkatalog an den Lead schreiben: `write_lead_details(campaign_id, lead_id, fields={"bestEmail": …})` | Du hast für ausgewählte Leads eine Adresse über den Katalog gefunden und geprüft | Ein eigener Schreibauftrag des Nutzers, je Lead ein Aufruf, in einer Kampagne. Nur Adressen mit bestandener Prüfung, nie eine geratene |
 
-Für den dritten Weg gilt: Sag dem Nutzer, für wie viele Leads du schreibst, und warte auf sein Ja. `address_conflict` heißt, ein anderer Lead trägt die Adresse schon: nichts wurde geschrieben, den Fall nennen. Während ein Lauf der Kampagne qualifiziert oder recherchiert, lehnt der Server ab (`lead_run_active`). Hat der Lead schon eine andere Adresse, wechselt `switch_primary_email` nur zwischen Adressen, die am Lead bereits gefunden sind. Lies danach nach, ob die Adresse am Lead steht (`get_list` zeigt `sendingEmail`); `skipped_fields` nennt, was der Server nicht übernommen hat. Eine vorhandene Versandadresse nie still wechseln. Für Hunderte Leads ist dieser Weg mühsam: Dann nimm einen der ersten beiden.
+Für den dritten Weg zuerst die gesondert bestätigte Kampagnenübernahme abschließen. `get_list` und `get_lead_data` prüfen, nur für `not_contacted` ohne vorhandene Versandadresse weitermachen. Nach Bestandsabgleich und ausdrücklichem Ja zu den gezeigten Änderungen mit `mode="patch"` nur die belegte persönliche Adresse auf der richtigen Firmendomain setzen. Keine bestehende Adresse oder manuelle Wahl überschreiben. Bei `contact_gate`, `lead_run_active`, `address_conflict`, `skipped_fields` oder Warnungen den Fall stoppen und klären. Danach `sendingEmail` mit `get_list` nachlesen und exakt abgleichen. Eine Spalte ändert weder Versandadresse noch Freigabestatus.
 
 Ein Lead zählt erst als anschreibbar, wenn die geprüfte Adresse am Lead steht. Halte im Bericht auseinander: Person gefunden, Adresse gefunden, Adresse bestätigt, Adresse am Lead.
 
@@ -200,18 +201,18 @@ Die Übergabe an eine Kampagne ist ein eigener Auftrag: `outreach-lists` (Liste 
 | **„Website“ ist nicht immer eine eigene Website** | Buchungsportale, Terminlinks, Kurzlinks und Sammelseiten stehen im Website-Feld. Aussortieren, bevor eine Spalte darauf läuft |
 | **Inhaber aus dem Impressum, nicht aus Personendaten** | Für Kleinbetriebe lieferten Personendaten Monteure und Projektleiter. Das Impressum nannte die Vertretung in rund drei von vier lesbaren Fällen |
 | **Der Pfad zum Impressum wechselt** | `/impressum`, `/impressum.html` oder ein Link von der Startseite. `target_not_found` kostet nichts und heißt: andere Seite nehmen |
-| **Größenangaben sind Bänder** | „11 bis 50“, „51 bis 200“. Für kleine Betriebe fehlen sie meist. Zwei Quellen widersprechen sich oft. Nie „genau 10 bis 100 Mitarbeiter“ zusagen. Als Näherung für lokale Betriebe taugt die Zahl der Bewertungen |
-| **„Gedeckelt“ ist nicht „kein Treffer“** | Quellen wurden wegen des Deckels nicht gefragt. `naechste_quelle_ab_credits` nennt den Deckel, mit dem die nächste gefragt wird. Entweder damit wiederholen oder als offen berichten |
+| **Größenangaben sind Bänder** | Nur als Hinweis nutzen. Teamseite und Standort prüfen. Bei widersprüchlichen oder fehlenden Angaben bleibt die Größe offen. |
+| **„Gedeckelt“ ist nicht „kein Treffer“** | Nicht alle Quellen wurden gefragt. `naechste_quelle_ab_credits` zeigt den nächsten Deckel. Eine Erhöhung kann neu kosten. Nur im freigegebenen Rahmen nach Kostenhinweis oder als offen berichten. |
 | **Den Deckel je Zeile an der Probe ausrichten** | Ein zu knapper Deckel lässt still die brauchbare Quelle aus, und billigere liefern fast nichts. In der Probe lesen, welche Quelle geliefert hat, den Deckel knapp darüber setzen, notfalls diese Quelle mit `prefer` nennen |
-| **Den Spaltenschlüssel nehmen, nicht den Anzeigenamen** | Der Server legt eine neue Spalte unter einem eigenen Schlüssel an und nennt ihn in der Antwort. Für die Fortsetzung, für `where` und für `{{lead.attr.<Schlüssel>}}` genau diesen Schlüssel verwenden, sonst entsteht eine zweite Spalte oder „Eingabe fehlt“ |
+| **Spaltenschlüssel merken** | Bei eindeutigen Spalten geht auch der Name. Für Fortsetzung, `where` und Platzhalter den Schlüssel aus `spalte` bzw. `spalten` nehmen. Bei `column_ambiguous` nicht raten. |
 | **Das Prüfurteil gilt, nicht das Feld der Quelle** | Einzelne Quellen melden „geprüft“ auch bei Adressen, die die Prüfung unsicher oder ungültig nennt |
 | **Der erste Kartentreffer kann der falsche Betrieb sein** | Eine Note aus „Firmenname plus Ort“ stammt vom ersten Treffer, bei Konzernen von einer Filiale. Stichprobe machen und die Note nicht ungeprüft in eine Mail schreiben |
-| **Seitentext gehört nicht in eine Spalte** | Ohne Pfad schreibt der Listenlauf die ganze Antwort. Für eine Spalte ein einzelnes Feld wählen. Ein Impressum einzeln lesen und selbst auswerten: Das kostet einen Bruchteil der strukturierten Auslese |
+| **Seitentext gehört nicht in eine Spalte** | Für `result_path` ein einzelnes Feld wählen. Bei `pfad_waehlen` oder `wert_zu_lang` den Pfad anhand der gespeicherten Antwort prüfen. |
 | **Titel als Liste, nicht als Freitext** | Die Personensuche des Katalogs fragt mit Freitext die Quellen nicht, die nach Titel suchen. Titel in Deutsch und Englisch aufzählen und `company_domain` mitgeben |
 | **Bei der Google-Suche kurze Begriffe** | Lange Sätze driften nach wenigen Treffern zu Marktplätzen und Netzwerken ab. Mehrere kurze Abfragen schlagen eine lange |
 | **Lange Antworten schlank lesen** | Manche Quellen liefern sehr große Antworten. Eine Quelle mit Feldauswahl nehmen oder mit `get_data_order` nur ein Feld über alle Zeilen lesen (Pfad mit Stern) |
 | **`find_companies`: den Satz ändern, nicht blättern** | Land, Größe und konkrete Leistungswörter in den Satz. Ein Branchenwort allein holt Firmen, die es nur im Namen tragen. Portale und Verbände stehen oft vorn |
-| **Denselben Abruf wiederholen, nie neu bestellen** | Bei `outcome_unclear` und `laeuft` kommt die Antwort unter demselben Abruf nach und kostet nicht doppelt |
+| **Offene Abrufe zuerst klären** | Bei `outcome_unclear` und `laeuft` erst nachlesen und nur den offenen Abruf unverändert nachfragen. Keine neue Bestellung und keine Endlosschleife. |
 
 ## Ehrliche Grenzen
 

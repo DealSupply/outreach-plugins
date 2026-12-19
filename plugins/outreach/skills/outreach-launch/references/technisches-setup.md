@@ -102,7 +102,7 @@ Wer die Limits pro Inbox erhöht, statt Inboxen hinzuzufügen, verbrennt Domains
 
 Eine hohe Bounce Rate zerstört die Reputation schneller als schlechte Copy. Deshalb gehört Verifizierung zum Setup, nicht zur Optimierung:
 
-- [ ] Alle Adressen vor dem Versand prüfen: in DealSupply über die Adressprüfung der Kampagne (`outreach-launch`, Phase 2) oder beim Bau der Liste (`outreach-data`, Schritt 7), sonst in Instantly
+- [ ] Alle Adressen vor dem Versand prüfen: in DealSupply über die Adressprüfung der Kampagne (`outreach-launch`, Phase 2) oder beim Bau der Liste (`outreach-data`, Schritt 7)
 - [ ] Zielwert: Bounce Rate unter 3 %, besser unter 1 %
 - [ ] Adressen ohne klares Ergebnis („unknown", „risky") aussortieren, nicht mitsenden
 - [ ] Rollen-Adressen wie info@, kontakt@, office@ nur bewusst nutzen - sie bouncen selten, landen aber oft bei niemandem

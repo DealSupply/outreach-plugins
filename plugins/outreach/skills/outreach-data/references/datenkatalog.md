@@ -23,9 +23,9 @@ Nicht jeder Server hat alle acht. Was fehlt, steht nicht in der Tool-Liste und w
 
 ## Suchen, lesen, aufrufen
 
-1. `search_data_tools` mit der Aufgabe in einfachen Worten. Nenn auch das Ergebnis, das du brauchst: „E-Mail prüfen Sammeldomain“ findet anderes als „E-Mail prüfen“.
-2. `get_data_tool` für Eingaben, Preisregel, Optionen, Varianten und die Rangfolge der Quellen.
-3. `open_data_order` einmal je Aufgabe: Zweck und Obergrenze. Gib dem Nutzer den Freigabe-Link, nenn Zweck und Obergrenze und warte auf sein Ja. Innerhalb des Rahmens arbeitest du danach frei.
+1. `search_data_tools(query)` mit Aufgabe und gewünschtem Ergebnis. Bei `closest` Eignung prüfen, bei `none` enger formulieren. Die Antwort nennt `tool_id`.
+2. `get_data_tool(tool_id)` lesen. Prüfe `standardwerte`, `braucht`, `optionen` und `deckel_regel`. Bei Google- und Kartenabfragen Land und Sprache explizit gemäß Schema setzen, etwa `country: "de"`, `language: "de"` für Deutschland statt der Vorgaben `us` und `en`. Nur Quellen vergleichen, die diese Aufgabe und Eingaben unterstützen.
+3. `open_data_order(purpose, max_credits)` mit Zweck und fester Auftragsgrenze. `freigabe_link` weitergeben. Nur bei `freigabe: erteilt` in der App im vereinbarten Rahmen arbeiten. Kostenpflichtige Proben vorher beziffern. Das Ja zur Menge gesondert einholen.
 4. `run_data_tool` mit der `order_id` aus Schritt 3, der Kennung und der Aufrufvorlage. Ändere in der Vorlage nur die Werte, die deine sind. Ein Methoden- oder Auswahlname darin ist wörtlich gemeint. **Lies zuerst `ausgang`**, das erste Feld der Antwort.
 5. `get_data_order` zeigt Verbrauch, Rest und gespeicherte Antworten. Am Ende mit `close: true` beenden, dann wird der Rest der Reservierung frei.
 
@@ -38,12 +38,12 @@ Findet die Suche nichts (`verdict: none`), frag anders: kurze englische Aufgaben
 | `treffer` | Eine Quelle hat geliefert | Hinweise und Warnungen lesen, dann verwenden |
 | `unsicher` | Geliefert, aber schwach (Adresse auf anderer Domain) | Als unbestätigt behandeln |
 | `kein_treffer` | Jede Quelle wurde gefragt, keine hat etwas | Als „kein Treffer“ berichten |
-| `gedeckelt` | Quellen wurden wegen `max_credits` **nicht gefragt** | **Nie als „kein Treffer“ berichten.** Denselben Abruf mit `max_credits` ab `naechste_quelle_ab_credits` wiederholen, oder sagen, dass die Suche am Deckel endete |
-| `unvollstaendig` | Kein Fund, eine Quelle ist ausgefallen | Später wiederholen oder als offen berichten |
+| `gedeckelt` | Quellen wegen `max_credits` ausgelassen | Kein „kein Treffer“. `naechste_quelle_ab_credits` lesen. Ein höherer Deckel kann neu kosten. |
+| `unvollstaendig` | Eine Quelle ist ausgefallen | Das Teilergebnis bleibt gespeichert. Nicht identisch in Schleife fragen. Alternative nur nach Kostenprüfung, sonst offen berichten. |
 | `laeuft` | Die Quelle arbeitet noch | Denselben Abruf später wiederholen |
 | `antwort` | Eine Einzelquelle hat geantwortet | Den Inhalt selbst beurteilen |
 | `abgelehnt` | Die Einzelquelle hat die Anfrage abgelehnt, oder ihre Antwort meldet einen eigenen Fehler | Grund im Ergebnis lesen, Eingaben korrigieren |
-| `gestoert` | Die Einzelquelle war gestört oder überlastet, deine Anfrage ist in Ordnung | Denselben Abruf später unverändert wiederholen oder eine andere Quelle nehmen |
+| `gestoert` | Störung oder Überlastung | Eine Wiederholung kann neu berechnet werden. Preis, Freigabe und Rest prüfen, sonst offenlassen. |
 
 ## Für gängige Aufgaben die Sammelwege nehmen
 
@@ -55,7 +55,7 @@ So läuft ein Sammelweg:
 
 - Gib, was du über den Gegenstand weißt, zum Beispiel `{full_name, domain}` oder `{linkedin_url}`. Die Antwort enthält `ergebnis` und `_ds` (welche Quelle geliefert hat, was versucht wurde, was jeder Versuch gekostet hat).
 - Ein Fehler oder Fehltreffer fällt zur nächsten Quelle durch, bis zum Deckel des Abrufs. Ein Fehltreffer kann etwas kosten. Option `waterfall: 0` hört beim ersten Fehltreffer auf.
-- **„Kein Treffer“ gilt nur bei `ausgang: kein_treffer`.** Bei `gedeckelt` wurden Quellen wegen des Deckels nicht gefragt. `naechste_quelle_ab_credits` nennt die Credits, mit denen die nächste Quelle gefragt wird. Derselbe Abruf mit diesem `max_credits` läuft dann neu, bezahlte Treffer kosten nicht doppelt. Sagt `hinweis_deckel`, dass dieser Deckel über dem Rest des Auftrags liegt, ist die nächste Quelle in diesem Auftrag nicht mehr erreichbar: Sag es dem Nutzer.
+- **„Kein Treffer“ gilt nur bei `ausgang: kein_treffer`.** Prüfe `_ds.dropped`, `hinweis_deckel` und die verfügbaren Quellen. Der Deckel gilt für die Summe aller Versuche einschließlich Vormerkungen, nicht nur für den Preis der bevorzugten Quelle. Reicht der Auftragsrest nicht, bleibt der Schritt offen.
 - Filter wirken nur bestmöglich: `warnung_filter` nennt, was eine gefragte Quelle nicht angewendet hat. Prüf die Zeilen selbst, oder setz `strict_filters: 1`. Dann werden Quellen ausgelassen, die den Filter nicht kennen oder nur als Hinweis nehmen (mit Grund unter `_ds.dropped`). Auch dann gilt: Eine Quelle wendet einen Filter nach eigenem Maß an (Ort als Text, Größe in Größenklassen). Prüf die Zeilen, bevor du sie weitergibst.
 - Suchst du Personen einer Firma, gib `company_domain` mit. Der Katalog fragt dann nur Quellen, die eine Firma eingrenzen können. `warnung_firma_zeilen` nennt Zeilen, die trotzdem zu einer anderen Firma gehören: nicht verwenden.
 - Hast du bei der E-Mail-Suche eine Domain mitgegeben und es steht `adresse_unsicher` in der Antwort, liegt die Adresse auf einer anderen Domain, oft bei einem früheren Arbeitgeber. Behandle sie nicht als Firmenadresse. `domain_match: strict` sucht weiter, bis eine Adresse auf der Domain kommt.
@@ -63,13 +63,13 @@ So läuft ein Sammelweg:
 - `complete: 1` sucht weiter, bis alle Pflichtfelder gefüllt sind. `confirm: true` zählt eine E-Mail erst, wenn eine zweite Quelle dieselbe liefert.
 - `prefer` und `exclude` nehmen die Quellen eines Werkzeugs mit Schlüssel oder Namen, wie `get_data_tool` sie unter `quellen_in_reihenfolge` nennt. Damit holst du eine andere Quelle, wenn die erste unbrauchbar antwortet. Bevorzugen wirkt nur bei einer Quelle, die deine Eingaben annimmt (`nimmt` in `get_data_tool`). Sonst meldet die Antwort `hinweis_bevorzugt` mit dem Grund.
 - Für die nächste Seite einer Liste `next_cursor` aus dem Ergebnis als `cursor` mit denselben Eingaben zurückgeben. Folgeseiten gibt es nur bei einem Teil der Quellen. Die Kartensuche blättert nicht.
-- Steht `hinweis_laeuft` in der Antwort, läuft der Abruf noch und kann noch kosten: nicht neu bestellen, denselben Abruf später wiederholen. Erst dann steht fest, was er gekostet hat, und erst dann lässt sich der Auftrag beenden.
+- Bei `hinweis_laeuft` nicht neu bestellen. Den Stand zuerst im Auftrag prüfen. Ein offener Abruf kann noch kosten.
 
 ## Ein gefundener Kontakt ist kein bestätigter
 
-- Die E-Mail-Suche kann jeden Treffer im selben Aufruf prüfen (Option `verify: true`), gegen einen eigenen Preis. Er steht in der Preisangabe der Suche und kann auch ohne klares Urteil anfallen. `verify: strict` liefert nie eine Adresse, die die Prüfung „ungültig“ nennt. Maßgeblich ist `_ds.verification.verdict`, nicht das Feld der Quelle.
-- **Für eine Liste ist die Prüfung als zweiter Schritt besser:** erst die Adressen in eine Spalte suchen, dann die Prüfung als eigenen Lauf über diese Spalte. In den Messungen war das deutlich billiger und brachte für jede Adresse ein Urteil. Die Prüfung im selben Abruf blieb bei einem Teil der Adressen ohne Urteil.
-- Nur „valid“ bestätigt eine Adresse. „catch_all“ oder „accept_all“, „risky“ und „unknown“ sind unbestätigt. Eine Adresse, die keine Quelle geliefert hat (ein geratenes info@), ist kein Ergebnis.
+- Die Option `verify` kann bei der Suche zusätzlich kosten, auch ohne klares Ergebnis. Ausschlaggebend sind `adresse_urteil` und `adresse_urteil_grund`, weder `verified` noch `_ds.verification.verdict` allein. `davon_pruefung_credits` ist bereits im Abrufpreis enthalten.
+- **Für eine Liste** ist die Prüfung als eigener Schritt oft günstiger. An der Probe prüfen, wie viele eindeutige Urteile entstehen. Keine Garantie für ein nachträgliches Urteil.
+- Nur `adresse_urteil: bestaetigt` bestätigt das Postfach. `andere_domain`, `unbestaetigt`, `ungeprueft`, `ungueltig` und fehlendes Urteil nicht als bestätigt übernehmen. Auch bei separater Prüfung immer mit der ursprünglichen Firmendomain abgleichen. Ein gültiges Postfach belegt keine Rolle. Keine geratenen Adressen verwenden.
 - Meldet eine Antwort `hinweis_pruefung`, hat die Prüfung kein Urteil gebracht („unknown“, „pending“). Wiederhol nicht die Suche. Prüf genau diese Adresse einmal mit dem Prüf-Werkzeug (Option `decisive: true` fragt bis zu zwei weitere Prüfer). Bleibt das Urteil offen, gib die Adresse als unbestätigt weiter.
 - Prüf jede Adresse, bevor sie jemand benutzt, auch Zeilen aus einer Personen- oder Domainsuche.
 - Kauf denselben Fund nie zweimal.
@@ -96,7 +96,7 @@ So läuft ein Sammelweg:
 - Für große Mengen an Orten oder Firmen ist ein Sammelweg fast immer billiger als eine Einzelquelle mit hohem `limit`.
 - Vor einer Schleife über viele Eingaben erst wenige Aufrufe prüfen und dem Nutzer die erwartete Summe nennen.
 - Lehnt der Katalog einen Abruf ab, bevor er hinausgeht (Fehler wie `call_cap_exceeded`, `approval_required`, `order_exhausted`), kostet er nichts. Meldet dagegen die Quelle selbst eine Ablehnung oder einen Fehler (`ausgang: abgelehnt` oder `gestoert`, `hinweis_fehler`), gilt der Betrag unter `kosten_credits`: Er kann über null liegen.
-- Derselbe Abruf im selben Auftrag kommt aus dem Speicher (`wiederholung`) und kostet nicht noch einmal. Für die Abrechnung am Ende zählt `verbraucht_credits` des Auftrags.
+- Nur gespeicherte Antworten mit `wiederholung: true` sind sicher ohne Neukauf. Geänderte Optionen, `gestoert`, ein neuer Auftrag oder ein höherer Deckel nach `gedeckelt` können einen neuen Einkauf auslösen. Prüfe `vorgemerkt_credits` und `rest_credits`. Für die Abrechnung zählt `verbraucht_credits`.
 - Ein Auftrag ohne Bewegung wird nach einem Tag geschlossen. Ein Auftrag hat eine Höchstgrenze, das Konto ein Monatslimit. Beide nennt der Server, wenn sie greifen.
 
 ## Kosten im Griff halten
@@ -140,7 +140,7 @@ Weitere Hinweise in Antworten:
 - Es gelten die Regeln des Imports: `schon_bekannt` (nicht doppelt angelegt, aber in die Liste gehängt), `gesperrt` (der Lead steht in der Liste und bleibt gesperrt), `ueber_kontolimit` (kein Platz mehr, nicht angelegt), `doppelt_in_der_antwort`. Diese Zähler nennst du dem Nutzer.
 - Die Übernahme kostet keine Credits und geht auch aus einem beendeten Auftrag. Je Aufruf gehen höchstens 1.000 Zeilen: Danach derselbe Aufruf mit `offset` aus `weiter_offset` und mit der `list_id` aus der ersten Antwort (`liste.id`), nicht noch einmal mit `list_name`.
 - `mapping_incomplete`: Die Zuordnung reicht nicht für einen Lead, mit der Vorschau korrigieren. `call_not_finished`: Der Abruf hat noch keine Antwort, erst ihn zu Ende bringen. `lead_limit_reached`: Kein Platz für einen neuen Lead, nichts wurde übernommen. `ueber_kontolimit` in der Antwort heißt dagegen: Ein Teil blieb draußen.
-- Eine Person wird ein Lead mit Name, Rolle und Firmendomain, ohne Adresse.
+- Eine Person wird über Name und Firmendomain als eigener Lead erkannt. Sie hat danach `email=null`. Name, Rolle, Adresse und Beleg derselben Zeile bewusst als zusätzliche Felder sichern. Vor Übernahme mit dem Ausgangsbestand und vor bezahlter Ergänzung mit der berechtigten Auswahl abgleichen (Schritt 5).
 
 Fehlt `import_data_rows` in der Tool-Liste, übernimmst du die geprüften Zeilen mit `import_leads` (`outreach-import`), in kleinen Paketen. Das passt für Firmen mit Website. Mehrere Personen derselben Firma ohne E-Mail lassen sich so nicht als getrennte Leads anlegen: Dafür ist die Personensuche von „Leads finden“ der Weg.
 
@@ -148,17 +148,19 @@ Fehlt `import_data_rows` in der Tool-Liste, übernimmst du die geprüften Zeilen
 
 `apply_data_tool` ruft ein Werkzeug je Lead einer Liste ab und schreibt Felder der Antwort in Spalten.
 
-- Eingaben mit Platzhaltern: `{{lead.domain}}`, `{{lead.website}}`, `{{lead.company}}`, `{{lead.email}}`, `{{lead.city}}`, `{{lead.phone}}`, `{{lead.decision_maker}}`, `{{lead.attr.<Schlüssel>}}` für eine andere Spalte. Gemeint ist der Schlüssel der Spalte, nicht ihr Anzeigename.
-- `column` ist der Name der Spalte, `result_path` das Feld des Ergebnisses, zum Beispiel `email`. Der Pfad zählt ab `ergebnis` (also `email`, nicht `ergebnis.email`). Beim Nachlesen mit `get_data_order` beginnt `path` dagegen mit `ergebnis.`. Die Spalte muss Text aufnehmen. Eine neue Spalte legt das Werkzeug als Textspalte an und nennt ihren Schlüssel: Diesen Schlüssel für alles Weitere verwenden. Ohne `result_path` landet die ganze Antwort in der Spalte, das will man fast nie.
+- In `params` stehen z. B. `{{lead.domain}}`, `{{lead.website}}`, `{{lead.company}}`, `{{lead.email}}`, `{{lead.city}}`, `{{lead.phone}}`, `{{lead.decision_maker}}` und `{{lead.attr.<Schlüssel>}}`. Ein importierter Personenname füllt nicht automatisch `decision_maker`. Bei `unknown_placeholder` Eingaben nach Schema korrigieren. Bei `eingabe_zu_gross` die Vorlage verkleinern.
+- `column` nimmt einen Namen oder Schlüssel. Eindeutige Schreibweisen können dieselbe Textspalte treffen. Nutze danach `spalte` statt `spalte_name`, bei mehreren die Schlüssel aus `spalten`. Bei `column_ambiguous` den richtigen Schlüssel auswählen. Die Spalten gehören zum Lead, nicht nur zu dieser Liste.
+- `result_path` beginnt innerhalb von `ergebnis`, etwa `email`. `get_data_order.path` dagegen beginnt mit `ergebnis.`. Ein Stern wie `results.*.title` verbindet Einzelwerte. Kein Objekt, keine Liste und höchstens 2.000 Zeichen pro Zelle. Bei `nicht_geschrieben` die Felder und `hinweis_pfad` lesen. `pfad_waehlen` verlangt einen neuen Lauf mit passendem Pfad. Bei `wert_zu_lang` bleibt die betroffene Zelle leer, nach mehreren zu langen Werten kann der Lauf anhalten. Einen kürzeren passenden Wert aus der gespeicherten Antwort wählen.
+- Werte über `ergebnisse[].wert` bzw. `werte` oder in der Kampagne über `get_lead_data` prüfen. `get_list` und `export_leads` liefern keine eigenen Spalten. Ein Prüfurteil außerhalb von `ergebnis` nicht als `result_path` raten. Hinweise der Einzelantwort über den gespeicherten Abruf lesen. Fehlt die Zuordnung zur Zeile, bleibt die Adresse offen.
 - **Mehrere Spalten in einem Lauf:** `columns` (Liste aus `column` und `result_path`, bis zu acht). Ein Abruf je Lead füllt sie alle.
 - **Nur für ausgewählte Leads:** `where` mit `{column, is: filled | empty | equals, value}`, über eine Spalte der Liste oder ein festes Feld (`lead.website`, `lead.email` und weitere). Leads, die die Bedingung nicht erfüllen, kosten nichts. So läuft ein zweiter Schritt nur für die Leads, die der erste ausgewählt hat.
 - Nur Lücken werden gefüllt (`only_missing` ist an). Vorhandene Werte überschreibst du nur auf ausdrücklichen Wunsch. Ein Lead ohne Wert für einen Platzhalter wird übersprungen (`eingabe_fehlt`).
 - Je Zeile steht ein `ausgang`: `geschrieben`, `kein_wert`, `gedeckelt`, `ziel_fehlt`, `schon_gefuellt`, `eingabe_fehlt`, `bedingung_nicht_erfuellt`, `fehler` und weitere. `gedeckelt` ist kein „kein Treffer“: Für diese Zeile wurden Quellen wegen `max_credits_per_row` nicht gefragt. `ziel_fehlt` heißt: Die Seite oder den Eintrag dieses Leads gibt es nicht. Das ist eine Antwort, kein Fehler, und ein neuer Lauf ändert daran nichts.
-- Über eine Liste lässt der Server Quellen aus, die auch ohne Treffer berechnen (`hinweis_quellen` nennt sie). `paid_misses: true` fragt sie trotzdem, eine Quelle in `prefer` wird immer gefragt.
+- `paid_misses: false` ist keine Garantie für kostenlose Fehltreffer. Quellen mit Preis je Aufruf bleiben normalerweise weg, außer bei `prefer` oder wenn keine passende Alternative übrig bliebe. Prüfe `hinweis_quellen`, im Hintergrund `ausgelassene_quellen`. `paid_misses: true` nur bei begründetem Bedarf innerhalb der Freigabe.
 - Erst an einem Lead mit `run_data_tool` proben, dann dem Nutzer Preis je Lead und Summe nennen, dann die Liste.
-- `fehlgeschlagen_lead_ids` nennt Leads, deren Abruf scheiterte. Sie bleiben leer. Im Sofortlauf holt sie erst ein neuer Durchgang ohne `after_lead_id` nach, im Hintergrundlauf das Fortsetzen.
+- `fehlgeschlagen_lead_ids` nennt fehlgeschlagene Abrufe. Im Sofortlauf erst die Ursache klären, dann bei Bedarf ohne `after_lead_id` gezielt für die offenen Zeilen wieder ansetzen.
 - Eine so geschriebene Adresse ist gefunden, nicht bestätigt. Und sie steht in einer Spalte der Liste, nicht im Adressfeld des Leads: Angeschrieben wird sie erst, wenn sie am Lead steht (Schritt 7 im Skill).
-- Der Lauf geht über alle Leads der Liste, auch über bekannte und gesperrte, die eine Übernahme mit in die Liste gehängt hat. Wer nur eine Auswahl bezahlen will, markiert sie in einer Spalte und gibt `where` mit.
+- Der Lauf würde auch bekannte und gesperrte Leads der Liste bearbeiten. Vor der ersten Probe nur die geprüfte Auswahl `not_contacted` mit `where` einschließen. Ohne sichere Auswahl keinen Listenlauf starten.
 
 **Zwei Arten zu laufen:**
 
@@ -170,7 +172,10 @@ Fehlt `import_data_rows` in der Tool-Liste, übernimmst du die geprüften Zeilen
 | Stand | steht in der Antwort | `get_data_order` mit `run_id`, nicht öfter als `naechste_abfrage_in_sekunden` |
 | Abbruch | nicht nötig | `get_data_order` mit `run_id` und `cancel_run: true` |
 
-Ein Hintergrundlauf hält von selbst an: an der Obergrenze des Auftrags (`angehalten_wegen: obergrenze`), nach drei Fehlern in Folge und wenn sein Werkzeug schließt. Ein angehaltener oder abgebrochener Lauf geht mit `apply_data_tool`, `run_id` und der `order_id` weiter, die ab jetzt zahlt, auch ein neuer Auftrag. Leads mit Ausgang werden nicht noch einmal gekauft. Mit einem höheren Deckel je Zeile laufen die gedeckelten neu. Solange ein Lauf in eine Spalte schreibt, lehnt der Server einen zweiten in dieselbe Spalte ab (`run_running`), und der Auftrag lässt sich nicht beenden. Leads, die nach dem Anlegen des Laufs in die Liste kommen, gehören nicht dazu. Die Jobs-Seite der App zeigt den Lauf als „Liste anreichern“.
+Stand immer mit `get_data_order(order_id, run_id)` lesen, auch beim Abbruch mit `cancel_run: true` nur auf Wunsch. Bereits laufende Abrufe können noch kosten. `nachlese` abwarten. Pro Spalte kann nur ein Lauf gleichzeitig schreiben, auch listenübergreifend. Später hinzugekommene Leads sind nicht enthalten.
+
+- `angehalten` oder `abgebrochen`: Grund und Rest prüfen, bei `run_stopping` warten. Nur nach Zustimmung mit `apply_data_tool(order_id, run_id)` fortsetzen. Ein anderer zahlender Auftrag benötigt eigene Freigabe. Nur Fehler, gestörte und bei höherem Deckel zuvor gedeckelte Zeilen können erneut gekauft werden, dazu noch nicht bearbeitete Zeilen. `naechste_quelle_ab_credits_je_zeile` nennt die Schwelle. Bei `preis_ueber_deckel` stoppen, tatsächliche Kosten zeigen und nicht automatisch fortsetzen.
+- `fertig` ist nicht fortsetzbar (`run_finished`). Offene Zeilen, `pruefung_offen` und fehlende Werte berichten. Erst nach neuer Entscheidung einen gezielten Folgelauf für Lücken vorbereiten. Den Auftrag separat ohne `run_id` schließen.
 
 Wie lange es dauert, hängt am Werkzeug: Ein Firmenprofil kommt in wenigen Sekunden, eine E-Mail-Suche braucht je Zeile eher eine halbe Minute. Die Probe nennt die Dauer für diesen Lauf.
 
@@ -188,7 +193,7 @@ Wie lange es dauert, hängt am Werkzeug: Ein Firmenprofil kommt in wenigen Sekun
 | `monthly_limit_reached` | Das Monatslimit des Kontos ist erreicht. Die Meldung nennt, was in diesem Monat noch geht |
 | `outcome_unclear` | Der Abruf kam nicht zurück und kann berechnet sein. Erst `get_data_order` lesen, dann genau denselben Abruf unverändert wiederholen: Er kostet nicht doppelt. Nicht in anderer Form neu bestellen |
 | `call_running` | Derselbe Abruf ist gerade unterwegs. Kurz warten, dann `get_data_order` |
-| `calls_running` beim Beenden | Ein Abruf ist noch offen. Ihn wiederholen, bis er eine Antwort hat, dann beenden |
+| `calls_running` beim Beenden | Status und Wartefrist lesen. Offene Abrufe höchstens gezielt unter demselben Schlüssel nachfragen. Keine Endlosschleife. Ist der Stand weiter unklar, Kosten und offene Reservierung berichten. Der Status `aufgegeben` bedeutet: keine Daten erhalten. |
 | `run_running` beim Beenden | Ein Listenlauf arbeitet noch. Abwarten oder abbrechen |
 | `run_stopping` | Der Lauf hat angehalten, aber ein Abruf ist noch unterwegs. Warten und mit `get_data_order` und `run_id` nachlesen, erst dann fortsetzen, sonst wird ein Lead doppelt gekauft |
 | `unknown_tool`, `tool_not_available` | Die Kennung gibt es nicht oder das Werkzeug ist nicht offen. Neu suchen, nie eine Kennung aus dem Gedächtnis nehmen |

@@ -79,9 +79,27 @@ class Skill(unittest.TestCase):
         self.assertIn('keine Vorschrift', text)
         self.assertIn('Verbindlich sind das Angebot und die Preisangabe', text)
         zeilen = [z for z in text.splitlines() if z.startswith('| ') and not z.startswith(('| Zielgruppe', '|---'))]
-        self.assertGreaterEqual(len(zeilen), 21)
+        self.assertEqual(len(zeilen), 21)
+        gesamt = [0, 0, 0, 0]
         for zeile in zeilen:
-            self.assertEqual(zeile.count('|'), 6, zeile)
+            felder = zeile.strip('|').split('|')
+            self.assertEqual(len(felder), 7, zeile)
+            werte = [int(n) for n in felder[4].split('/')]
+            self.assertEqual(len(werte), 4)
+            self.assertEqual(sum(werte), 8, zeile)
+            gesamt = [a + b for a, b in zip(gesamt, werte)]
+            self.assertGreater(int(felder[5]), 0)
+        self.assertEqual(gesamt, [111, 26, 14, 17])
+
+    def test_freigaben_und_adressen(self):
+        text = skill('outreach-data')
+        for feld in ('not_contacted', 'contact_gate', 'sendingEmail', 'adresse_urteil: bestaetigt',
+                     'email=null', 'mapping.columns', 'max_per_search', 'get_people_search', 'account.free_slots'):
+            self.assertIn(feld, text)
+        anleitung = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for feld in ('standardwerte', 'spalte_name', 'wert_zu_lang', 'pfad_waehlen', 'ausgelassene_quellen',
+                     'preis_ueber_deckel', 'run_finished', 'adresse_urteil_grund', 'andere_domain'):
+            self.assertIn(feld, anleitung)
 
     def test_grenzen_nennen_einen_ausweg(self):
         text = (DATA / 'references/grenzen.md').read_text(encoding='utf-8')

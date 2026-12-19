@@ -55,26 +55,11 @@ Große Städte zum Planen:
 
 ## Typische Treffer, die keine Leads sind
 
-Vor einer Spalte oder Adresssuche aussortieren. Beispiele für den deutschsprachigen Raum:
-
-| Gruppe | Beispiele |
-|---|---|
-| Verzeichnisse und Bewertungsportale | gelbeseiten.de, 11880.com, dasoertliche.de, yelp.de, golocal.de, meinestadt.de, cylex.de, kununu.com, trustpilot.com, provenexpert.com, northdata.de, wlw.de |
-| Vermittlungs- und Auftragsportale | myhammer.de, check24.de, aroundhome.de, houzz.de, wirsindhandwerk.de |
-| Jobbörsen | indeed.com, stepstone.de, monster.de, xing.com, linkedin.com, arbeitsagentur.de |
-| Marktplätze, Ketten und Preisvergleiche | amazon.de, ebay.de, kleinanzeigen.de, etsy.com, otto.de, zalando.de, idealo.de, billiger.de und die großen Filialisten |
-| Netzwerke und Medien | facebook.com, instagram.com, youtube.com, tiktok.com, pinterest.de, wikipedia.org, reddit.com, Nachrichtenseiten |
-| Stadt- und Regionalportale | Seiten nach dem Muster `<stadtname>.de`: Sie sind Verzeichnisse, keine Betriebe |
-| Verbände | Kammern, Innungen, Fachverbände, außer die Zielgruppe sind Verbände |
-| Herstellerverzeichnisse | Partnersuchen großer Hersteller. Die gelisteten Betriebe tauchen mit eigener Domain ohnehin auf |
-| Buchungsportale statt Website | Termin- und Buchungsdienste, bei denen ein Betrieb nur ein Profil hat |
-| Plattformen selbst | Die Domain eines Baukastens oder Shopsystems. Die Adresse eines Kunden darunter ist dagegen eine eigene Website |
-
-Rutscht in einer Probe ein neues Portal durch, merk es dir für diese Aufgabe und nimm es aus allen weiteren Treffern.
+Prüfe vor der bezahlten Ergänzung, wen die gefundene Website tatsächlich vertritt. Ein Branchenverzeichnis, Jobportal, Verband, Stadtportal oder Herstellerverzeichnis ist meist nur ein Hinweis auf einen gelisteten Betrieb. Das gilt nicht, wenn diese Betreiber selbst die Zielgruppe sind. Profil, Produkt und Anzeige nicht mit dem Unternehmen gleichsetzen. Prüfe die erreichbare Website, das Impressum und den Ort. Unterscheide den Sitz von einem Verkaufsgebiet, Serverstandort oder einer Niederlassung. Führe Filialen für den Firmenvergleich nach Betreiber zusammen. Bei anderen Ländern erst testen, ob die Quelle Ort und Sprache einhält.
 
 ## Außerhalb von Deutschland, Österreich und der Schweiz
 
-Die Kartensuche, die Personensuche und die ähnlichen Firmen von „Leads finden“ sind für den deutschsprachigen Raum gebaut. Für andere Länder ist der Datenkatalog der Weg. Dazu gibt es keine eigenen Messwerte: Sag das, bevor Geld fließt, und prob kleiner.
+Prüfe zuerst die unterstützten Länder und Eingaben des jeweiligen Werkzeugs. Für andere Regionen ist der Datenkatalog eine Option, keine Garantie. Fehlen passende Messwerte, nenne diese Grenze und starte mit einer kleinen Probe.
 
 - Begriffe in der Landessprache. Die Städte vom Nutzer bestätigen lassen.
 - Ein Impressum gibt es außerhalb des deutschsprachigen Raums selten. Die Kontaktseite lesen (`/contact`, `/contact-us`, `/about`). Rechne mit weniger Adressen je 100 Websites und plane die Rohmenge größer.
