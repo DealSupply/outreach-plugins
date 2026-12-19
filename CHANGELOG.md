@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: DS-636 (Quoten je angeschriebener Person)
+
+- **outreach 0.25.0** (0.23.0 und 0.24.0 tragen die offenen PRs #60 und #61): `outreach-analytics` erklärt die Zählweise ab MCP 4.99.0 (DS-621). Nenner jeder Antwortquote sind die angeschriebenen Personen (`reply_rates.contacted`, `new_leads_contacted_count`). Kontakte je Versandtag (`contacted_count`, `contacts`) und Mails (`emails_sent_count`) stehen ohne Quote daneben. Die Skills übernehmen `reply_rates`, statt selbst zu teilen, und nennen Öffnungs- und Klickquoten im Zeitraum nur als Näherung. Ändert Punkt 3 der Auswertung, nicht die Zeilen, die #55 (DS-608) umschreibt.
+
 ## In Vorbereitung: DS-617 (Land je Kampagne)
 
 - **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
