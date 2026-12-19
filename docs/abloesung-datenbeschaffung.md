@@ -59,11 +59,15 @@ Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenq
 
 ## Nachzuziehen außerhalb dieses Repos
 
-Die App kennt das Plugin `datenbeschaffung` an mehreren Stellen. **Reihenfolge beachten:** Solange die App das Paket noch als ZIP anbietet, schlägt der Download fehl, sobald der Ordner `plugins/datenbeschaffung` im Repo fehlt. Die App zuerst umstellen oder beides zusammen ausliefern.
+**Zuerst den Paketdownload umstellen.** Die App erstellt die ZIP-Datei aus dem bisherigen Plugin. Wird es vorher entfernt, schlägt der Download fehl.
 
-1. In „MCP & Skills“ den Download und die Installationsanleitung umstellen. Den neuen Download auch ohne das alte Verzeichnis prüfen, bevor es entfernt wird.
-2. Im Skill-Katalog `outreach-data` unter `outreach` aufnehmen. Einträge und Zähler des alten Pakets in beiden Sprachen ersetzen.
-3. Kurse, Hilfe und Beispiele zur Listenherkunft aktualisieren. Für Teilnehmende ohne Konto vor der Umstellung klären, wie sie weiterarbeiten können.
+| Bereich | Was sich ändern muss |
+|---|---|
+| Paketdownload | Den bisherigen Download entfernen oder auf `outreach` umstellen und die neue Datei prüfen. |
+| Einrichtung unter „MCP & Skills“ | Den alten Installationsbefehl, die Schaltfläche zum Herunterladen und den Zähler für das bisherige Paket entfernen. |
+| Skill-Katalog | `outreach-data` unter `outreach` aufnehmen. Das alte Plugin samt Referenzpaket aus der Übersicht entfernen. Beschreibungen und Einrichtungstexte auf Deutsch und Englisch aktualisieren. |
+| Videokurs | In den Kapiteln zur Einrichtung und zu „Leads finden mit KI“ die gezeigten Schritte, Schaubilder und Texte aktualisieren. Für Teilnehmer ohne DealSupply-Konto ausdrücklich erklären, welcher Weg entfällt. |
+| Hilfe und Beispiele | Die Anleitung zur Datenbeschaffung und die Beispiele zur Herkunft einer Liste an den neuen Ablauf anpassen. |
 
 ## Für Nutzer mit installiertem altem Plugin
 
