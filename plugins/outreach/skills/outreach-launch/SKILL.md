@@ -208,7 +208,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    - Beim Übertragen fragt die App (bzw. die Vorschau von `push_leads_to_instantly` mit `unchecked_addresses`)
      nach, wenn Versandadressen ungeprüft sind. Der E-Mail-Check steht im Reiter „Versand“ der Kampagne
      („Jetzt prüfen“, die App nennt dort die Credits, die er kostet) und als Power-up im Lauf
-     (`list_power_ups`). Nicht jedes Konto hat ihn; fehlt er, die Prüfung in Instantly einschalten.
+     (`list_power_ups`). Fehlt ein geeigneter DealSupply-Check, bleibt die Adresse ungeprüft. Nenne die betroffenen Leads und den Grund, etwa fehlenden Zugang oder eine ausstehende Kostenfreigabe. Keine externe Ersatzprüfung. Weder ein Prüfangebot noch ein fehlendes Werkzeug erlaubt die Übertragung.
    - Prüfen über den MCP (ab `address_check` in `ping.features`, MCP 4.74.0): `quote_address_check(campaign_id,
      lead_ids?)` (ohne `lead_ids` die freigegebenen Leads, die noch nicht in Instantly sind) nennt Zahl der
      Adressen und Credits (typisch und höchstens). Das dem Nutzer zeigen; erst nach seinem Ja

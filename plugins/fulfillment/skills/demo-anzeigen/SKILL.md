@@ -13,8 +13,8 @@ Werberegeln, Stellenanzeigen), `webseiten-bauplan.md` (Darstellung).
 ## Eingaben
 
 - Zugesagte Art, Anzahl, Format und Detail. Die Mengen unten sind Muster, keine Vorgabe gegen die Zusage.
-- Belegte Angaben zur ausgewählten Firma aus Website, Bewertungen oder vorliegendem Material. Keine Abrufe auf Vorrat.
-- Für Stellenanzeigen: die offene Stelle (Karriereseite, Jobportale, Recherche). Ohne erkennbare
+- Nur vorhandene, freigegebene Websiteauszüge, Bewertungen oder DealSupply-Belege zur ausgewählten Firma. Keine eigenen Abrufe.
+- Für Stellenanzeigen: die belegte offene Stelle aus diesen Unterlagen. Ohne erkennbare
   Stelle: den Nutzer fragen, welche Rolle typisch gesucht wird, und als Beispiel kennzeichnen.
 
 ## Steckbrief (5 Min.)
