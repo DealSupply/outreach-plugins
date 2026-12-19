@@ -127,6 +127,8 @@ Wie eine Liste entsteht, hängt am Weg:
 | `find_companies` | Legt **keine** Leads an. Entweder die Domains in die Personensuche geben (`lists.domains.include`, bis zu 50 je Suche), wenn du die Entscheider willst. Oder die ausgewählten Firmen mit ihrer Website über `import_leads` in eine Liste nehmen (`outreach-import`, kostet nichts) |
 | Datenkatalog | `import_data_rows(order_id, call)` übernimmt die Zeilen eines bezahlten Abrufs auf dem Server. Erst ohne `mapping` aufrufen: Die Antwort zeigt Vorschlag, Abdeckung je Feld und drei Beispiele. Dann mit `mapping` und `list_id` oder `list_name` |
 
+**Erst die Identität klären.** Eine Anzeige, ein Produkt oder eine Rezension ist noch keine Firma. Bei Marktplätzen zuerst fragen, ob Käufer, Händler oder Marken gemeint sind, und `references/rezepte.md` unter „Vom Signal zur Firma“ lesen. Ohne Website bei Kartenbetrieben `export_leads(format="json")` seitenweise lesen und `googlePlaceId` vergleichen. Im kompakten Index fehlt diese Kennung. Zwei leere Domains sind keine Dublette.
+
 **Vor jeder Übernahme**, auch vor automatischer Ablage, im gewählten Workspace einen Ausgangsbestand festhalten (`outreach-lists`, `export_leads(format="index")`, `check_leads_exist`, bei Personen zusätzlich Name und Firmendomain). Identitäten statt nur Summen sichern. Zeige Workspace, Ziel, Umfang, freie Plätze, Zuordnung und mögliche Teilübernahme. Eine Probe allein erlaubt keinen Import. Bei unklarem Bestand keine Firma als neu zählen. Vorher und nachher Sperren und Kontaktstatus prüfen, nur `not_contacted` weiterverarbeiten. Kontaktstatus nie ändern, auch nicht über eine neue Adresse umgehen.
 
 Was du bei `import_data_rows` wissen musst:
@@ -229,7 +231,7 @@ Die Übergabe an eine Kampagne ist ein eigener Auftrag: `outreach-lists` (Liste 
 
 ## Ehrliche Grenzen
 
-DealSupply liefert nicht alles. Die bekannten Lücken und was du dann anbietest, stehen in `references/grenzen.md`: vollständige Listen aller Shops eines Systems, Verkäufer auf eBay, Etsy nur über einen Umweg, vollständige Erhebung einer Region, verlässliche Größe kleiner Betriebe, Konten mit eigenem KI-Schlüssel und fremde Dateien. Der Wegweiser der App nennt unter `gaps` den Stand von heute.
+DealSupply liefert nicht alles. Die bekannten Lücken und was du dann anbietest, stehen in `references/grenzen.md`: vollständige Listen aller Shops eines Systems, Käufer auf Marktplätzen, Verkäufer auf eBay und Etsy nur über einen Umweg, vollständige Erhebung einer Region, verlässliche Größe kleiner Betriebe, Konten mit eigenem KI-Schlüssel und fremde Dateien. Der Wegweiser der App nennt unter `gaps` den Stand von heute.
 
 Sag eine Lücke, bevor Geld fließt, nicht danach. Biete den nächsten brauchbaren Ausschnitt an. Will der Nutzer etwas, das es nicht gibt, biete nach der Melde-Regel an, es als Wunsch an DealSupply zu melden.
 
