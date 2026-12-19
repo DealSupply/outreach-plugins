@@ -109,6 +109,15 @@ class Skill(unittest.TestCase):
         self.assertNotIn('`phone`, `email`', importweg)
         self.assertIn('Eine E-Mail allein reicht', importweg)
 
+    def test_fund_und_pruefung_ohne_optionale_nebenquellen(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        ablauf = text.split('**Regelfall für Listen:')[1].split('## Eingaben richtig senden')[0]
+        self.assertLess(ablauf.index('result_path: email'), ablauf.index('{{lead.attr.fund}}'))
+        self.assertLess(ablauf.index('{{lead.attr.fund}}'), ablauf.index('result_path: verdict'))
+        for hinweis in ('früheren Arbeitgebers', 'pauschales Ja erlaubt keine Fremddomain',
+                        'Fehlt der Prüfweg', 'vor der Probe', '`verify`', '`:pro`', 'Nebenquellen fehlen'):
+            self.assertIn(hinweis, ablauf)
+
     def test_versandadresse_nur_mit_schema_und_ja_vor_der_probe(self):
         haupt = skill('outreach-data')
         anleitung = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
