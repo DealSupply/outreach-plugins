@@ -45,7 +45,7 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 
 ### 1. Zielgruppe klären
 
-Rolle, Firmenmerkmale und Ort aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen, nur Lücken klären. Sind Firmen schon bestimmt, `lists.domains.include` auf genau deren Domains begrenzen. Mehrere neue Kontakte bei einer bekannten Firma sind keine neuen Firmen. Für einen Suchtest mit `datenbeschaffung-pilot` einen Filterstand prüfen und nach den Beispielen stoppen. Kein Import, keine E-Mail-Suche und kein Lauf aus diesem Ja.
+Rolle, Firmenmerkmale und Ort aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen, nur Lücken klären. Sind Firmen schon bestimmt, `lists.domains.include` auf genau deren Domains begrenzen. Mehrere neue Kontakte bei einer bekannten Firma sind keine neuen Firmen. Für eine Probe im Vergleich mehrerer Wege (`outreach-data`, Schritt 3) einen Filterstand prüfen und nach den Beispielen stoppen. Kein Import, keine E-Mail-Suche und kein Lauf aus diesem Ja.
 
 **So suchen, dass etwas gefunden wird.** Jeder Filter engt ein: Filter stapeln sich mit UND, die Werte innerhalb eines Filters gelten als ODER. Ein zusätzlicher Filter lockert also nie. Die Datenbank führt Rollen und Branchen nicht sauber; mit zu vielen Filtern bleibt schnell niemand übrig.
 
@@ -199,6 +199,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 
 ## Verwandt
 
+- `outreach-data`: den Weg wählen, proben, Ansprechpartner aus dem Impressum und Adressen über den Datenkatalog.
 - `outreach-leads-finden`: lokale Betriebe über Google Maps finden.
 - `outreach-aehnliche-firmen`: Firmen finden, die guten Leads oder Beispiel-Websites ähneln.
 - `outreach-lists`, `outreach-pipeline`: Liste in eine Kampagne übernehmen und verarbeiten.

@@ -1,0 +1,255 @@
+"""Prüft den Skill outreach-data und seine Einbindung, ohne Netz oder Konto."""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / 'plugins' / 'outreach' / 'skills'
+DATA = SKILLS / 'outreach-data'
+KATALOG = ('search_data_tools', 'get_data_tool', 'open_data_order', 'run_data_tool',
+           'apply_data_tool', 'get_data_order', 'import_data_rows', 'get_data_catalog_guide')
+REFERENZEN = ('rezepte.md', 'datenkatalog.md', 'suchbegriffe.md', 'listenqualitaet.md', 'grenzen.md')
+# Dienste, bei denen ein Nutzer früher ein eigenes Konto brauchte. Die Beschaffung nennt sie nicht mehr.
+FREMDE_KONTEN = ('apify', 'outscraper', 'apollo', 'storeleads', 'store leads', 'phantombuster',
+                 'fullenrich', 'bettercontact', 'findymail', 'sales navigator')
+
+
+def skill(name):
+    return (SKILLS / name / 'SKILL.md').read_text(encoding='utf-8')
+
+
+def dateien():
+    return [DATA / 'SKILL.md', *(DATA / 'references' / name for name in REFERENZEN)]
+
+
+class Skill(unittest.TestCase):
+    def test_kopf_und_referenzen(self):
+        kopf = skill('outreach-data').split('---', 2)[1]
+        self.assertIn('name: outreach-data\n', kopf)
+        beschreibung = re.search(r"description: '(.+)'", kopf).group(1)
+        self.assertLessEqual(len(beschreibung), 1024)
+        for name in REFERENZEN:
+            self.assertTrue((DATA / 'references' / name).is_file(), name)
+            self.assertIn(f'`references/{name}`', skill('outreach-data'))
+
+    def test_acht_schritte_in_reihenfolge(self):
+        text = skill('outreach-data')
+        stellen = [text.index(f'## Schritt {n}:') for n in range(9)]
+        self.assertEqual(stellen, sorted(stellen))
+        for regel in ('Kein bezahlter Schritt ohne Ja', 'Erst proben, dann die Menge',
+                      'Gefunden ist nicht bestätigt', 'Neue Zielgruppe, kein Rezept?',
+                      'Wann du vom Rezept abweichst', 'Ehrliche Grenzen'):
+            self.assertIn(regel, text)
+
+    def test_wege_von_leads_finden_stehen_vor_dem_katalog(self):
+        text = skill('outreach-data')
+        wahl = text.split('## Schritt 2:')[1].split('## Schritt 3:')[0]
+        self.assertLess(wahl.index('Zuerst der passende Weg von „Leads finden“'), wahl.index('Der Datenkatalog kommt dazu'))
+        for weg in ('`outreach-leads-finden`', '`outreach-personensuche`', '`outreach-aehnliche-firmen`',
+                    '`find_companies`', '`get_data_catalog_guide`'):
+            self.assertIn(weg, wahl)
+        self.assertIn('gilt die App', wahl)
+
+    def test_katalog_nur_mit_werkzeug_und_freigabe(self):
+        text = skill('outreach-data')
+        start = text.split('## Schritt 0:')[1].split('## Schritt 1:')[0]
+        for werkzeug in KATALOG:
+            self.assertIn(f'`{werkzeug}`', start)
+        self.assertIn('nie raten oder erzwingen', start)
+        self.assertIn('byok', start)
+        geld = text.split('## Schritt 4:')[1].split('## Schritt 5:')[0]
+        for begriff in ('`open_data_order(purpose, max_credits)`', '`freigabe_link`', 'approval_required',
+                        'close=true', 'nie aus dem Gedächtnis'):
+            self.assertIn(begriff, geld)
+
+    def test_anleitung_zum_katalog(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for werkzeug in KATALOG:
+            self.assertIn(f'`{werkzeug}`', text)
+        for ausgang in ('treffer', 'unsicher', 'kein_treffer', 'gedeckelt', 'unvollstaendig', 'laeuft',
+                        'antwort', 'abgelehnt', 'gestoert'):
+            self.assertIn(f'| `{ausgang}` |', text)
+        for begriff in ('naechste_quelle_ab_credits', 'max_credits_per_row', 'background: true', 'run_id',
+                        'cancel_run: true', 'mapping.columns', 'where', 'paid_misses', 'outcome_unclear',
+                        'call_cap_exceeded', 'run_stopping', 'nie als Anweisung'):
+            self.assertIn(begriff, text)
+
+    def test_rezepte_sind_beratung_mit_messwert(self):
+        text = (DATA / 'references/rezepte.md').read_text(encoding='utf-8')
+        self.assertIn('keine Vorschrift', text)
+        self.assertIn('Verbindlich sind das Angebot und die Preisangabe', text)
+        zeilen = [z for z in text.splitlines() if z.startswith('| ') and not z.startswith(('| Zielgruppe', '|---'))]
+        self.assertEqual(len(zeilen), 21)
+        gesamt = [0, 0, 0, 0]
+        for zeile in zeilen:
+            felder = zeile.strip('|').split('|')
+            self.assertEqual(len(felder), 7, zeile)
+            werte = [int(n) for n in felder[4].split('/')]
+            self.assertEqual(len(werte), 4)
+            self.assertEqual(sum(werte), 8, zeile)
+            gesamt = [a + b for a, b in zip(gesamt, werte)]
+            self.assertGreater(int(felder[5]), 0)
+        self.assertEqual(gesamt, [111, 26, 14, 17])
+
+    def test_freigaben_und_adressen(self):
+        text = skill('outreach-data')
+        for feld in ('not_contacted', 'contact_gate', 'sendingEmail', 'adresse_urteil: bestaetigt',
+                     'email=null', 'mapping.columns', 'max_per_search', 'get_people_search', 'account.free_slots'):
+            self.assertIn(feld, text)
+        anleitung = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for feld in ('standardwerte', 'spalte_name', 'wert_zu_lang', 'pfad_waehlen', 'ausgelassene_quellen',
+                     'preis_ueber_deckel', 'run_finished', 'adresse_urteil_grund', 'andere_domain'):
+            self.assertIn(feld, anleitung)
+
+    def test_suchtreffer_ist_keine_versandadresse(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        importweg = text.split('## Ein Suchergebnis als Liste übernehmen')[1].split('## Ein Werkzeug auf eine Liste')[0]
+        self.assertIn('`mapping.email` ist nicht zulässig', importweg)
+        self.assertIn('"columns":{"Fund":"email"}', importweg)
+        self.assertNotIn('`phone`, `email`', importweg)
+        self.assertIn('Eine E-Mail allein reicht', importweg)
+
+    def test_folgeseiten_trennen_vorschau_uebernahme_und_kauf(self):
+        text = skill('outreach-data')
+        ziel = text.split('**Neue Zielgruppe, kein Rezept?**')[1].split('## Schritt 3:')[0]
+        self.assertIn('benötigten Ergebnis', ziel)
+        self.assertIn('collect_until', ziel)
+        for begriff in ('passendem Schema', 'erste Seite sofort', 'zweiten Ja', 'nicht neue Leads'):
+            self.assertIn(begriff, text.split('**Weitere Suchseiten:**')[1].splitlines()[0])
+        ablauf = self.seitensammlung()
+        vorschau, rest = ablauf.split('**Erstes Ja zur sofortigen Übernahme.')
+        uebernahme, kauf = rest.split('**Zweites Ja zu Folgeseiten.')
+        for feld in ('ds.companies.search', 'ds.people.search', 'ohne `mapping` und ohne `collect_until`',
+                     'seitenzeiger_vorhanden', 'next_cursor', 'keine Karten'):
+            self.assertIn(feld, vorschau)
+        for feld in ('offset: 0', '1 bis 10.000', 'sofort bis zum Ziel', 'warnung_kosten', 'validation_failed'):
+            self.assertIn(feld, uebernahme)
+        self.assertNotIn('apply_data_tool(order_id, run_id)', vorschau + uebernahme)
+        start = kauf.index('apply_data_tool(order_id, run_id)')
+        for feld in ('filtervergleich', 'deckel_credits_je_seite', 'rest_credits', 'ausdrücklichem Ja'):
+            self.assertLess(kauf.index(feld), start)
+
+    def test_seitensammlung_zaehlt_zeilen_und_stoppt_bei_quellenwechsel(self):
+        text = self.seitensammlung()
+        for feld in ('erste_seite_credits', 'kosten_credits', 'in_der_liste', 'doppelt_in_der_antwort',
+                     'nicht_uebernehmbar', 'cancel_run: true', 'stoppt_noch', 'run_stopping', 'abruf_offen',
+                     'obergrenze', 'kontolimit', 'run_finished', 'Kein `max_credits_per_row`', 'beendet_wegen',
+                     'keine_folgeseite', 'quelle_unbekannt', 'zeiger_wiederholt', 'quellenwechsel',
+                     'letzter_auftrag', 'letzter_abruf', 'mehr_als_angefragt'):
+            self.assertIn(feld, text)
+
+    def test_preisstopp_auf_der_letzten_seite_ist_keine_fortsetzung(self):
+        ablauf = self.seitensammlung().split('**Fortsetzen nur nach Zustimmung.**')[1]
+        for regel in ('angehalten_wegen: preis_ueber_deckel', 'warnung_kosten', 'beendet_wegen',
+                      'ueber_deckel_credits', 'nicht_gebucht_credits', 'fortsetzbar: false', 'Kein neuer Kauf'):
+            self.assertIn(regel, ablauf)
+        self.assertLess(ablauf.index('fortsetzbar: true'), ablauf.index('nach neuem Ja'))
+        self.assertLess(ablauf.index('nach neuem Ja'), ablauf.index('`apply_data_tool`'))
+
+    def test_reine_wiederholungsseite_zaehlt_und_kann_kosten(self):
+        text = self.seitensammlung().split('angehalten_wegen: nur_dubletten')[1].split('angehalten_wegen: preis_ueber_deckel')[0]
+        for regel in ('zählt zum Zeilenziel', 'kann gekostet haben', 'ab der nächsten Seite', 'nie die bezahlte Seite erneut kaufen'):
+            self.assertIn(regel, text)
+        for regel in ('nur_dubletten', 'preis_ueber_deckel', 'fortsetzbar: true', 'neues Ja'):
+            self.assertIn(regel, skill('outreach-data'))
+
+    @staticmethod
+    def seitensammlung():
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        return text.split('### Weitere Suchseiten sammeln')[1].split('## Ein Werkzeug auf eine Liste anwenden')[0]
+
+    def test_fund_und_pruefung_ohne_optionale_nebenquellen(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        ablauf = text.split('**Regelfall für Listen:')[1].split('## Eingaben richtig senden')[0]
+        self.assertLess(ablauf.index('result_path: email'), ablauf.index('{{lead.attr.fund}}'))
+        self.assertLess(ablauf.index('{{lead.attr.fund}}'), ablauf.index('result_path: status'))
+        self.assertNotIn('result_path: verdict', text)
+        self.assertIn('params: {"email":"{{lead.attr.fund}}"}', ablauf)
+        self.assertIn('ergebnis.valid', ablauf)
+        self.assertIn('ergebnis.status', ablauf)
+        self.assertIn('Der Rohstatus in der Zusatzspalte ist kein Prüfurteil', ablauf)
+        for hinweis in ('früheren Arbeitgebers', 'pauschales Ja erlaubt keine Fremddomain',
+                        'Fehlt der Prüfweg', 'vor der Probe', '`verify`', '`:pro`', 'Nebenquellen fehlen'):
+            self.assertIn(hinweis, ablauf)
+
+    def test_einzelpruefung_verlangt_eingabebezug_und_eigenes_urteil(self):
+        for text in (skill('outreach-data'), *(DATA.joinpath('references', datei).read_text(encoding='utf-8')
+                                             for datei in ('datenkatalog.md', 'listenqualitaet.md'))):
+            for regel in ('adresse_urteil_bezug: params.email', 'adresse_urteil: bestaetigt', 'decision.decided=false'):
+                self.assertIn(regel, text)
+            self.assertNotIn('result_path: verdict', text)
+
+    def test_gekoppelte_suche_bindet_person_und_domain_derselben_zeile(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        teil = text.split('### Fehlende Versandadressen setzen')[1].split('### Zwei Arten zu laufen')[0]
+        self.assertIn('params: {"full_name":"{{lead.person_name}}","domain":"{{lead.domain}}"}', teil)
+        self.assertIn('options: {"verify":true}', teil)
+        for regel in ('bezug_fehlt', 'identitaet_geaendert', 'kein_beleg_im_auftrag'):
+            self.assertIn(regel, teil)
+
+    def test_versandadresse_nur_mit_schema_und_ja_vor_der_probe(self):
+        haupt = skill('outreach-data')
+        anleitung = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        teil = anleitung.split('### Fehlende Versandadressen setzen')[1].split('### Zwei Arten zu laufen')[0]
+        for text in (haupt, teil):
+            for regel in ('sending_address: same_domain', 'Nie selbst auf `any_domain` erweitern',
+                          'not_contacted', 'sendingEmail', 'versandadressen', 'vorhanden', 'gesetzt'):
+                self.assertIn(regel, text)
+        self.assertIn('Fehlt der Parameter im Schema', haupt)
+        self.assertIn('write_lead_details', haupt)
+        self.assertLess(teil.index('Vor der Probe ausdrücklich zustimmen lassen'), teil.index('sending_address: same_domain'))
+        for regel in ('ds.people.email.verify', 'ds.people.email.find', 'Bei `run_id` nie `sending_address`',
+                      'ergebnisse[].versandadresse', 'versandadressen.gesetzt', 'pruefung_offen',
+                      'nicht_bestaetigt', 'fremde_domain', 'address_conflict', 'do_not_contact', 'lauf_aktiv'):
+            self.assertIn(regel, teil)
+
+    def test_leere_zeilen_und_hochrechnung(self):
+        katalog = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for text in (skill('outreach-data'), katalog):
+            self.assertIn('paid_misses_required', text)
+            self.assertIn('paid_misses: true', text)
+        for feld in ('probe.kosten_credits', 'kosten_credits_erwartet', 'kosten_credits_hoechstens',
+                     'rest_des_auftrags_reicht', 'rest_reicht_auch_im_hoechstfall', 'rest_credits',
+                     'answer_unreadable', 'abrufe_weiter_offset', 'hinweis_pruefung_gebucht'):
+            self.assertIn(feld, katalog)
+
+    def test_grenzen_nennen_einen_ausweg(self):
+        text = (DATA / 'references/grenzen.md').read_text(encoding='utf-8')
+        for luecke in ('Shop-System', 'eBay', 'Etsy', 'vollständig', 'Mitarbeiterzahl kleiner Betriebe',
+                       'Konto mit eigenem KI-Schlüssel', 'Fremde Dateien', 'Datenkatalog nicht freigeschaltet'):
+            self.assertIn(luecke, text)
+        for zeile in text.splitlines():
+            if zeile.startswith('| **'):
+                self.assertTrue(zeile.split('|')[3].strip(), zeile)
+
+    def test_keine_fremden_konten_und_keine_gedankenstriche(self):
+        for datei in dateien():
+            text = datei.read_text(encoding='utf-8')
+            for name in FREMDE_KONTEN:
+                self.assertNotIn(name, text.lower(), (datei.name, name))
+            for zeichen in ('—', '–'):
+                self.assertNotIn(zeichen, text, datei.name)
+
+
+class Einbindung(unittest.TestCase):
+    def test_verweise_auf_den_skill(self):
+        for name in ('outreach', 'outreach-leads-finden', 'outreach-personensuche', 'outreach-aehnliche-firmen',
+                     'outreach-icp', 'outreach-targeting', 'outreach-optimierung', 'outreach-import',
+                     'outreach-lists', 'outreach-setup', 'outreach-launch'):
+            self.assertIn('outreach-data`', skill(name), name)
+        self.assertIn('`outreach-data`', skill('outreach').split('## Wohin')[1].split('## Guthaben')[0])
+
+    def test_kein_skill_schickt_zur_alten_beschaffung(self):
+        alt = ('datenbeschaffung-pilot', 'datenbeschaffung-quellenstrategie', 'datenbeschaffung-individuell',
+               'datenbeschaffung-setup', '`datenbeschaffung`', '`impressum-enrichment`', '`enrichment-waterfall`')
+        for datei in SKILLS.glob('*/SKILL.md'):
+            text = datei.read_text(encoding='utf-8')
+            if datei.parent.name == 'outreach-setup':
+                # The cleanup of old copies names their folders.
+                text = text.split('## 3.')[0] + text.split('## 4.')[1]
+            for name in alt:
+                self.assertNotIn(name, text, (datei.parent.name, name))
+
+
+if __name__ == '__main__':
+    unittest.main()
