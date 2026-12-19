@@ -101,6 +101,16 @@ class Skill(unittest.TestCase):
                      'preis_ueber_deckel', 'run_finished', 'adresse_urteil_grund', 'andere_domain'):
             self.assertIn(feld, anleitung)
 
+    def test_leere_zeilen_und_hochrechnung(self):
+        katalog = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for text in (skill('outreach-data'), katalog):
+            self.assertIn('paid_misses_required', text)
+            self.assertIn('paid_misses: true', text)
+        for feld in ('probe.kosten_credits', 'kosten_credits_erwartet', 'kosten_credits_hoechstens',
+                     'rest_des_auftrags_reicht', 'rest_reicht_auch_im_hoechstfall', 'rest_credits',
+                     'answer_unreadable', 'abrufe_weiter_offset', 'hinweis_pruefung_gebucht'):
+            self.assertIn(feld, katalog)
+
     def test_grenzen_nennen_einen_ausweg(self):
         text = (DATA / 'references/grenzen.md').read_text(encoding='utf-8')
         for luecke in ('Shop-System', 'eBay', 'Etsy', 'vollständig', 'Mitarbeiterzahl kleiner Betriebe',

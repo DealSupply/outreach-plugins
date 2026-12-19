@@ -4,6 +4,8 @@
 
 **outreach 0.21.0**
 
+- Bei Anreicherungen trennt `outreach-data` die Kosten der Probe, die Schätzung für den Rest, den Höchstfall und die verbleibenden Credits des Auftrags. Quellen, die auch leere Zeilen berechnen, brauchen eine ausdrückliche Entscheidung. Eine berechnete, aber unlesbare Antwort wird nicht erneut bestellt.
+
 - `outreach-data` trennt die erste Einschätzung von der Gegenprüfung an acht Zeilen je Zielgruppe. Vor bezahlten Ergänzungen zählen tatsächliche Betreiber, erreichbare Websites, schon vorhandene Felder und Kontaktsperren. Auftragsgrenze und Schätzung bleiben getrennt. Maßgeblich für die Adressprüfung ist `adresse_urteil`, für die tatsächliche Versandadresse `sendingEmail`.
 
 - Neuer Skill `outreach-data`: führt von der Zielgruppe zur fertigen Liste. Er übersetzt die Zielgruppe in Suchmerkmale, wählt den Weg (zuerst der passende Weg von „Leads finden“, der Datenkatalog dort, wo er besser ist oder „Leads finden“ nichts hat), probt an wenigen Zeilen und vergleicht zwei Wege, wenn der Ausgang offen ist, nennt die Kosten vor jedem bezahlten Schritt, baut die Liste, ergänzt Spalten, findet und prüft Ansprechpartner und Adressen und übergibt an die Kampagne. Ein eigenes Konto bei einem Datenanbieter braucht der Nutzer dafür nicht.

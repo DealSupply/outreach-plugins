@@ -96,6 +96,7 @@ So läuft ein Sammelweg:
 - Für große Mengen an Orten oder Firmen ist ein Sammelweg fast immer billiger als eine Einzelquelle mit hohem `limit`.
 - Vor einer Schleife über viele Eingaben erst wenige Aufrufe prüfen und dem Nutzer die erwartete Summe nennen.
 - Lehnt der Katalog einen Abruf ab, bevor er hinausgeht (Fehler wie `call_cap_exceeded`, `approval_required`, `order_exhausted`), kostet er nichts. Meldet dagegen die Quelle selbst eine Ablehnung oder einen Fehler (`ausgang: abgelehnt` oder `gestoert`, `hinweis_fehler`), gilt der Betrag unter `kosten_credits`: Er kann über null liegen.
+- Bei `abrufe_weiter_offset` die nächsten Einträge mit `get_data_order(order_id, offset=…)` lesen. Die Summen gelten für den ganzen Auftrag, nicht pro Seite. Bei einem höheren Deckel nach einem gedeckelten Abruf im selben Auftrag zählen die bisherigen Kosten mit. Weitere Quellen können zusätzliche Credits verbrauchen.
 - Nur gespeicherte Antworten mit `wiederholung: true` sind sicher ohne Neukauf. Geänderte Optionen, `gestoert`, ein neuer Auftrag oder ein höherer Deckel nach `gedeckelt` können einen neuen Einkauf auslösen. Prüfe `vorgemerkt_credits` und `rest_credits`. Für die Abrechnung zählt `verbraucht_credits`.
 - Ein Auftrag ohne Bewegung wird nach einem Tag geschlossen. Ein Auftrag hat eine Höchstgrenze, das Konto ein Monatslimit. Beide nennt der Server, wenn sie greifen.
 
@@ -107,7 +108,7 @@ So läuft ein Sammelweg:
 - Was in der Suche als `teuer` markiert ist, kostet ab einem halben Credit je Abruf: erst billigere Wege prüfen.
 - Setz `max_credits` am Aufruf knapp über den Preis, den du erwartest. Ein Sammelweg geht sonst bis zum Deckel zu teureren Quellen weiter. Zu knapp ist auch falsch: Dann wird die brauchbare Quelle nicht gefragt (`gedeckelt`).
 - Such eine E-Mail-Adresse zuerst für die eine zuständige Person je Firma, nicht auf Verdacht für mehrere Kandidaten. Sind mehrere Rollen gewünscht, ist das eine eigene, eigens bepreiste Aufgabe.
-- Varianten eines Werkzeugs stehen in `get_data_tool` unter `varianten_und_tipps`, zum Beispiel eine Form der E-Mail-Suche, die nur geprüfte Adressen liefert. Die Variante hängst du mit Doppelpunkt an die Kennung.
+- Varianten eines Werkzeugs stehen in `get_data_tool` unter `varianten_und_tipps`. Hänge nur eine für genau dieses Werkzeug angebotene Variante mit Doppelpunkt an die Kennung. Übernimm Operation und Methode unverändert aus seiner eigenen Vorlage. Fehlt die Freigabe einer Quelle, wähle keinen Umweg über einen Sammelweg.
 - Karten-Einträge sind der Weg zur Website kleiner Betriebe, die in Firmendatenbanken fehlen.
 - Die Antwort enthält das aufbereitete Ergebnis. Den Rohinhalt der Quelle gibt es nur mit `include_raw: true`. Lass ihn weg, wenn du ihn nicht brauchst.
 - Eine lange Antwort kommt gekürzt, mit ihrem Aufbau. Lade gezielt nach: `get_data_order` mit `call`, `path` und bei Listen `offset` und `limit` in Einträgen, bei Text in Zeichen.
@@ -156,7 +157,8 @@ Fehlt `import_data_rows` in der Tool-Liste, übernimmst du die geprüften Zeilen
 - **Nur für ausgewählte Leads:** `where` mit `{column, is: filled | empty | equals, value}`, über eine Spalte der Liste oder ein festes Feld (`lead.website`, `lead.email` und weitere). Leads, die die Bedingung nicht erfüllen, kosten nichts. So läuft ein zweiter Schritt nur für die Leads, die der erste ausgewählt hat.
 - Nur Lücken werden gefüllt (`only_missing` ist an). Vorhandene Werte überschreibst du nur auf ausdrücklichen Wunsch. Ein Lead ohne Wert für einen Platzhalter wird übersprungen (`eingabe_fehlt`).
 - Je Zeile steht ein `ausgang`: `geschrieben`, `kein_wert`, `gedeckelt`, `ziel_fehlt`, `schon_gefuellt`, `eingabe_fehlt`, `bedingung_nicht_erfuellt`, `fehler` und weitere. `gedeckelt` ist kein „kein Treffer“: Für diese Zeile wurden Quellen wegen `max_credits_per_row` nicht gefragt. `ziel_fehlt` heißt: Die Seite oder den Eintrag dieses Leads gibt es nicht. Das ist eine Antwort, kein Fehler, und ein neuer Lauf ändert daran nichts.
-- `paid_misses: false` ist keine Garantie für kostenlose Fehltreffer. Quellen mit Preis je Aufruf bleiben normalerweise weg, außer bei `prefer` oder wenn keine passende Alternative übrig bliebe. Prüfe `hinweis_quellen`, im Hintergrund `ausgelassene_quellen`. `paid_misses: true` nur bei begründetem Bedarf innerhalb der Freigabe.
+- **Kosten bei leeren Zeilen:** Im aktuellen Listenlauf lässt `paid_misses: false` Quellen aus, die jeden Aufruf berechnen. Prüfe `hinweis_quellen`, im Hintergrund `ausgelassene_quellen`. Bleiben nur solche Quellen oder nennt `prefer` eine davon, kommt vor dem Kauf `paid_misses_required`. Es wurde kein Lauf angelegt. Nenne die Kosten auch für leere Zeilen. Nur nach einem ausdrücklichen Ja dafür mit `paid_misses: true` wiederholen. Sonst `prefer` weglassen, eine passende Alternative wählen oder stoppen.
+- **Ältere Verbindungen:** Prüfe die aktuelle Werkzeugbeschreibung. Vor der Umstellung konnten `prefer` oder eine fehlende Alternative trotz `paid_misses: false` kostenpflichtige Fehltreffer zulassen. Fehlt die ausdrückliche Schutzregel, kläre die Kosten dafür vorab. Nie über einen Probeaufruf herausfinden, ob der Schutz gilt.
 - Erst an einem Lead mit `run_data_tool` proben, dann dem Nutzer Preis je Lead und Summe nennen, dann die Liste.
 - `fehlgeschlagen_lead_ids` nennt fehlgeschlagene Abrufe. Im Sofortlauf erst die Ursache klären, dann bei Bedarf ohne `after_lead_id` gezielt für die offenen Zeilen wieder ansetzen.
 - Eine so geschriebene Adresse ist gefunden, nicht bestätigt. Und sie steht in einer Spalte der Liste, nicht im Adressfeld des Leads: Angeschrieben wird sie erst, wenn sie am Lead steht (Schritt 7 im Skill).
@@ -168,9 +170,17 @@ Fehlt `import_data_rows` in der Tool-Liste, übernimmst du die geprüften Zeilen
 |---|---|---|
 | Wofür | kurze Liste, ein Werkzeug ausprobieren | Liste jeder Länge |
 | Aufruf | ohne `background`, bis zu 50 Leads je Aufruf | `background: true` |
-| Ablauf | Mit `after_lead_id` aus `weiter_ab_lead_id` geht es weiter. Ein Aufruf schafft oft weniger Zeilen als das Limit | Der erste Aufruf legt den Lauf an, probt an bis zu fünf Leads und kauft sonst nichts. Er nennt `run_id`, `probe` (Trefferquote, Credits und Sekunden je Abruf) und `hochrechnung` (erwartete und höchste Kosten, Dauer, ob der Rest des Auftrags reicht). Diese Zahlen dem Nutzer nennen. Nach seinem Ja derselbe Aufruf nur mit `order_id` und `run_id`: Der Rest läuft weiter, auch wenn das Gespräch endet |
+| Ablauf | Mit `after_lead_id` aus `weiter_ab_lead_id` geht es weiter. Ein Aufruf schafft oft weniger Zeilen als das Limit | Der erste Aufruf legt den Lauf an und bearbeitet bis zu fünf Leads. Die Probe kostet und schreibt, wenn Abrufe nötig sind. Mit `run_id` und `order_id` erst nach dem Ja zur Menge fortsetzen. Der Lauf arbeitet auch nach Ende des Gesprächs weiter. |
 | Stand | steht in der Antwort | `get_data_order` mit `run_id`, nicht öfter als `naechste_abfrage_in_sekunden` |
 | Abbruch | nicht nötig | `get_data_order` mit `run_id` und `cancel_run: true` |
+
+**Vor dem Start die Probe erklären:** `probe.abrufe`, `probe.geschrieben`, `probe.trefferquote_prozent` und `probe.kosten_credits` sind gemessen. Eine gefüllte Zelle ist noch kein Passungsbeleg. Bei null Abrufen keine Trefferquote oder erwarteten Kosten erfinden. Prüfe Bedingung, Eingabefelder und bereits gefüllte Spalten.
+
+Lies für die verbleibende Arbeit drei getrennte Größen aus `hochrechnung`:
+
+1. **Erwartung:** `abrufe_erwartet`, `kosten_credits_erwartet` und `dauer_sekunden` sind Schätzungen aus der Probe.
+2. **Höchstfall:** `abrufe_hoechstens` und `kosten_credits_hoechstens` rechnen mit jeder offenen Zeile zum vollen Zeilendeckel. Das ist keine Erhöhung der freigegebenen Auftragsgrenze.
+3. **Verfügbarer Rest:** `rest_credits` ist der Rest des Auftrags, nicht das Kontoguthaben. `rest_des_auftrags_reicht` bezieht sich auf die Erwartung, `rest_reicht_auch_im_hoechstfall` auf den Höchstfall. Bei knapper Deckung einen möglichen Halt erklären. Beispiel: Erwartet sind 3 Credits, höchstens 8, im Auftrag bleiben 5. Die Erwartung passt, die vollständige Bearbeitung ist nicht gesichert. Kein automatischer Folgeauftrag. Fehlen die neueren Felder, keine Deckung des Höchstfalls behaupten.
 
 Stand immer mit `get_data_order(order_id, run_id)` lesen, auch beim Abbruch mit `cancel_run: true` nur auf Wunsch. Bereits laufende Abrufe können noch kosten. `nachlese` abwarten. Pro Spalte kann nur ein Lauf gleichzeitig schreiben, auch listenübergreifend. Später hinzugekommene Leads sind nicht enthalten.
 
@@ -191,9 +201,10 @@ Wie lange es dauert, hängt am Werkzeug: Ein Firmenprofil kommt in wenigen Sekun
 | `order_exhausted` | Die Obergrenze ist verbraucht oder für Abrufe vorgemerkt, die noch unterwegs sind. Erst `get_data_order` lesen: Sind Abrufe offen, warten statt neu bestellen. Sonst sagen, was gefunden wurde, und nur auf Wunsch einen neuen Auftrag öffnen |
 | `order_closed` | Der Auftrag ist beendet oder abgelehnt und kauft nichts mehr. Nur auf Wunsch einen neuen öffnen |
 | `monthly_limit_reached` | Das Monatslimit des Kontos ist erreicht. Die Meldung nennt, was in diesem Monat noch geht |
+| `answer_unreadable` | Die Quelle hat abgerechnet, die Antwort war aber unlesbar. Den gebuchten Betrag und `unlesbar` im Kostenbuch nennen. Nicht identisch wiederholen. Eine kleinere Anfrage wäre ein neuer Kauf. |
 | `outcome_unclear` | Der Abruf kam nicht zurück und kann berechnet sein. Erst `get_data_order` lesen, dann genau denselben Abruf unverändert wiederholen: Er kostet nicht doppelt. Nicht in anderer Form neu bestellen |
 | `call_running` | Derselbe Abruf ist gerade unterwegs. Kurz warten, dann `get_data_order` |
-| `calls_running` beim Beenden | Status und Wartefrist lesen. Offene Abrufe höchstens gezielt unter demselben Schlüssel nachfragen. Keine Endlosschleife. Ist der Stand weiter unklar, Kosten und offene Reservierung berichten. Der Status `aufgegeben` bedeutet: keine Daten erhalten. |
+| `calls_running` beim Beenden | Der Server klärt offene Abrufe beim Schließen. Warte die genannte Frist ab, prüfe den Stand und schließe erneut. Keine Endlosschleife. `aufgegeben` heißt ohne Antwort und ohne Buchung. Ein bereits beantworteter Abruf mit offener Adressprüfung kann dagegen noch Kosten verursachen (`hinweis_pruefung_gebucht`), ohne dass ein Prüfurteil vorliegt. |
 | `run_running` beim Beenden | Ein Listenlauf arbeitet noch. Abwarten oder abbrechen |
 | `run_stopping` | Der Lauf hat angehalten, aber ein Abruf ist noch unterwegs. Warten und mit `get_data_order` und `run_id` nachlesen, erst dann fortsetzen, sonst wird ein Lead doppelt gekauft |
 | `unknown_tool`, `tool_not_available` | Die Kennung gibt es nicht oder das Werkzeug ist nicht offen. Neu suchen, nie eine Kennung aus dem Gedächtnis nehmen |
