@@ -75,6 +75,13 @@ class Kompatibilitaet(unittest.TestCase):
         self.assertIn('Schritt 3f', text('outreach-export'))
         self.assertIn('Freigabe oder Adressprüfung', launch)
 
+    def test_quoten_je_angeschriebener_person(self):
+        analytics = text('outreach-analytics')
+        self.assertIn('`new_leads_contacted_count`', analytics)
+        self.assertIn('ohne Quote und nie ein Nenner', analytics)
+        self.assertIn('Näherung („ca.“)', analytics)
+        self.assertIn('Die Quoten aus `reply_rates` übernehmen', analytics)
+
     def test_manifestpaare_und_referenzen(self):
         for plugin in ('datenbeschaffung', 'fulfillment', 'outreach'):
             ordner = ROOT/'plugins'/plugin
