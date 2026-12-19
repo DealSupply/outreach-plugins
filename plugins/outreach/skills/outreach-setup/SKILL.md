@@ -7,7 +7,7 @@ description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwend
 
 Ziel: Das Plugin ist installiert, die Verbindung zur Outreach-App steht, es gibt keine doppelten
 alten Skills, und der Nutzer weiß, wo er anfängt. **Nichts Kostenpflichtiges** in diesem Ablauf –
-keine Lead-Läufe, kein Scraping, keine Generierung. Nur lesende Prüfungen.
+keine Lead-Läufe, keine Suche nach Leads, keine Generierung. Nur lesende Prüfungen.
 
 **Beratung zuerst.** Für Zielgruppe, Angebot und eine Demo im Gespräch brauchst du keine Verbindung.
 Erst bei ausdrücklichem Setup-Wunsch oder wenn der vereinbarte nächste Schritt die App braucht,
@@ -182,10 +182,14 @@ Frühere Installationen per `npx skills add` liegen als Kopien z. B. in `~/.clau
 zusätzlich zum Plugin und sind oft veraltet.
 
 1. Suche Ordner mit den Namen `outreach-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
-   `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, `outscraper-bulk`.
+   `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall` sowie weitere nachweisliche Kopien des alten Pakets.
 2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
    Ordner, die solche Skills enthalten, nie anfassen. Die konkreten Pfade zeigen und nachfragen.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
+4. Das frühere Plugin `datenbeschaffung` gibt es nicht mehr, seine Aufgaben trägt `outreach-data` im Plugin
+   `outreach`. Ist es noch installiert (Claude Code: `/plugin` → „Installed“; Claude App: Customize →
+   Plugins), bekommt es keine Updates mehr. Dem Nutzer das sagen und vorschlagen, es zu entfernen
+   (Claude Code: `/plugin uninstall datenbeschaffung@outreach-plugins`). Nur nach Bestätigung.
 
 In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schritt.
 

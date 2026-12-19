@@ -1,5 +1,25 @@
 # Changelog
 
+## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
+
+**outreach 0.24.0, fulfillment 0.2.1, datenbeschaffung entfällt**
+
+Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
+
+- Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
+- Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
+- Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
+- Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.
+- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (Shops nach Shop-System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
+- `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
+- `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
+- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README führt es nicht mehr.
+- fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
+
+**Reihenfolge beim Ausliefern:** Erst outreach 0.23.0 bereitstellen. Den ZIP-Download und die Einrichtung der App umstellen und prüfen, solange das alte Paket noch verfügbar ist. Erst dann outreach 0.24.0 und fulfillment 0.2.1 ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
+
+**Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
+
 ## In Vorbereitung: DS-630 (Datenbeschaffung über DealSupply)
 
 **outreach 0.23.0**

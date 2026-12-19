@@ -1,6 +1,6 @@
 ---
 name: outreach-lists
-description: Use when user says "outreach:lists", "Listen anzeigen", "Liste anlegen", "Liste löschen", "was habe ich schon gescrapt", "Bestand prüfen", "Bestand exportieren", "Bestandsindex", "Liste in Kampagne", "bulk taggen", "wie viele Leads habe ich in …", "Leads filtern", "Ansicht speichern", "gespeicherte Ansichten", or wants to manage lead lists, lead filters and saved views in the Outreach app via MCP.
+description: Use when user says "outreach:lists", "Listen anzeigen", "Liste anlegen", "Liste löschen", "was habe ich schon an Leads", "Bestand prüfen", "Bestand exportieren", "Bestandsindex", "Liste in Kampagne", "bulk taggen", "wie viele Leads habe ich in …", "Leads filtern", "Ansicht speichern", "gespeicherte Ansichten", or wants to manage lead lists, lead filters and saved views in the Outreach app via MCP.
 ---
 
 # Outreach Lists — Listen verwalten über den MCP
@@ -27,12 +27,12 @@ Für die Auswahl Zielgruppe und Ausschlüsse aus „Kundengespräch v1“ und �
 
 | Aufgabe | Tool | Hinweise |
 |---|---|---|
-| „Was habe ich schon (gescrapt)?" | `list_lists` | Zähler je Liste: total, in Kampagnen, kontaktiert; Herkunft (`source`) zeigt, was der Nutzer dort hinterlegt hat (z. B. Tool/Actor/Query/Datum/Kosten) |
+| „Was habe ich schon?" | `list_lists` | Zähler je Liste: total, in Kampagnen, kontaktiert; Herkunft (`source`) zeigt, was der Nutzer dort hinterlegt hat (z. B. Weg, Suchbegriff, Datum, Kosten) |
 | Liste durchsehen | `get_list(list_id, limit, offset)` | Neutraler Browse (`limit` 1–200, Standard 25) mit Kampagnen-Mitgliedschaften — OHNE die Pipeline-Filterlogik von `list_leads` |
-| Liste anlegen | `create_list(name, description, source)` | `source` IMMER füllen (frei, z. B. {tool, actor, query, runAt, costUsd}) — sie ersetzt jedes manuelle Scrape-Log |
+| Liste anlegen | `create_list(name, description, source)` | `source` IMMER füllen (frei, z. B. {weg, suche, datum, kosten_credits}): Sie hält fest, woher die Liste kommt |
 | Leads hineinbekommen | `import_leads(leads, list_id, attribute_mappings)` | Dedupliziert selbst: Bestands-Leads werden nur verlinkt; läuft async (`job_id`, per `get_job_status` abwarten), das Job-Result nennt `linked_to_list` + `do_not_contact_hits` |
 | Bestand prüfen (Bulk) | `check_leads_exist(emails, domains)` | Bis 1.000 kombiniert je Call; E-Mail-Match inkl. Zweitadressen; Domain-Treffer nach ganzen Labels mit `match_kind`: `website_identity` = für eine Zeile ohne E-Mail derselbe Lead, `company_known` = „Firma bekannt" (Warnung, kein Ausschluss); ohne `match_kind` (älterer Server) derselbe Lead nur bei gleichem Host der `website`; Zeilen ohne E-Mail nur über `domains` prüfbar; Treffer gekappt (`summary.truncated`): alle Eingaben teilen sich einen Deckel von 10 mal Anzahl der Eingaben je Trefferliste, und bei `truncated` zählt die Zusammenfassung zu wenig (meist eine zu breite Domain wie „e.de“: Eingabe enger fassen); ab MCP 4.11.0 trifft eine E-Mail auch Person 2 einer Firma (`matched_via: second_person`); ab MCP 4.16.0 nennt ein Domain-Treffer `person_key`, wenn der Lead eine Person aus der Personensuche ist: ein solcher Treffer ist immer `company_known`, nie derselbe Lead, weitere Personen der Firma sind eigene Leads |
-| Bestand exportieren (Leads einer Kampagne als Datei: `outreach-export`) | `export_leads(format, list_id, contact_status, limit, offset, filter, view_id)` | `json`/`csv` für Menschen und Tools (Seiten bis 10.000 Zeilen, `limit`/`offset`; `email` kann null sein); **`index`** ist der kompakte Abgleichsindex ({e, d, s} je Lead, `e` leer bei Leads ohne E-Mail, dann nur über `d` bekannt) für den Vorab-Dedup vor externen Scrape-Läufen. Ab MCP 4.16.0 tragen `json` und `csv` je Lead `googlePlaceId` und `googleCid` (im CSV die letzten Spalten). Ab MCP 4.32.0 engen `filter` und `view_id` (Ort `global`) den Export zusätzlich ein |
+| Bestand exportieren (Leads einer Kampagne als Datei: `outreach-export`) | `export_leads(format, list_id, contact_status, limit, offset, filter, view_id)` | `json`/`csv` für Menschen und Tools (Seiten bis 10.000 Zeilen, `limit`/`offset`; `email` kann null sein); **`index`** ist der kompakte Abgleichsindex ({e, d, s} je Lead, `e` leer bei Leads ohne E-Mail, dann nur über `d` bekannt) für den Abgleich einer eigenen Datei vor dem Import. Ab MCP 4.16.0 tragen `json` und `csv` je Lead `googlePlaceId` und `googleCid` (im CSV die letzten Spalten). Ab MCP 4.32.0 engen `filter` und `view_id` (Ort `global`) den Export zusätzlich ein |
 | Liste → Kampagne | `add_leads_to_campaign(campaign_id, list_id \| lead_ids \| filter/view_id)` | Überspringt `do_not_contact` IMMER und meldet es; verlinkte Leads starten als „processing", KI-Läufe startet erst `start_lead_run`. HARTES LIMIT 1000: Bei Listen > 1000 Leads wirft `list_id` `limit_reached`, dann IDs via `get_list` (limit max. 200, offset) paginiert holen oder per `export_leads(list_id=…, limit/offset)` und in Chunks bis 1000 über `lead_ids` verlinken. Ab MCP 4.32.0 auch die Leads eines Filters oder einer Ansicht der Lead-Datenbank (`filter`, `view_id`, genau eines von `list_id`, `lead_ids` oder Filter): mehr als 1000 Treffer lehnt der Server mit `limit_reached` ab, er schneidet nie ab |
 | Batch taggen | `bulk_set_lead_attributes(lead_ids \| filter/view_id, attributes, create_missing)` | Gleiche Attributwerte auf bis zu 1.000 Leads in EINEM Call; für je-Lead-verschiedene Werte `write_lead_details`. Ab MCP 4.32.0 statt `lead_ids` auch `filter`/`view_id` (dann `workspace` nach der Workspace-Regel, der Filter hat keine Objekt-ID) |
 | Global suchen/filtern | `search_leads(query, attribute_key/attribute_value, in_campaign, filter, view_id)` | Strukturfilter erlauben leere Text-Query; `in_campaign="none"` = noch unverplantes Rohmaterial. Ab MCP 4.32.0 engen `filter` und `view_id` zusätzlich ein, `query` darf dann leer sein |
@@ -185,7 +185,7 @@ Filter enger fassen (etwa nach `list.id` oder `lead.created_at`) und in mehreren
 
 **Wann der alte Weg bleibt:** Eine ganze Liste in eine Kampagne schieben geht weiter mit `list_id`.
 Ein Lead nach Name, Adresse oder Domain finden: `search_leads` mit `query`. Dubletten vor einem
-Import prüfen: `check_leads_exist`. Der Abgleichsindex vor einem Scrape: `export_leads(format="index")`.
+Import prüfen: `check_leads_exist`. Der Abgleichsindex für eine eigene Datei: `export_leads(format="index")`.
 
 **Fehler:** `validation_failed: <Grund> at filter.<Pfad>` (bei einer Ansicht `at view_id.<Pfad>`)
 nennt die Stelle im Ausdruck: mit `describe_lead_filters` korrigieren. `not_found`: unbekannte,
@@ -224,7 +224,7 @@ für Zeilen ohne E-Mail die Domain-Treffer mit `match_kind: website_identity`, d
 importiert oder angeschrieben), W „Firma bekannt“ (Warnung).
 
 **„Gib mir den Abgleichsindex"** → `export_leads(format="index")` → als Datei speichern —
-damit gleicht der Nutzer die extern gescrapten Ergebnisse lokal ab, bevor Anreicherung oder Verifizierung Geld kostet.
+damit gleicht der Nutzer eine eigene Datei lokal ab, bevor Anreicherung oder Adressprüfung Geld kostet.
 
 **„Wie viele Leads aus Wien sind noch in keiner Kampagne?“** (ab MCP 4.32.0, Bestand) →
 `describe_lead_filters(place="global")` → Ausdruck bauen (Stadt als `key`, also `"wien"`) →

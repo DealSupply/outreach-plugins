@@ -13,8 +13,7 @@ der Copy-Regeln der App (`get_copy_rules`). Für die Recherche heißt das:
    und einem Schnitt ab 4,5 und nur, wenn ein Lob mit Inhalt belegt ist. Deshalb Anzahl und Schnitt
    mit Quelle notieren und dazu, was die Bewertungen konkret loben und wie viele Rezensionen genau
    dieses Lob tragen (der Opener verallgemeinert erst ab drei).
-2. **Lob aus Bewertungstexten** (immer zuerst recherchieren): Google-Bewertungen über Bewertungsportale
-   und Verzeichnisse, Trusted Shops, Shop-Bewertungen. Konkrete, paraphrasierbare Aussagen über DIESEN
+2. **Lob aus Bewertungstexten** (zuerst auswerten): vorhandene Rezensionen aus DealSupply und belegte Auszüge aus Portalen oder Shops. Konkrete, paraphrasierbare Aussagen über DIESEN
    Betrieb; eine einzelne Rezension trägt nur, wenn sie aus den letzten 18 Monaten stammt (Datum
    notieren).
 3. **Abhebendes Detail von der Website**: eigener Name oder eigenes Konzept, ungewöhnliche Zeit oder
@@ -54,7 +53,7 @@ Konkret aufs Angebot gemünzt, 3–5 Punkte. Beispiel (Webdesign/SEO an Handwerk
 ```
 Pro Lead herausfinden:
 1. Zuerst die Bewertungen: ein zitierfähiges Kundenlob über DIESEN Betrieb und wie viele Bewertungen
-   es tragen (Treffer von Bewertungsportalen öffnen); dazu Anzahl und Schnitt mit Quelle,
+   es tragen (nur belegte Rezensionstexte, keine Suchlinks); dazu Anzahl und Schnitt mit Quelle,
    Import-Werte aus den Lead-Attributen gelten. Bester Opener-Anker.
 2. Was den Betrieb von anderen seiner Branche abhebt (eigenes Verfahren wie ein 3D-Rundgang vor der
    Badsanierung, ungewöhnliche Zeiten, seltene Spezialisierung, Auszeichnung). Austauschtest: passt
@@ -76,7 +75,7 @@ geraten, nie Plattform-, Verzeichnis- oder Agenturadressen).
 
 ## Recherche-Stufe (`researchAgentConfig.researchTier`)
 
-Wie viel der Agent im Netz sucht, steht nicht im Fokus-Text, sondern in der Stufe: `basis` (nur Website
+Welche Recherchen DealSupply ausführen darf, steht in den Stufenregeln, nicht im Fokus-Text: `basis` (nur Website
 und importierte Daten, Bewertungszahlen aus dem Import), `smart` (danach höchstens eine Bewertungssuche,
 wenn kein starker Anker belegt ist) oder `deep` (Websuche nach Bedarf, auch Presse, Verzeichnisse,
 Register). Der Schlüssel ist optional; ohne ihn gilt die Stufe des Kontos (neue Konten Smart). Nur
@@ -84,9 +83,7 @@ setzen, wenn der User es für diese Kampagne will, z. B. `deep` für größere B
 Bewertungen“ im Fokus wirkt bei Basis und Smart über die Import-Werte und die eine Smart-Suche, nicht
 über zusätzliche Suchen.
 
-Die Stufe bestimmt auch den Credit-Preis je Lead im Server-Lauf (im Standardmodell etwa Basis 0,75,
-Smart 1, Deep 2 Credits; verbindlich ist das Angebot von `quote_lead_run`). `deep` deshalb nur mit
-Zustimmung des Nutzers setzen. Im Abo-Lauf kostet keine Stufe Credits, Deep braucht dort mehr Kontingent.
+Je Stufe das aktuelle Angebot `quote_lead_run` verwenden. `deep` nur mit Zustimmung des Nutzers setzen. Im Abo verarbeiten die Agenten nur bereits zugeordnete Belege. Nur die Hauptsitzung darf fehlende Daten über DealSupply nach gesondertem Ja zum Höchstbetrag ergänzen. Ohne Zugang oder Freigabe Lücken offenlassen, kein externer Ausweichweg. Die wirksamen `researchTier.rules` einschließlich möglicher Sperren gehen immer vor.
 
 ## Anti-Muster
 

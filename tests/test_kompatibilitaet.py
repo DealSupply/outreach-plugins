@@ -76,7 +76,7 @@ class Kompatibilitaet(unittest.TestCase):
         self.assertIn('Freigabe oder Adressprüfung', launch)
 
     def test_manifestpaare_und_referenzen(self):
-        for plugin in ('datenbeschaffung', 'fulfillment', 'outreach'):
+        for plugin in ('fulfillment', 'outreach'):
             ordner = ROOT/'plugins'/plugin
             a, b = (json.loads((ordner / rel).read_text(encoding='utf-8')) for rel in ('plugin.json','.claude-plugin/plugin.json'))
             for k in ('name','version','description'):
