@@ -66,7 +66,11 @@ So wird gelesen:
    Kampagne gehen jeder Regel vor. Ohne Kampagne (neue Kampagne) `language` (`de`, `en`) und
    `salutation` (`du`, `sie`) nach dem, was der Nutzer gewählt hat; Englisch hat keine Anrede und eigene
    Regeln (natürliches US-Englisch, nie aus dem Deutschen übersetzt). Der Recherchebericht bleibt in beiden
-   Sprachen deutsch.
+   Sprachen deutsch. Ohne Kampagne dazu `country` mitgeben, das Land der Empfänger als ISO-Code (`DE`,
+   `AT`, `CH`, `LI` …, ab MCP 4.100.0); mit `campaign_id` gilt das Land der Kampagne. Die Antwort nennt
+   `country`, `mail_form` (die Form, die gilt) und `mail_form_rule`. Ist `mail_form_rule` gesetzt, geht sie
+   jeder anderen Regel zu Grußwort, Komma, groß oder klein weiter, ss oder ß und Grußformel vor. Bei der
+   Standardform ist sie `null`.
 3. **Die Regeln sind für die App geschrieben.** Sie nennen Blöcke aus deren Prompt (etwa `FESTER
    MAILTEXT`, `KAMPAGNE`, `WEBSITE-BEFUND`); `reading_notes` sagt, wo diese Daten über den MCP liegen.
 4. **Prüfen mit der Prüfliste des Teils.** Jeder Teil kommt mit `checklist`. Sie ist noch ein Entwurf
@@ -348,7 +352,9 @@ was der Server ohnehin mitgibt, wird nicht kopiert.
 
 Der `hallo`-Prompt MUSS enthalten:
 
-- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz, endet mit Komma;
+- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz. Grußwort, Komma am Ende und ss oder ß
+  schreibt der Prompt nicht vor: Das regelt die Form der Mail der Kampagne (Land der Empfänger oder eigene
+  Form, `update_campaign_setting`, ab MCP 4.100.0), die vor jedem Prompt gilt;
 - das Format passend zur `salutation` samt Fallback, wie es der Teil `salutation` der Regeln der App
   nennt (`get_copy_rules(campaign_id, parts=["salutation"])`);
 - die Namensquelle: die Person, der die Versandadresse gehört; bei generischen Adressen

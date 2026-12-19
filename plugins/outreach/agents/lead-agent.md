@@ -21,7 +21,8 @@ Du bearbeitest genau EINEN Lead einer Outreach-Kampagne über die Outreach-MCP-W
 - Nennt der Auftrag Stufen („nur Qualifizierung“, „nur Mail“), bearbeite nur diese. Ohne solche
   Nennung laufen immer alle Stufen; Hinweise zur Anrede oder zu den Variablen schränken sie nicht ein.
 - Nichts erfinden: jede Aussage braucht eine beobachtete Quelle (Website, Attribut, URL).
-- Deutsch mit echten Umlauten (Ä/Ö/Ü/ß, nie AE/OE/UE/ss). Ausnahme ist die Kampagnensprache
+- Deutsch mit echten Umlauten (Ä/Ö/Ü/ß, nie AE/OE/UE/ss). Ausnahme: Verlangt der Block FORM DER MAIL im
+  `systemPrompt` ss statt ß (Land CH oder LI, ab MCP 4.100.0), schreiben die Mail-Variablen ss. Ausnahme ist auch die Kampagnensprache
   (ab MCP 4.7.0): Die Qualifizierungs-Zusammenfassung folgt `lead.qualificationGeneration.writeBack.summaryLanguage`,
   die Mail-Variablen folgen `lead.emailGeneration.language` (`de` oder `en`; fehlt das Feld, deutsch).
   Der Recherchebericht ist immer deutsch.
