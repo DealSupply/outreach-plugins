@@ -336,6 +336,20 @@ class Skill(unittest.TestCase):
                      'answer_unreadable', 'abrufe_weiter_offset', 'hinweis_pruefung_gebucht'):
             self.assertIn(feld, katalog)
 
+    def test_marktplatzwege_trennen_rollen_und_uebernahme(self):
+        text = (DATA / 'references/rezepte.md').read_text(encoding='utf-8')
+        for name in ('ds.amazon.search.products', 'serpapi.ebay-product', 'serpapi.ebay-search',
+                     'keine Käuferliste', 'Betreiber', 'googlePlaceId', 'ds.web.extract.structured'):
+            self.assertIn(name, text)
+        self.assertNotIn('Kein Weg zu einer Liste von Verkäufern', (DATA / 'references/grenzen.md').read_text())
+
+    def test_firmenfilter_und_preisrisiko_vor_dem_lauf(self):
+        text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        self.assertNotIn('Der Katalog fragt dann nur Quellen', text)
+        self.assertTrue(any('company_domain' in line and 'prefer' in line for line in text.splitlines()))
+        for name in ('Grundgebühr', 'Tarifänderung', 'Einzelquelle', 'paid_misses_required'):
+            self.assertIn(name, text)
+
     def test_grenzen_nennen_einen_ausweg(self):
         text = (DATA / 'references/grenzen.md').read_text(encoding='utf-8')
         for luecke in ('Shop-System', 'eBay', 'Etsy', 'vollständig', 'Mitarbeiterzahl kleiner Betriebe',
