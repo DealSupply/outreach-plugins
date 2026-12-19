@@ -350,6 +350,15 @@ class Skill(unittest.TestCase):
         for name in ('Grundgebühr', 'Tarifänderung', 'Einzelquelle', 'paid_misses_required'):
             self.assertIn(name, text)
 
+    def test_wiederanlauf_ersetzt_keine_zustimmung(self):
+        data = skill('outreach-data')
+        self.assertNotIn('Bei `paid_misses_required` ist noch nichts gekauft', data)
+        guide = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for marker in ('ohne alte `run_id`', 'zeilengebundener Suchbeleg', 'Import allein'):
+            self.assertIn(marker, guide)
+        for name in ('outreach', 'outreach-personensuche'):
+            self.assertIn('vor der kostenpflichtigen Zählung', skill(name))
+
     def test_grenzen_nennen_einen_ausweg(self):
         text = (DATA / 'references/grenzen.md').read_text(encoding='utf-8')
         for luecke in ('Shop-System', 'eBay', 'Etsy', 'vollständig', 'Mitarbeiterzahl kleiner Betriebe',
