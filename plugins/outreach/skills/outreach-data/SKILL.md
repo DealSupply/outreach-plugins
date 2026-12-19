@@ -135,6 +135,7 @@ Was du bei `import_data_rows` wissen musst:
 - **Es übernimmt alle gespeicherten Zeilen des Abrufs, nicht eine Auswahl.** Das können mehr sein, als die Antwort im Chat gezeigt hat (`hinweis_limit`). Einzelne Zeilen lassen sich nicht abwählen. Halte deshalb den Abruf selbst sauber (genauer Suchbegriff, passende Filter, kleines `limit`), bevor du übernimmst. Für eine Teilauswahl nur die bestätigten Firmen über `outreach-import` übernehmen. Personen ohne Adresse nicht wie Firmen importieren.
 - **Bekannte und gesperrte Leads stehen danach mit in der Liste.** Ein bekannter Lead wird nicht doppelt angelegt, sondern in die Liste gehängt (`schon_bekannt`). Ein Lead mit Kontaktsperre steht in der Liste und bleibt gesperrt (`gesperrt`). Nenn dem Nutzer beide Zahlen.
 - **Vor einem bezahlten Lauf**, auch bei einer bestehenden Liste, `get_list` seitenweise lesen. `schon_bekannt` ist nur eine Zahl. Vergleiche die Identitäten mit dem Ausgangsbestand, in der Liste `contactStatus` und `personKey` prüfen. Gesperrte nie, bekannte unkontaktierte Leads nur bei ausdrücklichem Bestandsauftrag anreichern. Für eine gemischte Liste nach Schreibfreigabe nur erlaubte IDs mit `bulk_set_lead_attributes` in einer neuen, auftragsspezifischen Auswahlspalte markieren. `where` auf genau diesen Wert setzen. Ist das nicht möglich, nur einzeln arbeiten. Keine stillen Löschungen.
+- **E-Mail aus einer Suche:** Bei Firmen und Personen nur als Zusatzspalte über `mapping.columns` sichern, nie als `mapping.email`. Ein Verzeichnisfund ist keine Postfachprüfung. Firmen brauchen eine eigene Website oder `place_id`. Den Schutz auch bei einer Teilauswahl oder einem älteren Importweg nicht umgehen.
 - **Personen:** Name plus Firmendomain identifiziert die Person, nicht die Domain allein. `import_data_rows` übernimmt Personen mit `email=null`. Der Name ist nicht automatisch `lead.decision_maker`. Nimm Name, Rolle, gefundene Adresse und Beleg derselben Person, soweit vorhanden, gemeinsam über `mapping.columns` als Textspalten mit. Nie Rollen und Adressen unterschiedlicher Personen verbinden. Fehlende Werte offenlassen. Für die Suche den tatsächlichen Namensschlüssel in `{{lead.attr.<Schlüssel>}}` verwenden.
 - Nie Zeilen von Hand durch den Chat tragen, wenn es `import_data_rows` gibt und die ganze Antwort gemeint ist.
 
@@ -146,7 +147,7 @@ Prüfe vor jedem Abruf, welche Felder der Import oder die Suche schon liefert. G
 
 1. Werkzeug wählen: `get_data_catalog_guide` nennt unter `columns`, was sich bewährt hat. Sonst `search_data_tools`.
 2. Preisregel und Deckel für einen Beispielabruf nennen. Erst nach der Freigabe mit `run_data_tool` an einem zulässigen Lead proben. Aus der Antwort Feldpfad und Preis ableiten. Vor `apply_data_tool` prüfen, ob auch leere Zeilen kosten können. Bei `paid_misses_required` ist noch nichts gekauft. Erst nach ausdrücklichem Ja zu diesem Zusatzrisiko `paid_misses: true` setzen. Sonst die bevorzugte Quelle weglassen oder einen anderen geeigneten Weg wählen.
-3. Preis je Lead und Summe nennen. Nur mit passendem Schema `background: true` verwenden. Schon die Probe kann bis zu fünf Abrufe kaufen und Werte schreiben. Zeige danach `probe` mit tatsächlichen Kosten und Trefferquote. Trenne in `hochrechnung` Erwartung, Höchstkosten der offenen Zeilen und Auftragsrest. Reicht er nur für die Erwartung, kann der Lauf vorzeitig anhalten. Fehlt eine Schätzung, erst die Eingaben und Auswahl prüfen. Erst nach Ja zur Menge `apply_data_tool(order_id, run_id)` starten. Den Stand mit `get_data_order(order_id, run_id)` lesen.
+3. Preis je Lead und Summe nennen. Nur mit passendem Schema `background: true` verwenden. Schon die Probe kann bis zu fünf Abrufe kaufen und Werte schreiben. Soll sie fehlende Versandadressen setzen, gilt vor der Probe zusätzlich Schritt 7. Ohne ausdrückliches Ja `sending_address` weglassen. Zeige danach `probe` mit tatsächlichen Kosten und Trefferquote. Trenne in `hochrechnung` Erwartung, Höchstkosten der offenen Zeilen und Auftragsrest. Reicht er nur für die Erwartung, kann der Lauf vorzeitig anhalten. Fehlt eine Schätzung, erst die Eingaben und Auswahl prüfen. Erst nach Ja zur Menge `apply_data_tool(order_id, run_id)` starten. Den Stand mit `get_data_order(order_id, run_id)` lesen.
 4. Mehrere Felder derselben Antwort in einem Lauf (`columns`), das kostet nicht mehr. Ein zweiter Schritt nur für ausgewählte Leads mit `where`.
 5. Ergebnis je Ausgang berichten: geschrieben, kein Wert, gedeckelt, Ziel fehlt. Gedeckelte Zeilen sind offen, nicht leer.
 
@@ -164,17 +165,19 @@ Dieser Schritt kann einen großen Teil des Budgets kosten. Fang mit der einen zu
 - **Prüfen:** Bei einer Liste zuerst Adressen finden, dann die belegten Kandidaten gesondert prüfen. Im Katalog zählt nur `adresse_urteil: bestaetigt` für genau diese Adresse, nicht `verified` oder ein Quellfeld. Bei fehlendem Urteil, Sammeldomain oder unklarer Zuordnung nicht als persönlichen Kontakt zählen. Eine bestätigte Sammeladresse bleibt eine Sammeladresse. Die gewünschte Person, Funktion und Firmenzugehörigkeit separat belegen. Bei der Kampagnenprüfung die mögliche automatische Übertragung vorab nach `outreach-launch` klären.
 - **Eine Adresse auf einer anderen Domain** als der Firma (`adresse_unsicher`) ist keine Firmenadresse, auch wenn die Prüfung sie gültig nennt.
 
-**Eine Adresse in einer Spalte ist noch keine Versandadresse.** `apply_data_tool` schreibt in Spalten der Liste, nicht in das Adressfeld des Leads. Angeschrieben wird nur, was am Lead selbst steht. Dorthin führen drei Wege:
+**Eine Adresse in einer Spalte ist noch keine Versandadresse.** Prüfe zuerst mit `get_list` je Lead den Kontaktstatus und `sendingEmail`. Nur bei `contactStatus: not_contacted` und fehlender Versandadresse weiterarbeiten. Vorhandene Adressen nicht ersetzen, auch wenn der neue Fund besser aussieht. Bei widersprüchlichen Angaben zu Person, Firma, Domain oder Postfach keine Zuweisung. Bei gemischten Listen die sichere Auswahl aus Schritt 5 verwenden. Kannst du sie nicht abgrenzen, nur prüfen, nicht setzen.
 
-| Weg | Wann | Was passiert |
-|---|---|---|
-| E-Mail-Suche der Personensuche (`quote_people_email_search`, `outreach-personensuche`) | Die Leads sind Personen aus der Personensuche | Die bestätigte Adresse wird am Lead gesetzt. Für Mengen der einfache Weg |
-| Recherche der Kampagne (`outreach-pipeline`) | Firmen-Leads mit eigener Website | Die Recherche sucht die Kontaktadresse auf der Website und setzt sie am Lead. Vor einem separaten Kauf prüfen, ob die Recherche reicht |
-| Adresse aus dem Datenkatalog an den Lead schreiben: `write_lead_details(campaign_id, lead_id, fields={"bestEmail": …})` | Du hast für ausgewählte Leads eine Adresse über den Katalog gefunden und geprüft | Ein eigener Schreibauftrag des Nutzers, je Lead ein Aufruf, in einer Kampagne. Nur Adressen mit bestandener Prüfung, nie eine geratene |
+| Ausgangslage | Empfehlung |
+|---|---|
+| Personen aus der Personensuche | `outreach-personensuche` mit `quote_people_email_search`. Erst nach Ja zum Angebot suchen. |
+| Firmen mit Website und geplantem Kampagnenlauf | Vor einem separaten Kauf prüfen, ob die Recherche der Kampagne reicht (`outreach-pipeline`). |
+| Geprüfte Zuordnung der Kandidaten, fehlende Versandadressen | Nur wenn das aktuelle Schema von `apply_data_tool` die Option anbietet und das Setzen gewünscht ist: `sending_address: same_domain`. Ablauf in `references/datenkatalog.md`, Abschnitt „Fehlende Versandadressen setzen“. |
 
-Für den dritten Weg zuerst die gesondert bestätigte Kampagnenübernahme abschließen. `get_list` und `get_lead_data` prüfen, nur für `not_contacted` ohne vorhandene Versandadresse weitermachen. Nach Bestandsabgleich und ausdrücklichem Ja zu den gezeigten Änderungen mit `mode="patch"` nur die belegte persönliche Adresse auf der richtigen Firmendomain setzen. Keine bestehende Adresse oder manuelle Wahl überschreiben. Bei `contact_gate`, `lead_run_active`, `address_conflict`, `skipped_fields` oder Warnungen den Fall stoppen und klären. Danach `sendingEmail` mit `get_list` nachlesen und exakt abgleichen. Eine Spalte ändert weder Versandadresse noch Freigabestatus.
+**Vor der Probe ausdrücklich fragen:** „Darf ich bei den ausgewählten Leads schon in der Probe bestätigte Adressen auf der jeweiligen Firmendomain als fehlende Versandadresse eintragen? Vorhandene Adressen bleiben unverändert.“ Nenne vorher Workspace, Liste, Umfang und Kostenrahmen. Ein Auftrag zum Finden oder Prüfen und die Freigabe der Kosten reichen dafür nicht. Ohne Ja nur die vereinbarten Spalten bearbeiten. Nie selbst auf `any_domain` erweitern. Die Probe erlaubt nicht den Rest, eine Adressänderung weder Kampagnenzuordnung noch Versand.
 
-Ein Lead zählt erst als anschreibbar, wenn die geprüfte Adresse am Lead steht. Halte im Bericht auseinander: Person gefunden, Adresse gefunden, Adresse bestätigt, Adresse am Lead.
+**Fehlt der Parameter im Schema**, nicht senden und keine Verfügbarkeit versprechen. Erst nach gesonderter Übernahme in eine Kampagne `get_list` und `get_lead_data` erneut prüfen. Nur nach eigenem Schreibauftrag und Ja zu den gezeigten Änderungen je Lead `write_lead_details(campaign_id, lead_id, fields={"bestEmail": …}, mode="patch")` für eine belegte und bestätigte persönliche Adresse auf der Firmendomain verwenden. Bei `contact_gate`, `lead_run_active`, `address_conflict`, `skipped_fields` oder Warnungen stoppen. Dieser Weg ist kein Ausweg bei Ablehnung oder Konflikt.
+
+**Ergebnis nachlesen:** `versandadressen` zählt die Ausgänge, nicht die gefüllten Spalten. `gesetzt` und `vorhanden` getrennt berichten. Nach Probe und Lauf `get_list` seitenweise lesen und `sendingEmail` je Lead mit dem bestätigten Postfach und dem Ausgangsstand vergleichen. Bei Abweichung nichts überschreiben oder zum Versand freigeben. Person gefunden, Adresse gefunden, Postfach bestätigt und Versandadresse neu gesetzt sind vier verschiedene Ergebnisse.
 
 ## Schritt 8: Qualität und Übergabe
 
@@ -185,7 +188,7 @@ Dann der Bericht, kurz und mit echten Zahlen:
 - Liste (Name, Leads), Weg und warum dieser.
 - Gesehen, passend, nicht passend, unbekannt. Mit eigener Website. Schon im Bestand.
 - Spalten: gefüllt von wie vielen, was offen blieb und warum.
-- Ansprechpartner: gesucht, gefunden, Adresse bestätigt, Adresse am Lead.
+- Ansprechpartner: gesucht, gefunden, Postfach bestätigt, Versandadresse neu gesetzt, schon vorhanden oder offen. Sammeladressen getrennt ausweisen.
 - Kosten: Angebot und Auftrag getrennt, dazu Credits je 100 Leads.
 - Was diese Liste nicht kann (nicht belegte Merkmale, Lücken).
 
