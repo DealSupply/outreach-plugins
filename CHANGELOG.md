@@ -6,6 +6,7 @@
 
 Baut auf outreach 0.21.0 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
 
+- `outreach-data` unterscheidet bei Folgeseiten eine Pause wegen reiner Dubletten von einer abschließenden Preiswarnung. Vor jedem Neustart prüft der Skill, ob die Sammlung weiterlaufen kann, und holt ein neues Ja ein.
 - Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
 - Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
 - Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.

@@ -139,6 +139,21 @@ class Skill(unittest.TestCase):
                      'letzter_auftrag', 'letzter_abruf', 'mehr_als_angefragt'):
             self.assertIn(feld, text)
 
+    def test_preisstopp_auf_der_letzten_seite_ist_keine_fortsetzung(self):
+        ablauf = self.seitensammlung().split('**Fortsetzen nur nach Zustimmung.**')[1]
+        for regel in ('angehalten_wegen: preis_ueber_deckel', 'warnung_kosten', 'beendet_wegen',
+                      'ueber_deckel_credits', 'nicht_gebucht_credits', 'fortsetzbar: false', 'Kein neuer Kauf'):
+            self.assertIn(regel, ablauf)
+        self.assertLess(ablauf.index('fortsetzbar: true'), ablauf.index('nach neuem Ja'))
+        self.assertLess(ablauf.index('nach neuem Ja'), ablauf.index('`apply_data_tool`'))
+
+    def test_reine_wiederholungsseite_zaehlt_und_kann_kosten(self):
+        text = self.seitensammlung().split('angehalten_wegen: nur_dubletten')[1].split('angehalten_wegen: preis_ueber_deckel')[0]
+        for regel in ('zählt zum Zeilenziel', 'kann gekostet haben', 'ab der nächsten Seite', 'nie die bezahlte Seite erneut kaufen'):
+            self.assertIn(regel, text)
+        for regel in ('nur_dubletten', 'preis_ueber_deckel', 'fortsetzbar: true', 'neues Ja'):
+            self.assertIn(regel, skill('outreach-data'))
+
     @staticmethod
     def seitensammlung():
         text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
