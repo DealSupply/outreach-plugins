@@ -55,6 +55,40 @@ class Belegwege(unittest.TestCase):
         self.assertIn('get_instantly_status', skill('verify'))
         self.assertIn('curl -fLo', skill('export'))
 
+    def test_fehlender_check_bleibt_offen_ohne_externen_ersatz(self):
+        for name in ('launch', 'verify'):
+            text = skill(name)
+            self.assertIn('Fehlt ein geeigneter DealSupply-Check, bleibt die Adresse ungeprüft', text)
+            self.assertIn('Keine externe Ersatzprüfung', text)
+            self.assertNotRegex(text, r'(?i)(?:prüfung|verifizierung|check) (?:in|bei|über) Instantly')
+            self.assertIn('get_instantly_status', text)
+            self.assertIn('only_deliverable', text)
+
+    def test_sammeladresse_nur_belegt_und_bei_fehlender_versandadresse(self):
+        text = skill('research').split('### Fehlende Adresse übernehmen')[1].split('## Versandadresse')[0]
+        for regel in ('Firmen-Lead', 'Sammeladresse', 'Fundstelle und Datum', 'Kein Ersatz für einen Personen-Lead',
+                      'lead.emailVerdicts', 'gebundene Katalogurteil', 'manuelle Auswahl nie überschreiben',
+                      'address_conflict', 'skipped_fields', 'Keine automatische Mail'):
+            self.assertIn(regel, text)
+        schreiben = text.index('write_lead_details(')
+        for regel in ('Nach dem Ja', 'not_contacted', 'fehlender `lead.sendingEmail`', 'Startprüfung'):
+            self.assertLess(text.index(regel), schreiben)
+        self.assertIn('`lead.sendingEmail` mit dem bestätigten Postfach vergleichen', text[schreiben:])
+        self.assertIn('Firmen-Lead ohne persönliche Vorgabe', skill('data'))
+
+    def test_qualifizierung_ohne_recherche_darf_nur_bekannte_adressen_pruefen(self):
+        ref = (OUTREACH / 'skills/outreach-data/references/verarbeitung.md').read_text(encoding='utf-8')
+        teil = ref.split('### Power-ups im Abo')[1].split('### Server-Lauf')[0]
+        self.assertIn('tools[].input_schema', teil)
+        self.assertIn('`inputSchema` und `guidance` kommen nur aus `lead.researchGeneration.powerUps[]`', teil)
+        self.assertIn('belastbare Kostenobergrenze ausdrücklich freigeben lassen', teil)
+        pruefen, suchen = teil.split('- `verify_email`')[1].split('- `find_person_email`')
+        for regel in ('stages.qualification: true', 'stages.research: false', 'kein Rechercheblock nötig',
+                      'bereits bekannte Kandidaten', 'Sind beide aus, kein Aufruf'):
+            self.assertIn(regel, pruefen)
+        self.assertIn('stages.research: true', suchen)
+        self.assertIn('Qualifizierung allein genügt nicht', suchen)
+
     def test_zentraler_kostenrahmen_und_stufen(self):
         ref = (OUTREACH / 'skills/outreach-data/references/verarbeitung.md').read_text(encoding='utf-8')
         for regel in ('get_lead_data', 'researchTier.rules', 'Basis:', 'Smart:', 'Deep:', 'googleReviews',
