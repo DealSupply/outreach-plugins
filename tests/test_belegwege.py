@@ -67,6 +67,7 @@ class Belegwege(unittest.TestCase):
     def test_sammeladresse_nur_belegt_und_bei_fehlender_versandadresse(self):
         text = skill('research').split('### Fehlende Adresse übernehmen')[1].split('## Versandadresse')[0]
         for regel in ('Firmen-Lead', 'Sammeladresse', 'Fundstelle und Datum', 'Kein Ersatz für einen Personen-Lead',
+                      'Ohne Personenbezug bleibt der Fund nur als Zusatzfeld', 'Geschäftspostfach manuell bestätigt',
                       'lead.emailVerdicts', 'gebundene Katalogurteil', 'manuelle Auswahl nie überschreiben',
                       'address_conflict', 'skipped_fields', 'Keine automatische Mail'):
             self.assertIn(regel, text)
