@@ -101,7 +101,7 @@ Erwartete Tool-Fehler sind MCP-Tool-Results mit `isError: true`; ihr Text beginn
 ## Hinweise
 
 - `secondaryEmails` wird vom Bulk-Import-Pfad nicht verarbeitet (nur via `write_lead_details`).
-- **Kosten bei Leads ohne E-Mail:** Sie durchlaufen Qualifizierung und Recherche, auch wenn am Ende keine Adresse gefunden wird (im Server-Lauf Credits nach dem Angebot von `quote_lead_run`, im Abo-Lauf das eigene Kontingent), und belegen einen Platz im `max_leads`-Kontingent. Bei großen Listen dem Nutzer anbieten, Ansprechpartner und Adressen vorab über den Datenkatalog zu ergänzen und zu prüfen (`outreach-data`, Schritte 6 und 7), wo das Konto ihn hat.
+- **Kosten bei Leads ohne E-Mail:** Sie durchlaufen Qualifizierung und Recherche, auch wenn am Ende keine Adresse gefunden wird (im Server-Lauf Credits nach dem Angebot von `quote_lead_run`, im Abo-Lauf das eigene KI-Kontingent), und belegen einen Platz im `max_leads`-Kontingent. Datenabrufe und Power-ups können Credits kosten. Bei großen Listen dem Nutzer anbieten, Ansprechpartner und Adressen vorab über den Datenkatalog zu ergänzen und zu prüfen (`outreach-data`, Schritte 6 und 7), wo das Konto ihn hat.
 - Bei einem gesonderten Folgeauftrag vor Verarbeitung `list_lead_runs(active_only=true)` prüfen, keinen Parallelstart auslösen. Bei mehreren Paketen `job_id` und ursprüngliche Zeilen je Paket zuordnen. Ablehnungen aus Aufruf und Job getrennt berichten, bei unklarem Stand erst Job und Zielliste prüfen, kein ganzes Paket erneut senden. Nach dem Report stoppen. Nur bei gesondertem Laufauftrag zu `outreach-pipeline` wechseln.
 
 ## Verwandt

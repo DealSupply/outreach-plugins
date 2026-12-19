@@ -192,6 +192,54 @@ class Skill(unittest.TestCase):
         text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
         return text.split('### Weitere Suchseiten sammeln')[1].split('## Ein Werkzeug auf eine Liste anwenden')[0]
 
+    def test_offene_abrufe_haben_keine_unbegrenzte_kaufgarantie(self):
+        ref = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for text in (skill('outreach-data'), ref):
+            regel = next(z for z in text.splitlines() if z.startswith(('| `outcome_unclear` |', '| **Offene Abrufe')))
+            for wort in ('get_data_order', 'unter 23 Stunden', 'ersten Versuch', 'aufgegeben', 'neues Ja'):
+                self.assertIn(wort, regel)
+            self.assertNotIn('kostet nicht doppelt', text)
+        self.assertNotIn('Denselben Abruf später wiederholen', ref)
+
+    def test_listenprobe_bindet_die_zeile_vor_dem_ersten_kauf(self):
+        haupt = skill('outreach-data')
+        ref = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        for teil in (haupt.split('## Schritt 6:')[1].split('## Schritt 7:')[0],
+                     ref.split('## Ein Werkzeug auf eine Liste anwenden')[1].split('### Fehlende Versandadressen')[0]):
+            self.assertIn('apply_data_tool', teil)
+            self.assertIn('limit: 1', teil)
+            self.assertNotRegex(teil, r'mit `run_data_tool`[^.\n]*proben')
+        for text in (haupt, ref):
+            for wort in ('ohne Leadbindung', 'Kein Neukauf', 'kein Personennachweis', 'Gesperrte nie bezahlt prüfen'):
+                self.assertIn(wort, text)
+        self.assertNotIn('nur prüfen, nicht setzen', haupt)
+        probe = ref.split('**Listenprobe mit `apply_data_tool`**')[1].split('```json')[1].split('```')[0]
+        args = json.loads(probe)
+        self.assertEqual(set(args), {'order_id', 'list_id', 'tool_id', 'params', 'where', 'column',
+                                     'result_path', 'only_missing', 'max_credits_per_row', 'limit'})
+        self.assertEqual(args['tool_id'], 'ds.people.email.verify')
+        self.assertEqual(args['params'], {'email': '{{lead.attr.fund}}'})
+        self.assertEqual(args['where'], {'column': 'auswahl', 'is': 'equals', 'value': 'probe'})
+        self.assertEqual(args['result_path'], 'status')
+        self.assertIs(args['only_missing'], True)
+        self.assertEqual(args['limit'], 1)
+
+    def test_spaeteres_setzen_erlaubt_keinen_ersatzkauf(self):
+        ref = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
+        regel = ref.split('**Späteres Setzen aus einer Listenprüfung:**')[1].split('\n\n')[0]
+        for schutz in ('Schreib-Ja', 'Sofortlauf', 'only_missing: true', 'is: filled', 'same_domain',
+                       'nicht den Auswahlfilter ersetzen', 'kein neuer Kauf'):
+            self.assertIn(schutz, regel)
+        self.assertIn('`contactStatus` ist kein `where`-Feld', ref)
+        self.assertIn('Bei `background: true` begrenzt `limit` die Probe nicht', ref)
+
+    def test_abo_ist_keine_pauschale_freigabe_fuer_zusatzkosten(self):
+        for datei in ('outreach-campaign/references/research.md', 'outreach-research/SKILL.md',
+                      'outreach-launch/references/technisches-setup.md', 'outreach-import/SKILL.md'):
+            text = (DATA.parent / datei).read_text(encoding='utf-8')
+            self.assertNotRegex(text, r'im Abo-Lauf keine Credits|kostet keine Stufe Credits|der Lauf keine Credits kostet')
+            self.assertIn('können Credits kosten', text)
+
     def test_fund_und_pruefung_ohne_optionale_nebenquellen(self):
         text = (DATA / 'references/datenkatalog.md').read_text(encoding='utf-8')
         ablauf = text.split('**Regelfall für Listen:')[1].split('## Eingaben richtig senden')[0]

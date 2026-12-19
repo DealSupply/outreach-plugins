@@ -62,24 +62,11 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgeme
 
 `list_lead_runs(campaign_id, active_only=true)` aufrufen. Ist ein serverseitiger Lauf aktiv, der Research ODER Qualifizierung abdeckt, lehnt `write_lead_details` jeden Schreibvorgang mit `lead_run_active` ab (Rennschutz — das Tool prüft beide Stufen gemeinsam). Dann: auf den Terminal-Status warten (`get_lead_run_status`) oder den Lauf nach Rücksprache mit `cancel_lead_run` stoppen — NICHT parallel losarbeiten.
 
-## Phase 0b: Power-ups vor dem Start (ab MCP 4.6.0)
+## Phase 0b: Belege und Kosten vor der Vergabe
 
-Eingeschaltete Power-ups buchen auch in diesem Modus Credits: Die Sub-Agents rufen sie über `run_power_up`
-auf, und jeder Aufruf wird sofort gebucht. Darum vor dem ersten Agenten:
-
-1. `list_power_ups(campaign_id)` lesen (nur lesend).
-2. Dem Nutzer nennen, was für die Recherche eingeschaltet ist (`stages`) und bezahlt wird (`billed` nicht
-   `false`): je Werkzeug, was ein Treffer kostet (`credits_per_hit`), und dass jede andere Antwort die
-   Anbietergebühr kostet (meist Hundertstel Credits; `max_provider_cost_credits_per_call` ist nur der
-   Deckel). Mit eingeschalteten Power-ups bucht also auch dieser Lauf Credits. Google-Bewertungen
-   (`google_reviews`) ist kein Werkzeug, sondern ein fester Schritt nur im Server-Lauf: hier wirkt es nicht
-   und kostet nichts.
-3. **Erst nach seinem Ja starten.** Sagt er nein, die Agents mit dem Zusatz „ohne Power-ups“ im Auftrag
-   starten (dann ruft keiner `run_power_up` auf), oder das Power-up nach seinem Ja mit
-   `set_power_up(campaign_id, power_up, enabled=false)` abschalten.
-
-Ist kein bezahltes Power-up eingeschaltet, kurz sagen, dass der Lauf keine Credits kostet, und ohne
-Rückfrage weiter. Ein Power-up nur auf ausdrücklichen Wunsch einschalten (`set_power_up`), nie von sich aus.
+1. `list_power_ups(campaign_id)` lesen, `stages`, `billed` und `credits_per_hit` prüfen. Die KI-Arbeit nutzt Abo-Kontingent. Zusätzliche Datenabrufe und Power-ups können Credits kosten. Auch Fehltreffer einrechnen. `max_provider_cost_credits_per_call` deckelt nur die Anbietergebühr. `google_reviews` ist ein fester Schritt nur im Server-Lauf. Vorliegende Bewertungen zuerst verwenden.
+2. Nach der Auswahl in Phase 1 je Lead `get_lead_data` lesen und Beleglücken feststellen. Einen vorhandenen Bericht nicht ungefragt ersetzen. Nur die Hauptsitzung darf über `run_power_up` oder den Datenkatalog ergänzen. Umfang, Kosten und belegte Obergrenze einschließlich Probe vorab freigeben lassen, Auftragsrest prüfen. Ohne Zustimmung keine Aufrufe. Keine Ersatzkäufe bei „ohne Power-ups“ und kein Schalterwechsel ohne gesonderten Auftrag.
+3. Je Agent nur den zugehörigen belegten Auszug mit Fundstelle und Stufe übergeben, immer mit der Vorgabe „ohne Power-ups“. Frische Daten nicht für ausgeschiedene oder gesperrte Leads kaufen. Fehlende oder gesperrte Wege offen melden. Einen unterstützten Server-Lauf für die verbleibende Auswahl nur nach Angebot und eigenem Ja starten.
 
 ## Phase 1: Leads laden
 
