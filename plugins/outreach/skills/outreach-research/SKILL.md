@@ -66,9 +66,9 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgeme
 
 ## Phase 0b: Belege und Kosten vor der Vergabe
 
-1. `list_power_ups(campaign_id)` lesen, `stages`, `billed` und `credits_per_hit` prüfen. Den Rahmen erst nach der Auswahl in Phase 1 konkretisieren. Ohne belegte Obergrenze keine Käufe. `max_provider_cost_credits_per_call` deckelt nur die Anbietergebühr. `google_reviews` ist ein fester Schritt nur im Server-Lauf. Vorliegende Bewertungen zuerst verwenden.
-2. Nach der Auswahl je Lead `get_lead_data` lesen und Beleglücken feststellen. Einen vorhandenen Bericht nicht ungefragt ersetzen. Nur die Hauptsitzung darf über `run_power_up` oder den Datenkatalog ergänzen, nach `../outreach-data/references/verarbeitung.md` mit Freigabe, gesichertem Gesamtbudget und aktuellem Rest. Ohne Zustimmung keine Aufrufe. Keine Ersatzkäufe bei „ohne Power-ups“ und kein Schalterwechsel ohne gesonderten Auftrag.
-3. Je Agent nur den zugehörigen belegten Auszug mit Fundstelle und Stufe übergeben. Frische Daten nicht für ausgeschiedene Leads kaufen. Fehlende oder gesperrte Wege offen melden. Einen unterstützten Server-Lauf für die verbleibende Auswahl nur nach Angebot und eigenem Ja starten.
+1. `list_power_ups(campaign_id)` lesen, `stages`, `billed` und `credits_per_hit` prüfen. Die KI-Arbeit nutzt Abo-Kontingent. Zusätzliche Datenabrufe und Power-ups können Credits kosten. Auch Fehltreffer einrechnen. `max_provider_cost_credits_per_call` deckelt nur die Anbietergebühr. `google_reviews` ist ein fester Schritt nur im Server-Lauf. Vorliegende Bewertungen zuerst verwenden.
+2. Nach der Auswahl in Phase 1 je Lead `get_lead_data` lesen und Beleglücken feststellen. Einen vorhandenen Bericht nicht ungefragt ersetzen. Nur die Hauptsitzung darf über `run_power_up` oder den Datenkatalog ergänzen. Umfang, Kosten und belegte Obergrenze einschließlich Probe vorab freigeben lassen, Auftragsrest prüfen. Ohne Zustimmung keine Aufrufe. Keine Ersatzkäufe bei „ohne Power-ups“ und kein Schalterwechsel ohne gesonderten Auftrag.
+3. Je Agent nur den zugehörigen belegten Auszug mit Fundstelle und Stufe übergeben, immer mit der Vorgabe „ohne Power-ups“. Frische Daten nicht für ausgeschiedene oder gesperrte Leads kaufen. Fehlende oder gesperrte Wege offen melden. Einen unterstützten Server-Lauf für die verbleibende Auswahl nur nach Angebot und eigenem Ja starten.
 
 ## Phase 1: Leads laden
 
