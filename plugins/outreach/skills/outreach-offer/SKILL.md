@@ -88,11 +88,11 @@ Annahmen und nächste offene Entscheidung:
 
 Erst Angebot und Copy abstimmen, dann auf Wunsch das Briefing mit der gewählten Formulierung an `outreach-campaign` weiterreichen. Im selben Gespräch direkt anschließen, in einem neuen den Block einfügen lassen. Eine bestehende Kampagne zuerst vom zuständigen Skill im passenden Workspace prüfen lassen. Keine ungefragte Neuanlage. Eine Auswahl ist keine Freigabe für Speicherung, Kosten, Versand oder Veröffentlichung.
 
-## 6. Nach der Kampagnenvorbereitung: persönlicher Skill auf Wunsch
+## 6. Persönlicher Skill nur auf Wunsch
 
-Erst **nach der Kampagnenvorbereitung** anbieten: „Möchtest du einen persönlichen Skill, mit dem du für jede interessierte Firma einen passenden Entwurf erstellen kannst?“ Bei Nein oder ausbleibender Antwort hier enden. Die Kampagne braucht keine Vorlage.
+Bei der Auswahl des Marketing-Offers keinen persönlichen Skill und kein Video anbieten. Das einmalige freiwillige Angebot gehört allein in den Abschluss von `outreach-campaign`, wenn die Kampagne in DealSupply startklar ist. Ein lokaler Plan genügt nicht. Fragen jederzeit beantworten, auch zur eigenen Lösung. Ein Muster oder eine Erklärung ist kein Auftrag zum Bau. Bei Nein oder Schweigen ohne Vorlage mit der gewünschten Aufgabe fortfahren.
 
-Nach einem Ja in `outreach-template` zuerst **eine erste Fassung der persönlichen Demo** für eine Firma zeigen, bei fehlenden Fakten ein klar erfundenes Beispiel. Um Richtungsfeedback bitten: „Passt der Aufbau zu deiner Arbeit, oder was würdest du anders zeigen?“ Änderungen einarbeiten. Erst wenn die Richtung bestätigt ist, mit Briefing, erster Fassung und Feedback zur wiederverwendbaren Vorlage und einem zweiten Beispiel übergehen. Keine zweite Bestätigungsrunde. Für die zweite Firma nur deren eigene Angaben verwenden.
+Bei startklarer Kampagne und ausdrücklichem Ja zum Skill in `outreach-template` zuerst **eine erste Fassung der persönlichen Demo** für eine Firma zeigen, bei fehlenden Fakten ein klar erfundenes Beispiel. Um Richtungsfeedback bitten: „Passt der Aufbau zu deiner Arbeit, oder was würdest du anders zeigen?“ Änderungen einarbeiten. Erst wenn die Richtung bestätigt ist, mit Briefing, erster Fassung und Feedback zur wiederverwendbaren Vorlage und einem zweiten Beispiel übergehen. Keine zweite Bestätigungsrunde. Für die zweite Firma nur deren eigene Angaben verwenden.
 
 `references/vorlagen.md` und das lokale Arbeitsblatt `assets/vorlagen.html` sind Hilfen für diesen späteren Schritt, keine Voraussetzung für die Auswahl. Das Arbeitsblatt eignet sich für einen Website-Einstieg mit zwei Anfragewegen oder drei Social Ads mit Drehplan. Eine lesbare Fassung im Chat genügt.
 

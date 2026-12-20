@@ -11,11 +11,15 @@ Unterscheide Machbarkeit, Probe und echte Antwort. Nicht vorsorglich Kampagnen o
 
 Für die Auswahl eines Türöffners `outreach-offer`, für ein Anschauungsbeispiel `outreach-template` nutzen, sofern vorhanden. Sonst aus dem Gespräch klären: Was verkauft der Nutzer, wem, und welches kleine Ergebnis macht die Leistung greifbar? Für eine bestehende Kampagne bei Bedarf im eindeutig gewählten Workspace `export_campaign_blueprint(campaign_id)` lesend nutzen. Kein Konto erforderlich.
 
-Aus `demo-katalog.md` zwei bis drei passende Wege vergleichen: konkretes Ergebnis, nötige Quellen, Handarbeit, Zeitaufwand, mögliche Kosten und Grenzen. Richtwerte sind keine Zusagen. Fehlt ein passender Weg, Machbarkeit anhand von Datenlage, umsetzbarem Format und Bezug zur Leistung prüfen. Keine Vorarbeit, Ergebnisse oder Lieferfristen behaupten. Die Mailformulierung gehört zu `outreach-copy`, wenn verfügbar. Hier noch keinen persönlichen Skill anbieten.
+Aus `demo-katalog.md` zwei bis drei passende Wege vergleichen: konkretes Ergebnis, nötige Quellen, Handarbeit, Zeitaufwand, mögliche Kosten und Grenzen. Richtwerte sind keine Zusagen. Fehlt ein passender Weg, Machbarkeit anhand von Datenlage, umsetzbarem Format und Bezug zur Leistung prüfen. Keine Vorarbeit, Ergebnisse oder Lieferfristen behaupten. Die Mailformulierung gehört zu `outreach-copy`, wenn verfügbar. Hier weder einen persönlichen Skill noch ein begleitendes Video anbieten.
 
-## Nach der Kampagnenvorbereitung: Probe
+## Persönliche Vorlage nach dem Kampagnenabschluss
 
-Sind Zielgruppe, Angebot, Mailtext und gegebenenfalls zugesagte Varianten vorbereitet, kann der Nutzer den Ablauf einüben. Ein vollständiger lokaler Plan genügt. Speichern, Versand oder Start sind keine Voraussetzung. Wenn noch nicht entschieden, einmal fragen: „Soll ich dir für dieses Angebot einen persönlichen Skill bauen? Ich zeige dir zuerst an einem erfundenen Beispiel, was du bei einer Zusage liefern könntest.“ Bei Nein beenden. Bei Ja zum Skillbau `fulfillment-skill-builder` nutzen. Erst die erste Fassung zeigen und auf Feedback warten. Ein einzelner Musterauftrag bleibt eine Probe ohne Skillbau. Keine Inbox, echten Kontakte oder kostenpflichtigen Dienste für Proben verwenden.
+**Fragen jederzeit beantworten.** Bei „Wie könnte das aussehen?“ ein unverbindliches Muster zeigen. Keine Einrichtung, keinen Download und keinen Bau aus einer Frage ableiten. Ein einzelner Musterauftrag bleibt eine Probe ohne Skillbau. Keine Inbox, echten Kontakte oder kostenpflichtigen Dienste für Proben verwenden.
+
+Kampagnenbezogene Vorlagen erst, wenn die Kampagne in DealSupply **startklar** ist: vollständig eingerichtet, geprüft und bereit zur Freigabe. Ein lokaler Plan genügt nicht. Freigabe und Versand sind nicht erforderlich. Keine Kampagne zum Nachweis anlegen oder freigeben. Das einmalige freiwillige Angebot erfolgt beim Kampagnenabschluss, nicht bei jeder Übergabe. Bei eigenem Verfahren, Nein oder Schweigen nicht nachhaken. Ohne Skill oder Video normal weiterarbeiten. Auf spätere Nachfrage die gewünschten Möglichkeiten erklären.
+
+Bei ausdrücklichem Bauwunsch für eine startklare Kampagne `fulfillment-skill-builder` nutzen. Erst die erste Fassung zeigen und auf Feedback warten. Video und Skill sind unabhängig wählbar. Kein zusätzliches Video empfehlen, wenn Geschäftsmodell oder Leistung nicht dazu passen. Die Prüfung einer tatsächlich gesendeten Zusage bleibt davon unberührt.
 
 ## Nach einer Antwort: zuerst die Inbox, dann ein Fall
 
@@ -35,8 +39,10 @@ Sind Zielgruppe, Angebot, Mailtext und gegebenenfalls zugesagte Varianten vorber
 | Gestaltetes Einzelmotiv, Anzeigenbild, statisches Creative | `demo-creative` |
 | Passende Firmen mit Begründung, kein Kampagnenimport | `demo-leadliste` |
 | Musterkampagne oder Mailsequenz für den Empfänger | `demo-kampagne` |
-| Eigene Aufnahme mit individuellen Standbildern oder synchronisierter Vorschau | `demo-video` |
+| Eigene Aufnahme für mehrere Entwürfe | [demo-video](../demo-video/SKILL.md): [DealSupply Videostudio 0.3.1](https://github.com/DealSupply/video-studio/releases/tag/v0.3.1) für zwei Alternativen mit Rückweg. Alternativ: bisheriger Schnitt mit vier Standbildern. |
 | Interaktiver Prozess mit Testdaten | `demo-webseite` als lokale Hülle. Ohne funktionsfähigen Ablauf nur Konzept, kein fertiges System. |
+
+Für ein begleitendes Video `demo-video` zusätzlich zum eigentlichen Bauweg nutzen. Erst prüfen, ob der Entwurf das Versprechen vollständig erfüllt. Das Studio ist optional und kein Ersatz für ein anders zugesagtes Ergebnis.
 
 ## Abschluss für alle Bauwege, auch bei Direktaufruf
 

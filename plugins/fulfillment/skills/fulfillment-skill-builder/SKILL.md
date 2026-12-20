@@ -1,15 +1,15 @@
 ---
 name: fulfillment-skill-builder
-description: Baut oder überarbeitet auf ausdrücklichen Auftrag nach der Kampagnenvorbereitung einen persönlichen mo-*-Skill für einen wiederkehrenden Lieferablauf. Für „bau mir einen Skill für dieses Marketing-Offer“, „diese Demo als persönlichen Skill“ oder „meinen Lieferablauf aktualisieren“. Nicht für die Vorlagenauswahl, einzelne Antworten oder die Installation.
+description: Baut oder überarbeitet auf ausdrücklichen Auftrag für eine startklare Kampagne einen persönlichen mo-*-Skill für einen wiederkehrenden Lieferablauf. Für „bau mir einen Skill für dieses Marketing-Offer“, „diese Demo als persönlichen Skill“ oder „meinen Lieferablauf aktualisieren“. Nicht für die Vorlagenauswahl, einzelne Antworten oder die Installation.
 ---
 
 # Aus einem Muster einen persönlichen Skill bauen
 
 ## 1. Auftrag und Zeitpunkt prüfen
 
-Ist die Kampagne inhaltlich vorbereitet? Zielgruppe, Angebot, Mailtext und gegebenenfalls unterschiedliche Zusagen müssen feststehen. Ein vollständiger lokaler Plan genügt, weder Speichern noch Versand sind erforderlich. Fehlt etwas, nur die Lücke nennen und bei der Vorbereitung bleiben. Bei reinen Vorlagenwünschen `outreach-template` nutzen, wenn vorhanden.
+Fragen jederzeit beantworten. Bei einer Musterfrage `outreach-template` nutzen, wenn vorhanden. Für den kampagnenbezogenen Bau muss die Kampagne in DealSupply startklar sein: vollständig eingerichtet, geprüft und bereit zur Freigabe. Ein lokaler Plan genügt nicht. Freigabe und Versand sind nicht erforderlich. Ist die Einrichtung offen oder unbekannt, nur erklären, was später möglich ist. Kein Konto nur wegen der Zusatzoption abfragen, nichts einrichten oder freigeben.
 
-Erst danach einen persönlichen Skill anbieten, falls das noch nicht geschehen ist. Ein ausdrücklicher Bauauftrag oder ein Ja zur konkreten Baufrage genügt. Ein Ja zum Offer, zur Kampagne, zu einem Muster oder die Antwort eines Interessenten sind **kein** Bauauftrag. Keine Installation damit verbinden.
+Das freiwillige Angebot kommt aus dem Kampagnenabschluss. Nicht erneut fragen. Bei eigener Lösung, Nein oder Schweigen ohne Skill fortfahren. Nur ein ausdrücklicher Bauauftrag oder ein Ja zur konkreten Baufrage zählt. Ein Ja zum Offer, zur Kampagne oder zu einem Muster und die Antwort eines Interessenten sind **kein** Bauauftrag. Keine Installation damit verbinden.
 
 ## 2. Erste Fassung zeigen und anhalten
 
@@ -24,6 +24,8 @@ Den Entwurf von internen Hinweisen trennen. Eine sinnvolle Zugabe (Overdelivery)
 ## 3. Bestätigte Richtung als Produktionsprofil festhalten
 
 Pro eigenständigem Lieferablauf ein eigener Skill. Andere Firmennamen, Branchen oder Formulierungen allein sind kein neuer Ablauf. Unterscheiden sich Pflichtmaterial, Herstellung oder Abnahme wesentlich, trennen, etwa Anzeigenmotiv und klickbare Startseite. Bei mehreren Abläufen den nächsten mit dem Nutzer auswählen.
+
+Ein Video ist separat optional. Ein Ja zum Skill ist kein Ja zum Video. Nur bei einem bestätigten Entwurf mit zwei Alternativen, Vorschau und Rückweg, erkennbarem Nutzen und ohne vorhandene Lösung einmal anbieten, falls nicht schon beim Kampagnenabschluss geschehen: „Wenn du möchtest, kannst du den Entwurf auch mit einer wiederverwendbaren Aufnahme erklären.“ Bei Nein oder Schweigen ohne Video fortfahren, nicht nachhaken. Wer nur ein Video möchte, braucht keinen eigenen Skill. Bei ausdrücklichem Videowunsch oder bereits zugesagtem Film [demo-video](../demo-video/SKILL.md) für den passenden Weg nutzen. Eigene Werkzeuge respektieren. Im Produktionsprofil nur den neutralen Ablauf in `schritte` und die Gegenprobe in `pruefung` beschreiben. Ein bereits versprochener Film bleibt Teil der Lieferung, das Studio bleibt freiwillig.
 
 Erstelle pro Ablauf ein **neutrales, versioniertes Produktionsprofil**. Keine echten oder erfundenen Fallwerte, Kontakte, Nachrichten, Bilder, Kennungen, Zugänge oder lokalen Pfade aus dem Muster übernehmen. Die Testfälle bleiben getrennt. Festhalten:
 
