@@ -1,24 +1,11 @@
 # Changelog
 
-## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
+## In Vorbereitung: DS-617 (Land je Kampagne)
 
-**outreach 0.24.0, fulfillment 0.2.1, datenbeschaffung entfällt**
-
-Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
-
-- Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
-- Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
-- Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
-- Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.
-- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
-- `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
-- `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
-- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README führt es nicht mehr.
-- fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
-
-**Reihenfolge beim Ausliefern:** Erst outreach 0.23.0 bereitstellen. Den ZIP-Download und die Einrichtung der App umstellen und prüfen, solange das alte Paket noch verfügbar ist. Erst dann outreach 0.24.0 und fulfillment 0.2.1 ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
-
-**Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
+- **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
+- `outreach-campaign` fragt nach dem Land der Empfänger und setzt `campaign.country` im Blueprint und in der Prüfung, `campaign.mailForm` nur auf Wunsch. `outreach-copy` gibt `country` an `get_copy_rules` weiter, das Beispiel-Blueprint schreibt im `hallo`-Prompt weder Komma noch ß vor.
+- `outreach-kampagne-aendern`: `update_campaign_setting` mit `country`, `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` und `mail_form_proposal` (`accept` oder `decline` mit `proposal_hash`), neuer Ablauf „Land umstellen“. Einen Vorschlag aus `update_ai_variable` (`mail_form_proposal`) zeigt der Skill der Person und übernimmt oder verwirft ihn nach ihrer Antwort in einem Aufruf. Neue Fehler `confirm_mail_form_instantly` (danach `confirm_instantly: true`), `setting_replaced` (`swiss_spelling` heißt jetzt `country` = `CH`) und `mail_form_no_proposal`.
+- Ersetzt den Stand von DS-615 aus PR #56 (nicht gemergt, Schalter „Schweiz“ über `swiss_spelling`). #56 nicht zusätzlich mergen.
 
 ## In Vorbereitung: DS-630 (Datenbeschaffung über DealSupply)
 
@@ -43,13 +30,6 @@ Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSup
 
 Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Die Freischaltung des Datenkatalogs erfolgt getrennt.
 
-## In Vorbereitung: DS-617 (Land je Kampagne)
-
-- **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
-- `outreach-campaign` fragt nach dem Land der Empfänger und setzt `campaign.country` im Blueprint und in der Prüfung, `campaign.mailForm` nur auf Wunsch. `outreach-copy` gibt `country` an `get_copy_rules` weiter, das Beispiel-Blueprint schreibt im `hallo`-Prompt weder Komma noch ß vor.
-- `outreach-kampagne-aendern`: `update_campaign_setting` mit `country`, `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` und `mail_form_proposal` (`accept` oder `decline` mit `proposal_hash`), neuer Ablauf „Land umstellen“. Einen Vorschlag aus `update_ai_variable` (`mail_form_proposal`) zeigt der Skill der Person und übernimmt oder verwirft ihn nach ihrer Antwort in einem Aufruf. Neue Fehler `confirm_mail_form_instantly` (danach `confirm_instantly: true`), `setting_replaced` (`swiss_spelling` heißt jetzt `country` = `CH`) und `mail_form_no_proposal`.
-- Ersetzt den Stand von DS-615 aus PR #56 (nicht gemergt, Schalter „Schweiz“ über `swiss_spelling`). #56 nicht zusätzlich mergen.
-
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
 - **outreach 0.20.0:** Vor dem Setup Ziel, Leistung und Zielgruppe eingrenzen. Mit `outreach-icp` gewünschte Aufträge von offenen Chancen und Antworten unterscheiden. Beispiele oder gezielt freigegebene Bestände für Suchkriterien und neue Branchen nutzen. Reziprozität bei der Auswahl voranstellen: persönliches Geschenk, Geschäftschance und überraschenden Lösungsweg vergleichen. Die Probe am Wunschkunden und dem späteren Auftrag ausrichten. Nach der Kampagnenvorbereitung einen persönlichen Skill anbieten. Antworten zuerst als Übersicht zeigen, den ausgewählten Fall anhand der tatsächlich versandten Fassung bearbeiten und für die Optimierung einen Test empfehlen.
@@ -57,6 +37,26 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 - **fulfillment 0.2.0:** Nach Abstimmung der ersten Fassung eigene Skills pro Lieferablauf erzeugen. Lokale Entwürfe für einzelne Empfänger, eine Videoübung und einen optionalen lokalen MP4-Schnitt ergänzen. Veröffentlichung, Speichern und Versand bleiben getrennt.
 - **Kampagneneinrichtung:** Nur bei vollständiger Freischaltung und passenden Rechten die optionale Einrichtung verwenden. Angefangene Entwürfe mit derselben ID fortsetzen. Optionale Intro-Planfelder nicht als Mailvariablen behandeln und keinen festen Schluss voraussetzen.
 - **Kompatibilität:** Bestehende Kampagnen gezielt über `outreach-kampagne-aendern` ändern, neue Serverfunktionen nur bei passender Freischaltung. Vor automatischer Übertragung die gesamte wartende Auswahl prüfen. Adressvorschläge, Freigaben und kostenpflichtige Verarbeitung getrennt entscheiden. Der bisherige eigenständige Copy-Kern bleibt außerhalb der Plugins.
+
+## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
+
+**outreach 0.24.0, fulfillment 0.2.2, datenbeschaffung entfällt**
+
+Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
+
+- Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
+- Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
+- Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
+- Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.
+- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
+- `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
+- `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
+- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README führt es nicht mehr.
+- fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
+
+**Reihenfolge beim Ausliefern:** Erst outreach 0.23.0 bereitstellen. Den ZIP-Download und die Einrichtung der App umstellen und prüfen, solange das alte Paket noch verfügbar ist. Erst dann outreach 0.24.0 und fulfillment 0.2.2 ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
+
+**Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
 
 ## 2026-12-14 – outreach 0.19.0, datenbeschaffung 0.6.2, fulfillment 0.1.7 (Sammelstand bis MCP 4.76.0)
 

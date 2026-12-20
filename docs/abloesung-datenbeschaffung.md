@@ -59,7 +59,7 @@ Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenq
 
 ## Nachzuziehen außerhalb dieses Repos
 
-**Zuerst den Paketdownload umstellen.** Mit `outreach` 0.23.0 sind beide Pakete verfügbar. Solange die App die ZIP-Datei noch aus dem alten Plugin erstellt, würde dessen Entfernung den Download unterbrechen. Erst nach dem Wechsel den Download, die Installation und die Einrichtung in beiden Sprachen prüfen. Wenn auch der Kursweg ohne Konto geklärt ist, `outreach` 0.24.0 und `fulfillment` 0.2.1 ausliefern. Für einen Rückwechsel auf den alten Download muss das alte Paket zuerst wieder verfügbar sein.
+**Zuerst den Paketdownload umstellen.** Mit `outreach` 0.23.0 sind beide Pakete verfügbar. Solange die App die ZIP-Datei noch aus dem alten Plugin erstellt, würde dessen Entfernung den Download unterbrechen. Erst nach dem Wechsel den Download, die Installation und die Einrichtung in beiden Sprachen prüfen. Wenn auch der Kursweg ohne Konto geklärt ist, `outreach` 0.24.0 und `fulfillment` 0.2.2 ausliefern. Für einen Rückwechsel auf den alten Download muss das alte Paket zuerst wieder verfügbar sein.
 
 | Bereich | Was sich ändern muss |
 |---|---|
