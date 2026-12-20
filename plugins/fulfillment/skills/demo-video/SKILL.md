@@ -9,6 +9,10 @@ Bei neuen Antworten zuerst `outreach-inbox`, ohne Plugin eine knappe Übersicht 
 
 Den tatsächlichen Lieferumfang klären. Eine Erklärung ersetzt weder die Website noch einen interaktiven Rechner. Nur die eigene oder freigegebene Aufnahme und geprüfte Ansichten genau einer Firma verwenden. Keine Aufnahme aus einem Kundengespräch. Ohne Aufnahme keinen fertigen Film behaupten.
 
+## Freiwillig und unabhängig
+
+Fragen jederzeit beantworten. Ein Video ist kein Pflichtschritt und braucht keinen eigenen Skill. Bei einer reinen Frage nur die gewünschte Option erklären, nichts installieren. Für eine Kampagne erst bei Startklarheit vorschlagen oder einrichten: in DealSupply vollständig eingerichtet, geprüft und bereit zur Freigabe. Ein lokaler Plan genügt nicht. Bei unpassender Leistung, vorhandener Lösung, Nein oder Schweigen nicht nachhaken. Eine eigenständig angefragte Studio-Probe ohne Kampagnenbezug darf ohne Konto stattfinden. Ein bereits zugesagter Film bleibt zu liefern, die Wahl des Werkzeugs bleibt frei.
+
 ## Klickbare Entwürfe: eine Aufnahme, mehrere Firmen
 
 Nur wählen, wenn **Einstieg → zwei Alternativen → Vorschau → zurück** die zugesagte Bedienung abdeckt. Die Klicks laufen bei einer anderen Firma zu denselben Zeitpunkten ab. Nicht für beliebige Websites, weitere Folgefragen oder einen zugesagten SEO-Bericht umdeuten.

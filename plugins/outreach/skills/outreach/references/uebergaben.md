@@ -21,7 +21,7 @@ Im selben Chat bekannte Inhalte intern weitergeben. Bei einem Wechsel die gewün
 
 1. `Kundengespräch v1`: Leistung, Expertise mit Quelle, Geschäftsziel, Käufer, Merkmale, Ausschlüsse, Annahmen, offene Entscheidung.
 2. `Offer-Briefing v1`: zehn Felder aus `outreach-offer`, getrennt nach Zielgruppe. Eine Auswahl ist keine neue A/B-Variante und kein Versandauftrag. Für die App die bestätigten Teile auf `campaign_brief` und `offer_contract` abbilden, keine neuen Blueprint-Felder erfinden.
-3. Kampagnenstand: Workspace, bestätigtes Ziel, Kennung falls vorhanden, Stand der Einrichtung, gewählte Zusage pro Variante, letzte geprüfte Version. Für neue Chats erst wieder zuordnen. Im Konflikt zeigt die App den aktuellen Zustand, die tatsächlich versandte Fassung bestimmt die Lieferung.
+3. Kampagnenstand: Workspace, bestätigtes Ziel, Kennung falls vorhanden, Stand der Einrichtung, gewählte Zusage pro Variante, letzte geprüfte Version. Für neue Chats erst wieder zuordnen. Wenn bekannt, den Stand der freiwilligen Hilfe getrennt für eigenen Skill und Video übernehmen (bereits angeboten, abgelehnt, eigener Weg oder gewünscht). Kein neues Feld in der App anlegen. Beim Chatwechsel nicht erneut anbieten. Im Konflikt zeigt die App den aktuellen Zustand, die tatsächlich versandte Fassung bestimmt die Lieferung.
 4. Produktionsprofil: Name und Version des persönlichen Skills, bestätigter Lieferumfang, optionale Extras, Ausgabemedium und Abnahmestand. Nie eine Kundendatei als zweite Testfirma kopieren. Keine optionalen Extras ohne Wahl hinzufügen.
 5. Suchstand und Ergebnis: getestete Kriterien, Stichproben und Lücken, Kosten je Einheit, nächster Schritt. Keine offene Zahlungs- oder Versandvollmacht. Neue Quellen, neue Laufgrößen und geänderte Kosten separat klären.
 

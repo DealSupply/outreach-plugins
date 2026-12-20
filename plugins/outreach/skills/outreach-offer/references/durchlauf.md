@@ -58,9 +58,9 @@ Annahmen und nächste offene Entscheidung: Formulierung für die beiden Anfragew
 
 **Beispielentscheidung:** „Die Fassung mit der Dachfläche. Bereite damit die Kampagne vor.“ Erst jetzt mit der gewählten Zusage und Formulierung an `outreach-campaign` übergeben. Bei einer bestehenden Kampagne dort den Bestand im passenden Workspace prüfen. Aus der Wahl allein folgen weder Speicherung noch Versand.
 
-## Erst nach der Kampagnenvorbereitung: die persönliche Demo
+## Erst bei startklarer Kampagne: optionaler eigener Skill
 
-**Optionales Angebot:** „Möchtest du einen persönlichen Skill, mit dem du für interessierte Dachbetriebe jeweils einen eigenen Startseitenentwurf erstellen kannst?“ Bei Nein hier enden.
+**Nur als Beispiel für den Kampagnenabschluss:** Die Kampagne ist jetzt in DealSupply vollständig eingerichtet, geprüft und bereit zur Freigabe. Ein lokaler Plan allein würde nicht genügen. Bei passender eigener Lösung die Frage überspringen. Sonst einmal optional: „Möchtest du einen persönlichen Skill, mit dem du für interessierte Dachbetriebe jeweils einen eigenen Startseitenentwurf erstellen kannst?“ Bei Nein oder Schweigen mit der Kampagne fortfahren. Kein Videovorschlag: Mehrere Folgefragen je Weg passen nicht zum Zwei-Wege-Studio.
 
 **Nach Ja:** Mit `outreach-template` eine erste Fassung für einen erfundenen Betrieb mit Dachfensterreparatur und Neueindeckung zeigen. Beispiel für die erste Ansicht und ihre Bedienung:
 
