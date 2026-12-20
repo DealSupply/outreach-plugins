@@ -1,5 +1,12 @@
 # Changelog
 
+## In Vorbereitung: DS-617 (Land je Kampagne)
+
+- **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
+- `outreach-campaign` fragt nach dem Land der Empfänger und setzt `campaign.country` im Blueprint und in der Prüfung, `campaign.mailForm` nur auf Wunsch. `outreach-copy` gibt `country` an `get_copy_rules` weiter, das Beispiel-Blueprint schreibt im `hallo`-Prompt weder Komma noch ß vor.
+- `outreach-kampagne-aendern`: `update_campaign_setting` mit `country`, `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` und `mail_form_proposal` (`accept` oder `decline` mit `proposal_hash`), neuer Ablauf „Land umstellen“. Einen Vorschlag aus `update_ai_variable` (`mail_form_proposal`) zeigt der Skill der Person und übernimmt oder verwirft ihn nach ihrer Antwort in einem Aufruf. Neue Fehler `confirm_mail_form_instantly` (danach `confirm_instantly: true`), `setting_replaced` (`swiss_spelling` heißt jetzt `country` = `CH`) und `mail_form_no_proposal`.
+- Ersetzt den Stand von DS-615 aus PR #56 (nicht gemergt, Schalter „Schweiz“ über `swiss_spelling`). #56 nicht zusätzlich mergen.
+
 ## In Vorbereitung: DS-630 (Datenbeschaffung über DealSupply)
 
 **outreach 0.23.0**
@@ -22,13 +29,6 @@
 - `outreach`, `outreach-leads-finden`, `outreach-personensuche`, `outreach-aehnliche-firmen`, `outreach-icp`, `outreach-targeting`, `outreach-optimierung`, `outreach-import`, `outreach-lists`, `outreach-setup`, `outreach-launch` → verweisen für Beschaffung, Quellenvergleich, Proben, Anreicherung und Adressprüfung auf `outreach-data` statt auf das Plugin datenbeschaffung. `outreach-setup` richtet für die Beschaffung nichts mehr ein, sondern sagt, welche Wege das Konto hat.
 
 Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Die Freischaltung des Datenkatalogs erfolgt getrennt.
-
-## In Vorbereitung: DS-617 (Land je Kampagne)
-
-- **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
-- `outreach-campaign` fragt nach dem Land der Empfänger und setzt `campaign.country` im Blueprint und in der Prüfung, `campaign.mailForm` nur auf Wunsch. `outreach-copy` gibt `country` an `get_copy_rules` weiter, das Beispiel-Blueprint schreibt im `hallo`-Prompt weder Komma noch ß vor.
-- `outreach-kampagne-aendern`: `update_campaign_setting` mit `country`, `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` und `mail_form_proposal` (`accept` oder `decline` mit `proposal_hash`), neuer Ablauf „Land umstellen“. Einen Vorschlag aus `update_ai_variable` (`mail_form_proposal`) zeigt der Skill der Person und übernimmt oder verwirft ihn nach ihrer Antwort in einem Aufruf. Neue Fehler `confirm_mail_form_instantly` (danach `confirm_instantly: true`), `setting_replaced` (`swiss_spelling` heißt jetzt `country` = `CH`) und `mail_form_no_proposal`.
-- Ersetzt den Stand von DS-615 aus PR #56 (nicht gemergt, Schalter „Schweiz“ über `swiss_spelling`). #56 nicht zusätzlich mergen.
 
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
