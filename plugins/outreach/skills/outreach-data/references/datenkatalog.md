@@ -107,7 +107,7 @@ Die gekoppelte Option `verify` und die Variante `:pro` können bei gesperrten Ne
 - Lehnt der Katalog einen Abruf ab, bevor er hinausgeht (Fehler wie `call_cap_exceeded`, `approval_required`, `order_exhausted`), kostet er nichts. Meldet dagegen die Quelle selbst eine Ablehnung oder einen Fehler (`ausgang: abgelehnt` oder `gestoert`, `hinweis_fehler`), gilt der Betrag unter `kosten_credits`: Er kann über null liegen.
 - Bei `abrufe_weiter_offset` die nächsten Einträge mit `get_data_order(order_id, offset=…)` lesen. Die Summen gelten für den ganzen Auftrag, nicht pro Seite. Bei einem höheren Deckel nach einem gedeckelten Abruf im selben Auftrag zählen die bisherigen Kosten mit. Weitere Quellen können zusätzliche Credits verbrauchen.
 - `wiederholung: true` belegt die Wiedergabe einer gespeicherten Antwort erst im Nachhinein. Geänderte Optionen, `gestoert`, ein neuer Auftrag oder ein höherer Deckel nach `gedeckelt` können einen Neukauf auslösen. Auch bei unveränderten Eingaben gilt für offene Abrufe die Frist unter `outcome_unclear`. Vor jedem möglichen Neukauf Preis, Rest und Obergrenze nennen und ein neues Ja einholen. Prüfe `vorgemerkt_credits` und `rest_credits`. Für die Abrechnung zählt `verbraucht_credits`.
-- Ein Auftrag ohne Bewegung wird nach einem Tag geschlossen. Ein Auftrag hat eine Höchstgrenze, das Konto ein Monatslimit. Beide nennt der Server, wenn sie greifen.
+- Ein Auftrag ohne Bewegung wird nach einem Tag geschlossen. Ein Auftrag hat eine Höchstgrenze, jedes Guthaben ein Tages- und ein Monatslimit. Der Server nennt sie, wenn sie greifen.
 
 ## Kosten im Griff halten
 
@@ -276,7 +276,9 @@ Wie lange es dauert, hängt am Werkzeug: Ein Firmenprofil kommt in wenigen Sekun
 | `approval_required` | Der Nutzer hat noch nicht freigegeben. Link nennen und warten |
 | `order_exhausted` | Die Obergrenze ist verbraucht oder für Abrufe vorgemerkt, die noch unterwegs sind. Erst `get_data_order` lesen: Sind Abrufe offen, warten statt neu bestellen. Sonst sagen, was gefunden wurde, und nur auf Wunsch einen neuen Auftrag öffnen |
 | `order_closed` | Der Auftrag ist beendet oder abgelehnt und kauft nichts mehr. Nur auf Wunsch einen neuen öffnen |
-| `monthly_limit_reached` | Das Monatslimit des Kontos ist erreicht. Die Meldung nennt, was in diesem Monat noch geht |
+| `monthly_limit_reached` | Das Monatslimit dieses Guthabens ist erreicht. Die Meldung nennt, was in diesem Monat noch geht |
+| `daily_limit_reached` | Das Tageslimit dieses Guthabens ist erreicht. Berechnet wurde nichts. Die Meldung nennt, ab wann es weitergeht; ein kleinerer `max_credits` kann heute noch passen. Ein Listenlauf wartet selbst bis dahin |
+| `catalog_daily_cap` | Der Katalog hat heute sein Tagesvolumen erreicht, für alle. Berechnet wurde nichts, eine andere Quelle hilft nicht. Die Uhrzeit nennen, ab der es weitergeht. Ein Listenlauf wartet selbst bis dahin. „Leads finden“ und Power-ups sind nicht betroffen |
 | `answer_unreadable` | Die Quelle hat abgerechnet, die Antwort war aber unlesbar. Den gebuchten Betrag und `unlesbar` im Kostenbuch nennen. Nicht identisch wiederholen. Eine kleinere Anfrage wäre ein neuer Kauf. |
 | `outcome_unclear` | Kosten sind möglich. Erst `get_data_order` mit `order_id` und dem bekannten `call` lesen. Nur wenn der Abruf noch offen und unter 23 Stunden seit dem ersten Versuch ist, im selben aktiven Auftrag unverändert unter demselben Schlüssel nachfragen. Schon die Nachfrage kann den ersten Kauf auslösen. Bei Hintergrundläufen die Nachlese abwarten. Im Sofortlauf nie die ganze Liste erneut abfragen. Ab 23 Stunden, bei `aufgegeben` oder unklarer Frist stoppen: Auch dieselbe Anfrage kann einen neuen Kauf auslösen. Kein erneuter Kauf ohne neues Ja. |
 | `call_running` | Derselbe Abruf ist gerade unterwegs. Kurz warten, dann `get_data_order` |
