@@ -59,9 +59,9 @@ Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSup
 - `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
 - `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
 - `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README führt es nicht mehr.
-- fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
+- fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen über DealSupply auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme), oder wie bisher aus einer freigegebenen öffentlichen Websuche von Hand. `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
 
-**Reihenfolge beim Ausliefern:** Erst outreach 0.23.0 bereitstellen. Den ZIP-Download und die Einrichtung der App umstellen und prüfen, solange das alte Paket noch verfügbar ist. Erst dann outreach 0.24.0 und fulfillment 0.2.3 ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
+**Reihenfolge beim Ausliefern:** Erst outreach 0.23.0 bereitstellen. In der App `app:skills-package:switch staff`, prüfen, dann `on` auf Staging und Prod, solange das alte Paket noch verfügbar ist. Erst dann outreach 0.24.0 und fulfillment 0.2.3 ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
 
 **Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
 

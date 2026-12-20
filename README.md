@@ -144,7 +144,7 @@ plugins/
       fulfillment-skill-builder   Persönlichen Skill nach Richtungsfreigabe erstellen
       demo-creative        Einzelmotiv oder gestaltete Vorschau
       demo-video           Videostudio für zwei Auswahlwege oder Schnitt mit vier Standbildern
-      fulfillment-setup    Einrichtung: Outreach-Verbindung, Plugins, Netlify, Daten für SEO-Demos
+      fulfillment-setup    Einrichtung: Outreach-Verbindung, Plugins, Netlify, optional RankM8
       fulfillment-update   Aktualisieren
       demo-webseite        Webseiten-Entwurf aus der bestehenden Website des Leads (eine index.html)
       demo-seo             SEO-Ergebnis: Suchbegriffe auf Seite 2, lokale Suche, Titel, KI-Suchmaschinen

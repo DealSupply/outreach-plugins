@@ -163,8 +163,8 @@ class Skill(unittest.TestCase):
         # The repo is public: the catalog's purchase never shows in dollars, nor a credit-to-dollar rate anywhere.
         for datei in sorted(DATA.rglob('*.md')):
             self.assertNotRegex(datei.read_text(encoding='utf-8'), r'(?i)\bUSD\b|US-?Dollar|US-Cent|\$\s?\d', datei.as_posix())
-        for datei in sorted((ROOT / 'plugins').rglob('*.md')):
-            self.assertNotRegex(datei.read_text(encoding='utf-8'), r'(?i)Credits?\s*\([^)]*\b(USD|Cent)\b|1 Credit\s*=', datei.as_posix())
+        for datei in sorted([*(ROOT / 'plugins').rglob('*.md'), *(ROOT / 'docs').rglob('*.md'), *ROOT.glob('*.md')]):
+            self.assertNotRegex(datei.read_text(encoding='utf-8'), r'(?i)Credits?\s*\([^)]*\b(USD|Cent)\b|1 Credit\s*=|1,26 Credits', datei.as_posix())
 
     def test_shop_kandidaten_sind_keine_vollerhebung_oder_wechselbelege(self):
         rezept = (DATA / 'references/rezepte.md').read_text(encoding='utf-8').split('## Shop-System:')[1]

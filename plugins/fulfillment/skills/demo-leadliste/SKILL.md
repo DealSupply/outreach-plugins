@@ -10,8 +10,8 @@ Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer A
 Die Liste zeigt, welche Firmen zu den Zielkunden **des Empfängers** passen. Pro Firma einen belegten Grund nennen. Anzahl, Region und Art der Zusage übernehmen. Ein eingerichtetes System oder ein früherer Suchlauf darf nur behauptet werden, wenn belegt. Eine Liste allein ersetzt kein versprochenes System. Für Proben ausschließlich klar gekennzeichnete fiktive Einträge verwenden.
 
 Wissen: `../fulfillment-referenzen/references/recht-und-grenzen.md` (nur Firmendaten),
-`../fulfillment-referenzen/references/qualitaet.md`. Beschaffung: nur über DealSupply und nur auf Wegen,
-die keine Leads anlegen (Abschnitt „Beschaffen“).
+`../fulfillment-referenzen/references/qualitaet.md`. Beschaffung: über DealSupply oder eine freigegebene öffentliche
+Websuche, nur auf Wegen, die keine Leads anlegen (Abschnitt „Beschaffen“).
 
 ## Geschenk-Modus
 
@@ -41,7 +41,7 @@ Den Zielgruppen-Satz bestätigen lassen:
 
 Für die Vorschau nur bereits vorliegende freigegebene Firmendaten prüfen. Fehlende Treffer als Lücke nennen. Nicht zum normalen Einstieg der Beschaffung zurückspringen: die vorstehende Tabelle ist eine Checkliste, keine Übergabe. Keine Datenbankübernahme, keine reguläre Vergleichssuche und keine automatische Ansprache.
 
-Bei gesonderter Beschaffung führt ausschließlich die Hauptsitzung `demo-leadliste` aus. Keine Käufe in Unteraufträgen. **Kein Rücksprung** in den regulären Suchprozess oder Weg-Skills. Wähle einen importfreien Weg:
+Bei gesonderter Beschaffung bleibt `demo-leadliste` selbst für die Ausführung zuständig. **Kein Rücksprung** in den regulären Suchprozess oder Weg-Skills. Wähle einen importfreien Weg:
 
 - Mit freigegebener öffentlicher Websuche kleine Stichproben passender Fachverzeichnisse oder Firmenwebsites von Hand prüfen. Je Betrieb die eigene Website, das belegte Merkmal, die Fundstelle und das Datum in der lokalen Arbeitstabelle dokumentieren. Keine privaten Kontakte. Nur kostenlose Abfragen ohne Upload von Kundenmaterial.
 - Wenn verfügbar `find_companies` mit Land, Zielmerkmal und Größe im Suchsatz sowie kleinem `limit` verwenden, im richtigen Workspace. Nur Firmendaten prüfen und nie übernehmen. Keine Suche mit automatischer Listenanlage (die Kartensuche, die Personenübernahme und die Signal-Suche von „Leads finden“ legen Leads an und scheiden aus).

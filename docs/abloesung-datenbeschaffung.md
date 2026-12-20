@@ -40,7 +40,7 @@ Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablös
 
 | Ausnahme | Begründung | Was der Skill anbietet |
 |---|---|---|
-| Alle Shops eines Systems | Keine Vollständigkeit belegt. Technik allein belegt weder Shopbetrieb, Betreiber noch Umsatz. Für Shopware fehlt eine Probe. | Für Shopify und WooCommerce über DealSupply: DataForSEO mit Länderfilter DE (je 1,26 Credits für 5 Domains), PredictLeads ohne Länderbeleg (je 20 Credits für 5 Domains). Messwerte, keine Festpreise. Vor jedem Kauf Preis und Freigabe prüfen. Eingaben und Grenzen in `outreach-data/references/rezepte.md`. |
+| Alle Shops eines Systems | Keine Vollständigkeit belegt. Technik allein belegt weder Shopbetrieb, Betreiber noch Umsatz. Für Shopware fehlt eine Probe. | Für Shopify und WooCommerce über DealSupply: DataForSEO mit Länderfilter DE, PredictLeads ohne Länderbeleg (deutlich teurer). Preise nennt `get_data_tool`. Vor jedem Kauf Preis und Freigabe prüfen. Eingaben und Grenzen in `outreach-data/references/rezepte.md`. |
 | Verkäufer auf eBay | Keine vollständige Verkäuferliste belegt | Kandidaten über Produkte ermitteln, eigene Website und Betreiber prüfen |
 | Verkäufer auf Etsy | Nur über einen Umweg: Die Produktsuche nennt Shops, die Verkaufszahl muss je Shop-Seite geprüft werden | kleine Auswahl einzeln prüfen, Kosten je Zeile vorher nennen |
 | Konten mit eigenem KI-Schlüssel | Nur `billing_mode: byok` hat keine Credits. `own_ai_key: true` bei `billing_mode: credits` behält Credits für Daten. „Leads finden“ und der Datenkatalog rechnen in Credits ab und lehnen ab | eigene Datei importieren; die Recherche der Kampagne sucht die Kontaktadresse auf der Website |
@@ -59,7 +59,7 @@ Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenq
 
 ## Nachzuziehen außerhalb dieses Repos
 
-**Zuerst den Paketdownload umstellen.** Mit `outreach` 0.23.0 sind beide Pakete verfügbar. Solange die App die ZIP-Datei noch aus dem alten Plugin erstellt, würde dessen Entfernung den Download unterbrechen. Erst nach dem Wechsel den Download, die Installation und die Einrichtung in beiden Sprachen prüfen. Wenn auch der Kursweg ohne Konto geklärt ist, `outreach` 0.24.0 und `fulfillment` 0.2.3 ausliefern. Für einen Rückwechsel auf den alten Download muss das alte Paket zuerst wieder verfügbar sein.
+**Zuerst den Paketdownload umstellen.** Mit `outreach` 0.23.0 sind beide Pakete verfügbar. Die App wählt das Paket je Person über den Schalter `skills_package.mode` (`app:skills-package:switch off|staff|on`). Reihenfolge: in der App erst `staff`, Download, Installation und Einrichtung in beiden Sprachen prüfen, dann `on` auf Staging und Prod. Erst wenn beide auf `on` stehen und der Kursweg ohne Konto geklärt ist, `outreach` 0.24.0 und `fulfillment` 0.2.3 ausliefern. Danach ist `off`/`staff` kein Rückweg mehr; zurück geht es nur, indem die App über `SKILLS_REPO_REF` einen Stand mit dem alten Plugin zieht (ein Release).
 
 | Bereich | Was sich ändern muss |
 |---|---|
