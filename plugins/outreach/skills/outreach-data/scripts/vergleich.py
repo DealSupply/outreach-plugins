@@ -37,14 +37,12 @@ def auswerten(plan):
     if not isinstance(rolle_pflicht, bool):
         raise ValueError('rolle_pflicht muss wahr oder falsch sein.')
     gesperrt = set(map(kuerzel, plan['gesperrt']))
-    neue_rollen = set()
-    je_weg = {}
+    proben = {}
+    passt, passt_nicht = set(), set()
     reserviert = dict.fromkeys(grenzen, Decimal(0))
-    bekannt = set()
-    ergebnis = {}
     for weg in plan['wege']:
         name, einheit = weg['name'], weg['einheit']
-        if not name or name in ergebnis or einheit not in grenzen:
+        if not name or name in proben or einheit not in grenzen:
             raise ValueError('Weg doppelt oder Einheit nicht budgetiert')
         kosten = betrag(weg['ist'])
         summe[einheit] += kosten
@@ -62,20 +60,35 @@ def auswerten(plan):
             neu = (fit, rolle, kontakt)
             if firmen.setdefault(firma, neu) != neu:
                 raise ValueError('Widerspruch je Firma. Personen vorab zur Firma zusammenfassen.')
-        passend = {f for f, v in firmen.items() if v[0] == 'ja'}
-        mit_rolle = {f for f in passend if firmen[f][1] == 'ja'}
-        nutzbar = {f for f in passend - bestand if firmen[f][2] == 'ja'}
-        if rolle_pflicht:
-            nutzbar &= mit_rolle
+            if fit == 'ja':
+                passt.add(firma)
+            elif fit == 'nein':
+                passt_nicht.add(firma)
         rollen = weg.get('neue_person_bei_bestand', [])
         if not isinstance(rollen, list):
             raise ValueError('Neue Personen über eine Liste von Firmenkürzeln bestätigen.')
         bestaetigt = set(map(kuerzel, rollen))
-        if not bestaetigt <= (mit_rolle & bestand) - gesperrt:
+        if any(f not in bestand or f in gesperrt or firmen.get(f, ())[:2] != ('ja', 'ja') for f in bestaetigt):
             raise ValueError('Nur passende bekannte Firmen mit belegter neuer Rolle ohne Sperre angeben.')
+        proben[name] = einheit, kosten, firmen, bestaetigt
+
+    # Erst nach der letzten Quelle steht die Firmenpassung fest. Rolle und Kontakt gelten je Weg.
+    widersprueche = passt & passt_nicht
+    neue_rollen = set()
+    je_weg = {}
+    bekannt = set()
+    ergebnis = {}
+    for name, (einheit, kosten, firmen, bestaetigt) in proben.items():
+        passend = {f for f, v in firmen.items() if v[0] == 'ja'} - widersprueche
+        mit_rolle = {f for f in passend if firmen[f][1] == 'ja'}
+        nutzbar = {f for f in passend - bestand if firmen[f][2] == 'ja'}
+        if rolle_pflicht:
+            nutzbar &= mit_rolle
+        bestaetigt = bestaetigt - widersprueche
         neue_rollen.update(bestaetigt)
         plus = nutzbar - bekannt
-        offen = sum(v[0] == '?' or (v[0] == 'ja' and (v[2] == '?' or (rolle_pflicht and v[1] == '?'))) for v in firmen.values())
+        offen = sum(f in widersprueche or fit == '?' or (fit == 'ja' and (kontakt == '?' or (rolle_pflicht and rolle == '?')))
+                    for f, (fit, rolle, kontakt) in firmen.items())
         ergebnis[name] = dict(geprueft=len(firmen), passend=len(passend), rolle_belegt=len(mit_rolle),
                               rolle_offen=sum(firmen[f][1] == '?' for f in passend), offen=offen,
                               bestand_mit_neuer_person=len(bestaetigt), neu_nutzbar=len(nutzbar), zusaetzlich=len(plus), einheit=einheit,
@@ -87,7 +100,8 @@ def auswerten(plan):
         ergebnis[name]['exklusiv'] = len(gruppe - andere)
     einheiten = {w['einheit'] for w in plan['wege']}
     gesamtpreis = je(summe[next(iter(einheiten))], len(bekannt)) if len(einheiten) == 1 else None
-    return dict(wege=ergebnis, bestand_mit_neuer_person=len(neue_rollen), insgesamt_nutzbar=len(bekannt), je_firma=gesamtpreis, kosten={k:str(v) for k,v in summe.items()})
+    return dict(wege=ergebnis, widersprueche_passung=len(widersprueche), bestand_mit_neuer_person=len(neue_rollen),
+                insgesamt_nutzbar=len(bekannt), je_firma=gesamtpreis, kosten={k:str(v) for k,v in summe.items()})
 
 
 if __name__ == '__main__':
