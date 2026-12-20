@@ -189,6 +189,29 @@ class Uebergaben(unittest.TestCase):
         self.assertIn('Keine automatische Kette',skill('demo-ausliefern'))
         self.assertIn('Nicht zum normalen Einstieg',skill('demo-leadliste'))
 
+    def test_optionale_hilfe_erst_bei_startklarer_kampagne(self):
+        abschluss = skill('outreach-campaign').split('## Abschluss', 1)[1]
+        for kriterium in ('bereit zur Freigabe', 'release.ready=true', 'missing', 'Setup-Check',
+                          'Teilerfolg', 'Nein oder Schweigen', 'eigener Lösung', 'einmal pro Lieferablauf'):
+            self.assertIn(kriterium, abschluss)
+        for name in ('outreach', 'outreach-offer', 'outreach-template', 'fulfillment',
+                     'fulfillment-skill-builder', 'demo-video'):
+            with self.subTest(name=name):
+                text = skill(name).lower()
+                self.assertIn('startklar', text)
+                self.assertIn('lokaler plan genügt nicht', text)
+                self.assertIn('fragen jederzeit', text)
+                self.assertNotIn('vollständiger lokaler plan genügt', text)
+
+    def test_video_und_skill_bleiben_unabhaengig(self):
+        for name in ('outreach-campaign', 'fulfillment-skill-builder'):
+            self.assertIn('Ein Ja zum Skill ist kein Ja zum Video', skill(name))
+        video = skill('demo-video')
+        self.assertIn('braucht keinen eigenen Skill', video)
+        self.assertIn('Wahl des Werkzeugs bleibt frei', video)
+        self.assertIn('ohne Kampagnenbezug', video)
+        self.assertIn('bereits versprochener Film', skill('fulfillment-skill-builder'))
+
     def test_videostudio_verweist_auf_ein_festes_paket_und_belaesst_den_standbildschnitt(self):
         video = skill('demo-video')
         release = 'https://github.com/DealSupply/video-studio/releases/'

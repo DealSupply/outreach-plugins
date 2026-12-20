@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 · outreach 0.22.1, fulfillment 0.2.2 · DS-557 (freiwillige Vorlagen nach dem Kampagnenabschluss)
+
+- Einen persönlichen Skill für die Leistung erst einmalig anbieten, wenn die Kampagne in DealSupply vollständig eingerichtet, geprüft und bereit zur Freigabe ist. Ein lokaler Plan genügt nicht. Die Freigabe selbst und der Versand müssen noch nicht erfolgt sein.
+- Ein Video ist eine getrennte Option, kein Pflichtschritt. Vorhandene Lösungen und ein Nein respektieren. Fragen jederzeit beantworten. Weder eine fehlende Vorlage noch eine ausbleibende Antwort blockiert die Kampagne.
+
 ## 2026-12-20 · fulfillment 0.2.1 · DS-557 (persönliche Videoantworten)
 
 - Für Entwürfe mit zwei Alternativen und Rückweg führt `demo-video` zum [DealSupply Videostudio 0.3.1](https://github.com/DealSupply/video-studio/releases/tag/v0.3.1). Die lokale Vorabversion erzeugt eine klickbare HTML-Datei und eine separate MP4. macOS ist erprobt, Windows x64 noch Pilot. Der bisherige Schnitt mit vier Standbildern bleibt verfügbar. Ein Plugin-Update installiert kein Studio.
