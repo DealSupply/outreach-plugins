@@ -53,9 +53,7 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 
 Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
 
-- Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
-- Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
-- Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
+- Abo-Lauf, Recherche-Agenten und Demos bleiben unverändert: Sie recherchieren weiter selbst im Rahmen der Recherche-Stufe. Die Ablösung betrifft nur die Beschaffung von Listen.
 - Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.
 - `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
 - `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.

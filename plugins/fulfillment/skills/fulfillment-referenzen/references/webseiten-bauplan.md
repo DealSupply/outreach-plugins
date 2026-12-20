@@ -23,7 +23,9 @@ Vor der ersten Zeile Code einen Steckbrief schreiben (dem Nutzer zeigen, Lücken
 **Regel:** Was nicht im Steckbrief steht, kommt nicht auf die Seite. Fehlt etwas Wichtiges (z. B.
 Öffnungszeiten), lieber den Abschnitt weglassen als etwas erfinden.
 
-Für den Steckbrief nur belegte Auszüge und freigegebene Dateien auswerten. Liefert eine dynamische Seite keinen Text, nicht auf fehlenden Inhalt schließen. Lücken nach `lead-kontext.md` behandeln.
+Seiten, die nur mit JavaScript laden (Wix, Jimdo, manche Baukästen), liefern beim einfachen Abruf
+oft wenig Text. Dann einen Browser nutzen, falls vorhanden, oder den Nutzer um die Inhalte bitten.
+
 ## 2. Aufbau der Startseite
 
 Reihenfolge für Dienstleister (anpassen, nicht stur abarbeiten):
@@ -65,7 +67,7 @@ Knopf ohne Funktion mit Hinweis „Im Entwurf ohne Funktion“. Kein Formular, d
 Läuft in jeder Umgebung, lässt sich per Drag & Drop veröffentlichen und braucht keinen Build.
 
 - Bilder: Adressen der Website des Leads nicht direkt verlinken (Hotlinking bricht oft). In
-  Umgebungen mit Dateisystem nur vorliegende, freigegebene Bilder verkleinern (max. 1600 px Breite, unter
+  Umgebungen mit Dateisystem die Bilder herunterladen, verkleinern (max. 1600 px Breite, unter
   400 KB) und in einen Ordner `bilder/` legen. Ohne Dateisystem: wenige Bilder, die der Nutzer selbst
   in den Ordner legt, oder Farbflächen.
 - Logo als Datei neben `index.html`; fehlt es, Firmenname als Schriftzug.

@@ -26,7 +26,7 @@ Ohne `outreach-copy` oder ohne vollständige aktuelle Regeln aus `get_copy_rules
 
 ## 4. Beispiel-Mails ausarbeiten
 
-1. Bei zugesagten echten Beispielen passende Firmen aus vorliegenden DealSupply-Belegen, bereitgestellten Auszügen oder einer vorhandenen `demo-leadliste` auswählen. Keine neue kostenpflichtige Suche starten. Fehlen Belege, Lücke nennen. Synthetische Beispiele ersetzen keine zugesagten echten Fälle.
+1. Bei zugesagten echten Beispielen passende Firmen aus belegten öffentlichen Quellen oder einer bereits vorliegenden `demo-leadliste` auswählen. Keine neue kostenpflichtige Suche starten. Fehlen Belege, Lücke nennen. Synthetische Beispiele ersetzen keine zugesagten echten Fälle.
 2. Je Firma ein konkretes Merkmal wählen, etwa eine spezialisierte Leistung. Austauschtest: Passt der Einstieg unverändert zur nächsten Firma, ist er zu allgemein.
 3. Die erste Mail je Beispiel ausformulieren. Keine privaten Namen oder erfundenen Ansprechpartner, bei fehlendem Namen die Regel der App anwenden, nicht selbst eine andere Anrede festlegen. Nur tatsächlich belegte Aussagen, keine Platzhalter im ausformulierten Text.
 

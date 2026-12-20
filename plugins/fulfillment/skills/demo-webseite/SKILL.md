@@ -5,7 +5,7 @@ description: Erstellt eine lokale Webseiten-Demo für eine konkrete Zusage bei �
 
 # Demo-Webseite
 
-Aus belegten Website-Inhalten eines Leads einen modernen Entwurf bauen, der genau das zeigt, was die Cold-Mail
+Aus der Website eines Leads einen modernen Entwurf bauen, der genau das zeigt, was die Cold-Mail
 versprochen hat. Ziel: Der Lead sieht seine eigene Firma, besser dargestellt, in unter einer Minute.
 
 Wissen dazu (alle unter `../fulfillment-referenzen/references/`): `webseiten-bauplan.md` (Aufbau, Gestaltung,
@@ -27,8 +27,8 @@ Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer A
 
 ### 1. Steckbrief (5 Min.)
 
-Nur die bereits vorhandenen Belege für Startseite, Leistungen, Über uns, Kontakt, Impressum und Bewertungen sowie freigegebenes Material aus DealSupply nutzen. Neue Daten nur getrennt nach `lead-kontext.md`.
-Steckbrief nach Abschnitt 1 des Bauplans schreiben und dem
+Website des Leads lesen: Startseite, Leistungen, Über-uns, Kontakt, Impressum. Dazu das
+Google-Profil (Bewertungen) und, falls der Nutzer ihn hineinkopiert, den Recherche-Bericht aus der App. Steckbrief nach Abschnitt 1 des Bauplans schreiben und dem
 Nutzer zeigen, Lücken markieren. Bilder und Logo mit Thema auflisten.
 
 ### 2. Struktur festlegen (2 Min.)

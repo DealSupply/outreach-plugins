@@ -33,7 +33,7 @@ Die Beschaffung endet bei der bereinigten lokalen Tabelle. **Nie** in die App, e
 
 ### 1. Wunschkunde des Leads bestimmen (5 Min.)
 
-Aus den vorhandenen Websitebelegen des Leads: Wem verkauft er? Referenzen, Branchenseiten, Fallstudien, Leistungen.
+Aus der Website des Leads: Wem verkauft er? Referenzen, Branchenseiten, Fallstudien, Leistungen.
 Den Zielgruppen-Satz bestätigen lassen:
 „[Rolle] in [Branche] mit [Größe] in [Region], erkennbar an [Trigger]. Nicht: [Anti-ICP].“
 
@@ -43,7 +43,7 @@ Für die Vorschau nur bereits vorliegende freigegebene Firmendaten prüfen. Fehl
 
 Bei gesonderter Beschaffung führt ausschließlich die Hauptsitzung `demo-leadliste` aus. Keine Käufe in Unteraufträgen. **Kein Rücksprung** in den regulären Suchprozess oder Weg-Skills. Wähle einen importfreien Weg:
 
-- Nutze für die lokale Prüfung nur freigegebene Auszüge oder Ergebnisse aus DealSupply. Notiere je Betrieb Website, Merkmal, Fundstelle und Datum. Keine privaten Kontakte.
+- Mit freigegebener öffentlicher Websuche kleine Stichproben passender Fachverzeichnisse oder Firmenwebsites von Hand prüfen. Je Betrieb die eigene Website, das belegte Merkmal, die Fundstelle und das Datum in der lokalen Arbeitstabelle dokumentieren. Keine privaten Kontakte. Nur kostenlose Abfragen ohne Upload von Kundenmaterial.
 - Wenn verfügbar `find_companies` mit Land, Zielmerkmal und Größe im Suchsatz sowie kleinem `limit` verwenden, im richtigen Workspace. Nur Firmendaten prüfen und nie übernehmen. Keine Suche mit automatischer Listenanlage (die Kartensuche, die Personenübernahme und die Signal-Suche von „Leads finden“ legen Leads an und scheiden aus).
 - Mit Datenkatalog (`search_data_tools` in der Tool-Liste) und eigenem Beschaffungsauftrag: Ein Abruf über `run_data_tool` liefert Firmenzeilen in den Chat, ohne Leads anzulegen. Auftrag mit kleiner Obergrenze öffnen, Freigabe des Nutzers abwarten, Bedienung nach `outreach-data`. `import_data_rows` und `apply_data_tool` nie verwenden.
 - Ohne brauchbaren Zugang nur vorhandene Materialauszüge auswerten. Bei fehlender Abdeckung eine gezielte Änderung der Kategorie und die Restlücke zeigen. Keine automatische Nachprobe.

@@ -22,8 +22,6 @@ Skill `outreach`). Ältere Server ohne `list_workspaces` arbeiten wie bisher im 
 
 Der Server meldet mit `ping` seinen Stand und unterstützte Funktionen. Eine neue Plugin-Version aktiviert keine fehlende Serverfunktion. Bei MCP 4.69.0 bleiben Signal-Suchen kontobezogen. Neuere Aktionen wie die Suche ausschließlich nach Betrieben ohne Website erst bei passender Serverversion verwenden. Ist ein Werkzeug nicht verfügbar, den unterstützten Weg in der App oder eine lokale Vorbereitung anbieten. Keine zusätzliche Instantly- oder Close-Verbindung erforderlich, wenn der Zugang über DealSupply freigeschaltet ist.
 
-**Abo-Lauf:** Die Auswertung nutzt dein Abo. Für aktuelle Daten nutzen die Skills nur DealSupply. Die Hauptsitzung prüft Belege und holt vor zusätzlichen Kosten eine eigene Freigabe mit Obergrenze ein. Einzelne Agenten kaufen nichts. Ohne ausreichende Nachweise bleiben Aufgaben offen. Bei vielen fehlenden Belegen lohnt sich der Vergleich mit einem Server-Lauf. Auch SEO-Demos benötigen für neue Messungen einen geeigneten DealSupply-Weg. Bereits vorhandene Dateien bleiben nutzbar.
-
 Der Datenkatalog (Skill `outreach-data`: Listen anreichern, Ansprechpartner und Adressen finden und prüfen, Zielgruppen außerhalb von „Leads finden“) hat keine eigene Versionsgrenze. Die Skills nutzen ihn nur, wenn seine Werkzeuge (`search_data_tools`, `open_data_order` und weitere) in der Tool-Liste des Kontos stehen. Fehlen sie, arbeitet `outreach-data` mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
 
 ### Optionale Kampagneneinrichtung

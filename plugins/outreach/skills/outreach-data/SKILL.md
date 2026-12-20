@@ -13,8 +13,6 @@ Du arbeitest wie ein GTM Engineer. Der Nutzer sagt, wen er erreichen will und wo
 
 Dieser Skill führt durch die ganze Beschaffung. Die Mechanik der einzelnen Suchen bleibt in ihren Skills: `outreach-leads-finden` (Kartensuche, Betriebe ohne Website, Signale), `outreach-personensuche` (Entscheider, E-Mail-Suche), `outreach-aehnliche-firmen`. Dort stehen Angebot, Zustimmung, Stand und Fehler. Hier steht, welchen Weg du wann nimmst und wie du daraus eine gute Liste machst.
 
-**Liste oder Kampagne?** Lies vor der Wahl eines zusätzlichen Abrufs `references/verarbeitung.md`. Was die laufende Kampagne bereits weiß oder ihre Qualifizierung, Recherche und aktivierten Power-ups liefern können, nicht noch einmal für alle Leads kaufen. Eine benötigte eigenständige Liste dagegen nicht mit dem Verweis auf eine spätere Mail abtun. „Website lesen“, „nachsehen“ und „prüfen“ meinen hier und in allen Referenzen ausschließlich vorhandene Belege oder die angebotenen DealSupply-Werkzeuge. Nur die Hauptsitzung kauft nach Freigabe, nie ein Unterauftrag.
-
 ## Die drei Regeln
 
 1. **Kein bezahlter Schritt ohne Ja zu genau diesem Schritt.** „Mach“ ist keine Kostenfreigabe. `find_companies`, Kartenangebot und Katalogdetails sind kostenlos. Vor jeder möglichen Personenzählung, auch `one_per_company` und `quote_people_import`, lies `get_people_search(search_id).search_cost`. `paid: false` gilt nur rückblickend. Nenne Workspace, Zweck, Filter, `per_call` und `max_per_search` samt `loosened`. Erst nach Ja zu diesem Filterstand zählen. Bei fehlender Preisgrenze nicht starten.
@@ -195,8 +193,6 @@ Dieser Schritt kann einen großen Teil des Budgets kosten. Fang mit der einen zu
 **Ergebnis nachlesen:** `versandadressen` zählt die Ausgänge, nicht die gefüllten Spalten. `gesetzt` und `vorhanden` getrennt berichten. Nach Probe und Lauf `get_list` seitenweise lesen und `sendingEmail` je Lead mit dem bestätigten Postfach und dem Ausgangsstand vergleichen. Bei Abweichung nichts überschreiben oder zum Versand freigeben. Person gefunden, Adresse gefunden, Postfach bestätigt und Versandadresse neu gesetzt sind vier verschiedene Ergebnisse.
 
 ## Schritt 8: Qualität und Übergabe
-
-**Geschäftskontakt statt persönlicher Adresse:** Nur bei einem Firmen-Lead ohne persönliche Vorgabe kommt auch eine ausdrücklich als Geschäftskontakt belegte und für genau dieses Postfach bestätigte Funktions- oder Sammeladresse auf der Firmendomain infrage. Auch hier gelten der gesonderte Schreibauftrag und die genannten Sperren. Die Hauptsitzung prüft Fundstelle, unveränderte Auswahl und fehlende Versandadresse nach `outreach-research`, Abschnitt „Fehlende Adresse übernehmen“. Nie eine Sammeladresse als persönliche ausgeben. Persönliche Adressen brauchen den aktuellen Personenbezug.
 
 Vor der Übergabe eine zufällige Stichprobe von 20 Zeilen, bei kleinen Listen alle: Passt die Firma, stimmt die Website, gehört die Person dazu, ist die Adresse geprüft? Als Richtwert gilt eine Liste als gut, wenn 16 von 20 passen. Die Faustregeln stehen in `references/listenqualitaet.md`.
 
