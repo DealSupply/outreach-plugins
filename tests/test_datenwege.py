@@ -154,6 +154,11 @@ class Skill(unittest.TestCase):
             self.assertIn(regel, weltweit)
         self.assertIn('mit `search_data_tools`', rezept)
 
+    def test_katalog_erst_mit_dem_server_stand_der_ihn_ganz_hat(self):
+        text = skill('outreach-data')
+        self.assertIn('`ping.features` `data_catalog`', text)
+        self.assertLess(text.index('`data_catalog`'), text.index('## Schritt 1'))
+
     def test_keine_einkaufspreise_im_oeffentlichen_plugin(self):
         # The repo is public: the catalog's purchase never shows in dollars, nor a credit-to-dollar rate anywhere.
         for datei in sorted(DATA.rglob('*.md')):

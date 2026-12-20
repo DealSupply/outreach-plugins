@@ -38,6 +38,8 @@ Einmal je Gespräch, alles lesend:
 | Wegweiser zum Katalog | `get_data_catalog_guide` | Rezepte aus `references/rezepte.md` nehmen |
 | Suchergebnis als Liste übernehmen | `import_data_rows` | Geprüfte Firmen mit `import_leads` übernehmen (`outreach-import`), höchstens einige hundert je Aufruf |
 
+Den Katalog nur anbieten, wenn `ping.features` `data_catalog` nennt. Sonst hat der Server Katalog, Listenübernahme und Wegweiser nicht in einem Stand: nur die Wege von „Leads finden“ und der Import.
+
 Ein Werkzeug, das nicht in der Liste steht, nie raten oder erzwingen. Kennungen von Katalog-Werkzeugen nie aus dem Gedächtnis nehmen: Der Katalog ändert sich, `search_data_tools` nennt die heutige Kennung.
 
 ## Schritt 1: Zielgruppe in Suchmerkmale übersetzen
