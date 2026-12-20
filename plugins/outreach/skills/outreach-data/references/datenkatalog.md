@@ -40,10 +40,19 @@ Findet die Suche nichts (`verdict: none`), frag anders: kurze englische Aufgaben
 | `kein_treffer` | Die befragten Quellen lieferten keinen Treffer | `alle_quellen_gefragt` prüfen. Nur für die tatsächlich befragten Quellen berichten. |
 | `gedeckelt` | Quellen wegen `max_credits` ausgelassen | Kein „kein Treffer“. `naechste_quelle_ab_credits` lesen. Ein höherer Deckel kann neu kosten. |
 | `unvollstaendig` | Eine Quelle ist ausgefallen | Das Teilergebnis bleibt gespeichert. Nicht identisch in Schleife fragen. Alternative nur nach Kostenprüfung und neuem Ja, sonst offen berichten. |
-| `laeuft` | Die Quelle arbeitet noch | Erst `get_data_order` lesen. Es gelten dieselbe Frist und Kaufgrenze wie bei `outcome_unclear` unten. |
+| `laeuft` | Die Quelle arbeitet noch | Erst `get_data_order` lesen. Bei zeitversetzten Einzelaufträgen auf das gebundene Ergebnis warten. Nur bei anderen Abrufen gilt die Regel zu `outcome_unclear` unten. |
 | `antwort` | Eine Einzelquelle hat geantwortet | Den Inhalt selbst beurteilen |
 | `abgelehnt` | Die Einzelquelle hat die Anfrage abgelehnt, oder ihre Antwort meldet einen eigenen Fehler | Grund im Ergebnis lesen, Eingaben korrigieren |
 | `gestoert` | Störung oder Überlastung | Eine Wiederholung kann neu berechnet werden. Preis und Rest prüfen, neues Ja einholen, sonst offenlassen. |
+
+## Zeitversetzte Einzelaufträge
+
+Nur wenn `get_data_tool` die Aufgabe für dieses Konto anbietet. Prüfe die Pflichtfelder und die Obergrenze. Verwende genau eine Suche mit den dort angebotenen Eingaben, keine selbst gewählten Rückrufadressen, Prioritäten oder Zusatzseiten. Bei einer Quelle mit Grundgebühr vorher auch mögliche Kosten ohne Treffer klären.
+
+1. Bei `laeuft` die Kennung `abruf` mit der `order_id` festhalten. Die Vormerkung ist keine Endrechnung. Die Abholung läuft automatisch. Mit `get_data_order` den ursprünglichen Auftrag und mit `call` den gespeicherten Abruf prüfen. Keine zweite Bestellung, kein Wechsel der Quelle und keine fremde Auftragsnummer. Bei `outcome_unclear` einer solchen Suche zuerst denselben Beleg klären, nicht erneut kaufen.
+2. Die automatische Abholung hat ab Start bis zu 24 Stunden Zeit. Bei `ergebnis_noch_offen` oder `unlesbar` keinen Treffer erfinden. `rechnung_credits` und `quelle_vorgemerkt_credits` auseinanderhalten. `abweichung_credits` nennt den Unterschied. Bei `warnung_kosten` und `mehrbetrag_credits` stoppen und klären, nicht durch einen neuen Auftrag ersetzen.
+3. Für einen Listenlauf den Rückweg mit `run_id` nutzen. Die Probe kann bereits Geld kosten. Nur nach Zustimmung den Rest starten. Ein Abbruch oder das Ende der Probe verhindert neue Käufe, nicht die Rechnung für bereits versandte Aufträge. Nach der Freigabe laufen die bestätigten Zeilen im Hintergrund weiter.
+4. Für die Übernahme zuerst `import_data_rows` ohne `mapping` lesen. Bei Firmen nur die bestätigte Zuordnung verwenden. Bei Shopping-Händlern zählt `seller_name` statt Produkttitel, bei App-Details der Entwickler statt des App-Namens. Für Google-Bewertungen kommt nur der bewertete Betrieb mit Ortskennung infrage. Anzeigenkonten und Domainzeilen nicht zusammenzählen. `ohne_betreiberbeleg` bedeutet nicht, dass es keine Ergebnisse gab. Rezensionen, Beiträge und Stellen sind Signale. Für ein Zusatzfeld den tatsächlichen Pfad im gespeicherten Ergebnis prüfen, etwa `0.items_count` relativ zu `ergebnis`. Eine Stellenanzeige allein belegt keine eigene Website des Arbeitgebers.
 
 ## Für gängige Aufgaben die Sammelwege nehmen
 

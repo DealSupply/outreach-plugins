@@ -227,7 +227,7 @@ Die Übergabe an eine Kampagne ist ein eigener Auftrag: `outreach-lists` (Liste 
 | **Bei der Google-Suche kurze Begriffe** | Lange Sätze driften nach wenigen Treffern zu Marktplätzen und Netzwerken ab. Mehrere kurze Abfragen schlagen eine lange |
 | **Lange Antworten schlank lesen** | Manche Quellen liefern sehr große Antworten. Eine Quelle mit Feldauswahl nehmen oder mit `get_data_order` nur ein Feld über alle Zeilen lesen (Pfad mit Stern) |
 | **`find_companies`: den Satz ändern, nicht blättern** | Land, Größe und konkrete Leistungswörter in den Satz. Ein Branchenwort allein holt Firmen, die es nur im Namen tragen. Portale und Verbände stehen oft vorn |
-| **Offene Abrufe zuerst klären** | Bei `outcome_unclear` und `laeuft` zuerst `get_data_order` lesen. Nur noch offene Abrufe unter 23 Stunden seit dem ersten Versuch im selben aktiven Auftrag unverändert nachfragen. Auch das kann den ersten Kauf auslösen. Ab 23 Stunden, bei `aufgegeben` oder unklarer Frist stoppen. Kein erneuter Kauf ohne neues Ja. |
+| **Offene Abrufe zuerst klären** | Bei `outcome_unclear` und `laeuft` zuerst `get_data_order` lesen. Bei einer zeitversetzten Einzelsuche gehört die Abholung zum ursprünglichen Auftrag: nicht erneut bestellen, auch nicht in einem anderen Auftrag. Die folgende Regel gilt nur für andere Abrufe. Nur noch offene Abrufe unter 23 Stunden seit dem ersten Versuch im selben aktiven Auftrag unverändert nachfragen. Auch das kann den ersten Kauf auslösen. Ab 23 Stunden, bei `aufgegeben` oder unklarer Frist stoppen. Kein erneuter Kauf ohne neues Ja. |
 
 ## Ehrliche Grenzen
 
