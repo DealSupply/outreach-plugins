@@ -263,7 +263,7 @@ class Skill(unittest.TestCase):
             self.assertIn('limit: 1', teil)
             self.assertNotRegex(teil, r'mit `run_data_tool`[^.\n]*proben')
         for text in (haupt, ref):
-            for wort in ('ohne Leadbindung', 'Kein Neukauf', 'kein Personennachweis', 'Gesperrte nie bezahlt prüfen'):
+            for wort in ('ohne Leadbindung', 'Kein Neukauf', 'kein Personennachweis', '`do_not_contact` nie bezahlt prüfen'):
                 self.assertIn(wort, text)
         self.assertNotIn('nur prüfen, nicht setzen', haupt)
         probe = ref.split('**Listenprobe mit `apply_data_tool`**')[1].split('```json')[1].split('```')[0]
