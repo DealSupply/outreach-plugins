@@ -147,11 +147,19 @@ class Skill(unittest.TestCase):
              'limit': 5, 'order_by': ['last_visited,desc']} for system in systeme])
         self.assertEqual(beispiele(weltweit), [
             {'technology_id_or_fuzzy_name': system.lower(), 'limit': 5} for system in systeme])
-        for regel in ('1,26 Credits', '3,84 Credits bei `limit: 10`', 'separate Schätzung',
+        for regel in ('`get_data_tool`', 'separate Schätzung',
                       'Vorschau', 'ohne `mapping`', 'tasks.0.result.0.items'):
             self.assertIn(regel, deutsch)
-        for regel in ('20 Credits', '`included`', 'kein Länderbeleg', '7 von 10', '`.de`'):
+        for regel in ('`get_data_tool`', '`included`', 'kein Länderbeleg', '7 von 10', '`.de`'):
             self.assertIn(regel, weltweit)
+        self.assertIn('mit `search_data_tools`', rezept)
+
+    def test_keine_einkaufspreise_im_oeffentlichen_plugin(self):
+        # The repo is public: the catalog's purchase never shows in dollars, nor a credit-to-dollar rate anywhere.
+        for datei in sorted(DATA.rglob('*.md')):
+            self.assertNotRegex(datei.read_text(encoding='utf-8'), r'(?i)\bUSD\b|US-?Dollar|US-Cent|\$\s?\d', datei.as_posix())
+        for datei in sorted((ROOT / 'plugins').rglob('*.md')):
+            self.assertNotRegex(datei.read_text(encoding='utf-8'), r'(?i)Credits?\s*\([^)]*\b(USD|Cent)\b|1 Credit\s*=', datei.as_posix())
 
     def test_shop_kandidaten_sind_keine_vollerhebung_oder_wechselbelege(self):
         rezept = (DATA / 'references/rezepte.md').read_text(encoding='utf-8').split('## Shop-System:')[1]
