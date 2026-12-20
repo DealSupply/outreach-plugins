@@ -4,7 +4,7 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 
 **Die Gegenprüfung zählt.** Je Liste wurden acht Zeilen an öffentlichen Seiten geprüft, meist jede dritte ab der ersten, nicht zufällig. Die vier Zahlen bedeuten **ja / teilweise / nein / nicht prüfbar**. Von 168 geprüften Zeilen passten 111 klar (66 %), 26 teilweise, 14 nicht, 17 waren nicht prüfbar. Mit Teiltreffern sind es 82 %. Das gewichtet alle Gruppen gleich. Auch „ja“ belegt nicht jedes Pflichtmerkmal oder die Zustellbarkeit. Die erste Einschätzung bezog sich je nach Suchweg auf die Vorauswahl oder die Liste, nicht auf diese acht Zeilen.
 
-**Credits je 100 Listenzeilen**, hochgerechnet aus kleinen Versuchen. Je nach Versuch sind Zusatzspalten, verworfene Wege oder einzelne Kontaktproben enthalten. Das sind weder Preise für 100 bestätigte Kontakte noch einheitliche Paketpreise. Verbindlich sind das Angebot und die Preisangabe des Werkzeugs im aktuellen Auftrag. Die feste Grenze des Auftrags gibst du in der App frei.
+**Credits je 100 Listenzeilen**, hochgerechnet aus kleinen Versuchen vom Dezember 2026, vor der heutigen Preisliste. Für Katalogwege ist heute mit rund dem Doppelten zu rechnen, für „Leads finden“ gilt dessen eigener Preis. Je nach Versuch sind Zusatzspalten, verworfene Wege oder einzelne Kontaktproben enthalten. Das sind weder Preise für 100 bestätigte Kontakte noch einheitliche Paketpreise. Verbindlich sind das Angebot und die Preisangabe des Werkzeugs im aktuellen Auftrag. Die feste Grenze des Auftrags gibst du in der App frei.
 
 | Zielgruppe | Gewählter Weg | Zeilen | Erste Einschätzung | Gegenprüfung (8) | Credits je 100 Zeilen | Was du prüfst |
 |---|---|---:|---|---|---:|---|
