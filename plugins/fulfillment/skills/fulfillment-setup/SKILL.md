@@ -13,6 +13,8 @@ Claude Code (Shell und Dateisystem), Claude App / claude.ai / Cowork (keine Shel
 Desktop / Codex oder ein anderes KI-Werkzeug. In einem Satz nennen; was je Umgebung geht, steht in
 `../fulfillment-referenzen/references/umgebungen.md`.
 
+**Nur das lokale Videostudio gewünscht?** Direkt zu [demo-video](../demo-video/SKILL.md) und dort den Download der Vorabversion zeigen. Keine Kampagnen, Postfächer oder anderen Verbindungen prüfen. Das Studio ist ein eigenes Paket und wird beim Plugin-Update nicht installiert.
+
 ## 2. Outreach-Verbindung prüfen
 
 - `list_campaigns` aufrufen (nur lesend).

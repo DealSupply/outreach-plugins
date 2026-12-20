@@ -36,9 +36,11 @@ Die Verbindung stellt keinen Chat in der App bereit. Die Kampagnenanleitung prü
 
 [Ohne Installation anfangen](plugins/outreach/skills/outreach-offer/references/start.md) oder mit `outreach:outreach` fragen: „Welchen Türöffner kann ich aus meinem Angebot machen?“ Der Skill `outreach-offer` zeigt [drei Alternativen je Zielgruppe und eine Probe](plugins/outreach/skills/outreach-offer/references/beispiele.md). Reziprozität steht an erster Stelle: Der Empfänger kann das persönliche Geschenk schon ohne Auftrag nutzen. Der Favorit zeigt zugleich, warum sich eine spätere Zusammenarbeit für genau diesen Betrieb lohnen könnte. Das Briefing lässt sich für Copy und Kampagne übernehmen.
 
-Nach der Wahl zeigt die Beratung mit aktuellen App-Regeln mehrere Muster für dieselbe Zusage. Erst nach der Kampagnenvorbereitung wird ein eigener Skill angeboten. Nach Zustimmung die erste Fassung ansehen und die Richtung abstimmen. Erst danach folgen die wiederverwendbare Vorlage und die zweite Probe. In der [lokalen Offer-Werkstatt](plugins/outreach/skills/outreach-offer/assets/vorlagen.html) lassen sich zwei Website-Einstiege und drei Anzeigen mit Drehplan ausprobieren. Für einen eigenen Entwurf „Neue Firma“ wählen, die Angaben aus dem [Vorlagenablauf](plugins/outreach/skills/outreach-offer/references/vorlagen.md) übernehmen und die einzelne Vorschau lokal speichern. Die Werkstatt selbst ist keine Kundendatei.
+Nach der Wahl zeigt die Beratung mit aktuellen App-Regeln mehrere Muster für dieselbe Zusage. Erst bei einer in DealSupply vollständig eingerichteten, geprüften und zur Freigabe bereiten Kampagne kommt einmalig ein freiwilliger persönlicher Skill infrage. Ein lokaler Plan reicht nicht. Eigene Lösungen bleiben bestehen. Ein Video ist eine getrennte Option. Fragen dazu sind jederzeit willkommen. Nach Zustimmung die erste Fassung ansehen und die Richtung abstimmen. Erst danach folgen die wiederverwendbare Vorlage und die zweite Probe. In der [lokalen Offer-Werkstatt](plugins/outreach/skills/outreach-offer/assets/vorlagen.html) lassen sich zwei Website-Einstiege und drei Anzeigen mit Drehplan ausprobieren. Für einen eigenen Entwurf „Neue Firma“ wählen, die Angaben aus dem [Vorlagenablauf](plugins/outreach/skills/outreach-offer/references/vorlagen.md) übernehmen und die einzelne Vorschau lokal speichern. Die Werkstatt selbst ist keine Kundendatei.
 
 Nach Interesse: [Persönliche Demo vorbereiten](plugins/fulfillment/skills/fulfillment-referenzen/references/persoenliche-demo.md). Die [Szenenprobe](plugins/fulfillment/skills/fulfillment-referenzen/references/szenenprobe.html) lokal öffnen. Sie dient nur zum Üben mit zwei fiktiven Betrieben. Sie erzeugt weder eine Kundendatei noch einen Entwurf im Versandpostfach.
+
+**Eine Aufnahme für mehrere Entwürfe:** Im [Video-Skill](plugins/fulfillment/skills/demo-video/SKILL.md) findest du das [DealSupply Videostudio 0.3.1](https://github.com/DealSupply/video-studio/releases/tag/v0.3.1) und den bisherigen Standbildschnitt. Für die Studio-Probe die [fertige ZIP](https://github.com/DealSupply/video-studio/releases/download/v0.3.1/DealSupply-Videostudio-0.3.1.zip) entpacken und `So funktioniert es.html` öffnen. Keine Bildschirmfreigabe nötig. Windows x64 ist eine noch nicht auf einem Windows-PC geprüfte Pilotfassung.
 
 ## Installation
 
@@ -143,7 +145,7 @@ plugins/
       fulfillment          Machbarkeit und ausgewählte Zusage prüfen
       fulfillment-skill-builder   Persönlichen Skill nach Richtungsfreigabe erstellen
       demo-creative        Einzelmotiv oder gestaltete Vorschau
-      demo-video           Eigene Aufnahme mit vier Standbildern schneiden
+      demo-video           Videostudio für zwei Auswahlwege oder Schnitt mit vier Standbildern
       fulfillment-setup    Einrichtung: Outreach-Verbindung, Plugins, Netlify, Daten für SEO-Demos
       fulfillment-update   Aktualisieren
       demo-webseite        Webseiten-Entwurf aus der bestehenden Website des Leads (eine index.html)

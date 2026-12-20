@@ -1,6 +1,6 @@
 # Aus der Wahl eine wiederverwendbare Vorlage machen
 
-Erst nach der Kampagnenvorbereitung einen eigenen Skill anbieten. Nach Zustimmung eine erste Fassung zeigen und Feedback zur Richtung abwarten. Erst nach Bestätigung die Vorlage aufbauen und mit einem zweiten synthetischen Beispiel prüfen. Bei gezieltem Vorlagenauftrag direkt mit der ersten Fassung beginnen. Das Ergebnis muss auch ohne Plugin, Kontozugriff oder Dateisystem im Chat verwendbar sein.
+Muster jederzeit zeigen. Der persönliche Skill ist freiwillig. Nur der Kampagnenabschluss darf ihn bei einer in DealSupply startklaren Kampagne einmal anbieten. Ein lokaler Plan reicht nicht. Nach Zustimmung eine erste Fassung zeigen und Feedback zur Richtung abwarten. Erst nach Bestätigung die Vorlage aufbauen und mit einem zweiten synthetischen Beispiel prüfen. Bei einer gezielten Musterfrage direkt mit der ersten Ansicht beginnen, ohne daraus einen Skillbau abzuleiten. Das Ergebnis muss auch ohne Plugin, Kontozugriff oder Dateisystem im Chat verwendbar sein.
 
 ## Was der Nutzer bekommt
 

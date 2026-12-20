@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-20 · outreach 0.22.1, fulfillment 0.2.2 · DS-557 (freiwillige Vorlagen nach dem Kampagnenabschluss)
+
+- Einen persönlichen Skill für die Leistung erst einmalig anbieten, wenn die Kampagne in DealSupply vollständig eingerichtet, geprüft und bereit zur Freigabe ist. Ein lokaler Plan genügt nicht. Die Freigabe selbst und der Versand müssen noch nicht erfolgt sein.
+- Ein Video ist eine getrennte Option, kein Pflichtschritt. Vorhandene Lösungen und ein Nein respektieren. Fragen jederzeit beantworten. Weder eine fehlende Vorlage noch eine ausbleibende Antwort blockiert die Kampagne.
+
+## 2026-12-20 · fulfillment 0.2.1 · DS-557 (persönliche Videoantworten)
+
+- Für Entwürfe mit zwei Alternativen und Rückweg führt `demo-video` zum [DealSupply Videostudio 0.3.1](https://github.com/DealSupply/video-studio/releases/tag/v0.3.1). Die lokale Vorabversion erzeugt eine klickbare HTML-Datei und eine separate MP4. macOS ist erprobt, Windows x64 noch Pilot. Der bisherige Schnitt mit vier Standbildern bleibt verfügbar. Ein Plugin-Update installiert kein Studio.
+
 ## In Vorbereitung: DS-617 (Land je Kampagne)
 
 - **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
@@ -40,7 +49,7 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 
 ## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
-**outreach 0.24.0, fulfillment 0.2.2, datenbeschaffung entfällt**
+**outreach 0.24.0, fulfillment 0.2.3, datenbeschaffung entfällt**
 
 Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
 
@@ -54,7 +63,7 @@ Baut auf outreach 0.23.0 auf. Die Datenbeschaffung läuft nur noch über DealSup
 - `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README führt es nicht mehr.
 - fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
 
-**Reihenfolge beim Ausliefern:** Erst outreach 0.23.0 bereitstellen. Den ZIP-Download und die Einrichtung der App umstellen und prüfen, solange das alte Paket noch verfügbar ist. Erst dann outreach 0.24.0 und fulfillment 0.2.2 ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
+**Reihenfolge beim Ausliefern:** Erst outreach 0.23.0 bereitstellen. Den ZIP-Download und die Einrichtung der App umstellen und prüfen, solange das alte Paket noch verfügbar ist. Erst dann outreach 0.24.0 und fulfillment 0.2.3 ausliefern (Liste in `docs/abloesung-datenbeschaffung.md`).
 
 **Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
 
