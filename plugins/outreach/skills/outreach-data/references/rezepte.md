@@ -36,6 +36,8 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 
 Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_tool` Verfügbarkeit, Eingaben und aktuellen Preis prüfen. Preise sind variabel. Nenne Umfang, Einzeldeckel und Auftragsgrenze. Auch die Probe erst nach ausdrücklichem Ja und Freigabe des Auftrags starten. Kein automatischer Zweitkauf. Jedes Beispiel zeigt `params` für **einen** Abruf als einzelnes Objekt, ohne äußere Liste.
 
+Die Kennungen unten sind der Stand der Proben vom 19.12.2026. Vor dem Gebrauch mit `search_data_tools` (etwa „domains by technology“ oder „technology users“) die heutige Kennung bestätigen, nie aus diesem Text übernehmen.
+
 **DataForSEO mit Länderfilter:** `dataforseo.x.domain-analytics-technologies-domains-by-technology-live`
 
 ```json
@@ -46,7 +48,7 @@ Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_t
 {"technologies":["WooCommerce"],"filters":[["country_iso_code","=","DE"]],"limit":5,"order_by":["last_visited,desc"]}
 ```
 
-Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Länderangabe DE. Tatsächliche Kosten je Probe: 1,26 Credits (0,0126 USD). Die 3,84 Credits bei `limit: 10` waren eine separate Schätzung, kein abgerechneter Preis.
+Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Länderangabe DE. Die Probe kostete wenige Credits. Den heutigen Preis nennt `get_data_tool`, die Schätzung für ein anderes `limit` ist eine separate Schätzung, kein abgerechneter Preis.
 
 **Domainzeilen importieren:** In `import_data_rows` zuerst mit `order_id` und `call` ohne `mapping` die Vorschau lesen. Verwende ihren `pfad` erst nach Prüfung der Zeilen. Wenn eine Aufgabe statt der fünf Domains erscheint, prüfe den gespeicherten Aufbau mit `get_data_order`. `path: tasks.0.result.0.items` ist ein Beispiel für die erste Aufgabe und den ersten Ergebnisblock. Bei mehreren Aufgaben oder Blöcken die tatsächlichen Indizes verwenden und die Vorschau mit diesem Pfad prüfen. Bei der Fünferprobe `zeilen: 5`, Domainwerte, `uebernehmbar` und die Zuordnung zur Firmenwebsite prüfen. Eine Aufgabenzeile ist kein Shop. Bei Abweichungen stoppen und die gespeicherte Antwort prüfen, kein neuer Kauf. Erst nach dem Ja zur Übernahme denselben `path` für denselben Abruf mit bestätigtem `mapping` und `list_id` oder `list_name` verwenden. Nicht auf PredictLeads übertragen.
 
@@ -60,7 +62,7 @@ Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Lä
 {"technology_id_or_fuzzy_name":"woocommerce","limit":5}
 ```
 
-Je Probe 5 eindeutige Domains für 20 Credits. Die Technik über die verknüpften Einträge in `included` je Treffer zuordnen, nicht nach Reihenfolge. In beiden Proben passte sie jeweils bei allen 5 Domains. Kein DE-Filter und kein Länderbeleg: 7 von 10 Domains endeten auf `.de`. Das belegt keinen Firmensitz.
+Je Probe 5 eindeutige Domains, deutlich teurer als die DataForSEO-Probe; den heutigen Preis nennt `get_data_tool`. Die Technik über die verknüpften Einträge in `included` je Treffer zuordnen, nicht nach Reihenfolge. In beiden Proben passte sie jeweils bei allen 5 Domains. Kein DE-Filter und kein Länderbeleg: 7 von 10 Domains endeten auf `.de`. Das belegt keinen Firmensitz.
 
 **Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Prüfe mit zugeordneten DealSupply-Belegen Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
 
