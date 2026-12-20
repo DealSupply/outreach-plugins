@@ -35,8 +35,10 @@ Sind Zielgruppe, Angebot, Mailtext und gegebenenfalls zugesagte Varianten vorber
 | Gestaltetes Einzelmotiv, Anzeigenbild, statisches Creative | `demo-creative` |
 | Passende Firmen mit Begründung, kein Kampagnenimport | `demo-leadliste` |
 | Musterkampagne oder Mailsequenz für den Empfänger | `demo-kampagne` |
-| Eigene Aufnahme mit individuellen Standbildern oder synchronisierter Vorschau | `demo-video` |
+| Eigene Aufnahme für mehrere Entwürfe | [demo-video](../demo-video/SKILL.md): [DealSupply Videostudio 0.3.1](https://github.com/DealSupply/video-studio/releases/tag/v0.3.1) für zwei Alternativen mit Rückweg. Alternativ: bisheriger Schnitt mit vier Standbildern. |
 | Interaktiver Prozess mit Testdaten | `demo-webseite` als lokale Hülle. Ohne funktionsfähigen Ablauf nur Konzept, kein fertiges System. |
+
+Für ein begleitendes Video `demo-video` zusätzlich zum eigentlichen Bauweg nutzen. Erst prüfen, ob der Entwurf das Versprechen vollständig erfüllt. Das Studio ist optional und kein Ersatz für ein anders zugesagtes Ergebnis.
 
 ## Abschluss für alle Bauwege, auch bei Direktaufruf
 

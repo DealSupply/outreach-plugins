@@ -35,6 +35,8 @@ Nach der Wahl zeigt die Beratung mit aktuellen App-Regeln mehrere Muster für di
 
 Nach Interesse: [Persönliche Demo vorbereiten](plugins/fulfillment/skills/fulfillment-referenzen/references/persoenliche-demo.md). Die [Szenenprobe](plugins/fulfillment/skills/fulfillment-referenzen/references/szenenprobe.html) lokal öffnen. Sie dient nur zum Üben mit zwei fiktiven Betrieben. Sie erzeugt weder eine Kundendatei noch einen Entwurf im Versandpostfach.
 
+**Eine Aufnahme für mehrere Entwürfe:** Im [Video-Skill](plugins/fulfillment/skills/demo-video/SKILL.md) findest du das [DealSupply Videostudio 0.3.1](https://github.com/DealSupply/video-studio/releases/tag/v0.3.1) und den bisherigen Standbildschnitt. Für die Studio-Probe die [fertige ZIP](https://github.com/DealSupply/video-studio/releases/download/v0.3.1/DealSupply-Videostudio-0.3.1.zip) entpacken und `So funktioniert es.html` öffnen. Keine Bildschirmfreigabe nötig. Windows x64 ist eine noch nicht auf einem Windows-PC geprüfte Pilotfassung.
+
 ## Installation
 
 **Claude Code**
@@ -154,7 +156,7 @@ plugins/
       fulfillment          Machbarkeit und ausgewählte Zusage prüfen
       fulfillment-skill-builder   Persönlichen Skill nach Richtungsfreigabe erstellen
       demo-creative        Einzelmotiv oder gestaltete Vorschau
-      demo-video           Eigene Aufnahme mit vier Standbildern schneiden
+      demo-video           Videostudio für zwei Auswahlwege oder Schnitt mit vier Standbildern
       fulfillment-setup    Einrichtung: Outreach-Verbindung, Plugins, Netlify, optional RankM8
       fulfillment-update   Aktualisieren
       demo-webseite        Webseiten-Entwurf aus der bestehenden Website des Leads (eine index.html)

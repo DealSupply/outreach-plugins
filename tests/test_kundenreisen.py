@@ -189,6 +189,20 @@ class Uebergaben(unittest.TestCase):
         self.assertIn('Keine automatische Kette',skill('demo-ausliefern'))
         self.assertIn('Nicht zum normalen Einstieg',skill('demo-leadliste'))
 
+    def test_videostudio_verweist_auf_ein_festes_paket_und_belaesst_den_standbildschnitt(self):
+        video = skill('demo-video')
+        release = 'https://github.com/DealSupply/video-studio/releases/'
+        treffer = re.search(re.escape(release) + r'tag/v(\d+\.\d+\.\d+)\)', video)
+        self.assertIsNotNone(treffer)
+        version = treffer.group(1)
+        self.assertIn(f'{release}tag/v{version})', skill('fulfillment'))
+        self.assertIn(f'{release}download/v{version}/DealSupply-Videostudio-{version}.zip)', video)
+        self.assertRegex(video, r'SHA-256\): `[0-9a-f]{64}`')
+        self.assertIn('scripts/render.py', video)
+        self.assertIn('kein Versand', video)
+        for name in ('fulfillment-setup', 'fulfillment-skill-builder'):
+            self.assertIn('../demo-video/SKILL.md', skill(name))
+
     def test_versandwirkung_erst_nach_pruefung(self):
         text = skill('outreach-launch')
         text = text[text.index('## Phase 2: Startprüfung'):]

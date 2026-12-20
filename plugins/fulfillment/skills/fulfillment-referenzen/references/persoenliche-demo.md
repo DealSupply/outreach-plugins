@@ -11,7 +11,11 @@ Nur nach Auswahl in der Inboxübersicht einsteigen. Eine schon geprüfte Auswahl
 3. Maßgeblich ist die wirklich versandte Fassung einschließlich Variante und Detail. Wenn nötig mit `get_lead_variables` und dem Blueprint abgleichen, nie allein aus heutigen Werten schließen. Keine gesperrten Lead-Daten umgehen. Bei Konflikt oder fehlendem Beleg stoppen. Eine frühere Vorarbeit nur erwähnen, wenn sie wirklich vorlag.
 4. In `demo-katalog.md` den passenden Bauweg bestimmen. Nur den versprochenen Umfang lokal oder im Chat vorbereiten. Bei fehlenden Werkzeugen nur Text oder Szenenplan ausgeben und fehlende Datei ausdrücklich benennen. Ein Video ist eine Erklärung, kein Ersatz für das Werkstück. Kein neues Angebot an die Stelle des alten setzen.
 
-## Vorschlag: eine eigene Aufnahme, mehrere Hintergründe
+## Passenden Videoweg wählen
+
+Für eine klickbare Auswahl mit zwei Alternativen, Vorschau und Rückweg den [Studio-Weg in demo-video](../../demo-video/SKILL.md) prüfen. Die aktuelle Studio-Fassung erzeugt eine HTML-Datei und einen getrennten Film. Eine versprochene integrierte Videoseite oder zusätzliche Folgefragen sind damit nicht automatisch erfüllt. Nach dem Studio direkt zur Abnahme, nicht erneut aufnehmen.
+
+## Alternative: vier feste Szenen mit einer Aufnahme
 
 Einmal 3 bis 5 Minuten nur das eigene Kamerabild mit Ton aufnehmen. Neutrale Sprache ohne Firmennamen, Zeigegesten auf wechselnde Positionen oder Behauptung eines persönlichen Drehs. Aufnahme nur für passende Werkstücke wiederverwenden. Vorab feste Szenen und ihre tatsächlichen Zeitmarken festlegen. Beispiel mit vier Minuten:
 
