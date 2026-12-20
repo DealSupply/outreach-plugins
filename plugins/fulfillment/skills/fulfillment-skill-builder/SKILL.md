@@ -25,6 +25,8 @@ Den Entwurf von internen Hinweisen trennen. Eine sinnvolle Zugabe (Overdelivery)
 
 Pro eigenständigem Lieferablauf ein eigener Skill. Andere Firmennamen, Branchen oder Formulierungen allein sind kein neuer Ablauf. Unterscheiden sich Pflichtmaterial, Herstellung oder Abnahme wesentlich, trennen, etwa Anzeigenmotiv und klickbare Startseite. Bei mehreren Abläufen den nächsten mit dem Nutzer auswählen.
 
+Bei einem bestätigten Entwurf mit zwei Alternativen, Vorschau und Rückweg einmal fragen, sofern offen: „Möchtest du den Entwurf mit einer einzigen Aufnahme für mehrere Firmen erklären?“ Bei Ja oder bereits zugesagtem Video [demo-video](../demo-video/SKILL.md) nutzen. Im Produktionsprofil nur den neutralen Ablauf in `schritte` und die Gegenprobe in `pruefung` beschreiben. Ein zugesagter Film ist kein optionales Extra. Die Kamera, das Firmenprofil und der persönliche Skill bleiben getrennt.
+
 Erstelle pro Ablauf ein **neutrales, versioniertes Produktionsprofil**. Keine echten oder erfundenen Fallwerte, Kontakte, Nachrichten, Bilder, Kennungen, Zugänge oder lokalen Pfade aus dem Muster übernehmen. Die Testfälle bleiben getrennt. Festhalten:
 
 - **Name, Version, Änderung:** eindeutiger Name `mo-<lieferablauf>`, erste Version und später die Unterschiede zur Vorversion. Name und Ordner stimmen überein. Im Produktionsprofil die passende Angebotsfassung je Variante zuordnen, aber keine firmenbezogenen Daten hinterlegen. Die Version zur damaligen Zusage wählen, nicht automatisch die neueste. Keine allgemeine Bezeichnung wie „Demo“ als Trigger.

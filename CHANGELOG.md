@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 · fulfillment 0.2.1 · DS-557 (persönliche Videoantworten)
+
+- Für Entwürfe mit zwei Alternativen und Rückweg führt `demo-video` zum [DealSupply Videostudio 0.3.1](https://github.com/DealSupply/video-studio/releases/tag/v0.3.1). Die lokale Vorabversion erzeugt eine klickbare HTML-Datei und eine separate MP4. macOS ist erprobt, Windows x64 noch Pilot. Der bisherige Schnitt mit vier Standbildern bleibt verfügbar. Ein Plugin-Update installiert kein Studio.
+
 ## In Vorbereitung: DS-617 (Land je Kampagne)
 
 - **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
