@@ -1,6 +1,6 @@
 ---
 name: outreach-leads-finden
-description: Use when user says "Leads finden", "neue Leads suchen", "lokale Betriebe finden", "Betriebe auf Google Maps suchen", "Maps-Suche", "Branche und Gebiet", "Friseure in Freiburg finden", "Handwerker im Umkreis", "Suche fortsetzen", "weitersuchen", "weitere Gebiete suchen", "Stand der Suche", "Suche abbrechen", "Leads der Suche in eine Kampagne", "Betriebe ohne Website", "Firmen ohne eigene Website", "Signal-Suche", "Firmen, die gerade einstellen", "Firmen, die gerade werben", or wants new local businesses as leads without an own scraping account. Findet neue Leads über Google Maps direkt in DealSupply (quote_prospect_search, start_prospect_search): Branche und Gebiet aus dem Katalog, Angebot zeigen, Zustimmung einholen, starten, Stand abfragen, an eine Kampagne übergeben. Dazu Betriebe ohne eigene Website (only_without_website) und Signal-Suchen nach Firmen mit aktuellem Anlass (quote_signal_search, start_signal_search), wo der Server sie anbietet.
+description: Use when user says "Leads finden", "neue Leads suchen", "Betriebe auf Google Maps suchen", "Maps-Suche", "Branche und Gebiet", "Suche fortsetzen", "weitersuchen", "weitere Gebiete suchen", "Stand der Suche", "Suche abbrechen", "Leads der Suche in eine Kampagne", "Betriebe ohne Website", "Signal-Suche", "Firmen, die gerade einstellen", "Firmen, die gerade werben", or wants to run one local search. Sucht der Nutzer passende Betriebe („Friseure in Freiburg“, „Handwerker im Umkreis“) oder will er anrufen: zuerst outreach-data. Findet neue Leads über Google Maps direkt in DealSupply (quote_prospect_search, start_prospect_search): Branche und Gebiet aus dem Katalog, Angebot zeigen, Ja abwarten, starten, Stand abfragen, an eine Kampagne übergeben. Dazu Betriebe ohne eigene Website (only_without_website) und Signal-Suchen nach Firmen mit aktuellem Anlass (quote_signal_search, start_signal_search), wo der Server sie anbietet.
 ---
 
 # Leads finden: neue Betriebe über Google Maps
@@ -13,11 +13,15 @@ DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutsc
 
 `search_leads` durchsucht nur den Bestand. Für neue lokale Firmen Branche, Ausschlüsse und Gebiet aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen. Geht es um Ansprechpartner bei schon feststehenden Firmen, stattdessen `outreach-personensuche` mit deren Domains anbieten.
 
-**Kleiner Suchtest:** Mit `datenbeschaffung-pilot` ein enges Gebiet, passende Kategorien, Credit-Grenze und Prüfkriterien festlegen. Vor dem Ja die automatische Ablage der Treffer in der konkreten Liste nennen. Ist nur eine Vorschau ohne Anlage gewollt, beim Angebot stoppen. Sonst nach Schritt 6 einige Treffer anhand der vereinbarten Kriterien beurteilen, Standorte von neuen Firmen unterscheiden und stoppen. Keine Gebietserweiterung, Kampagnenübergabe oder Verarbeitung aus der Pilotfreigabe ableiten.
+**Wer führt:** Dieser Skill bedient die Suche. Braucht der Nutzer am Ende eine geprüfte Liste (er will anrufen, nennt eine Zahl passender Firmen, will sie anreichern) oder ist der Weg offen, lade zuerst `outreach-data` und nimm diesen Skill nur für die Kartensuche darin. Einträge der Suche sind Funde: Ob ein Betrieb passt und noch offen ist, prüft `outreach-data`, Schritt 3 und 8.
+
+**Kleiner Suchtest:** Für eine Probe (`outreach-data`, Schritt 3) ein enges Gebiet, passende Kategorien, Credit-Grenze und Prüfkriterien festlegen. Vor dem Ja die automatische Ablage der Treffer in der konkreten Liste nennen. Ist nur eine Vorschau ohne Anlage gewollt, beim Angebot stoppen. Sonst nach Schritt 6 einige Treffer anhand der vereinbarten Kriterien beurteilen, Standorte von neuen Firmen unterscheiden und stoppen. Keine Gebietserweiterung, Kampagnenübergabe oder Verarbeitung aus der Pilotfreigabe ableiten.
 
 ## Die eine Regel
 
 **Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind `start_prospect_search`, der zweite Schritt von `resume_prospect_search` (mit `quote_hash`) und `start_signal_search`. Alles andere in diesem Skill kostet nichts.
+
+**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
 
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Ein Ja von früher im Gespräch gilt nicht für ein neues Angebot.
 - Ändert sich etwas (Branche, Gebiet, Budget, Rezensionen, Filter), gibt es ein neues Angebot und eine neue Zustimmung.
@@ -112,6 +116,8 @@ Der Nutzer muss nicht warten: Die Suche läuft auf dem Server weiter. Mit `list_
 
 ### 6. Ergebnis berichten
 
+**Fertig ist die Suche nur bei `stop_reason: areas_exhausted` ohne Störung.** `status: finished` und `areas[].status: done` sagen nur, dass dieser Lauf zu Ende ist; `done` steht dort auch, wenn Postleitzahlen offen sind. Vor dem Ende des Laufs und bei `resumable: true` nie „durchsucht“, „abgeschlossen“ oder „fertig“ sagen, sondern was offen ist.
+
 Am Ende aus `get_prospect_search_status`:
 
 - `report.new_leads` (neue Leads), `report.known_leads` (schon im Konto, in die Liste verknüpft), `report.entries_by_outcome`, bei aussortierten Einträgen `report.filtered_by_reason`. Einträge und Leads sind nicht dieselbe Zahl: `merged` ist ein weiterer Standort einer Firma, die schon ein Eintrag der Suche ist (gleiche Website); er ist berechnet, wird aber kein eigener Lead. Die Differenz dem Nutzer in einem Satz erklären;
@@ -123,7 +129,7 @@ Am Ende aus `get_prospect_search_status`:
 |---|---|---|
 | `areas_exhausted` | Alle Gebiete sind durchsucht | Ergebnis berichten. Ist `disrupted_areas` über 0, siehe unten |
 | `cap_reached` | Die Suche endete am Budget (ohne Budget an der Reservierung), bevor das Gebiet zu Ende durchsucht war | Ab MCP 4.41.0 zuerst `budget_left` lesen: Bei `true` war noch ein merklicher Teil übrig (mindestens ein Zehntel des Budgets, ohne Budget der Reservierung), das Gebiet gab wenig passende Betriebe her. Dann **nicht** „Budget aufgebraucht“ sagen, sondern dass das Gebiet wenig hergab; was nicht berechnet wurde, ist wieder frei. Bei `resumable: true` Weitersuchen anbieten (Schritt 8), ohne weitere Betriebe zu versprechen: Ob noch welche offen sind, zeigt erst das Angebot fürs Weitersuchen. Auch eine Stadt mit einer einzigen Postleitzahl kann so enden |
-| `low_yield` | Ab MCP 4.75.0: Die Suche hat pausiert, weil das Gebiet kaum passende Betriebe hergibt und Weitersuchen mehr kosten würde, als es findet. Berechnet ist nur das Gefundene, das Budget ist nicht aufgebraucht | **Nicht** „Budget erreicht“ und nicht „fertig“ sagen, sondern dass das Gebiet wenig hergibt. `resumable` ist `true`: Weitersuchen anbieten (Schritt 8), ohne weitere Betriebe zu versprechen. Jede Fortsetzung sucht einen weiteren Block und kann aus demselben Grund wieder pausieren; nach zwei Pausen in Folge eher ein anderes Gebiet oder eine andere Branche vorschlagen |
+| `low_yield` | Ab MCP 4.75.0: Die Suche hat pausiert, weil das Gebiet kaum passende Betriebe hergibt und Weitersuchen mehr kosten würde, als es findet. Berechnet ist nur das Gefundene, das Budget ist nicht aufgebraucht | **Nicht** „Budget erreicht“ und nicht „fertig“ sagen, sondern dass das Gebiet wenig hergibt. `resumable` ist `true`: Reicht der Höchstbetrag, dem der Nutzer zugestimmt hat, und fehlen noch Betriebe, ohne neue Frage weitersuchen (Schritt 8, `budget_credits` höchstens der Rest). Sonst anbieten, ohne weitere Betriebe zu versprechen. Jede Fortsetzung sucht einen weiteren Block und kann aus demselben Grund wieder pausieren; nach zwei Pausen in Folge eher ein anderes Gebiet oder eine andere Branche vorschlagen |
 | `lead_limit_reached` | Der Plan ist voll | Leads löschen oder Plan wechseln lassen, dann weitersuchen |
 | `cancelled` | Abgebrochen | Was bis dahin gefunden wurde, ist berechnet und importiert; der Rest der Reservierung ist wieder frei (Schritt 9) |
 | `failed` | Fehlgeschlagen (`failure` nennt den Grund) | dem Nutzer sagen; später weitersuchen, wenn `resumable` true ist |
@@ -152,7 +158,7 @@ Erst mit eigenem Laufauftrag verarbeitet `outreach-pipeline` die Leads. Bei eine
 **Weitersuchen** (dieselbe Suche, offene Gebiete), wenn `resumable` true ist:
 
 1. `resume_prospect_search(search_id, budget_credits?)` ohne `quote_hash` liefert das Angebot für den Rest. Dem Nutzer `offer` zeigen.
-2. Nach seiner Zustimmung `resume_prospect_search(search_id, quote_hash, request_id, budget_credits)` mit demselben Budget wie im Angebot und einer neuen `request_id`. Danach wie Schritt 5.
+2. Nach seiner Zustimmung (oder ohne neue Frage, wenn das Angebot samt dem schon Berechneten im schon zugesagten Höchstbetrag bleibt) `resume_prospect_search(search_id, quote_hash, request_id, budget_credits)` mit demselben Budget wie im Angebot und einer neuen `request_id`. Danach wie Schritt 5.
 
 Weitergesucht wird mit den Rezensionen und Filtern des Laufs, der die Gebiete offen ließ. Ab MCP 4.39.0 können die Läufe einer Suche verschiedene Einstellungen haben: Unterscheiden sich die offenen Gebiete darin oder in den offenen Branchen, nimmt ein Aufruf nur die, die zum ersten offenen Gebiet passen. Nach dem Lauf den Stand lesen und, solange `resumable` true ist, für den Rest ein weiteres Angebot holen.
 
@@ -238,6 +244,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 
 ## Verwandt
 
+- `outreach-data`: den Weg wählen, proben, die Liste anreichern (Spalten, Ansprechpartner, Adressen) und Zielgruppen, die keine Branche im Katalog haben.
 - `outreach-personensuche`: Entscheider in Firmen finden statt lokaler Betriebe.
 - `outreach-aehnliche-firmen`: Firmen finden, die guten Leads oder Beispiel-Websites ähneln.
 - `outreach-campaign`, `outreach-pipeline`: Kampagne einrichten und die Leads verarbeiten.

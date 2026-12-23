@@ -84,9 +84,7 @@ setzen, wenn der User es für diese Kampagne will, z. B. `deep` für größere B
 Bewertungen“ im Fokus wirkt bei Basis und Smart über die Import-Werte und die eine Smart-Suche, nicht
 über zusätzliche Suchen.
 
-Die Stufe bestimmt auch den Credit-Preis je Lead im Server-Lauf (im Standardmodell etwa Basis 0,75,
-Smart 1, Deep 2 Credits; verbindlich ist das Angebot von `quote_lead_run`). `deep` deshalb nur mit
-Zustimmung des Nutzers setzen. Im Abo-Lauf kostet keine Stufe Credits, Deep braucht dort mehr Kontingent.
+Für den Server-Lauf je Stufe das aktuelle Angebot `quote_lead_run` verwenden. `deep` nur mit Zustimmung des Nutzers setzen. Im Abo nutzt die KI das eigene Kontingent. Zusätzliche Datenabrufe und Power-ups können Credits kosten. Nur die Hauptsitzung darf fehlende Daten über DealSupply nach gesondertem Ja zum Höchstbetrag ergänzen. Die Agenten werten nur zugeordnete Belege aus. Ohne Zugang oder Freigabe Lücken offenlassen, kein externer Ausweichweg. Die wirksamen `researchTier.rules` einschließlich möglicher Sperren gehen immer vor.
 
 ## Anti-Muster
 

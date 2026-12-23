@@ -27,7 +27,7 @@ Referenzen und dieser SKILL.md gilt diese SKILL.md.
 
 | Schritt | Wo | Skill / Werkzeug |
 |---|---|---|
-| Leads beschaffen (DealSupply zuerst, extern gezielt ergänzen), bereinigen, verifizieren, importieren | beim Kunden, Import in DealSupply | `datenbeschaffung`, `listen-qualitaet`, `import_leads` |
+| Leads beschaffen, anreichern, Adressen prüfen; eine eigene Datei bereinigen und importieren | DealSupply | `outreach-data` (Wege von „Leads finden“ und Datenkatalog), `outreach-import` für eigene Dateien |
 | Kampagne mit Sequenz, Variablen-Prompts, Qualifizierung und Research anlegen | DealSupply | `outreach-campaign` nach der Einrichtungsweiche, `outreach-copy` für den Blueprint |
 | Qualifizieren, recherchieren, Variablen erzeugen | DealSupply | `outreach-pipeline` (`start_lead_run`) |
 | Review und Freigabe | DealSupply | `outreach-verify` (`approve_lead_variables`, `reject_lead_variables`) |
@@ -208,7 +208,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    - Beim Übertragen fragt die App (bzw. die Vorschau von `push_leads_to_instantly` mit `unchecked_addresses`)
      nach, wenn Versandadressen ungeprüft sind. Der E-Mail-Check steht im Reiter „Versand“ der Kampagne
      („Jetzt prüfen“, die App nennt dort die Credits, die er kostet) und als Power-up im Lauf
-     (`list_power_ups`). Nicht jedes Konto hat ihn; fehlt er, die Prüfung in Instantly einschalten.
+     (`list_power_ups`). Fehlt ein geeigneter DealSupply-Check, bleibt die Adresse ungeprüft. Nenne die betroffenen Leads und den Grund, etwa fehlenden Zugang oder eine ausstehende Kostenfreigabe. Keine externe Ersatzprüfung. Weder ein Prüfangebot noch ein fehlendes Werkzeug erlaubt die Übertragung.
    - Prüfen über den MCP (ab `address_check` in `ping.features`, MCP 4.74.0): `quote_address_check(campaign_id,
      lead_ids?)` (ohne `lead_ids` die freigegebenen Leads, die noch nicht in Instantly sind) nennt Zahl der
      Adressen und Credits (typisch und höchstens). Das dem Nutzer zeigen; erst nach seinem Ja
@@ -230,9 +230,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
      und wie viele nicht, je Grund mit dem, was zu tun ist; mit `instantly_status` steht dasselbe in
      `get_instantly_status` unter `instantly.last_push_outcome`. Ein freigegebener Lead, dessen Kontaktstatus noch
      `not_contacted` ist, ist nicht angekommen oder wartet noch.
-   Adressen, die erst die Recherche gefunden hat (Leads ohne E-Mail importiert), sind nicht
-   verifiziert: vor dem Versand die Verifizierung in Instantly einschalten oder die Adressen
-   nachprüfen (`listen-qualitaet`, Schritt 3).
+   Bei Adressen aus der Recherche den Prüfstand vor der Übertragung prüfen. Unbestätigte Adressen in DealSupply prüfen (Adressprüfung der Kampagne mit `quote_address_check`, sonst `outreach-data`, Schritt 7).
 4. Übertragene Leads tragen danach den Kontaktstatus `exported_to_instantly` (prüfbar mit
    `search_leads(contact_status="exported_to_instantly")`).
 
@@ -315,11 +313,11 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
   eigenen Satz und zählt die unbekannten Adressen: dem Nutzer so weitergeben und nicht wiederholen,
   bevor er die fremden Adressen in Instantly geklärt hat. Einzeln lassen sich solche Leads auch in der
   App nicht zurücksetzen.
-- Die nächste Liste entsteht, während die Kampagne läuft (`datenbeschaffung`); der Bestandsabgleich
+- Die nächste Liste entsteht, während die Kampagne läuft (`outreach-data`); der Bestandsabgleich
   dort berücksichtigt den Kontaktstatus.
 
 ## Verwandt
 
 - `outreach-copy` — Copy-Regeln, Betreffzeilen, Offer; gilt bei Widersprüchen.
 - `outreach-campaign`, `outreach-pipeline`, `outreach-verify` — die DealSupply-Seite bis zur Freigabe.
-- `datenbeschaffung` und `listen-qualitaet` — Liste, ICP, Verifizierung, Sperren.
+- `outreach-data`: Liste, Zielgruppe, Adressprüfung, Sperren.

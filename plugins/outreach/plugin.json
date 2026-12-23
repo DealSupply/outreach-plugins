@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "outreach",
-  "version": "0.22.1",
-  "description": "Vom ersten Angebot zur Kampagne: Zielgruppe, Türöffner, Copy, Leadverarbeitung, Versandvorbereitung und Auswertung. Neue Antworten zuerst im Überblick, einzelne Fälle erst nach Auswahl.",
+  "version": "0.23.1",
+  "description": "Vom ersten Angebot zur Kampagne: Zielgruppe, Türöffner, Leadlisten über DealSupply, Copy, Leadverarbeitung, Versandvorbereitung und Auswertung. Neue Antworten zuerst im Überblick, einzelne Fälle erst nach Auswahl.",
   "author": {
     "name": "DealSupply"
   },

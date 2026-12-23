@@ -1,6 +1,6 @@
 ---
 name: outreach-personensuche
-description: Use when user says "Personensuche", "Entscheider finden", "Ansprechpartner finden", "Geschäftsführer finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Personen als Leads übernehmen", "E-Mail-Adressen suchen", "E-Mail-Suche", "Adressen für die Personen finden", "Übernahme stoppen", or wants decision makers in companies as leads. Findet Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
+description: Use when user says "Personensuche", "Entscheider finden", "Ansprechpartner finden", "Geschäftsführer finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Personen als Leads übernehmen", "E-Mail-Adressen suchen", "E-Mail-Suche", "Adressen für die Personen finden", "Übernahme stoppen", or wants decision makers in companies as leads. Sucht der Nutzer erst passende Firmen und will dazu eine Person („20 Agenturen mit Geschäftsführer“): zuerst outreach-data. Findet Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
 ---
 
 # Personensuche: Entscheider in Firmen finden
@@ -8,6 +8,8 @@ description: Use when user says "Personensuche", "Entscheider finden", "Ansprech
 > **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `create_people_search` und `list_prospect_searches` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alle Werkzeuge mit `search_id` laufen von selbst im Workspace der Suche.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
+
+**Wer führt:** Dieser Skill bedient die Personensuche. Sucht der Nutzer passende Firmen samt Ansprechpartner (eine Zahl Firmen einer Art, eines Orts oder einer Größe), lade zuerst `outreach-data`: Es findet und prüft die Firmen und nimmt diesen Skill nur für die Personen darin.
 
 Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröße und Ort. Sie hat drei Teile, davor optional die Firmensuche nach Beschreibung:
 
@@ -23,6 +25,8 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 ## Die eine Regel
 
 **Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Schritt.** Neben `import_people` und `start_people_email_search` kann schon die Trefferzählung kosten. Die Katalogsuche, das Anlegen und Ändern eines Entwurfs und das Stoppen kosten nichts.
+
+**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
 
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Die Zustimmung zur Übernahme gilt nicht für die E-Mail-Suche: Das sind zwei Angebote und zwei Zustimmungen.
 - Ändert sich etwas (Filter, Anzahl, Ziel), gibt es ein neues Angebot und eine neue Zustimmung.
@@ -45,7 +49,7 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 
 ### 1. Zielgruppe klären
 
-Rolle, Firmenmerkmale und Ort aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen, nur Lücken klären. Sind Firmen schon bestimmt, `lists.domains.include` auf genau deren Domains begrenzen. Mehrere neue Kontakte bei einer bekannten Firma sind keine neuen Firmen. Für einen Suchtest mit `datenbeschaffung-pilot` einen Filterstand prüfen und nach den Beispielen stoppen. Kein Import, keine E-Mail-Suche und kein Lauf aus diesem Ja.
+Rolle, Firmenmerkmale und Ort aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen, nur Lücken klären. Sind Firmen schon bestimmt, `lists.domains.include` auf genau deren Domains begrenzen. Mehrere neue Kontakte bei einer bekannten Firma sind keine neuen Firmen. Für eine Probe im Vergleich mehrerer Wege (`outreach-data`, Schritt 3) einen Filterstand prüfen und nach den Beispielen stoppen. Kein Import, keine E-Mail-Suche und kein Lauf aus diesem Ja.
 
 **So suchen, dass etwas gefunden wird.** Jeder Filter engt ein: Filter stapeln sich mit UND, die Werte innerhalb eines Filters gelten als ODER. Ein zusätzlicher Filter lockert also nie. Die Datenbank führt Rollen und Branchen nicht sauber; mit zu vielen Filtern bleibt schnell niemand übrig.
 
@@ -60,7 +64,7 @@ Rolle, Firmenmerkmale und Ort aus „Kundengespräch v1“ und „Offer-Briefing
 **Firmen zuerst über die Beschreibung (ab MCP 4.51.0, `find_companies` in der Tool-Liste).** Ist die Zielgruppe über das bestimmt, was eine Firma ist, nicht über Branche und Ort („Shopify-Shops in Deutschland mit 1 bis 10 Leuten“, „Business-Coaches in Deutschland“), passen Branche und Stichworte oft schlecht. Dann zuerst die Firmen suchen und ihre Domains in die Personensuche geben:
 
 1. `find_companies(query)` mit einem Satz auf Deutsch oder Englisch, Land und Firmengröße im Satz selbst (ohne Größe kommen meist Konzerne). Filter (`countries`, `headcounts`, `industries`, `technologies`) nur in einem Aufruf ohne `query`; neben einem Satz wirken sie nicht. Kostet nichts und legt keinen Lead an.
-2. Dem Nutzer `total`, die von der Quelle verwendeten `filters` und einige Firmen zeigen; Firmen mit `no_personal_address: true` nennen, nie still weglassen. Etwa ein Drittel der Treffer (Verbände, Portale, Agenturen) passt oft nicht; die Qualifizierung der Kampagne sortiert sie später aus. Einen Satz nie mit `offset` weiterblättern (die Quelle liest ihn bei jedem Aufruf neu, das wäre eine andere Suche); für weitere Firmen den Satz ändern oder schärfen. Verlässlich blättern lässt sich nur eine Suche mit Filtern ohne `query`.
+2. Dem Nutzer `total`, die von der Quelle verwendeten `filters` und einige Firmen zeigen; Firmen mit `no_personal_address: true` nennen, nie still weglassen. Prüfe vor der kostenpflichtigen Zählung Betreiber und Pflichtmerkmale, bei Shops auch Land, aktive Angebote und gesuchtes System. Unklare Treffer getrennt halten, nicht für die spätere Qualifizierung auf Verdacht mitbezahlen. Einen Satz nie mit `offset` weiterblättern (die Quelle liest ihn bei jedem Aufruf neu, das wäre eine andere Suche); für weitere Firmen den Satz ändern oder schärfen. Verlässlich blättern lässt sich nur eine Suche mit Filtern ohne `query`.
 3. Bis zu 50 Domains in `lists.domains.include` der Personensuche (`create_people_search` bzw. `update_prospect_search`), mit `seniorities` `owner`, `founder`, `c_suite`, `partner` für die Leitung, dann weiter mit Schritt 3 (Probe) und dem Angebot (`quote_people_import`).
 
 Lokale Handwerker und Praxen sind in Firmendatenbanken dünn: für sie `outreach-leads-finden` (Google Maps).
@@ -199,6 +203,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 
 ## Verwandt
 
+- `outreach-data`: den Weg wählen, proben, Ansprechpartner aus dem Impressum und Adressen über den Datenkatalog.
 - `outreach-leads-finden`: lokale Betriebe über Google Maps finden.
 - `outreach-aehnliche-firmen`: Firmen finden, die guten Leads oder Beispiel-Websites ähneln.
 - `outreach-lists`, `outreach-pipeline`: Liste in eine Kampagne übernehmen und verarbeiten.

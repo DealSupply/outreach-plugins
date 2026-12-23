@@ -5,7 +5,7 @@ Cowork, Claude Code) und für ChatGPT Desktop und Codex.
 
 | Plugin | Inhalt | Für wen |
 |---|---|---|
-| **outreach** | Kampagnen anlegen und ändern, Cold-Mail-Copy nach SOP, Leads importieren, qualifizieren, recherchieren, Mails generieren und prüfen, Launch vorbereiten. Bringt die MCP-Verbindung `dealsupply` (`app.dealsupply.ai`) und in Claude Code die Live-Ansicht (Lead-Vorschau, Fortschritt der Läufe) mit. | alle |
+| **outreach** | Leadlisten über DealSupply beschaffen und anreichern (Leads finden und Datenkatalog, ohne eigenes Konto bei einem Datenanbieter), Kampagnen anlegen und ändern, Cold-Mail-Copy nach SOP, Leads importieren, qualifizieren, recherchieren, Mails generieren und prüfen, Launch vorbereiten. Bringt die MCP-Verbindung `dealsupply` (`app.dealsupply.ai`) und in Claude Code die Live-Ansicht (Lead-Vorschau, Fortschritt der Läufe) mit. | alle |
 | **datenbeschaffung** | Leads beschaffen. Zuerst passende Suchwege in DealSupply mit kleinen Proben vergleichen: Firmensuche, Personensuche, Google Maps und ähnliche Firmen, je nach Verfügbarkeit auch Signale. Externe Quellen mit eigenem Apify- oder Outscraper-Konto nur als Ausnahme (Shops, Coaches auf Instagram, Händler auf Marktplätzen, Ziele außerhalb DACH, schwacher Pilot in DealSupply): Liste prüfen, als CSV bzw. per `import_leads` übernehmen. Ohne DealSupply-Konto: Adresse und Geschäftsführer aus dem Impressum, Sperrliste aus dem eigenen CRM, Datei für Instantly. | wer Leads braucht, die DealSupply nicht selbst findet, auch ohne DealSupply |
 | **fulfillment** | Persönliche Skills und lokale Entwürfe für Websites, SEO, Anzeigen, Video, Leadlisten und Kampagnen. Veröffentlichung und Speichern sind separate Aufträge. | für wiederkehrende Arbeit und ausgewählte Anfragen |
 
@@ -20,6 +20,12 @@ Skill `outreach`). Ältere Server ohne `list_workspaces` arbeiten wie bisher im 
 ## Welche Version ist verfügbar?
 
 Der Server meldet mit `ping` seinen Stand und unterstützte Funktionen. Eine neue Plugin-Version aktiviert keine fehlende Serverfunktion. Bei MCP 4.69.0 bleiben Signal-Suchen kontobezogen. Neuere Aktionen wie die Suche ausschließlich nach Betrieben ohne Website erst bei passender Serverversion verwenden. Ist ein Werkzeug nicht verfügbar, den unterstützten Weg in der App oder eine lokale Vorbereitung anbieten. Keine zusätzliche Instantly- oder Close-Verbindung erforderlich, wenn der Zugang über DealSupply freigeschaltet ist.
+
+**Gemeinsame Tabelle:** Nutzer und KI arbeiten in derselben Tabelle. „Ergänze Telefonnummern“, „Finde die Ansprechpartner“ oder „Gib mir eine Datei zum Telefonieren“ genügt. `outreach-data` holt ein kostenloses Angebot, nennt den Höchstbetrag und startet nach einem Ja. Was von Hand eingetragen ist, bleibt stehen. [Anleitung](plugins/outreach/skills/outreach-data/references/tabellen.md). Nur für Konten, bei denen die Tabelle eingeschaltet ist.
+
+**KI-Abo:** Öffentliches Weblesen für bestehende Kampagnenleads nach Stufenregeln ist möglich, nicht zum Aufbau einer neuen Liste. Bezahlte Daten kommen im Outreach-Ablauf nur über DealSupply nach eigener Zustimmung. Ein Abo ist keine Kostenfreigabe. Fehlen notwendige Belege, bleibt der Schritt offen.
+
+Der Datenkatalog (Skill `outreach-data`: Websuche, Seiten lesen, Stellen, Werbung, Netzwerke und weitere Angaben für eine Spalte) ist da, wenn seine Werkzeuge (`search_data_tools`, `open_data_order` und weitere) in der Werkzeugliste des Kontos stehen. Fehlen sie, arbeitet `outreach-data` mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
 
 ### Optionale Kampagneneinrichtung
 
@@ -122,6 +128,7 @@ plugins/
       outreach-campaign   Kampagne bauen, leere füllen, neu aufsetzen nach der Cold-Mailing-SOP (Vollersatz)
       outreach-kampagne-aendern  bestehende Kampagne gezielt ändern (Vorschau, Ja, Leads mit altem Stand)
       outreach-copy       Angebot, Blueprint und Prüfung der Copy (verbindlich für campaign und verify; die Regeln selbst nur aus der App, get_copy_rules)
+      outreach-data       Datenbeschaffung von der Zielgruppe zur Liste: Weg wählen, proben, Kosten nennen, Liste bauen, Spalten und Ansprechpartner ergänzen (Leads finden zuerst, dann der Datenkatalog)
       outreach-leads-finden    neue lokale Betriebe über Google Maps finden (Angebot, Zustimmung, Start, Übergabe)
       outreach-personensuche   Entscheider in Firmen finden (optional über Firmen nach Beschreibung), übernehmen, E-Mail-Adressen suchen
       outreach-aehnliche-firmen  Firmen wie die guten Leads oder wie Beispiel-Websites ansehen und übernehmen
@@ -170,6 +177,7 @@ plugins/
 
 ## Lokal prüfen
 
+- `tests/vertrag_mcp.json` hält fest, welche Werkzeuge und Felder der Server kennt. Ändert er sich, die Antwort auf `tools/list` speichern und `python3 scripts/vertrag-erzeugen.py <Datei> --server <Version>` ausführen. Der Befehl nennt, was der Skill `outreach-data` noch falsch benennt.
 - [Zehn synthetische Kundenreisen](tests/kundenreisen.md) und `python3 -I -B -m unittest discover -s tests` für die Übergaben und Kompatibilitätsprüfungen, den lokalen [Pilotvergleich](plugins/datenbeschaffung/skills/datenbeschaffung-pilot/scripts/README.md) und den [Generator für persönliche Skills](plugins/fulfillment/skills/fulfillment-skill-builder/scripts/README.md).
 - `python3 -I -B plugins/outreach/tests/test_offer.py` für die Beratung. Mit bereits vorhandenem Playwright und Chromium prüft `node plugins/outreach/tests/offer-vorlagen.cjs` den Editor offline. Keine Installation erforderlich, wenn das Modul für Node erreichbar ist.
 - Suchergebnisse sind keine Versandfreigabe. Nur ein gemeinsam bestätigter, begrenzter Pilot, dann Empfehlung und getrennte Entscheidung über die große Suche. Ohne automatische Rückmeldung an Dritte.

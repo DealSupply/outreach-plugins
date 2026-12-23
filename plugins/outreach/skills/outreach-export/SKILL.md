@@ -5,6 +5,8 @@ description: Use when user says "outreach:export", "Kampagne exportieren", "Lead
 
 # Outreach Export — Leads einer Kampagne als Excel oder CSV
 
+**Export zum Telefonieren („Anrufliste“) oder die Tabelle als Datei?** Steht `export_table` in der Werkzeugliste, nimm es: mit `purpose: "calling"` zum Telefonieren, sonst so, wie die Tabelle zu sehen ist. Das geht für Listen, Kampagnen und alle Leads, ohne E-Mail und ohne Freigabe (`../outreach-data/references/tabellen.md`). Die folgenden Schritte betreffen nur den Kampagnenexport mit Mails und Versandregeln.
+
 Liefert dieselbe Datei wie der Export-Dialog der App. Die Datei entsteht auf dem Server im Hintergrund; zurück
 kommt ein Download-Link, keine Zeilen im Chat. Den Bestand oder eine Liste als Zeilen (oder den Abgleichsindex)
 liefert `export_leads`, siehe `outreach-lists`.

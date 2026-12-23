@@ -28,8 +28,7 @@ Desktop / Codex oder ein anderes KI-Werkzeug. In einem Satz nennen; was je Umgeb
 
 | Plugin | Zweck | Ohne Plugin |
 |---|---|---|
-| `outreach` | Übersicht mit `outreach-inbox`, Vorlagen, Copy-Regeln | Gespräch und belegter Verlauf, ohne App-Regeln nur fachliches Briefing |
-| `datenbeschaffung` | Quellen für `demo-leadliste` | bereitgestellte öffentliche Firmendaten, kein Import |
+| `outreach` | Übersicht mit `outreach-inbox`, Vorlagen, Copy-Regeln, Firmensuche für `demo-leadliste` | Gespräch und belegter Verlauf, ohne App-Regeln nur fachliches Briefing; für `demo-leadliste` bereitgestellte öffentliche Firmendaten, kein Import |
 
 ## 4. Netlify (für das Veröffentlichen)
 

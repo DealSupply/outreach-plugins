@@ -16,6 +16,33 @@
 - `outreach-kampagne-aendern`: `update_campaign_setting` mit `country`, `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` und `mail_form_proposal` (`accept` oder `decline` mit `proposal_hash`), neuer Ablauf „Land umstellen“. Einen Vorschlag aus `update_ai_variable` (`mail_form_proposal`) zeigt der Skill der Person und übernimmt oder verwirft ihn nach ihrer Antwort in einem Aufruf. Neue Fehler `confirm_mail_form_instantly` (danach `confirm_instantly: true`), `setting_replaced` (`swiss_spelling` heißt jetzt `country` = `CH`) und `mail_form_no_proposal`.
 - Ersetzt den Stand von DS-615 aus PR #56 (nicht gemergt, Schalter „Schweiz“ über `swiss_spelling`). #56 nicht zusätzlich mergen.
 
+## In Vorbereitung: Datenbeschaffung über DealSupply
+
+**outreach 0.23.1, datenbeschaffung 0.7.1, fulfillment 0.2.3**
+
+**Neuer Skill `outreach-data`:** Er führt von der Zielgruppe zur fertigen Liste. Er übersetzt die Zielgruppe in Suchmerkmale, wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, baut die Liste und füllt Lücken. Ein eigenes Konto bei einem Datenanbieter ist nicht nötig.
+
+- **Gemeinsame Tabelle:** Nutzer und KI arbeiten in derselben Tabelle, in einer Liste oder direkt in der Kampagne. Die Liste entsteht zuerst, der Nutzer bekommt den Link und sieht zu. Was er von Hand einträgt, bleibt stehen.
+- **Lücken mit einem Angebot:** Telefon, Ansprechpartner, E-Mail, Mitarbeiterzahl und Branche, Google-Bewertung, „Wirbt gerade“ und eine kostenlose Prüfung der Websites kommen aus einem Angebot (`quote_table_fill`). Ein Ja startet es, auf Wunsch zuerst mit fünf Leads. Welche Suchen es gibt, hängt vom Konto ab.
+- **Ein Ja im Chat genügt,** auch für Aufträge des Datenkatalogs. Ein einzelner Abruf kostet ohne andere Angabe höchstens 2 Credits. Mehrere Suchen laufen in einem Aufruf, passende Treffer kommen per Nummer in die Liste.
+- **Jede weitere Angabe** aus dem Datenkatalog lässt sich als Spalte füllen, etwa Follower. Eine schon bezahlte Antwort gilt 7 oder 30 Tage weiter. Noch einmal suchen kostet wieder, wenn dafür neu eingekauft wird.
+- **Funktioniert auch ohne die neue Tabelle:** Der Skill sieht zuerst nach, was das Konto kann. Fehlen Tabelle oder Datenkatalog, arbeitet er mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
+- **Export zum Telefonieren** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
+- **Geprüft vor dem Anruf:** Vor jedem Export zum Telefonieren sieht die KI jede Firma an ihrer Website an. Geschlossene und unpassende nimmt sie heraus und nennt den Grund. Den Preis dafür nennt sie zusammen mit der Suche.
+- **Keine Quelle, keine Liste:** Gibt es für eine Zielgruppe heute keine Quelle, sagt die KI ab und fragt, bevor sie etwas sucht oder anlegt.
+- **Eine Zuständigkeit:** Wer eine fertige Liste will oder anrufen möchte, landet bei `outreach-data`. `outreach-leads-finden` bedient die Kartensuche darin und nennt eine pausierte Suche nicht mehr „fertig“.
+- **Bestimmte Rolle:** Kennt das Konto die Suche nach Rolle, füllt die Tabelle auch Einkauf, Marketing oder Vertrieb als Ansprechpartner.
+- **Marktplätze:** Händler auf Amazon, eBay oder Etsy bietet der Skill nur an, wenn der Datenkatalog dafür heute eine Quelle nennt.
+- **Plugin datenbeschaffung 0.7.1:** Der Einstieg weist auf `outreach-data` hin und gibt dorthin ab, wenn der Skill installiert ist und das Konto Credits hat. Alle bisherigen Wege bleiben.
+- **Angeschriebene Leads** dürfen ergänzt werden, etwa mit einer Telefonnummer. Kontaktstatus und Versandadresse bleiben unverändert, gesperrte Leads bleiben außen vor.
+- **Rezepte mit Messwerten** für 21 Zielgruppen, dazu Wege für Hotels, Amazon-Händler, Messeaussteller und Firmen mit offener Stelle, je an einer Liste gemessen. Für Shopify und WooCommerce gibt es eine Suche nach Kandidaten, keine vollständige Shop-Datenbank.
+- Im KI-Abo darf die Hauptsitzung öffentliche Belege für bestehende Kampagnenleads im Rahmen der Recherche-Stufe lesen, aber keine neuen Listen im Web beschaffen.
+- Geschenklisten nur aus bereitgestellten Informationen oder über Wege, die keine Leads anlegen.
+- Die übrigen Skills verweisen für Beschaffung, Proben, Anreicherung und Telefonlisten auf `outreach-data`.
+- **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.115.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
+
+Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
+
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
 - **outreach 0.20.0:** Vor dem Setup Ziel, Leistung und Zielgruppe eingrenzen. Mit `outreach-icp` gewünschte Aufträge von offenen Chancen und Antworten unterscheiden. Beispiele oder gezielt freigegebene Bestände für Suchkriterien und neue Branchen nutzen. Reziprozität bei der Auswahl voranstellen: persönliches Geschenk, Geschäftschance und überraschenden Lösungsweg vergleichen. Die Probe am Wunschkunden und dem späteren Auftrag ausrichten. Nach der Kampagnenvorbereitung einen persönlichen Skill anbieten. Antworten zuerst als Übersicht zeigen, den ausgewählten Fall anhand der tatsächlich versandten Fassung bearbeiten und für die Optimierung einen Test empfehlen.

@@ -1,7 +1,7 @@
 ---
 name: datenbeschaffung
 description: >-
-  Einstieg bei „Datenbeschaffung“, „Leads beschaffen“, „Leadliste aufbauen“, „Leads scrapen“, „Liste für Instantly“ oder „Wo finde ich Leads?“. Plant mit dem Kunden kleine Vergleichsproben zuerst in DealSupply und ergänzt gezielt externe Quellen. Geschenklisten und persönliche Demos vor der normalen Beschaffung an demo-leadliste geben. Weg-Skills nicht direkt starten.
+  Einstieg, wenn der Skill outreach-data fehlt, das Konto keine Credits hat (eigener KI-Schlüssel), es kein DealSupply-Konto gibt oder jemand ausdrücklich „/datenbeschaffung“ sagt. Dann für „Leads beschaffen“, „Leadliste aufbauen“, „Leads scrapen“, „Liste für Instantly“ und „Wo finde ich Leads?“. Plant mit dem Kunden kleine Vergleichsproben zuerst in DealSupply und ergänzt gezielt externe Quellen. Geschenklisten und persönliche Demos vor der normalen Beschaffung an demo-leadliste geben. Weg-Skills nicht direkt starten.
 ---
 
 # Datenbeschaffung: Welche Firmen passen zum Angebot?
@@ -9,6 +9,10 @@ description: >-
 ## Vor Phase 0: Geschenk oder reguläre Beschaffung?
 
 Bei einer **geschenkten Leadliste**, einer **Firmenliste als Demo** oder dem ausdrücklichen Modus `demo-leadliste` sofort an `demo-leadliste` übergeben und hier stoppen. Noch kein `ping`, keine Kontoprüfung und kein regulärer Pilot. Für das Geschenk gibt es **keinen Import, keine Skalierung und keinen Versand**. Fehlt der Demo-Skill, die Grenze erklären und stoppen. Eine kleine Probe für die eigene Kampagne ist nicht automatisch ein Geschenk. Ist der Zweck offen, zuerst klären, für wen die Liste ist.
+
+## Zuerst: Gibt es den neuen Weg schon?
+
+Dieses Plugin wird abgelöst. Steht der Skill `outreach-data` aus dem Plugin `outreach` in deiner Liste und zeigt `get_credit_balance` `billing_mode: credits`, sag das in einem Satz und mach dort weiter: Er baut die Liste direkt in DealSupply, ohne eigenes Konto bei einem Datenanbieter. Nennt er für die Zielgruppe keinen Weg, oder hat der Nutzer kein DealSupply-Konto oder kein Konto mit Credits, geht es hier weiter. Fehlt `outreach-data` nur, weil `outreach` veraltet ist, das Update anbieten (`outreach-update`). Nichts deinstallieren.
 
 ## Kundengespräch v1
 

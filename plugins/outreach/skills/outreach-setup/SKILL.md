@@ -181,6 +181,8 @@ Frühere Installationen per `npx skills add` liegen als Kopien z. B. in `~/.clau
 `~/.agents/skills/`, `~/.codex/skills/` oder im Projektordner unter `.claude/skills/`. Sie laden
 zusätzlich zum Plugin und sind oft veraltet.
 
+**Altzugang zuerst klären:** Bei reinem BYOK, ungeklärtem Workspace-Zugang, Kursweg ohne Konto oder fehlendem Rückweg benötigte Kopien und bisherige Pakete behalten. In diesen Fällen keine Entfernung empfehlen. Ein Update ist kein Tarifwechsel. Für das bisherige Beschaffungspaket erst bei bestätigtem Paketwechsel, geprüftem Workspace, gesichertem Rückweg und nachgewiesenem Ersatz nach ausdrücklichem Ja aufräumen.
+
 1. Suche Ordner mit den Namen `outreach-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
    `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, `outscraper-bulk`.
 2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
@@ -191,13 +193,15 @@ In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schrit
 
 ## 4. Datenbeschaffung
 
-Nur wenn für die Einrichtung relevant und noch offen: „Willst du neue Leads selbst beschaffen (Apify oder Outscraper im eigenen Konto)?“
+Dafür ist nichts einzurichten: Leads beschafft das Plugin `outreach` selbst, über DealSupply und ohne
+eigenes Konto bei einem Datenanbieter. Nur prüfen und in einem Satz sagen, was dieses Konto kann:
 
-- **Ja:** Plugin `datenbeschaffung` aus demselben Marketplace installieren und danach
-  `datenbeschaffung-setup` ausführen (Apify-Zugang prüfen)
-  (Claude Code: `/plugin install datenbeschaffung@outreach-plugins`; Claude App: Customize →
-  Plugins → `datenbeschaffung`; Codex: `/plugins`).
-- **Nein:** überspringen. Leads lassen sich jederzeit per CSV importieren (`outreach-import`).
+- **Wege von „Leads finden“:** stehen `quote_prospect_search`, `create_people_search` und
+  `find_companies` in der Tool-Liste? Bei `billing_mode: byok` gehen sie nicht (keine Credits).
+- **Datenkatalog:** Steht `search_data_tools` in der Werkzeugliste, ist er für das Konto an. Bei `billing_mode: byok` gibt es keine Credit-Abrufe. `own_ai_key: true` im Credit-Konto ist keine solche Sperre.
+- **Gemeinsame Tabelle:** steht `get_table` in der Werkzeugliste? Dann bearbeiten Nutzer und KI dieselbe Tabelle und füllen Lücken mit einem Angebot (`quote_table_fill`). Fehlt es, ist sie für das Konto noch nicht an.
+- Weiter mit `outreach-data`, sobald der Nutzer eine Liste will. Eine eigene Datei importiert
+  `outreach-import`.
 
 ## 5. Updates einschalten (Claude Code)
 
@@ -217,5 +221,5 @@ In Claude Code sind Updates fremder Marketplaces standardmäßig aus. Empfehlen:
 
 Kurz berichten: Umgebung, Verbindung (ja/nein, Anzahl Kampagnen, Server-Version), Workspace (Name
 und Rolle, bei mehreren der gewählte), Abrechnungsmodus (Credits mit verfügbarem Guthaben, Credits mit eigenem
-KI-Schlüssel oder eigener OpenRouter-Key), Leads im Account, aufgeräumte Kopien, Datenbeschaffung installiert ja/nein,
+KI-Schlüssel oder eigener OpenRouter-Key), Leads im Account, aufgeräumte Kopien, Datenbeschaffung (Leads finden und Datenkatalog verfügbar ja/nein),
 Auto-Update ja/nein.
