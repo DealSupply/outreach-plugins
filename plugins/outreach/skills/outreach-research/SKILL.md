@@ -182,6 +182,11 @@ LEAD: {lead.company} (ID: {lead.id})
    Urteil `valid` ist belegt und wird `bestEmail` (Treffer `credits_per_hit`, aus der weiteren
    Suche `credits_per_second_stage_hit`, falls gesetzt; ohne Treffer die Anbietergebühr; höchstens drei Personen). Eine Adresse mit
    Urteil `invalid` oder Ergebnis `catch_all_unconfirmed` wird nie `bestEmail`.
+   **Vor jeder neuen `bestEmail` prüfen, wem die Adresse gehört:** Hat der Lead schon eine E-Mail, nimmt
+   `write_lead_details` je nach Stand des Servers auch die Adresse eines anderen oder gesperrten Leads an, ohne
+   Warnung. Deshalb vorher `check_leads_exist(emails=["<Adresse>"], workspace="<workspace.uuid aus get_lead_data>")`.
+   Nennt `email_matches` einen anderen Lead, `bestEmail` weglassen und das im Report vermerken, erst recht bei
+   `do_not_contact`.
    Steht `bestEmail` danach in `skipped_fields`, den Grund in `warnings` lesen. `undeliverable_address`:
    Das Postfach existiert laut Prüfung nicht, die nächste belegte Adresse schreiben, nie dieselbe.
    `address_conflict`: wie oben. Sonst hat ein Mensch die Versandadresse schon gewählt. Die Wahl gilt: nicht erneut schreiben, nicht selbst per
