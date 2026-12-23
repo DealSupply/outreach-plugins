@@ -27,7 +27,7 @@ Ein Konto mit `billing_mode: byok` zahlt die KI mit eigenem Schlüssel und hat k
 Was du anbietest:
 
 - Eine eigene Datei importieren (`outreach-import`), vorher bereinigen nach `listenqualitaet.md`. Der Import kostet nichts.
-- Mit der gemeinsamen Tabelle arbeiten, wenn das Konto sie hat: lesen, eintragen, als Datei oder Anrufliste ausgeben. „Websites prüfen“ ist kostenlos und geht auch hier. Alle anderen Suchen der Tabelle brauchen Credits.
+- Mit der gemeinsamen Tabelle arbeiten, wenn das Konto sie hat: lesen, eintragen, als Datei ausgeben, auch zum Telefonieren. „Websites prüfen“ ist kostenlos und geht auch hier. Alle anderen Suchen der Tabelle brauchen Credits.
 - Bei bestehender Kampagne kann die Recherche Kontaktadressen suchen. Vorher nach `outreach-pipeline` Laufart und zusätzliche Kosten klären. Kein Fund ist garantiert.
 - Die Zielgruppe trotzdem sauber fassen (Schritt 1 des Skills) und die Suchmerkmale nennen, mit denen der Nutzer seine eigene Quelle filtert.
 - Ist das Plugin `datenbeschaffung` noch installiert, geht die Suche dort mit einem eigenen Konto bei einem Datenanbieter weiter.
@@ -48,7 +48,7 @@ Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit die
 | Ansprechpartner | Personensuche mit den Domains der Firmen (`outreach-personensuche`), oder die Recherche der Kampagne |
 | E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
 | Unpassende Firma herausnehmen | Geht hier nicht. Im Bericht mit Grund nennen, nie dafür `delete_leads` nehmen |
-| Datei oder Anrufliste | `export_leads` mit `list_id`. Leads mit `do_not_contact` nimmst du für eine Anrufliste heraus |
+| Datei, auch zum Telefonieren | `export_leads` mit `list_id`. Leads mit `do_not_contact` nimmst du zum Telefonieren heraus |
 
 Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst. Mit Datenkatalog geht mehr: nächster Abschnitt.
 

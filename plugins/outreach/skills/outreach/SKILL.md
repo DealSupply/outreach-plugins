@@ -22,7 +22,7 @@ Für Wiederaufnahme, Chatwechsel, getrennt installierte Plugins und konkurrieren
 
 Listenbeschaffung und bezahlte Daten nur über DealSupply. Bei bestehenden Kampagnenleads darf die Hauptsitzung im KI-Abo öffentliches Weblesen nach Stufenregeln nutzen, nicht um neue Listen aufzubauen. Vorhandene Belege zuerst, keine Käufe durch Unteraufträge. Für Kosten und Quellen `../outreach-data/references/verarbeitung.md` beachten. Ohne Freigabe keine kostenpflichtigen Abrufe. Geschenklisten (`demo-leadliste`, Plugin fulfillment) nur aus vorliegenden Firmendaten oder über ausdrücklich bestätigte importfreie DealSupply-Wege. Lokale Dateien, UI-Links und gesondert beauftragte Exporte bleiben möglich.
 
-**Tabelle, Lücken und Anruflisten:** Steht `get_table` in der Werkzeugliste, arbeitest du mit dem Nutzer in derselben Tabelle, in einer Liste oder direkt in der Kampagne: `outreach-data`, Anleitung in `../outreach-data/references/tabellen.md`. Den Datenkatalog bietest du nur an, wenn `search_data_tools` in der Liste steht.
+**Tabelle, Lücken und Export zum Telefonieren:** Steht `get_table` in der Werkzeugliste, arbeitest du mit dem Nutzer in derselben Tabelle, in einer Liste oder direkt in der Kampagne: `outreach-data`, Anleitung in `../outreach-data/references/tabellen.md`. Den Datenkatalog bietest du nur an, wenn `search_data_tools` in der Liste steht.
 
 ## Quellenvergleich vor Menge
 

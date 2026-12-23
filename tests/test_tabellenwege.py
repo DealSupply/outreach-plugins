@@ -99,7 +99,7 @@ class Verfuegbarkeit(unittest.TestCase):
     def test_konto_ohne_credits_hoert_was_noch_geht(self):
         text = (REF / 'grenzen.md').read_text(encoding='utf-8')
         teil = text.split('## Konto mit eigenem KI-Schlüssel')[1].split('\n## ')[0]
-        for begriff in ('`outreach-import`', '„Websites prüfen“ ist kostenlos', 'Anrufliste', 'auch für `find_companies`'):
+        for begriff in ('`outreach-import`', '„Websites prüfen“ ist kostenlos', 'zum Telefonieren', 'auch für `find_companies`'):
             self.assertIn(begriff, teil)
 
     def test_ohne_tabelle_und_katalog_bleibt_ein_weg(self):

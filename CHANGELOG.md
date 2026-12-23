@@ -27,8 +27,8 @@
 - **Ein Ja im Chat genügt,** auch für Aufträge des Datenkatalogs. Ein einzelner Abruf kostet ohne andere Angabe höchstens 2 Credits. Mehrere Suchen laufen in einem Aufruf, passende Treffer kommen per Nummer in die Liste.
 - **Jede weitere Angabe** aus dem Datenkatalog lässt sich als Spalte füllen, etwa Follower. Eine schon bezahlte Antwort gilt 7 oder 30 Tage weiter. Noch einmal suchen kostet wieder, wenn dafür neu eingekauft wird.
 - **Funktioniert auch ohne die neue Tabelle:** Der Skill sieht zuerst nach, was das Konto kann. Fehlen Tabelle oder Datenkatalog, arbeitet er mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
-- **Anrufliste als Datei** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
-- **Geprüft vor dem Anruf:** Vor jeder Anrufliste sieht die KI jede Firma an ihrer Website an. Geschlossene und unpassende nimmt sie heraus und nennt den Grund. Den Preis dafür nennt sie zusammen mit der Suche.
+- **Export zum Telefonieren** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
+- **Geprüft vor dem Anruf:** Vor jedem Export zum Telefonieren sieht die KI jede Firma an ihrer Website an. Geschlossene und unpassende nimmt sie heraus und nennt den Grund. Den Preis dafür nennt sie zusammen mit der Suche.
 - **Keine Quelle, keine Liste:** Gibt es für eine Zielgruppe heute keine Quelle, sagt die KI ab und fragt, bevor sie etwas sucht oder anlegt.
 - **Eine Zuständigkeit:** Wer eine fertige Liste will oder anrufen möchte, landet bei `outreach-data`. `outreach-leads-finden` bedient die Kartensuche darin und nennt eine pausierte Suche nicht mehr „fertig“.
 - **Bestimmte Rolle:** Kennt das Konto die Suche nach Rolle, füllt die Tabelle auch Einkauf, Marketing oder Vertrieb als Ansprechpartner.
@@ -38,7 +38,7 @@
 - **Rezepte mit Messwerten** für 21 Zielgruppen, dazu Wege für Hotels, Amazon-Händler, Messeaussteller und Firmen mit offener Stelle, je an einer Liste gemessen. Für Shopify und WooCommerce gibt es eine Suche nach Kandidaten, keine vollständige Shop-Datenbank.
 - Im KI-Abo darf die Hauptsitzung öffentliche Belege für bestehende Kampagnenleads im Rahmen der Recherche-Stufe lesen, aber keine neuen Listen im Web beschaffen.
 - Geschenklisten nur aus bereitgestellten Informationen oder über Wege, die keine Leads anlegen.
-- Die übrigen Skills verweisen für Beschaffung, Proben, Anreicherung und Anruflisten auf `outreach-data`.
+- Die übrigen Skills verweisen für Beschaffung, Proben, Anreicherung und Telefonlisten auf `outreach-data`.
 - **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.115.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
 
 Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.

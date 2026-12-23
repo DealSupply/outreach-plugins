@@ -108,15 +108,16 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - Eine Spalte löschen oder als Telefon oder E-Mail übernehmen geht in zwei Schritten: erst ohne `confirm` die Folgen zeigen, nach dem Ja mit `"confirm": true` in derselben Änderung: `{"delete": {"column": "Notiz alt", "confirm": true}}`.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes („Stand“), einen eindeutigen Namen nehmen.
 
-## Anrufliste und Datei
+## Export zum Telefonieren und andere Dateien
 
 ```json
 {"tool": "export_table", "arguments": {"table": "list:12", "selection": {"all": true}, "purpose": "calling"}}
 ```
 
-- Die Anrufliste enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
+- **Namen für den Nutzer:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. Mit „Anrufliste“ meint er den ersten.
+- Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
 - Danach `get_lead_export(export_id)` lesen, bis `ready`, und den Link geben. Er gilt 24 Stunden.
-- Die Anrufliste kommt als Excel und behält führende Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
+- Er kommt als Excel mit führenden Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
 - Eine Zentrale ist keine Durchwahl. So sagen, wie es in der Spalte „Art der Nummer“ steht.
 - Mailtexte und Versanddateien: `outreach-export`.
 
