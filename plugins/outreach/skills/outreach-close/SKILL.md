@@ -28,6 +28,6 @@ Für „Wer hat geantwortet?“ gilt `outreach-inbox`: auf Zuruf nur die prioris
 
 Nur außerhalb der Inbox-Prüfung und der Erfüllung einer Zusage:
 
-1. Prüfe Ziel, aktuellen Stand, mögliche Dubletten und die nötigen Scopes. Benutze `prepare_external_write` für die konkret gewünschte Änderung. Zeige die genaue Vorschau mit Arbeitsbereich, Datensatz, Aktion, bisherigen und neuen Werten, vollständigem Text, allen Warnhinweisen und Folgen. Eine leere Liste der Warnhinweise ist keine Entwarnung.
+1. Prüfe Ziel, aktuellen Stand, mögliche Dubletten und die nötigen Scopes. Benutze `prepare_external_write` für die konkret gewünschte Änderung. Zeige die genaue Vorschau mit Arbeitsbereich, Datensatz, Aktion, bisherigen und neuen Werten, vollständigem Text, allen Warnhinweisen und Folgen. Eine leere Liste der Warnhinweise ist keine Entwarnung. Auch hier prüft niemand Sperren: Vor einer Mail, einem Anruf oder einer Sequenz den Kontaktstatus in DealSupply prüfen (`check_leads_exist`).
 2. Warte auf ein ausdrückliches Ja des Nutzers zu **genau dieser Vorschau**. Eine Auswahl, ein früherer Auftrag oder die Antwort eines Kontakts genügt nicht. Bei geändertem Stand, geändertem Inhalt oder abgelaufener Vorschau erneut vorbereiten und fragen.
 3. Verwende erst dann `confirm_external_write` für genau die bestätigte Vorschau. Prüfe das Ergebnis. Bei unklarem Ausgang lies den Stand erneut, statt dieselbe Änderung ein zweites Mal auszuführen.
