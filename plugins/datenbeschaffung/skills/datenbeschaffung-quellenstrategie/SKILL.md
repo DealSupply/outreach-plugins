@@ -30,6 +30,8 @@ Die verfügbaren Funktionen im gewählten Arbeitsbereich und ihre aktuellen Bedi
 
 Auch bei Shops, Plattformhändlern, Coaches, Softwarefirmen oder Zielen außerhalb von DACH erst die konkrete Abdeckung prüfen. Ist der Händler über die Firmensuche auffindbar, fehlt vielleicht nur der Nachweis, dass er auf einer bestimmten Plattform verkauft. Nicht die ganze Liste ein zweites Mal einkaufen.
 
+**Gesperrte Firmen vor der Personensuche herausnehmen:** Die Domains zuerst mit `check_leads_exist` im gewählten Workspace prüfen. Domains mit einem Treffer `contact_status: do_not_contact` nicht in `lists.domains.include` geben. Die Personensuche erkennt nur dieselbe Person wieder, nicht die gesperrte Firma. Andere Personen dieser Firma würden neue Leads, die angeschrieben werden können. Auch das Feld `contacted` in der Trefferliste zeigt eine Sperre nicht an.
+
 ## Wenn Tätigkeiten statt Branchen zählen
 
 Bei Coaches zuerst das Geschäft unterscheiden. Firmenkunden und konkrete Entscheider über Firmen- und Personensuche, lokale Anbieter zusätzlich über passende Maps-Kategorien testen. Für die verbleibende Lücke bei Geschäftskunden `weg-d-coaches-linkedin` für Rollen oder `weg-d-coaches-google` für Anbieter mit eigener Website. Bei Personenmarken mit eigenem buchbarem Angebot deren Website prüfen, für indexierte Profile `weg-d-instagram-google` und für aktive Beiträge `weg-d-instagram-hashtag` vergleichen. Ein Profil allein ist kein erreichbarer Mailkontakt. Bei internationalen Suchen über `search_people_filter_values` erst prüfen, ob der Ort bekannt ist. Alternativen außerhalb der unterstützten Regionen stehen in `../datenbeschaffung-referenzen/references/ausserhalb-dach.md`.
