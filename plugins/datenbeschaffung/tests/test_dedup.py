@@ -160,6 +160,12 @@ class DedupTest(unittest.TestCase):
         kept, _ = run_raw("email,instagram_url\nneu@neu.de,https://instagram.com/neu\n", index)
         self.assertEqual(len(kept), 1)
 
+    def test_incomplete_index_is_named(self) -> None:
+        _, result = run_raw("email\nneu@neu.de\n", {**INDEX, "total": 10250, "remaining": 250})
+        self.assertIn("250 Leads fehlen", result.stderr)
+        _, result = run_raw("email\nneu@neu.de\n", {**INDEX, "remaining": 0})
+        self.assertNotIn("unvollständig", result.stderr)
+
     def test_empty_index_and_unchecked_rows_are_named(self) -> None:
         kept, result = run_raw("email,website,company\n,,Ohne alles\n", {"index": []})
         self.assertEqual(len(kept), 1)

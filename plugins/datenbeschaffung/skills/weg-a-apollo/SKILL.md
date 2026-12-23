@@ -17,7 +17,7 @@ Name, Position, E-Mail samt Prüfstatus, Firmennummer, Website und LinkedIn kön
 85 % passende Firmen, 95 % davon mit Adresse, für 0,0036 $ je Firma (Test 11.10.2026).
 
 **Ohne Apollo-Zugang: Datenbanken über Apify** (`apify-actors.md`, Abschnitt B2B-Datenbanken).
-Gleiche Filter wie Apollo, Abrechnung je Lead. Zwei harte Regeln: Actors mit Vollzugriff auf das
+Gleiche Filter wie Apollo, Abrechnung je Lead, beim getesteten Anbieter mindestens 100 Leads plus Startgebühr. Auch eine kleinere Probe kostet dort also den Preis für 100 Leads. Zwei harte Regeln: Actors mit Vollzugriff auf das
 Konto nie freigeben; Adressen mit Hinweis `geratene-adresse` nur nach Verifizierung übernehmen
 (im Test waren 23 von 51 unzustellbar). Branchen-Filter im Pilot prüfen: „Mechanical or Industrial
 Engineering“ lieferte Bauingenieure.
@@ -85,11 +85,14 @@ Datensätze als JSON mit den generischen Schlüsseln (`email`, `firstName`, `las
 
 ```
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in apollo.json \
-  --quelle "apollo <datum>" --out leads-<nische>-<region>-<datum>.csv
+  --quelle "apollo <datum>" --keep email_status --out leads-<nische>-<region>-<datum>.csv
 ```
 
 LinkedIn-URL, Position und Mitarbeiterzahl als Zusatzspalten (`linkedin_url`, `position`,
 `mitarbeiter`) mitführen — sie wandern als Custom-Attribute mit und tragen die Personalisierung.
+
+Den Adressstatus aus Apollo im JSON als `email_status` ablegen. Ohne `--keep email_status` lässt das
+Skript ihn weg, und schon geprüfte Adressen würden noch einmal bezahlt geprüft.
 
 **Personalisierungs-Hebel** (Kurshandbuch Kap. 4): Funding-Runde, letzter LinkedIn-Post der Person,
 Tech-Stack, neue Einstellungen. Der Export bringt Rolle, LinkedIn-Profil und Mitarbeiterzahl mit;

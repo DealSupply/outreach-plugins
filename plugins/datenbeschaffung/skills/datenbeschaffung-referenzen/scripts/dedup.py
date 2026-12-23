@@ -146,6 +146,11 @@ def main() -> int:
     if not rows:
         print("WARNUNG: Der Bestandsindex ist leer, es wurde nichts abgeglichen.", file=sys.stderr)
 
+    remaining = payload.get("remaining") if isinstance(payload, dict) else None
+    if remaining:
+        print(f"WARNUNG: Der Bestandsindex ist unvollständig, {remaining} Leads fehlen und damit auch deren Sperren. "
+              f"Mit offset weiterladen und alle Seiten zusammenführen.", file=sys.stderr)
+
     # Gesperrte Firmen: Website und Adress-Domains der do_not_contact-Leads.
     blocked_domains: set[str] = set()
     known_emails: dict[str, str] = {}

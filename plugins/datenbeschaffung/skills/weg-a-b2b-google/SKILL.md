@@ -105,6 +105,8 @@ Beim Anreichern: Wichtig: **Domain-Liste vorher gegen den Bestand abgleichen** (
 mit `domains`, oder `dedup.py` gegen `export_leads(format="index")`) — bekannte Leads dürfen keine
 Anreicherung kosten. Nicht-DACH-Domains und Onepager ohne Impressum landen im
 `kontaktseiten-fallback`, nicht in einer zweiten Impressum-Runde.
+`dedup.py` hier mit `--drop-known-domains-ohne-email` starten. Ohne diese Option markiert das Skript
+viele bekannte Firmen nur, und du bezahlst ihre Anreicherung noch einmal.
 
 ## Schritt 5 — Roh-CSV bauen
 

@@ -63,7 +63,7 @@ Was die Felder bringen:
   und kosten nichts extra; die Rezensions-Stichworte nur mit Rezensionen.
 - `reviewsStartDate: "18 months"`: Ältere Rezensionen nutzt die Plattform nicht als Einstieg. Mit
   der Grenze kamen im Test weniger als halb so viele Rezensionen je Place (3,3 statt 7,7); bezahlt
-  wird nur, was als Einstieg zählt.
+  werden auch Rezensionen ohne Text und der Aufschlag für die Ortsdetails.
 - `scrapeReviewsPersonalData: false`: keine Namen und Profile der Verfasser. Sie dürfen nicht in die
   Liste und werden auch nicht gebraucht.
 - Nicht einschalten: die Zusätze für Business-Leads (Entscheider), E-Mail-Verifizierung, Social-
@@ -118,6 +118,8 @@ Im Test fanden Impressum- und Kontakt-Actors für 28 Domains ohne Adresse nur 1 
 und Recherche je Lead, der Lead scheidet ohne Fund aus) oder abspalten. Einen zusätzlichen
 `impressum-enrichment`-Lauf nur bei großem Volumen anbieten, nur für die Adresse und mit dem
 günstigsten passenden Actor (Entscheidungstabelle: `datenumfang.md`, „Die Kontaktlücke“).
+Ist in der Kampagne das E-Mail-Power-up an, kosten gefundene Adressen zusätzlich Credits. Den Preis
+vorher aus `quote_lead_run` nennen.
 Leads mit `keine-website` oder nur einem Profil-Link (Facebook, Instagram, Portal) kann niemand
 recherchieren: ohne Adresse fallen sie bei der Übergabe heraus. Auf älteren Servern braucht der
 Import eine Adresse je Lead (info@ reicht). Keine Entscheider-, Register- oder

@@ -70,8 +70,8 @@ Den Mindestkontakt für alle Wege gleich festlegen. Nach `../datenbeschaffung-re
 
 ## Phase 3: Bestand und Sperren vor dem ersten bezahlten Lauf prüfen
 
-- **Mit DealSupply:** `export_leads(format="index")` bzw. `check_leads_exist` und bei Bedarf `list_lists` nach `../datenbeschaffung-referenzen/references/outreach-uebergabe.md`, Schritt 0. Bekannte Domains soweit passend schon in der Suche ausschließen. Mehrere Personen derselben Firma sind nicht automatisch derselbe Lead. Lesen braucht `leads:read`, Listenänderungen und Import brauchen `leads:write`. Vor einem geplanten Import `account.free_slots` mit der Zahl neuer Leads abgleichen (`null` bedeutet unbegrenzt). Bei Platzmangel Umfang oder Plan klären, nichts eigenmächtig löschen.
-- **Ohne DealSupply:** Der Nutzer exportiert seine Sperrliste mit Kunden, Ex-Kunden, Abmeldungen und Beschwerden aus dem CRM. Nach `ohne-dealsupply.md` die Domains ausschließen und vor jeder bezahlten Anreicherung `sperrliste.py --in … --out …` nutzen.
+- **Mit DealSupply:** `export_leads(format="index")` bzw. `check_leads_exist` und bei Bedarf `list_lists` nach `../datenbeschaffung-referenzen/references/outreach-uebergabe.md`, Schritt 0. Bekannte Domains soweit passend schon in der Suche ausschließen. Mehrere Personen derselben Firma sind nicht automatisch derselbe Lead. Lesen braucht `leads:read`, Listenänderungen und Import brauchen `leads:write`. Vor einem geplanten Import `account.free_slots` mit der Zahl neuer Leads abgleichen (`null` bedeutet unbegrenzt). Bei Platzmangel Umfang oder Plan klären, nichts eigenmächtig löschen.  Der Index bringt höchstens 10.000 Leads je Abruf. Steht `remaining` über 0, mit `offset` weiterladen und alle Seiten in eine Indexdatei zusammenführen. Sonst fehlen im Abgleich bekannte Leads und Sperren.
+- **Ohne DealSupply:** Der Nutzer exportiert seine Sperrliste mit Kunden, Ex-Kunden, Abmeldungen und Beschwerden aus dem CRM. Nach `ohne-dealsupply.md` die Domains ausschließen und vor jeder bezahlten Anreicherung `sperrliste.py --crm <export.csv> --in … --out …` nutzen.
 - **Immer:** `do_not_contact` niemals überschreiben oder umgehen. Kontaktierte Bestandsleads nicht als neu behandeln. Ein fehlender Abgleich bleibt offen. Listenmitgliedschaft ist keine Versandfreigabe.
 
 ## Phase 4: Probe vergleichen, große Suche separat entscheiden
@@ -87,9 +87,13 @@ Pilot-Treffer können bereits in der jeweiligen Testliste liegen. Die betroffene
 
 Mit DealSupply nur nach bestätigtem Importauftrag in den gewählten Workspace übernehmen. Bei internen Suchen die vorgesehenen Übernahmewege und Preisbestätigungen des jeweiligen Fachskills verwenden, keinen zweiten CSV-Import auslösen. Externe Daten über `import_leads` oder die Oberfläche übergeben. Herkunft an der Liste (`source` bei `create_list`) bzw. in der CSV (`quelle`) erhalten.
 
-Erst auf separaten Verarbeitungsauftrag die bestätigte Kampagne nach `outreach-campaign`, Phase 4, auf Wunschkunde, Angebot, Kriterien, Ausschlüsse und Agentenanweisungen prüfen. Bei einer neuen Kampagne schon vor der Beschaffung im Setup klären. Für die Recherche je nach Datenlage `basis` bei aussagekräftigen Websites und Rezensionen oder `smart` bei vielen fehlenden Adressen empfehlen. Änderungen entscheidet der Nutzer.
+Erst auf separaten Verarbeitungsauftrag die bestätigte Kampagne nach `outreach-campaign`, Phase 4, auf Wunschkunde, Angebot, Kriterien, Ausschlüsse und Agentenanweisungen prüfen. Bei einer neuen Kampagne schon vor der Beschaffung im Setup klären. Für die Recherche je nach Datenlage `basis` bei aussagekräftigen Websites und Rezensionen oder `smart` empfehlen, wenn Website und Rezensionen wenig für einen persönlichen Einstieg hergeben. `smart` kostet mehr und sucht dann einmal im Web nach Bewertungen oder einem Detail, nicht nach fehlenden E-Mail-Adressen. Änderungen entscheidet der Nutzer.
 
 Erst dann die vereinbarten Leads über `add_leads_to_campaign` zuordnen. Für `qualification`, `research` und `email` den Outreach-Workflow mit eigenem Preisangebot über `quote_lead_run` und bestätigtem `start_lead_run` oder den vereinbarten Abo-Lauf nutzen. Keine erfundene `list_id`, nicht automatisch alle Kampagnenleads auswählen. Beschaffung und Import starten weder Verarbeitung noch Versand.
+
+**Vor der Freigabe der Mails warnen:** Ist die Kampagne mit Instantly verknüpft und die automatische Übertragung an, geht jeder freigegebene Lead kurz danach ohne weitere Frage nach Instantly und wird dort angeschrieben. Den Stand vorher mit `get_instantly_status` prüfen.
+
+Meldet das Angebot `charging: guide`, ist der Preis ein Richtpreis. Gebucht wird mindestens dieser Preis, bei höherem Aufwand mehr, höchstens das Doppelte. Vor dem Ja auch `max_credits` nennen.
 
 ## Abschluss im Chat
 

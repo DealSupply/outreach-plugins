@@ -133,6 +133,9 @@ Im Kurs fand eine Nische zwischen 200 und über 2.600 eigenständige Shops. Für
 ## Schritt 5 — Kontaktdaten holen (mit DealSupply optional, ohne DealSupply Pflicht)
 
 Die Shop-Domains an `impressum-enrichment` geben (Actor, Betriebsregeln und Kosten stehen dort).
+Vorher die Domains gegen den Bestand abgleichen, ohne DealSupply gegen die Sperrliste.
+`dedup.py` hier mit `--drop-known-domains-ohne-email` starten. Ohne diese Option markiert das Skript
+viele bekannte Firmen nur, und du bezahlst ihre Anreicherung noch einmal.
 Shops sind impressumspflichtig und liefern hier überdurchschnittlich gut (Kurs: 80 bis 90 % mit
 E-Mail, 70 bis 80 % mit Geschäftsführer). `.com`-Marken ohne deutsches Impressum gehen in den
 `kontaktseiten-fallback`. Mit DealSupply ist das ab MCP 4.0.0 optional (Entscheidung nach
