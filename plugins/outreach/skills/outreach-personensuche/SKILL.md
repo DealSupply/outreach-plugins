@@ -5,14 +5,15 @@ description: Use when user says "Personensuche", "Entscheider finden", "Ansprech
 
 # Personensuche: Entscheider in Firmen finden
 
-> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `create_people_search` bekommt `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alle Werkzeuge mit `search_id` laufen von selbst im Workspace der Suche.
+> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `create_people_search` und `list_prospect_searches` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alle Werkzeuge mit `search_id` laufen von selbst im Workspace der Suche.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
-Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröße und Ort. Sie hat drei Teile:
+Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröße und Ort. Sie hat drei Teile, davor optional die Firmensuche nach Beschreibung:
 
 | Teil | Werkzeuge | Kosten |
 |---|---|---|
+| Firmen nach Beschreibung vorab (optional, ab MCP 4.51.0) | `find_companies` | nichts |
 | Suchen und blättern | `search_people_filter_values`, `create_people_search`, `list_people_results`, `update_prospect_search` | in der Regel nichts; ab MCP 4.25.0 kann eine neue Suche einen kleinen Betrag kosten (`search_cost`, siehe unten) |
 | Personen als Leads übernehmen | `quote_people_import`, dann `import_people` | Credits je Person, die ein neuer Lead wird |
 | E-Mail-Adressen suchen | `quote_people_email_search`, dann `start_people_email_search` | Credits je bestätigter persönlicher Adresse |
@@ -21,15 +22,15 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 
 ## Die eine Regel
 
-**Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind `import_people` und `start_people_email_search`. Die Katalogsuche, das Anlegen und Ändern einer Suche und das Stoppen kosten nichts.
+**Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Schritt.** Neben `import_people` und `start_people_email_search` kann schon die Trefferzählung kosten. Die Katalogsuche, das Anlegen und Ändern eines Entwurfs und das Stoppen kosten nichts.
 
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Die Zustimmung zur Übernahme gilt nicht für die E-Mail-Suche: Das sind zwei Angebote und zwei Zustimmungen.
 - Ändert sich etwas (Filter, Anzahl, Ziel), gibt es ein neues Angebot und eine neue Zustimmung.
 - Preise nie aus dem Gedächtnis nennen. Die Zahlen kommen aus dem Angebot.
 
-**Was Suchen und Blättern kostet (ab MCP 4.25.0).** `list_people_results` und `get_people_search` tragen `search_cost`. In der Regel steht `paid` auf false, dann kosten Zählen und Liste nichts. Steht `paid` auf true, kostet eine neue Filterkombination Credits: je berechnetem Aufruf `per_call`, je Suche samt der Zählungen in `loosened` höchstens `max_per_search`; `charged` nennt, was der Aufruf gebucht hat. Blättern und Filter, die in der letzten halben Stunde schon gelesen wurden, kosten nie etwas. Dann gilt:
+**Was Suchen und Blättern kostet (ab MCP 4.25.0).** `list_people_results` und `get_people_search` tragen `search_cost`. Der letzte Abruf kann kostenlos gewesen sein. Das entscheidet nicht über den nächsten. Bei berechneter Suche kostet eine neue Filterkombination Credits: je berechnetem Aufruf `per_call`, je Suche samt der Zählungen in `loosened` höchstens `max_per_search`; `charged` nennt, was der Aufruf gebucht hat. Blättern und Filter, die in der letzten halben Stunde schon gelesen wurden, kosten nie etwas. Dann gilt:
 
-- Die Suche nicht „kostenlos“ nennen. Dem Nutzer einmal sagen, dass neue Filterstände gerade je bis zu `max_per_search` Credits kosten, und fragen, ob er weiter ausprobieren will. Danach sparsam ändern: einen überlegten Filterstand statt vieler Versuche.
+- Vor der ersten potenziell berechneten Abfrage und vor jeder neuen Zählung `get_people_search(search_id)` lesen. Auch `paid: false` ist keine Preisgarantie. Ist eine Buchung möglich, Workspace, konkreten Filterstand, Zweck, `per_call` und `max_per_search` für genau diese eine Suche inklusive `loosened` nennen und das Ja abwarten. Fehlt eine belastbare Obergrenze, nicht auf Probe zählen. Kein pauschales Ja für weitere Filterversuche. Anschließend `charged` berichten, nicht den Höchstbetrag als Verbrauch ausgeben.
 - Auch die Zählung in `quote_people_import` gehört zur Suche und kann so kosten, wenn die Treffer in der letzten halben Stunde nicht gelesen wurden.
 - `covered: false` heißt, das Guthaben deckt keinen berechneten Aufruf: Eine neue Suche scheitert dann mit `insufficient_credits`, schon gelesene Treffer bleiben lesbar.
 - Vorab weiß niemand, ob der nächste Aufruf berechnet wird; `paid` ist der Stand des letzten.
@@ -44,17 +45,25 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 
 ### 1. Zielgruppe klären
 
-Fragen, was fehlt: welche Rolle (Jobtitel, Führungsebene, Abteilung), in welchen Firmen (Branche, Größe, Art der Firma) und wo (Land, Bundesland, Stadt).
+Rolle, Firmenmerkmale und Ort aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen, nur Lücken klären. Sind Firmen schon bestimmt, `lists.domains.include` auf genau deren Domains begrenzen. Mehrere neue Kontakte bei einer bekannten Firma sind keine neuen Firmen. Für einen Suchtest mit `datenbeschaffung-pilot` einen Filterstand prüfen und nach den Beispielen stoppen. Kein Import, keine E-Mail-Suche und kein Lauf aus diesem Ja.
 
 **So suchen, dass etwas gefunden wird.** Jeder Filter engt ein: Filter stapeln sich mit UND, die Werte innerhalb eines Filters gelten als ODER. Ein zusätzlicher Filter lockert also nie. Die Datenbank führt Rollen und Branchen nicht sauber; mit zu vielen Filtern bleibt schnell niemand übrig.
 
 1. **Start:** der Ort und das Gewerbe (Punkt 2). Rolle und Firmengröße nur, wenn der Nutzer sie nennt. Was er ausdrücklich nennt (Gewerbe, Ort, Rolle, Größe), wird nie stillschweigend aufgegeben.
 2. **Gewerbe: zuerst die Branche.** `industries` sind rund 150 grobe Sektoren; es dürfen mehrere in einem `include` stehen (Handwerk: Bau und Gebäudedienste). Eine breite Zielgruppe (Hotels, IT-Dienstleister, Agenturen allgemein) geht allein über die Branche, ohne Stichworte. Eine Nische (Steuerberater, Zahnärzte, Elektriker, SEO-Agenturen) ist die Branche **und** 15 bis 20 Fachbegriffe in `keywords`, immer zusammen: Die Stichworte gelten untereinander als ODER, die Branche grenzt sie auf das Gewerbe ein. Fachbegriffe sind Leistungen, Behandlungen, Berufs- und Betriebsbezeichnungen (für Steuerberater etwa „Steuerberater“, „Steuerberatung“, „Steuerkanzlei“, „Steuererklärung“, „Jahresabschluss“, „Lohnbuchhaltung“, „Finanzbuchhaltung“). In der Sprache der Zielfirmen: Deutsch für kleine Firmen in Deutschland, Österreich und der Schweiz, Englisch nur für große oder internationale. Keine angehängten Übersetzungen, keine Allerweltswörter, keine langen Phrasen und keine Produktwörter, die auch Hersteller führen. `all_keywords` nur setzen, wenn der Nutzer will, dass alle Begriffe zugleich treffen.
-3. **Probe vor dem Angebot (ab MCP 4.29.0):** `list_people_results(search_id, one_per_company=true)` zeigt die erste Person jeder Firma und je Zeile `keywords`, bis zu 10 Schlagworte, die die Datenbank für die Firma führt; `browsable` zählt dann die Firmen. Daran prüfen, ob die Firmen zum Gewerbe passen: Begriffe passender Firmen, die der eigenen Liste fehlen, ergänzen; Begriffe, die fremde Gewerbe mitziehen, herausnehmen. Eine Probe je Filterstand genügt, sie kostet keinen weiteren Aufruf. Auf älteren Servern die normale Trefferliste ansehen.
+3. **Probe vor dem Angebot (ab MCP 4.29.0):** `list_people_results(search_id, one_per_company=true)` zeigt die erste Person jeder Firma und je Zeile `keywords`, bis zu 10 Schlagworte, die die Datenbank für die Firma führt; `browsable` zählt dann die Firmen. Daran prüfen, ob die Firmen zum Gewerbe passen: Begriffe passender Firmen, die der eigenen Liste fehlen, ergänzen; Begriffe, die fremde Gewerbe mitziehen, herausnehmen. Eine Probe je Filterstand genügt. Nur beim bereits gelesenen Stand innerhalb der halben Stunde fällt keine neue Zählung an. Auf älteren Servern die normale Trefferliste ansehen.
 4. **Leitung** (Inhaber, Geschäftsführer, Chef, Gründer, Entscheider): `seniorities` mit allen fünf Werten zusammen, `owner`, `founder`, `c_suite`, `partner` und `director`; in kleinen Firmen tragen sich Inhaber unter jeder davon ein. Die Alternative ist `job_titles` **statt** `seniorities` (nie beides, sie stapeln sich mit UND): Titel auf Deutsch und Englisch, und die zusammengesetzten Titel der Branche ausdrücklich dazu, denn darauf, dass „Inhaber“ auch „Praxisinhaber“ trifft, ist kein Verlass. Zum Beispiel, nicht abschließend: „Geschäftsführer“, „Geschäftsführerin“, „Geschäftsleitung“, „Inhaber“, „Inhaberin“, „Praxisinhaber“, „Praxisleiter“, „Kanzleiinhaber“, „Geschäftsinhaber“, „Managing Director“, „Owner“, „Founder“, „Partner“, „CEO“. Die Jobtitel sind kein sicherer Gewinn und finden manchmal weniger als die Führungsebenen: nur wechseln, wenn die Führungsebenen null oder fast nichts liefern. Liefern sie schon einige passende Personen, mit diesen arbeiten.
 5. **Funktion** (Vertriebsleiter, Head of Marketing): `job_titles` in beiden Sprachen. Ohne `exact_job_titles` kommen auch verwandte Titel mit (zu „Head of Marketing“ auch „Marketing Manager“). Zeigen die Beispiele das, `exact_job_titles: true` setzen und alle gewünschten Schreibweisen aufzählen, statt die Ausreißer einzeln abzuwählen.
 6. **Ort:** ein kleiner Ort findet wenige Personen. Eine Region sind mehrere Orte in einem `include`, jeder über die Ortssuche geholt (Schritt 2).
 7. **`business_models`** ist Freitext zum Geschäftsmodell der Firma. Welche Begriffe dort treffen, ist nicht dokumentiert: nur auf Wunsch des Nutzers nutzen und ihm offen sagen, dass das ein Versuch ist.
+
+**Firmen zuerst über die Beschreibung (ab MCP 4.51.0, `find_companies` in der Tool-Liste).** Ist die Zielgruppe über das bestimmt, was eine Firma ist, nicht über Branche und Ort („Shopify-Shops in Deutschland mit 1 bis 10 Leuten“, „Business-Coaches in Deutschland“), passen Branche und Stichworte oft schlecht. Dann zuerst die Firmen suchen und ihre Domains in die Personensuche geben:
+
+1. `find_companies(query)` mit einem Satz auf Deutsch oder Englisch, Land und Firmengröße im Satz selbst (ohne Größe kommen meist Konzerne). Filter (`countries`, `headcounts`, `industries`, `technologies`) nur in einem Aufruf ohne `query`; neben einem Satz wirken sie nicht. Kostet nichts und legt keinen Lead an.
+2. Dem Nutzer `total`, die von der Quelle verwendeten `filters` und einige Firmen zeigen; Firmen mit `no_personal_address: true` nennen, nie still weglassen. Etwa ein Drittel der Treffer (Verbände, Portale, Agenturen) passt oft nicht; die Qualifizierung der Kampagne sortiert sie später aus. Einen Satz nie mit `offset` weiterblättern (die Quelle liest ihn bei jedem Aufruf neu, das wäre eine andere Suche); für weitere Firmen den Satz ändern oder schärfen. Verlässlich blättern lässt sich nur eine Suche mit Filtern ohne `query`.
+3. Bis zu 50 Domains in `lists.domains.include` der Personensuche (`create_people_search` bzw. `update_prospect_search`), mit `seniorities` `owner`, `founder`, `c_suite`, `partner` für die Leitung, dann weiter mit Schritt 3 (Probe) und dem Angebot (`quote_people_import`).
+
+Lokale Handwerker und Praxen sind in Firmendatenbanken dünn: für sie `outreach-leads-finden` (Google Maps).
 
 ### 2. Filterwerte aus dem Katalog holen
 
@@ -69,6 +78,8 @@ Bei `locations` liefert jeder Ort `include` und `exclude`. **Beides unverändert
 Freitext ohne Katalog: `job_titles`, `keywords`, `company_names`, `domains`, `business_models`.
 
 ### 3. Suche anlegen und Treffer ansehen
+
+**Begonnene Suche weiterführen (ab MCP 4.44.0).** Sagt der Nutzer, er habe schon eine Personensuche begonnen (auch in der App), oder soll eine frühere weitergehen: `list_prospect_searches(kind="people")` zeigt die Personensuchen des Workspace samt der in der App begonnenen Entwürfe, dann mit `get_people_search(search_id)` lesen und dort weitermachen, statt eine neue anzulegen. Ohne `kind` kommen nur die Suchen über Google Maps. Auf älteren Servern gibt es die Liste nicht; dann nach der `search_id` oder dem Link aus der App fragen.
 
 `create_people_search(filters)` legt die Suche als Entwurf an und liefert `search_id` und `revision`. Aufbau der Filter:
 
@@ -114,12 +125,12 @@ Danach wieder `list_people_results`, bis der Nutzer mit der Auswahl zufrieden is
 
 ### 5. Angebot für die Übernahme
 
-`quote_people_import(search_id, count?, deselected?, website_only?, list_id | list_name, campaign_id | new_campaign_name)`. Der Aufruf startet nichts und bucht nichts.
+`quote_people_import(search_id, count?, deselected?, website_only?, list_id | list_name, campaign_id | new_campaign_name)`. Der Aufruf startet keine Übernahme. Vor einer möglichen neuen Zählung auch hier die `search_cost`-Regel anwenden; das Ja zur Zählung erlaubt keinen Import.
 
 - `count`: die ersten n Personen in der Reihenfolge, in der `list_people_results` sie zeigt, ohne Angabe alle. Darunter können Personen sein, die schon im Konto sind; sie kosten nichts. Für die erste Übernahme eine kleine Zahl vorschlagen.
 - `deselected`: Personen (`id` aus `list_people_results`), die der Nutzer nicht will. Abgewählt wird zuerst, `count` zählt danach: bei 17 Treffern und 15 abgewählten Personen bleiben 2, auch ohne `count`. Bei einer kleinen Liste wählt man von Hand aus: alle übrigen abwählen und `count` weglassen. Bei vielen Treffern umgekehrt: einzelne Ausreißer aus den ersten Seiten abwählen und `count` setzen; `count` nimmt dann die ersten n der übrigen.
 - `website_only` (Standard true): nur Personen mit Firmen-Website werden Leads. Aussortiert wird erst bei der Übernahme, nicht im Angebot: `people.reachable` und `people.max` zählen Personen ohne Website und Personen, die schon im Konto sind, noch mit; `people.max` und `credits.max` sind deshalb Obergrenzen. Nach der Übernahme stehen sie unter `people.free` und sind nicht berechnet.
-- Ziel: eine bestehende Liste oder der Name einer neuen; ohne beides entsteht eine neue Liste. Mit `campaign_id` oder `new_campaign_name` gehen die Personen am Ende gleich in diese Kampagne. Das Ziel gehört zum Angebot, ein anderes Ziel ist ein anderes Angebot. Deshalb **vor dem Angebot fragen**, wohin die Personen sollen: in eine bestehende Liste, in eine neue Liste (Name vorschlagen) oder gleich in eine Kampagne. Nennt der Nutzer nichts, sagen, dass eine neue Liste entsteht.
+- Ziel: eine bestehende Liste oder der Name einer neuen; ohne beides entsteht eine neue Liste. Mit `campaign_id` oder `new_campaign_name` gehen die Personen am Ende gleich in diese Kampagne. Das Ziel gehört zum Angebot, ein anderes Ziel ist ein anderes Angebot. Deshalb **vor dem Angebot fragen**, wohin die Personen sollen: in eine bestehende Liste, in eine neue Liste (Name vorschlagen) oder gleich in eine Kampagne. Nennt der Nutzer nichts, sagen, dass eine neue Liste entsteht. **Weitere Übernahme aus derselben Suche:** Hat die Suche schon Personen übernommen, gehört die `list_id` ihres letzten Schritts in das Angebot (`get_people_search`, `steps[]`), damit die neuen Personen in dieselbe Liste kommen. Ohne `list_id` entsteht bei jeder Übernahme eine neue Liste mit demselben Namen. Will der Nutzer bewusst eine andere Liste, gilt seine Wahl.
 
 Dem Nutzer zeigen: den Satz aus `offer` (sinngemäß auf Deutsch, Zahlen unverändert), `people.max` (höchstens so viele werden neue Leads und kosten), `credits.max` (mehr wird nie abgebucht) und `credits.available`. Personen, die schon im Konto sind, kommen kostenlos in die Liste.
 
@@ -135,22 +146,24 @@ Fragen, etwa: „Soll ich diese Personen als Leads übernehmen? Abgebucht werden
 
 Die Antwort nennt `import_id`. Stand: `get_people_search(search_id)` alle 10 bis 30 Sekunden, bis der Schritt in `steps[]` den Status `finished` hat. Dann berichten:
 
-- `people.created` (neue Leads), `people.free` (schon im Konto oder ohne Website, nie berechnet), `people.held_back` (nicht in die Kampagne gegangen, weil schon kontaktiert oder in einer anderen Kampagne);
+- `people.created` (neue Leads), `people.free` (schon im Konto oder ohne Website, nie berechnet), `people.held_back` (nicht in die Kampagne gegangen, weil schon kontaktiert oder in einer anderen Kampagne); ab MCP 4.62.0 nennt `people.held_back_by` den Grund in den Gruppen `in_campaign`, `contacted` und `other_campaign` (`null` ohne Kampagne und bis die Übergabe fertig ist): den Grund mitnennen;
 - `credits.charged` (berechnet); der Rest der Reservierung ist wieder frei;
 - `stop_reason`: `done`, `cap_reached` (Höchstbetrag erreicht), `lead_limit_reached` (Plan voll), `cancelled`, `failed`.
+
+Ab MCP 4.60.0 kann eine laufende Übernahme auf die Personendatenbank warten: `steps[].waiting` trägt dann `since` und `reason` (`capacity_exhausted` oder `timeout`), sonst `null`. Das ist kein Fehler. Dem Nutzer sagen, dass die Datenbank gerade nicht liefert und die Übernahme von selbst weitermacht; stoppen lässt sie sich mit `cancel_people_step`. Dauert die Störung länger als sechs Stunden, endet der Schritt mit `steps[].failure` `source_out`: Übernommenes bleibt, der Rest der Reservierung ist frei, und eine neue Übernahme holt den Rest ohne doppelte Kosten.
 
 ### 7. E-Mail-Adressen suchen
 
 Ohne Adresse lässt sich niemand anschreiben. Zwei Wege, den Nutzer wählen lassen:
 
-- **E-Mail-Suche hier:** `quote_people_email_search(search_id, count?)` liefert das Angebot. Nur eine bestätigte persönliche Adresse kostet; keine Adresse, eine nicht prüfbare Sammeladresse und eine Adresse, die schon ein anderer Lead hat, kosten nichts. Dem Nutzer `offer`, `people.open` (übernommen, ohne Adresse) und `credits.max` zeigen. Nach seinem Ja `start_people_email_search` mit den `start_arguments` und einer neuen `request_id`. Stand wieder über `get_people_search`: `searched` zählt die gesuchten Personen, `people.created` die gefundenen Adressen, `credits.charged` das Berechnete.
+- **E-Mail-Suche hier:** `quote_people_email_search(search_id, count?)` liefert das Angebot. Nur eine bestätigte persönliche Adresse kostet; keine Adresse, eine nicht prüfbare Sammeladresse und eine Adresse, die schon ein anderer Lead hat, kosten nichts. Dem Nutzer `offer`, `people.open` (übernommen, ohne Adresse) und `credits.max` zeigen. Steht ab MCP 4.44.0 `subscription_required: true` im Angebot, hat das Konto kein aktives Abo, und der Start würde mit `limit_reached` ablehnen: das zusammen mit dem Angebot sagen, nicht um Zustimmung bitten und nicht starten, sondern zuerst einen Plan wählen lassen (in der App). Das ist nicht dasselbe wie `purchase.blocker: no_subscription` in `get_credit_balance`, das den Nachkauf von Credits betrifft. Nach seinem Ja `start_people_email_search` mit den `start_arguments` und einer neuen `request_id`. Stand wieder über `get_people_search`: `searched` zählt die gesuchten Personen, `people.created` die gefundenen Adressen, `credits.charged` das Berechnete.
 - **Im Server-Lauf der Kampagne:** Mit eingeschaltetem E-Mail-Power-up sucht die Recherche die Adresse zuerst. `quote_lead_run` nennt dafür `people_without_address_count`. Weiter mit `outreach-pipeline`.
 
 Je Konto läuft eine E-Mail-Suche zur Zeit, über alle Suchen hinweg.
 
 ### 8. In die Kampagne
 
-Sind die Personen nicht schon mit der Übernahme in eine Kampagne gegangen: `outreach-lists` (Liste in eine Kampagne übernehmen), dann `outreach-pipeline`. Mehrere Personen derselben Firma sind getrennte Leads.
+Sind die Personen nicht schon mit der Übernahme in eine Kampagne gegangen, die Übergabe über `outreach-lists` nur anbieten. Sie und der Lauf über `outreach-pipeline` brauchen jeweils einen eigenen Auftrag. Bei Teilabbruch zuerst `steps[]` mit der Schritt-ID abgleichen, nur noch offene Personen neu anbieten.
 
 ### 9. Stoppen
 

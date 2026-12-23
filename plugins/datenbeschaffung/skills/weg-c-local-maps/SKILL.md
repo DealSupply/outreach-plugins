@@ -5,25 +5,18 @@ description: Weg C des Datenbeschaffungs-Pakets — lokale Betriebe (Handwerk, P
 
 # Weg C — Local Business über Google Maps
 
-Der Standardweg für die meisten DACH-Zielgruppen. Belegt (19.08.2026, SHK Köln): 440 Places in
-10 Minuten, **77 % mit E-Mail direkt aus dem Scrape** — einstufig für die große Mehrheit,
-Impressum nur noch als Lückenfüller. Der zweite Vorteil dieses Wegs: **Google-Bewertung und
-Rezensionen kommen gleich mit** und sind der Einstieg, den die Plattform selbst nicht abrufen kann
-(`../datenbeschaffung-referenzen/references/datenumfang.md`).
-Der Lauf geschieht im eigenen Apify-Konto des Kunden, das Ergebnis geht als CSV über
-`listen-qualitaet` nach DealSupply (Oberfläche oder MCP `import_leads`).
+**Externe Ergänzung, nicht der Standard.** Bei Geschenk oder persönlicher Demo direkt zu `demo-leadliste`, kein Import. `datenbeschaffung-quellenstrategie` prüft zuerst in DealSupply über `outreach-leads-finden` das Zielgebiet und die tatsächlich angebotenen Maps-Kategorien. Nur bei belegter Lücke, ausdrücklichem Wunsch oder ohne DealSupply-Konto hier fortfahren. Die DealSupply-Recherche kann Google-Bewertungen bereits einbeziehen. Allein dafür keinen zweiten Abruf kaufen.
+
+Messung mit Apify (19.08.2026, SHK Köln): 440 Places in 10 Minuten, **77 % mit E-Mail direkt aus dem Scrape**. Das sind Standorte, nicht 440 neue Firmen. `datenbeschaffung-pilot` prüft vor der Menge den Mehrwert je Kategorie: zusätzliche passende Betriebe, Kontaktquote und verwertbare Rezensionen. Roh-CSV an `listen-qualitaet` zurückgeben.
 
 Voraussetzungen vom Master: bestätigter ICP-Satz, Zugriffsweg steht (`../datenbeschaffung-referenzen/references/zugriff.md`),
-Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs.
+Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
 ## Schritt 1 — Kategorien statt Freitext
 
-**Nie Freitext-Queries.** Google Maps arbeitet mit Kategorien — Freitext liefert überwiegend
-Beifang. Englische Kategorienamen treffen oft, aber nicht immer; das deutsche Branchenwort ist der
-Gegentest, `categoryFilterWords` die strenge Variante. 3–5 verwandte Kategorien je Lauf, nicht 20
-(belegte Treffer: `erfahrungswerte.md`):
+**Eine Kategorie je Suche, Angebot und Ergebnisdatei.** Die Tabelle liefert Suchideen, keine verbindlichen Kategorien oder IDs. In DealSupply `search_prospect_categories` und `search_prospect_areas` verwenden. Beim externen Anbieter die tatsächliche Kategorie separat prüfen. Englische Begriffe und deutsche Branchenwörter getrennt testen, `categoryFilterWords` ist die strengere Variante (`erfahrungswerte.md`). Suchbegriff in der Herkunft und zurückgeliefertes `categoryName` als `kategorie` führen.
 
-| Zielgruppe | Kategorien (searchStringsArray) |
+| Zielgruppe | Alternative Suchbegriffe (einzeln für `searchStringsArray`) |
 |---|---|
 | SHK / Sanitär / Heizung | `plumber`, `heating contractor`, `hvac contractor` |
 | Elektro | `electrician`, `electrical installation service` |
@@ -41,11 +34,11 @@ kostet entsprechend; die Liste nicht mit Synonymen aufblähen.
 
 ## Schritt 2 — Pilot (Pflicht)
 
-Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`** (Maps-Kategorie). Standard-Input:
+Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`** (Maps-Kategorie). Vor Pilot, Wiederholung und Skalierung den aktuellen Tarif für Places, Filter, Kontaktfelder und Rezensionen prüfen. Nur ausdrücklich bestätigte Extras einschalten. Anzahl, Gebiet, Kategorie und harten Teildeckel je Suche innerhalb des genehmigten Gesamtbudgets festlegen. Übersteigt der Mindestdeckel den erlaubten Betrag, nicht starten. Beispiel mit beiden Extras:
 
 ```json
 {
-  "searchStringsArray": ["<kategorie-1>", "<kategorie-2>"],
+  "searchStringsArray": ["<ein-geprüfter-suchbegriff>"],
   "locationQuery": "<Pilotstadt>, <Land>",
   "maxCrawledPlacesPerSearch": 30,
   "language": "de",
@@ -81,11 +74,7 @@ Kosten (Testläufe 11.10.2026, Stufe GOLD): ohne Rezensionen 0,0036 $ je Place, 
 Pilot mit 30 Places kostet also 0,11 bis 0,39 $. Deckel 0,50 $ (Mindestdeckel dieses Actors, kleinere lehnt Apify ab);
 die Menge begrenzt `maxCrawledPlacesPerSearch`. Kosten vorher nennen (`kosten.md`).
 
-Rezensionen nur weglassen, wenn der Nutzer es ausdrücklich will oder ein Massenlauf über
-`outscraper-bulk` geplant ist. Dann im Bericht sagen, dass die Recherche Bewertungen selbst
-suchen muss (eine Websuche mehr je Lead, häufiger ein neutraler Ersatz-Einstieg).
-Auswertung: `categoryName` gegen den ICP halten — **ab ~70 % Fit skalieren**, darunter Kategorien
-schärfen und Pilot wiederholen. Nicht jede englische Kategorie trifft: `roofing contractor` lieferte
+Rezensionen nur bei konkretem Zusatznutzen und bestätigtem Aufpreis aufnehmen. Sonst fehlende Texte ausweisen. Für den Pilot `categoryName` und die tatsächlich angebotene Leistung prüfen. Unter rund 70 % Fit die Kategorie nachschärfen, darüber zunächst Überschneidungen und zusätzliche Firmen beurteilen. Nicht jede englische Kategorie trifft: `roofing contractor` lieferte
 in Freiburg 12 % Dachdecker und sonst Bau, Boden und Garten; das deutsche Suchwort `Dachdecker`
 57 %, mit `categoryFilterWords: ["roofing contractor"]` 86 % (Filter kostet je Place extra und
 liefert weniger Treffer). Bei schwachem Fit zuerst das deutsche Suchwort probieren
@@ -100,7 +89,7 @@ Personalisierungs-Anker). Ausnahme nur, wenn der ICP gerade Betriebe OHNE Websit
 
 Gleicher Input, `maxCrawledPlacesPerSearch` hoch (250–500 je Kategorie), `locationQuery` kann
 direkt Bundesland oder Land sein (der Actor teilt intern — keine Stadt-Schleife nötig, siehe
-`staedte.md`). Ein Land pro Lauf. Deckel: kalkulierte Kosten + 50 %.
+`staedte.md`). Pro Lauf ein Land, eine Kategorie und nur der bestätigte Teildeckel.
 Laufzeit: mehrere Minuten je 100 Places — alle 2–4 Minuten pollen.
 
 ## Schritt 4 — Roh-CSV bauen
@@ -132,8 +121,14 @@ günstigsten passenden Actor (Entscheidungstabelle: `datenumfang.md`, „Die Kon
 Leads mit `keine-website` oder nur einem Profil-Link (Facebook, Instagram, Portal) kann niemand
 recherchieren: ohne Adresse fallen sie bei der Übergabe heraus. Auf älteren Servern braucht der
 Import eine Adresse je Lead (info@ reicht). Keine Entscheider-, Register- oder
-Mobilnummern-Daten dazukaufen: Den Ansprechpartner und seine persönliche Adresse sucht die
-Recherche der Plattform.
+Mobilnummern-Daten dazukaufen: Den Ansprechpartner und seine persönliche Adresse sucht mit
+DealSupply die Recherche der Plattform (ohne DealSupply: Inhaber aus dem Impressum,
+`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
+
+**Personalisierungs-Hebel** (Kurshandbuch Kap. 6): die eigene Google-Bewertung und eine Rezension
+zitieren, der regionale Bezug (Stadtteil) und die Aktualität („seit 2022 zertifiziert“). Die
+ersten beiden kommen als Spalten mit (`rating`, `google_rezensionstexte`, `city`), die Aktualität
+steht auf der Website (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 
 ## Schritt 6 — Übergabe
 
@@ -143,8 +138,7 @@ und keine Übergabe.
 
 ## Bekannte Fallen
 
-- Duplikate über Kategorien hinweg dedupliziert der Actor per placeId selbst; über LÄUFE hinweg
-  fängt es `dedup.py` (Bestand-Index) — deshalb Vorab-Abgleich nicht überspringen.
+- Über alle Kategorien und Läufe zuerst Standorte über `place_id` abgleichen, dann Firmen über Domain und Betreiber. Herkunft aller Treffer erhalten. `dedup.py` gegen den Bestandsindex ersetzt diesen Vergleich nicht.
 - Ballungsräume doppeln Betriebe mit mehreren Standorten: gleiche E-Mail = ein Lead, ohne E-Mail
   gleiche Website = ein Lead (macht build_csv.py automatisch, der Import ebenso; 440 Places →
   ~308 eindeutige E-Mail-Leads ist normal).

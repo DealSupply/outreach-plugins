@@ -14,28 +14,26 @@ Historie, Social-Profile, Kontaktdaten.
 danach übernimmt der Skill den Export und bringt ihn in das Listenformat. Es entstehen keine
 Apify-Kosten.
 
-## Schritt 0 — Die Geldfrage zuerst, vor jeder Filterarbeit
+## Schritt 0: Was liefert der Shop-Export zusätzlich?
 
-Der Export als CSV ist **nur im Pro-Plan zu 250 $/Monat** enthalten. Der günstigere Plan (75 $)
-erlaubt ausschließlich die Nutzung der Oberfläche — er ist ein Nachschlagewerk, für Leadlisten
-wertlos. Deshalb:
+Für Geschenk oder persönliche Demo an `demo-leadliste` abgeben, kein Import. Sonst über `datenbeschaffung-quellenstrategie` zuerst passende Händler in DealSupply prüfen. Nur bei belegter Merkmalslücke (etwa Plattformwechsel), ausdrücklichem Exportwunsch oder ohne DealSupply-Konto diesen Weg nutzen. Vorhandene Exporte vor einem Neukauf prüfen.
 
-- **Empfehlen nur, wenn E-Commerce die dauerhafte Zielgruppe des Kunden ist.** Ein einmaliges
-  E-Com-Projekt rechtfertigt die 250 $ nicht — dann `weg-b-ecom-google` nehmen.
-- Zwei Sparvarianten aus dem Kurs: (a) Abo einen Monat laufen lassen, alles exportieren, kündigen
-  und alle drei bis vier Monate wiederholen; (b) jemanden mit eigenem Zugang beauftragen, rund
-  50 $ je Liste — günstiger, aber unflexibel, weil das Nachschärfen der Filter jedes Mal über
-  Dritte läuft.
-- Die Entscheidung ausdrücklich bestätigen lassen. Erst danach beginnt die Filterarbeit.
+`datenbeschaffung-pilot` vergleicht einen kleinen Ausschnitt mit dem Bestand: neue Betreiber getrennt von ergänzten App-Installationen oder Wechseln zählen. Die echte Unterkategorie, Plattform und Beobachtungsdatum erhalten. Eine fehlende App im Export belegt nicht, dass der Shop sie nicht nutzt.
 
-## Schritt 1 — Pflichtfilter (ohne die ist jede Liste unbrauchbar)
+Tarifbeispiele aus dem Kurs: Pro mit CSV-Export 250 $ monatlich, reiner Oberflächenzugang 75 $. Heutige Exportrechte, Plattformgrenzen, Laufzeit und Folgekosten prüfen. Vor jedem kostenpflichtigen Export oder Zusatzschritt exakten Umfang und harten Gesamtdeckel ausdrücklich bestätigen lassen. Kein Abo abschließen, kein automatischer Folgeexport. Bei einem einzelnen Projekt alternativ `weg-b-ecom-google` für die Sortimentssuche erwägen.
+
+## Schritt 1: Filter für den vereinbarten Shop-Typ
+
+Die folgenden Werte sind Beispiele aus dem Kurs, keine pauschalen Budget- oder Ausschlussregeln.
 
 | Filter | Einstellung | Warum |
 |---|---|---|
 | Status | **aktiv** | Passwortgeschützte Shops sind im Aufbau und geben ohnehin keine Kontaktdaten her |
 | Plattform | im Pro-Plan zwei wählbare (meist Shopify + WooCommerce; Custom Cart möglich) | Vor der Buchung festlegen — der Slot ist begrenzt |
 | Land | eine Region je Durchlauf | wie in allen Wegen |
-| Geschätzter Monatsumsatz | **mindestens 50.000 $** | sortiert Hobby-Shops aus |
+| Geschätzter Monatsumsatz | z. B. ab 50.000 $ | Größenklasse nur bei passendem ICP eingrenzen |
+| Domain-Typ | eigene Domain, falls erforderlich | Subdomain und Betreiber prüfen |
+| Tags Dropshipping und Print-on-Demand | nach Anti-ICP | z. B. wenn nur Eigenmarken gesucht sind |
 
 Größenkorridor je nach Angebot: 50.000–200.000 $ trifft kleinere, gut erreichbare Shops;
 100.000–5 Mio. $ die etablierten Marken mit längerem Entscheidungsweg. Für den Erstkontakt ist der
@@ -51,7 +49,13 @@ Nach `../datenbeschaffung-referenzen/references/icp.md`, hier mit den Feldern, d
 | Größe | geschätzter Monatsumsatz, Traffic, Mitarbeiterzahl, Produktanzahl |
 | Region | Land, Stadt |
 | Trigger | installierte Apps, eingesetzte Technologien, Plattform-Wechsel-Historie, Review-Zahlen |
-| Anti-ICP | Kategorien und Technologien ausschließen; Filter lassen sich mit „und"/„oder" verknüpfen |
+| Anti-ICP | Kategorien, Technologien oder Geschäftsmodelle nur nach vereinbarten Ausschlüssen filtern |
+| Freitext | Volltextsuche nach Begriffen auf der Shop-Website (z. B. Hundezubehör, nachhaltige Mode), wenn die Kategorie zu grob ist |
+
+**UND/ODER im Advanced-Modus** (Button oben links): Mehrere Filter lassen sich dort mit UND und
+ODER verknüpfen. Beispiel aus dem Kurs (Kap. 5): Status = Aktiv UND Plattform = Shopify UND
+geschätzte monatliche Besuche > 10.000. So entstehen getrennte Listen je Segment, etwa eine je
+Anknüpfungspunkt aus Schritt 3, die später in eigene Kampagnen gehen.
 
 ## Schritt 3 — Die vier Anknüpfungspunkte, die diesen Weg rechtfertigen
 
@@ -76,7 +80,7 @@ Social-Profile. Vorher ein Sample ziehen und ansehen.
 
 Ehrlich einordnen: Die gelieferten Adressen sind überwiegend Service- und Info-Adressen des Shops.
 **Persönliche Entscheider-Adressen sind nicht dabei.** Für den Import reicht die Info-Adresse; die
-persönliche Adresse sucht die Recherche der Plattform.
+persönliche Adresse sucht mit DealSupply die Recherche der Plattform.
 
 ## Schritt 5 — Roh-CSV bauen
 
@@ -89,15 +93,29 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in storeleads.json
 ```
 
 Zusatzspalten behalten: `plattform`, `umsatz_geschaetzt`, `apps`, `instagram_url`, `linkedin_url` —
-sie sind der Personalisierungs-Stoff dieses Wegs.
+sie sind der Personalisierungs-Stoff dieses Wegs. Stehen eingesetzte Technologien und der letzte
+Plattformwechsel im Export, per `--keep technologien,plattform_wechsel` mitnehmen: Sie tragen den
+Tech-Use-Callout und die Plattform-Migration aus Schritt 3.
+
+**Personalisierungs-Hebel** (Kap. 5, Übersicht in
+`../datenbeschaffung-referenzen/references/personalisierung.md`): Sortiment („spezialisiert auf
+nachhaltige Hundesnacks“), Plattform („ihr seid auf Shopify“), fehlende Technologie („Google Ads,
+aber noch keine TikTok Ads“), eine Kundenbewertung zitieren und Saisonalität (vor Black Friday,
+Weihnachtsgeschäft, Sommersaison). Dem Nutzer sagen, welche davon als Spalte mitkommen und welche
+er beim Ansehen der Shops selbst notiert.
 
 ## Schritt 6 — Anreicherung
 
 Rollen-Adressen sind erlaubt (Trichter-Prinzip); Geschäftsführer und persönliche Adresse findet
-die Recherche der Plattform. `impressum-enrichment` optional, nur für Shops ganz ohne Adresse und
-nur für die Adresse; ab MCP 4.0.0 kann die Recherche auch diese Adresse auf der Shop-Website
-suchen (Entscheidung nach `datenumfang.md`, „Die Kontaktlücke“). `enrichment-waterfall` erst nach
-der Recherche und nur für die Spitze der Liste.
+mit DealSupply die Recherche der Plattform. `impressum-enrichment` optional, nur für Shops ganz
+ohne Adresse und nur für die Adresse; ab MCP 4.0.0 kann die Recherche auch diese Adresse auf der
+Shop-Website suchen (Entscheidung nach `datenumfang.md`, „Die Kontaktlücke“).
+`enrichment-waterfall` erst nach der Recherche und nur für die Spitze der Liste.
+
+**Ohne DealSupply:** Den Namen des Geschäftsführers liefert StoreLeads selten (Kap. 5).
+`impressum-enrichment` deshalb für alle Shops ohne Adresse (Pflicht) und, auf Wunsch und mit
+genannten Kosten, auch für Shops mit Info-Adresse, damit der Name für die Anrede dazukommt
+(`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
 ## Schritt 7 — Übergabe
 
@@ -105,10 +123,9 @@ An `listen-qualitaet` — immer, ohne Ausnahme.
 
 ## Bekannte Fallen
 
-- **Filterarbeit vor der Plan-Entscheidung.** Ohne Pro-Plan gibt es keinen Export; die schönste
-  Trefferliste bleibt dann in der Oberfläche stehen.
-- **Status-Filter vergessen** → Shops im Aufbau ohne Kontaktdaten in der Liste.
-- **Umsatzuntergrenze vergessen** → Hobby-Shops ohne Budget.
+- **Exportrechte fehlen:** vor der Filterarbeit prüfen, ob der aktuelle Tarif die gewünschte Auswahl und die nötigen Felder exportieren kann.
+- **Status-Filter vergessen:** Shops im Aufbau getrennt behandeln.
+- **Budget unterstellt:** Aus Geschäftsmodell, Subdomain oder Umsatzschätzung kein verfügbares Budget ableiten.
 - **Umsatz und Traffic sind Schätzwerte.** Sie taugen zum Sortieren und Filtern, nicht als
   Tatsachenbehauptung in der Mail.
 - **Zwei Plattform-Slots** im Pro-Plan: vor der Buchung festlegen, welche zwei es sein sollen.

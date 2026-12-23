@@ -2,9 +2,8 @@
 
 So steht eine Sequenz in DealSupply: jede Mail beginnt mit `{{ai.hallo}}`, Step 1 trägt `{{ai.intro}}`,
 unter der Grußformel steht nur `{{accountSignature}}`, der Abschied trägt `{{ai.routing}}` als eigenen
-Absatz. Karte C mit dem festen zweiten Satz. Die Datei besteht
-`python3 -I kern/check_copy.py references/beispiel-sequenz.md --dealsupply` ohne Fehler und ist die
-Vorlage für das Format der Prüfdatei. Im Blueprint steht derselbe Text als `body` je Step, mit `\n`
+Absatz. Karte C mit dem festen zweiten Satz. Die Datei ist die
+Vorlage für das Format einer Sequenz. Im Blueprint steht derselbe Text als `body` je Step, mit `\n`
 statt der Zeilenumbrüche (vollständiger Blueprint: `beispiel-blueprint.md`).
 
 ## Step 1: Entry Mail

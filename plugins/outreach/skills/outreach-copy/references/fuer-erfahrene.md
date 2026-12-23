@@ -10,6 +10,8 @@ Die Texte in „…“, die der Kunde zu sehen bekommt, sind die Texte der App b
 abgenommenen Ergänzungen (Kundentexte Weg A, „Ergänzt beim Bau“, W18, W20). Wortgetreu übernehmen,
 nicht umformulieren. Englische Kampagnen nehmen die englische Spalte.
 
+Bei der optionalen Kampagneneinrichtung gilt stattdessen [der Einrichtungsweg](../../outreach-campaign/references/einrichtung.md). Tests nicht ungefragt anbieten, Angebotskarten bei Verfügbarkeit und ausdrücklichem Wunsch als bestätigte Antworten übergeben, keinen parallelen Blueprint erstellen.
+
 ## Die eine Frage beim Anlegen
 
 `outreach-campaign` stellt sie genau einmal, nach dem Briefing und bevor der Blueprint entsteht,
@@ -109,14 +111,19 @@ und der Schlussfrage.
 
 - Nur Karte A und C (W1). Bei B, D und E gibt es die Option nicht.
 - Beim Anlegen einer neuen Kampagne (`create_campaign`) oder beim Füllen einer genannten leeren
-  Kampagne. Eine bestehende Kampagne nur auf ausdrücklichen Wunsch und nur, solange noch kein Lead
-  Mails hat (`list_leads` mit `campaign_status` `"pending_review"`, `"approved"` und `"rejected"` leer;
-  auch ein abgelehnter Lead hat Werte): dann per
-  `edit_campaign` (Vollersatz aus dem Export) genauso gebaut wie beim Anlegen. Haben Leads schon
-  Mails, ginge das über den Blueprint nicht: Diese Leads zeigten „[NOT GENERATED]“. Dann geht es nur
-  in der App (Angebots-Blatt, Schalter „Angebot je Lead“, dort trägt DealSupply die bisherigen Absätze
-  als Werte ein), und den Schalter gibt es dort nur, wenn die Kampagne eine Station trägt (im Export
-  steht `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so sagen.
+  Kampagne. Eine bestehende Kampagne nur auf ausdrücklichen Wunsch, und dann gezielt, so wie das
+  Angebots-Blatt der App (dort trägt DealSupply die bisherigen Absätze als Werte ein): Nennt
+  `ping.features` `offer_per_lead_edit` (ab MCP 4.71.0), schaltet `update_campaign_offer` die Option an
+  oder aus und `change_offer_card` ändert die Karten (Skill `outreach-kampagne-aendern`, Abschnitt
+  „Angebot je Lead“), mit Vorschau und Ja, auch wenn Leads schon Mails haben. Der Vollersatz ist nur der
+  Rückfall ohne diese Fähigkeit: per `edit_campaign` (Vollersatz aus dem Export) genauso gebaut wie beim
+  Anlegen, und nur, solange noch kein Lead Mails hat (`list_leads` mit `campaign_status`
+  `"pending_review"`, `"approved"` und `"rejected"` leer; auch ein abgelehnter Lead hat Werte). Haben
+  Leads schon Mails, ginge das über den Blueprint nicht (diese Leads zeigten „[NOT GENERATED]“): dann
+  in der App (Angebots-Blatt, Schalter „Angebot je Lead“). Alle Wege gibt es nur, wenn die Kampagne
+  eine Station trägt (sonst ist `offer_per_lead` in `get_campaign_part(part="offer")` leer und im
+  Export fehlt `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so
+  sagen.
 - Nie zusammen mit Schwerpunkten (`campaign.offerFocuses`) oder Angebotsblöcken (Variablen mit
   `offerRole`). Eine Kampagne mit beidem nimmt DealSupply nicht in „Angebot je Lead“.
 - Nur ab MCP 4.15.0 (`ping`). Ältere Server kennen die Option nicht oder zählen das
@@ -176,7 +183,7 @@ Audit; bei C nur, was wirklich bis morgen lieferbar ist; die Bedingung beschreib
 Angebot passt, nie einen Mangel, den die Mail ausspricht. Sache und Wort ohne eckige Klammern und
 ohne `{{`, keine Gedankenstriche.
 
-### Die Anweisung (Vorlage, abgenommen am 10.11.2026, Wortlaut seit DS-206)
+### Die Anweisung (Vorlage)
 
 Die Anweisung ist der Prompt von `angebot_ausfuehrung`. DealSupply baut sie selbst aus den Karten: Ein
 Blueprint mit „Angebot je Lead“ und ohne `offerPrompt` bekommt beim Import die Anweisung des
@@ -185,7 +192,7 @@ Kunden zu zeigen, und schickt dieselbe Fassung als Prompt mit (der Server brauch
 der Prompt muss mindestens 10 Zeichen haben).
 
 Wortgrenze für Mail 1 mit „Angebot je Lead“: deutsch höchstens 120 Wörter, englisch 100, wie ohne
-die Option (DS-234). Nennt die Anweisung, die DealSupply beim Import selbst baut, auf Deutsch noch
+die Option. Nennt die Anweisung, die DealSupply beim Import selbst baut, auf Deutsch noch
 100 Wörter, gilt trotzdem 120.
 
 Bevor angelegt wird, zeigt das Plugin dem Kunden die Anweisung unter der Überschrift „So schreibt
@@ -422,8 +429,10 @@ Tests lassen sich dazu wählen: Die Varianten übernehmen Mail 1 mit den drei Pl
   Variablen dazu passen; nichts wurde übernommen, die Meldung nennt, was fehlt. Nicht unverändert
   erneut senden. Einschalten: Mail 1 (und jede Variante) mit den drei Platzhaltern und die drei
   Variablen mitschicken. Ausschalten: Mail 1 und ihre Varianten mit Angebotssatz, festem zweitem
-  Satz und Schlussfrage statt `{{ai.offer_text}}` und `{{ai.offer_cta}}`. Oder den Nutzer in der App
-  umschalten lassen (Angebots-Blatt, Schalter „Angebot je Lead“).
+  Satz und Schlussfrage statt `{{ai.offer_text}}` und `{{ai.offer_cta}}`. Oder gezielt umschalten:
+  mit `offer_per_lead_edit` in `ping.features` über `update_campaign_offer` (zieht Mail 1 und die
+  Variablen mit, `outreach-kampagne-aendern`), sonst den Nutzer in der App umschalten lassen
+  (Angebots-Blatt, Schalter „Angebot je Lead“).
 - `create_campaign` lehnt nicht ab, sondern nennt dieselbe Lücke unter `warnings` („offer_per_lead: …
   is on, but mail 1 lacks …“) und legt die Kampagne halb eingerichtet an. Dann vor den Leads mit
   `edit_campaign` (Vollersatz aus dem Export) Mail 1 und die Variablen nachreichen.

@@ -16,29 +16,40 @@ Der Autopilot gehört zu genau einer Kampagne. Eingeschaltet schaut er mehrmals 
 | Lesen | `get_autopilot` | nichts |
 | Einrichten | `set_up_autopilot` | nichts, es kauft nichts |
 | Suchauftrag vorschlagen lassen | `suggest_autopilot_search_order` | nichts oder ein Bruchteil eines Credits (`cost_credits`) |
-| Testlauf | `start_autopilot_trial` | Credits, höchstens `trial.max_credits` |
+| Testlauf | `start_autopilot_trial` | Credits, höchstens `trial.max_credits`, üblich oft weniger (`trial.usual_credits`) |
 | Schalten | `switch_autopilot` | das Schalten nichts; eingeschaltet gibt er bis zum Tagesbudget aus |
 | Vorschlag beantworten | `answer_autopilot_proposal` | nichts; ein angenommener Vorschlag lässt ihn weiterkaufen |
 
 ## Die drei Regeln
 
-1. **Einschalten nur auf ausdrückliches Wort.** `switch_autopilot(action="enable")` und `"resume"` geben dem Autopiloten die Erlaubnis, jeden Sendetag von allein Credits auszugeben. Vorher Suchauftrag, maximales Gebiet, Tagesbudget und Art der Freigabe in einem Satz zusammenfassen und auf das Ja zu genau diesem Stand warten. Ein Ja von früher im Gespräch gilt nicht für einen geänderten Stand.
-2. **Kein Testlauf ohne Zustimmung zum Höchstbetrag.** `trial.max_credits` aus `get_autopilot` nennen, dann auf das Ja warten.
+1. **Einschalten nur auf ausdrückliches Wort.** `switch_autopilot(action="enable")` und `"resume"` geben dem Autopiloten die Erlaubnis, jeden Sendetag von allein Credits auszugeben. Vorher Suchauftrag, maximales Gebiet, Tagesbudget, Art der Freigabe und Hinweise aus `warnings` kurz zusammenfassen und auf das Ja zu genau diesem Stand warten. Ein Ja von früher im Gespräch gilt nicht für einen geänderten Stand.
+2. **Kein Testlauf ohne Zustimmung zum Höchstbetrag.** Die Beträge aus `trial` nennen (Schritt 4), dann auf das Ja warten.
 3. **Zahlen nur aus den Antworten.** Preise, Leads je Tag und Budgets nie schätzen. `get_autopilot` liefert sie unter `budget`, `situation` und `trial`.
 
 Pausieren und Abschalten brauchen keine Rückfrage, wenn der Nutzer es verlangt: Sie stoppen Ausgaben.
 
 ## Voraussetzungen
 
-1. `ping`: Die Werkzeuge gibt es ab MCP 4.48.0. Fehlen sie in der Tool-Liste, obwohl der Server neu genug ist, ist der Autopilot für dieses Konto noch nicht freigeschaltet. Das dem Nutzer so sagen und nichts nachbauen (keine eigene Schleife aus Leads finden und Läufen).
-2. Die Kampagne braucht eine fertige Einrichtung mit Sequenz und eine Verknüpfung mit Instantly. Ohne Instantly gibt es den Autopiloten noch nicht. Fehlt etwas, nennt `get_autopilot` es unter `readiness.blockers`.
+1. **Gibt es den Autopiloten hier?** Entscheidend ist die Tool-Liste, nicht die Version: Nur wenn `get_autopilot` darin steht, weitermachen. Sonst gilt der nächste Abschnitt.
+2. Die Kampagne braucht eine fertige Einrichtung mit Sequenz und eine Verknüpfung mit Instantly. Ohne Instantly gibt es den Autopiloten nicht. Fehlt etwas, nennt `get_autopilot` es unter `readiness.blockers`.
 3. `get_credit_balance`: `available` merken. Bei `account.subscription_required` zuerst einen Plan wählen lassen.
+
+### Ohne Autopilot-Werkzeuge
+
+Steht `get_autopilot` nicht in der Tool-Liste, oder antwortet ein Aufruf mit `Tool not found`, kein Autopilot-Werkzeug aufrufen und keinen Fehler melden. `ping` sagt, was der Grund ist:
+
+- `version` unter 4.106.0: Dieser Server kennt den Autopiloten noch nicht.
+- `version` ab 4.106.0: Der Autopilot ist für dieses Konto noch nicht freigeschaltet.
+
+Dem Nutzer das in einem Satz sagen, ohne einen Termin zu versprechen, und den Weg von Hand anbieten: neue Leads suchen (`outreach-leads-finden` oder `outreach-personensuche`), dann ein Lauf (`outreach-pipeline`). Jeder Schritt braucht dort seine eigene Zustimmung. Den Autopiloten nie nachbauen, also keine eigene Schleife und keinen Zeitplan aus Suchen und Läufen.
+
+Felder, die der Server nicht liefert, nicht erraten und nicht als 0 lesen: `trial.few_results` gibt es ab MCP 4.107.0, `trial.reach` ab 4.108.0, `trial.usual_credits` ab 4.111.0.
 
 ## Ablauf: einrichten
 
 ### 1. Stand lesen
 
-`get_autopilot(campaign_id)`. Bei `autopilot: null` gibt es noch keinen (`readiness.blockers` nennt dann `autopilot_missing` und dahinter, was der Kampagne selbst noch fehlt). Sonst steht unter `autopilot.state`, wo er ist:
+`get_autopilot(campaign_id)`. `search_order.revision` und `guardrails.revision` merken, sie gehören in jede Änderung (Schritt 3). Bei `autopilot: null` gibt es noch keinen (`readiness.blockers` nennt dann `autopilot_missing` und dahinter, was der Kampagne selbst noch fehlt). Sonst steht unter `autopilot.state`, wo er ist:
 
 | `state` | Bedeutung |
 |---|---|
@@ -46,7 +57,7 @@ Pausieren und Abschalten brauchen keine Rückfrage, wenn der Nutzer es verlangt:
 | `working` | eingeschaltet, arbeitet |
 | `waiting` | eingeschaltet, wartet auf etwas (`waiting_reason`) |
 | `paused` | vom Nutzer angehalten |
-| `off` | abgeschaltet, Einstellungen bleiben |
+| `off` | abgeschaltet, Einstellungen bleiben. `stop_reason` sagt, warum: `by_user` von Hand, `instantly_unlinked` die Verknüpfung der Kampagne wurde gelöst, `instantly_disconnected` das Instantly-Konto wurde getrennt. Bei den letzten beiden erst neu verknüpfen, dann auf das Wort des Nutzers wieder einschalten |
 
 ### 2. Suchauftrag klären
 
@@ -69,6 +80,12 @@ Dem Nutzer den Auftrag zeigen und sein Ja abwarten, dann speichern.
 
 `set_up_autopilot(campaign_id, …)` legt den Autopiloten an, falls es keinen gibt, und speichert, was du übergibst. Alles Weggelassene bleibt, wie es gespeichert ist. Ein Aufruf darf also einen einzelnen Teil setzen.
 
+**Nichts überschreiben.** Listen ersetzen die gespeicherte Liste. Gibt es den Autopiloten schon, deshalb bei jeder Änderung den gelesenen Stand mitschicken: `search_order_revision` für den Suchauftrag, `limits_revision` für Gebiet, Tagesbudget und Freigabe. Hat inzwischen jemand in der App etwas geändert oder einen Vorschlag angenommen, lehnt der Server ab, statt die Änderung zu überschreiben:
+
+- `autopilot_search_order_changed`, `autopilot_settings_changed`: `get_autopilot` lesen, dem Nutzer den neuen Stand zeigen und seine Änderung darauf aufsetzen. Nie einfach ohne Revision wiederholen.
+- `search_order_saved: …`: Der Suchauftrag ist gespeichert, die Grenzen sind es nicht. Nur die Grenzen noch einmal senden, nachdem der genannte Grund behoben ist.
+- `autopilot_not_ready` mit `prospect_unavailable`: Ohne Leads finden wird kein Autopilot angelegt.
+
 **Firmen:**
 
 ```
@@ -88,7 +105,7 @@ set_up_autopilot(
 - `start_areas`: wo die Suche beginnt. Von dort geht der Autopilot Schritt für Schritt weiter.
 - `max_areas`: das größte Gebiet, in dem er je suchen darf. Pflicht bei Firmen.
 - `min_rating`, `min_reviews`: optional, `0` löscht den Wert wieder.
-- Listen (`category_keys`, `start_areas`, `max_areas`) ersetzen die gespeicherte Liste, sie hängen nichts an.
+- Listen (`category_keys`, `start_areas`, `max_areas`) hängen nichts an: immer die ganze gewünschte Liste senden.
 
 **Personen:**
 
@@ -110,41 +127,56 @@ set_up_autopilot(
 
 | Parameter | Bedeutung |
 |---|---|
-| `daily_budget_credits` | das Höchste, was er an einem Tag für Suche, Recherche und Mails zusammen ausgibt |
-| `approval_mode` | `manual`: Der Nutzer gibt jede Mail frei. `direct`: Mails der eigenen Leads des Autopiloten werden freigegeben, wie sie geschrieben sind |
+| `daily_budget_credits` | so viel darf er an einem Tag für Suche, Recherche und Mails zusammen ausgeben. Mit eigenem KI-Schlüssel (`own_ai_key`) zählen Suche und bezahlte Power-ups; die KI rechnet der Anbieter des Nutzers ab. Nicht als Garantie auf den Credit genau ausgeben: Ein Durchgang über Mitternacht zählt ganz zum Starttag, und die Wahl des nächsten Gebiets kommt mit Bruchteilen eines Credits dazu |
+| `approval_mode` | `manual`: Der Nutzer gibt jede Mail frei. `direct`: Der Autopilot gibt die Mails seiner Leads frei und überträgt sie an Instantly, auch wenn die automatische Übertragung der Kampagne aus ist |
 | `start_send_rate_per_day` | neue Leads, die Instantly am Tag anschreibt, als Startwert, bis der Autopilot das echte Tempo gemessen hat |
 | `refill_below_workdays` | nachfüllen, sobald der Vorrat unter so viele Sendetage fällt (Standard 3) |
 | `target_workdays` | auffüllen bis auf so viele Sendetage (Standard 7), muss über `refill_below_workdays` liegen |
 | `backlog_limit` | bei `manual`: nichts mehr kaufen, sobald so viele Mails auf Freigabe warten (Standard 150) |
 
-**Das Tagesbudget begründen.** Nach dem Speichern eines Suchauftrags `get_autopilot` lesen: `budget.full_supply` nennt, was den Versand voll versorgt (`daily_credits`, `leads_per_day`), `budget.plan_spread` verteilt die verfallenden Credits des Plans bis zum Verfall, `budget.credits_per_lead` den Preis je Lead. `situation.instantly.suggested_new_leads_per_day` ist, was die Instantly-Kampagne am Tag an neuen Leads zulässt, und der passende Startwert für `start_send_rate_per_day`. Dem Nutzer die Varianten nennen und ihn wählen lassen. `budget.minimum_daily_credits` ist die Untergrenze: Ein Durchgang holt mindestens zehn Leads, ein Tagesbudget darunter kauft nie etwas. Liegt der Wunsch des Nutzers darunter, das sagen, statt es still zu speichern.
+**Das Tagesbudget begründen.** Nach dem Speichern eines Suchauftrags `get_autopilot` lesen: `budget.full_supply` nennt, was den Versand voll versorgt (`daily_credits`, `leads_per_day`), `budget.plan_spread` verteilt die verfallenden Credits des Plans bis zum Verfall, `budget.credits_per_lead` den Preis je Lead. `situation.instantly.suggested_new_leads_per_day` ist, was die Instantly-Kampagne am Tag an neuen Leads zulässt, und der passende Startwert für `start_send_rate_per_day`. Dem Nutzer die Varianten nennen und ihn wählen lassen. `budget.minimum_daily_credits` ist die Untergrenze: Ein Durchgang holt mindestens zehn Leads, ein Tagesbudget darunter kauft nie etwas. Liegt der Wunsch des Nutzers darunter, das vor dem Speichern sagen und ein höheres Budget vereinbaren. Gespeichert wird es trotzdem; die Antwort trägt dann `warnings` mit `daily_budget_below_minimum`, und `budget.leads_per_day` ist ab MCP 4.111.0 gleich 0. Mit Power-ups oder Personen liegt die Untergrenze höher, deshalb immer den Wert aus der Antwort nehmen.
 
-**Art der Freigabe.** `direct` verschickt ohne menschlichen Blick. Nur setzen, wenn der Nutzer das ausdrücklich will, und es ihm so sagen.
+**Art der Freigabe.** Im Zweifel `manual`. `direct` nur setzen, wenn der Nutzer es ausdrücklich will, und ihm vorher beides sagen:
+
+1. Kein Mensch liest die Mails, bevor sie rausgehen.
+2. Auch ungeprüfte und unsichere E-Mail-Adressen werden angeschrieben, ohne weitere Rückfrage. Nur Adressen, die als nicht zustellbar bekannt sind, bleiben liegen. Wer das nicht will, schaltet für die Kampagne „nur zustellbare Adressen“ ein: `set_instantly_auto_push(campaign_id, only_deliverable=true)`, wenn `ping.features` `instantly_transfer` nennt, sonst im Reiter „Versand“ der App. Das gilt für alle Übertragungen der Kampagne und braucht sein Ja. Ohne geprüfte Adressen (Power-up E-Mail) bleibt dann fast alles liegen.
 
 ### 4. Testlauf
 
 `start_autopilot_trial(campaign_id)` sucht rund zehn Firmen oder Personen mit dem gespeicherten Auftrag und lässt die Kampagne sie beurteilen. Er ist die letzte Bedingung vor dem Einschalten.
 
-1. `get_autopilot` → `trial.max_credits` nennen, auf das Ja warten.
+1. `get_autopilot` → die Kosten nennen und auf das Ja warten:
+   - `trial.max_credits` ist die Obergrenze. So viel Guthaben muss frei sein, auch wenn es meist weniger kostet.
+   - Ist `trial.usual_credits` gesetzt, den üblichen Betrag dazu sagen, und mit `trial.usual_per_address_credits` den Aufschlag je gefundener E-Mail-Adresse: „höchstens 17,05 Credits, üblich rund 3,9, dazu 1 Credit je gefundener E-Mail-Adresse“. Die Zahlen sind ein Beispiel, immer die aus der Antwort nehmen.
+   - `trial.max_credits: null`: Für diese Kampagne gibt es gerade keinen Preis, der Testlauf geht nicht.
 2. `start_autopilot_trial(campaign_id)` → `status: "running"`.
 3. Alle 20 bis 30 Sekunden `get_autopilot` lesen, bis `trial.status` `finished` ist. Das dauert ein paar Minuten. Nicht schneller abfragen.
-4. Ergebnis zeigen: `trial.companies` mit Firma oder Person, Ort, `fit_level` und Begründung (`summary`), dazu `trial.total`, `trial.judged`, `trial.fit_count`.
+4. Ergebnis zeigen: `trial.companies` mit Firma oder Person, Ort, `fit_level` und Begründung (`summary`), dazu `trial.total`, `trial.judged`, `trial.fit_count`. Liegt `trial.total` unter `trial.entries`, das sagen.
+5. `warnings` weitergeben. Sie verbieten das Einschalten nicht, der Nutzer soll sie aber vorher kennen:
+
+| Hinweis | Bedeutung | Vorschlag |
+|---|---|---|
+| `trial_few_results` | der Auftrag findet wenig (unter `trial.minimum_results`; bei Personen zählt, wie viele der Filter erreicht) | weitere Branchen, größeres Gebiet oder lockerere Filter, dann neuer Testlauf |
+| `trial_narrow_filter` | der Personenfilter reicht nur für wenige Sendetage (`trial.reach.reachable`, `trial.reach.send_days`) | weitere Stichworte, eine weitere Branche oder mehr Orte |
+
+Eine Sache vor einem zweiten Testlauf sagen: Er nimmt einen bestandenen zurück, bis er selbst beurteilt ist, und kostet erneut.
 
 Passen die Treffer nicht, den Suchauftrag mit dem Nutzer ändern (`set_up_autopilot`) und den Testlauf wiederholen. Ein Wechsel zwischen Firmen und Personen verwirft einen bestandenen Testlauf.
 
 | Antwort | Bedeutung | Was tun |
 |---|---|---|
-| `trial.outcome` `failed`, `trial.failure` gesetzt | abgebrochen, der Text nennt den Grund | Grund weitersagen, beheben, neu starten |
+| `trial.outcome` `failed`, `trial.failure` gesetzt | abgebrochen, der Text nennt den Grund | Grund weitersagen, beheben, neu starten. `trial_price_changed` heißt: Preis oder Power-ups haben sich während des Testlaufs geändert; Kosten neu lesen und neu fragen, die gefundenen Leads bleiben |
 | `trial.outcome` `no_verdict` | gefunden, aber keine Firma oder Person wurde beurteilt; der Testlauf gilt nicht als bestanden | Qualifizierung der Kampagne prüfen (Skill `outreach-campaign`), dann neu starten; der neue Testlauf kostet erneut |
 | `trial.outcome` `nothing_found` | der Auftrag findet nichts | Auftrag weiter fassen |
 | `autopilot_cycle_running` | es läuft schon ein Durchgang | warten und `get_autopilot` lesen |
 | `autopilot_not_in_setup` | der Autopilot ist nicht mehr in der Einrichtung | den Testlauf gibt es nur vor dem Einschalten, nicht wiederholen |
-| `usage_limit_exceeded` | das Lead-Limit des Kontos lässt keine zehn neuen Leads zu | Platz schaffen oder Plan wechseln, Credits helfen nicht |
+| `usage_limit_exceeded` ohne Betrag | das Lead-Limit des Kontos lässt keine zehn neuen Leads zu | Platz schaffen oder Plan wechseln, Credits helfen nicht |
+| `insufficient_credits` oder `usage_limit_exceeded` mit einem Betrag im Text | das Guthaben deckt den Höchstbetrag nicht, der Text nennt nötigen und verfügbaren Betrag | beide Zahlen nennen, Nachkauf nach der Regel aus `outreach` |
 | `autopilot_not_ready` | es fehlt noch etwas, die Punkte stehen im Text | Punkte abarbeiten |
 
 ### 5. Einschalten
 
-Zusammenfassen: wen er sucht, wo höchstens, wie viel am Tag, wie freigegeben wird. Auf das Ja warten. Dann `switch_autopilot(campaign_id, action="enable")`.
+Zusammenfassen: wen er sucht, wo höchstens, wie viel am Tag, wie freigegeben wird, dazu offene Hinweise aus `warnings`. Auf das Ja warten. Dann `switch_autopilot(campaign_id, action="enable")`.
 
 Bei `autopilot_not_ready` stehen die offenen Punkte im Text und unter `readiness.blockers`:
 
@@ -153,7 +185,11 @@ Bei `autopilot_not_ready` stehen die offenen Punkte im Text und unter `readiness
 | `search_order_missing`, `max_area_missing`, `budget_missing` | in der Einrichtung fehlt dieser Teil |
 | `trial_missing` | noch kein bestandener Testlauf |
 | `setup_open`, `sequence_missing` | die Kampagne selbst ist nicht fertig (Skill `outreach-campaign`) |
-| `no_instantly_link`, `no_instantly_connection` | die Kampagne ist nicht mit Instantly verknüpft oder Instantly nicht verbunden; das geht nur in der App |
+| `no_instantly_link` | die Kampagne ist mit keiner Instantly-Kampagne verknüpft: mit `link_instantly_campaign` nach Vorschau und Ja (Skill `outreach-launch`), sonst in der App |
+| `no_instantly_connection` | das Instantly-Konto ist nicht verbunden; das geht nur in der App |
+| `plan_missing` | das Konto hat gerade keinen aktiven Plan: im Konto steht, was zu tun ist (eine offene Zahlung klären oder einen Plan wählen). Nicht raten, `get_credit_balance` lesen |
+| `ai_blocked` | der Anbieter hat den KI-Zugang des Kontos gesperrt. Mit eigenem Schlüssel Guthaben und Limit dort prüfen, sonst melden |
+| `feature_off` | der Autopilot ist für dieses Konto oder den Inhaber der Kampagne nicht freigeschaltet: das sagen, nichts wiederholen |
 | `agent_unavailable` | die Kampagne nennt einen Agenten, den das Konto nicht hat |
 | `email_finder_off` | Personen-Auftrag ohne E-Mail-Power-up |
 | `prospect_unavailable` | Leads finden steht dem Konto gerade nicht zur Verfügung |
@@ -165,8 +201,12 @@ Bei `autopilot_not_ready` stehen die offenen Punkte im Text und unter `readiness
 `get_autopilot(campaign_id, events=20)`:
 
 - `situation`: Vorrat in Sendetagen (`days_of_supply`) gegen das Ziel (`target_workdays`), Sendetempo (`pace`), was fehlt (`shortfall_leads`), Engpass (`bottleneck`).
-- `budget.today`: Tagesbudget, heute ausgegeben, heute noch frei.
-- `events`: die neuesten Einträge seines Eingangs, neueste zuerst. `kind` und `message_key` sagen, was geschah, `params` tragen die Zahlen, `reasoning` seine Begründung, `cost_credits` die Kosten. Dem Nutzer in eigenen Worten berichten, die Schlüssel nicht vorlesen.
+- `budget.today`: Tagesbudget, heute ausgegeben, heute noch frei. Der Testlauf zählt nicht dazu.
+- `events`: die neuesten Einträge seines Eingangs, neueste zuerst. `kind` und `message_key` sagen, was geschah, `params` tragen die Zahlen, `reasoning` seine Begründung, `cost_credits` die Kosten. Dem Nutzer in eigenen Worten berichten, die Schlüssel nicht vorlesen. Vier Einträge brauchen einen Satz mehr:
+  - `autopilot.event.run_finished` mit `low_yield: true`: Weniger als die Hälfte bekam eine Mail. `not_fit`, `no_address` und `categories` sagen, woran es lag; einen schärferen Suchauftrag vorschlagen.
+  - `autopilot.event.search_continued`: Eine Suche fand weniger als geplant (`found` von `entries`) und geht in weiteren Orten weiter. Die Zahlen gelten nur für diese eine Suche.
+  - `autopilot.event.cycle_failed`: ein abgebrochener Durchgang, `params.code` nennt die Ursache (zum Beispiel `plan_missing`, `lead_limit`, `run_quota` = Kontingent an Lead-Läufen des Plans aufgebraucht, `ai_blocked`). Einen unbekannten Code nicht deuten.
+  - `autopilot.event.budget_reached`: Das Tagesbudget reicht heute für keinen weiteren Durchgang. Kommt das täglich, `budget.minimum_daily_credits` mit dem Tagesbudget vergleichen: Liegt es darunter, kauft er nie.
 - `autopilot.next_beat_at`: wann er das nächste Mal nachschaut.
 
 ### Er wartet
@@ -179,11 +219,13 @@ Bei `state: "waiting"` sagt `waiting_reason`, worauf:
 | `review_backlog` | zu viele Mails warten auf Freigabe | Mails freigeben (Skill `outreach-verify`) |
 | `credits_exhausted` | das Guthaben ist leer | Credits kaufen lassen |
 | `lead_limit` | das Lead-Limit des Kontos ist erreicht | Platz schaffen oder Plan wechseln, Credits helfen nicht |
+| `plan_missing` | das Konto hat keinen aktiven Plan mehr | im Konto klären, was offen ist; ein Credit-Kauf hilft nicht |
+| `ai_blocked` | der KI-Zugang des Kontos ist gesperrt; solange kauft er keine Leads | Sperre beim Anbieter des Schlüssels klären, sonst melden |
 | `pace_unknown` | er kennt das Sendetempo nicht | `start_send_rate_per_day` setzen |
 | `setup_open` | die Einrichtung der Kampagne ist wieder offen | Kampagne fertigstellen |
 | `instantly_error` | Instantly antwortet nicht wie erwartet oder die Verknüpfung fehlt | in der App prüfen |
 | `prospect_unavailable` | Leads finden ist gerade nicht verfügbar | später wieder lesen |
-| `run_blocked` | der Lead-Lauf kann nicht starten | `events` lesen, der letzte Eintrag nennt den Grund |
+| `run_blocked` | der Lead-Lauf kann nicht starten | `events` und `readiness.blockers` lesen (zum Beispiel `agent_unavailable`, `email_finder_off`, `feature_off`) |
 
 Er arbeitet von allein weiter, sobald der Grund weg ist.
 
@@ -201,6 +243,7 @@ Dem Nutzer den Vorschlag mit der Begründung zeigen. Auf sein Wort `answer_autop
 | `autopilot_proposal_decided` | über den Vorschlag wurde schon entschieden |
 | `autopilot_proposal_outdated` | der Vorschlag gehört zur Firmensuche, der Autopilot sucht inzwischen Personen |
 | `autopilot_proposal_not_found` | den Vorschlag gibt es nicht (mehr) |
+| `autopilot_max_areas_full` | das maximale Gebiet hat schon 50 Einträge; erst eins herausnehmen |
 
 ### Pausieren, fortsetzen, abschalten
 
@@ -217,16 +260,18 @@ Dem Nutzer den Vorschlag mit der Begründung zeigen. Auf sein Wort `answer_autop
 `set_up_autopilot` mit nur dem Teil, der sich ändert, geht auch bei eingeschaltetem Autopiloten. Zwei Grenzen:
 
 - Der Wechsel zwischen Firmen und Personen geht nicht, während ein Durchgang läuft (`autopilot_cycle_running`). Später noch einmal versuchen oder vorher pausieren und warten, bis der Durchgang durch ist.
-- `autopilot_search_order_changed` oder `autopilot_settings_changed`: Jemand hat den Teil inzwischen geändert (auch ein angenommener Vorschlag). `get_autopilot` lesen, dem Nutzer den neuen Stand zeigen und die Änderung darauf neu aufsetzen.
+- Die Revisionen aus Schritt 3 gelten hier erst recht: Ein angenommener Vorschlag erweitert Gebiet oder Branchen, und eine alte Liste würde ihn zurücknehmen.
+
+Ein gesenktes Tagesbudget gilt ab dem nächsten Kauf. Ein Lead-Lauf, der schon läuft, behält seinen Betrag.
 
 ## Fehler
 
 | Code | Bedeutung | Was tun |
 |---|---|---|
-| `campaign_not_found`, `not_found` | Kampagne unbekannt oder der Autopilot ist für das Konto nicht freigeschaltet | `list_campaigns` prüfen, sonst dem Nutzer sagen, dass es den Autopiloten für sein Konto noch nicht gibt |
+| `Tool not found` | der Server kennt den Autopiloten nicht oder er ist für das Konto nicht freigeschaltet | Abschnitt „Ohne Autopilot-Werkzeuge“ |
+| `campaign_not_found` | Kampagne unbekannt oder in einem fremden Workspace | `list_campaigns` prüfen |
 | `autopilot_not_found` | die Kampagne hat noch keinen Autopiloten | `set_up_autopilot` |
 | `validation_failed` | eine Angabe passt nicht, der Text nennt das Feld | Angabe korrigieren |
-| `insufficient_credits` | das Guthaben reicht nicht für den Testlauf | Credits kaufen lassen (nur wenn `get_credit_balance.purchase.allowed`) |
 | `autopilot_trial_not_priced`, `autopilot_not_priced` | für diese Kampagne gibt es gerade keinen Preis | später erneut versuchen, sonst melden |
 | `workspace_read_only` | Betrachter im Workspace | nur `get_autopilot` geht |
 | `insufficient_scope` | der Verbindung fehlt die Berechtigung | Verbindung neu einrichten (Skill `outreach-setup`) |
@@ -237,4 +282,5 @@ Dem Nutzer den Vorschlag mit der Begründung zeigen. Auf sein Wort `answer_autop
 - `outreach-personensuche`: Filter für einen Personen-Auftrag.
 - `outreach-campaign`: Kampagne, Sequenz und Power-ups.
 - `outreach-verify`: Mails prüfen und freigeben, wenn der Autopilot wegen wartender Freigaben steht.
+- `outreach-launch`: Kampagne mit Instantly verknüpfen, „nur zustellbare Adressen“.
 - `outreach-pipeline`: einzelne Läufe von Hand.

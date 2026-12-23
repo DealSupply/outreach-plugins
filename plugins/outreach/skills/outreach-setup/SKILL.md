@@ -1,6 +1,6 @@
 ---
 name: outreach-setup
-description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwenden bei „outreach einrichten“, „setup“, „Plugin einrichten“, „MCP verbinden“, „funktioniert die Verbindung“, „welche Workspaces habe ich“, „Workspace wechseln“, „alte Skills aufräumen“ oder direkt nach der Installation. Führt durch Verbindung, Workspace-Wahl, Prüfung, Aufräumen alter Skill-Kopien und erste Schritte – ohne kostenpflichtige Aktionen.
+description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwenden bei „outreach einrichten“, „setup“, „Plugin einrichten“, „MCP verbinden“, „funktioniert die Verbindung“, „welche Workspaces habe ich“, „Workspace wechseln“, „alte Skills aufräumen“ oder auf Wunsch nach der Installation. Keine Voraussetzung für Beratung oder Demo-Entwürfe. Führt durch Verbindung, Workspace-Wahl, Prüfung, Aufräumen alter Skill-Kopien und erste Schritte: ohne kostenpflichtige Aktionen.
 ---
 
 # Outreach einrichten
@@ -8,6 +8,12 @@ description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwend
 Ziel: Das Plugin ist installiert, die Verbindung zur Outreach-App steht, es gibt keine doppelten
 alten Skills, und der Nutzer weiß, wo er anfängt. **Nichts Kostenpflichtiges** in diesem Ablauf –
 keine Lead-Läufe, kein Scraping, keine Generierung. Nur lesende Prüfungen.
+
+**Beratung zuerst.** Für Zielgruppe, Angebot und eine Demo im Gespräch brauchst du keine Verbindung.
+Erst bei ausdrücklichem Setup-Wunsch oder wenn der vereinbarte nächste Schritt die App braucht,
+den nötigen Abschnitt ausführen. Aus „Kundengespräch v1“ und „Offer-Briefing v1“ Ziel, Datenweg
+und bisherige Entscheidungen übernehmen. Nach einem Verbindungstest zum offenen Punkt zurückkehren.
+Der Test erlaubt weder Aufräumen noch Kampagnenänderungen.
 
 ## 1. Umgebung erkennen
 
@@ -56,7 +62,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
 
 - `ping`: Server-Version. Diese Skills setzen MCP 3.0.0 voraus. Liegt die Version darunter, kennt der
   Server noch keine Credits; das dem Nutzer sagen, Server-Läufe rechnen dann über das eigene
-  OpenRouter-Konto ab. Abgestimmt sind die Skills auf MCP 4.22.0. Was neuer ist als 3.0.0, nutzen sie
+  OpenRouter-Konto ab. Die Anleitungen beschreiben optionale Funktionen bis MCP 4.76.0. Maßgeblich sind die gemeldete Version, Fähigkeiten und Werkzeuge des aktuell verbundenen Servers. Was neuer ist als 3.0.0, nutzen sie
   nur, wenn der Server es kennt:
   - ab 4.0.0 Leads ohne E-Mail (E-Mail oder eigene Website je Lead), ab 4.4.0 der Kampagnen-Export als
     Datei, ab 4.5.0 Workspaces, ab 4.6.0 Power-ups, ab 4.7.0 englische Kampagnen (`campaign.language`;
@@ -96,8 +102,9 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
   - ab 4.26.0 fragt `edit_campaign` eigens nach, bevor es Mails ersetzt, die schon in Instantly stehen
     (`confirm_pushed_sequence_change`), und nennt unter `removed`, was es entfernt hat; ab 4.27.0 ändern
     `update_campaign_mail` und `update_campaign_setting` eine einzelne Mail bzw. Einstellung, ohne die
-    Kampagne zu ersetzen, und `get_campaign_part` liest einen Teil samt Stand (`outreach-campaign`,
-    „Gezielt ändern“). Auf älteren Servern geht das nur über den Vollersatz oder in der App;
+    Kampagne zu ersetzen, und `get_campaign_part` liest einen Teil samt Stand (`outreach-kampagne-aendern`;
+    neuere Wege dort nur, wenn `ping.features` sie nennt). Auf älteren Servern geht das nur über den
+    Vollersatz oder in der App;
   - ab 4.31.0 wählt die App die KI-Modelle, der Nutzer stellt nur Denktiefe und Recherche-Stufe ein
     (Seite Agents); `model_not_priced` und `model_missing` sind dann ein Fall für den Support;
   - ab 4.32.0 der Filter der App für Leads: `describe_lead_filters`, `count_leads`, `list_lead_views`,
@@ -120,7 +127,27 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
   - ab 4.41.0 nennt das Angebot von Leads finden eine Spanne statt einer Zahl (`estimate.range`,
     `credits.expected_low`, `credits.expected_high`), der Status die Spanne je Lauf (`runs[].estimate`)
     und `budget_left`;
-  - ab 4.48.0 den Autopiloten einer Kampagne (`outreach-autopilot`): `get_autopilot`,
+  - ab 4.42.0 bringt eine neue Kampagne aus ähnlichen Firmen die Qualifizierungs-Regeln der
+    Ausgangskampagne mit, und `quote_changed` kommt bei der Übernahme nur noch, wenn sich das Angebot
+    selbst ändert; ab 4.42.1 stimmen Status und Zähler der ähnlichen Firmen mit dem Angebot überein;
+  - ab 4.44.0 nennt Leads finden zu jedem Gebiet das Land (`country`, `country_code`) und das angefragte
+    Budget (`credits.budget`), ein Abbruch berechnet nur, was bis dahin gefunden war, die Personensuchen
+    findet `list_prospect_searches(kind="people")`, und das Angebot der E-Mail-Suche nennt
+    `subscription_required`;
+  - ab 4.45.0 liefert `get_copy_rules` die Copy-Regeln der App ganz oder in Teilen (`outreach-copy`,
+    „Die Regeln aus der App“); ab 4.45.1 meldet `find_similar_companies` eine Ablehnung der
+    Datenquelle ohne Kosten als `rate_limited`; ab 4.46.0 tragen Telefonnummern ihre Art (`phoneType`,
+    `lead.phoneLines`: Mobil, Festnetz, Service oder ungeprüft);
+  - ab 4.60.0 wartet eine Übernahme der Personensuche bei einer Störung von selbst (`steps[].waiting`);
+    ab 4.62.0 nennen Übergaben den Grund zurückgehaltener Leads (`held_back_by`);
+  - Die optionale Kampagneneinrichtung hat **keine Ableitung aus der Versionsnummer**. Nur bei `campaign_setup` in `ping.features` und tatsächlich allen sechs Werkzeugen nach der Weiche in `outreach-campaign` verwenden. Das ist keine Aussage über die Verfügbarkeit eines Chats in der App.
+  - ab 4.69.0 Signal-Suchen nach Firmen mit aktuellem Anlass (`quote_signal_search`,
+    `start_signal_search`; nur in der Tool-Liste, wenn DealSupply sie für das Konto freigeschaltet hat);
+    ab 4.75.0 kann eine Suche über Leads finden in einem dünnen Gebiet pausieren (`stop_reason`
+    `low_yield`, weitersuchen möglich); ab 4.76.0 findet Leads finden auf Wunsch nur Betriebe ohne
+    eigene Website (`only_without_website`), und der Import nimmt Zeilen ohne E-Mail und Website an,
+    wenn sie eine Google-Place-ID tragen (alles in `outreach-leads-finden` bzw. `outreach-import`).
+  - ab 4.106.0 den Autopiloten einer Kampagne (`outreach-autopilot`): `get_autopilot`,
     `set_up_autopilot`, `suggest_autopilot_search_order`, `start_autopilot_trial`, `switch_autopilot`
     und `answer_autopilot_proposal`. Der Server bietet diese sechs Werkzeuge nur Konten an, für die der
     Autopilot freigeschaltet ist; fehlen sie in der Tool-Liste, sagt der Skill das dem Nutzer.
@@ -142,7 +169,7 @@ Rufe `list_workspaces` auf (nur lesend). Eine Verbindung gilt für alle Workspac
 
 - **Ein Workspace:** in einem Satz nennen („Du arbeitest im Workspace Muster GmbH.“) und weiter.
 - **Mehrere:** kurz zeigen (Name, Rolle, Plan; den Standard mit `default: true` markieren) und
-  fragen, in welchem gearbeitet wird. Die Wahl gilt für das ganze Gespräch. Ist es nicht der
+  eine bereits getroffene Wahl zuordnen, nur bei Unklarheit nachfragen. Die Wahl gilt für das ganze Gespräch. Ist es nicht der
   Standard, die Kampagnen mit `list_campaigns(workspace=<uuid>)` neu zählen und Guthaben und Plätze
   mit `get_credit_balance(workspace=<uuid>)` neu lesen (Credits gehören zum Workspace). Wie die Skills den
   Workspace mitgeben: Workspace-Regel im Skill `outreach`.
@@ -160,14 +187,15 @@ zusätzlich zum Plugin und sind oft veraltet.
 
 1. Suche Ordner mit den Namen `outreach-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
    `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, `outscraper-bulk`.
-2. Zeige die Liste und frage, ob sie gelöscht werden sollen.
+2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
+   Ordner, die solche Skills enthalten, nie anfassen. Die konkreten Pfade zeigen und nachfragen.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
 
 In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schritt.
 
 ## 4. Datenbeschaffung
 
-Frage: „Willst du neue Leads selbst beschaffen (Apify oder Outscraper im eigenen Konto)?“
+Nur wenn für die Einrichtung relevant und noch offen: „Willst du neue Leads selbst beschaffen (Apify oder Outscraper im eigenen Konto)?“
 
 - **Ja:** Plugin `datenbeschaffung` aus demselben Marketplace installieren und danach
   `datenbeschaffung-setup` ausführen (Apify-Zugang prüfen)

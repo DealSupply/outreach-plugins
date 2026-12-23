@@ -14,7 +14,7 @@ Deshalb steht der ICP-Filter vor dem Scraping, nicht danach. Und 3.000 saubere K
 
 Hier geht es nicht um „wer ist meine Zielgruppe" - das ist Positionierungsarbeit. Hier geht es um den Schritt danach: aus einer definierten Zielgruppe eine filterbare, verifizierte, qualifizierte Liste machen.
 
-**Ziel:** 3.000+ qualifizierte Kontakte. **Dauer:** 2-5 Stunden selbst. Läuft parallel zum Warmup der Postfächer (`outreach-launch`), damit keine Zeit verloren geht.
+**Ziel:** die vereinbarte Zahl neuer, passender Firmen oder Personen. 3.000 Kontakte sind ein Rechenbeispiel, kein Mindestziel. Für ein Geschenk oder eine persönliche Demo gilt allein `demo-leadliste`: keine Kontoabfrage, kein Import, kein Versand.
 
 ## Quellen außerhalb der Weg-Skills
 
@@ -29,12 +29,9 @@ bedient:
 | **Fiverr Dienstleister** | Wenn Kunde keine Zeit hat | 50-200 EUR pro Liste |
 | **Branchenverzeichnisse** | Spezifische Nischen | Variiert |
 
-Preise sind Richtwerte aus der Vorlage ohne Prüfdatum; vor Nutzung beim Anbieter prüfen. Das
-Ergebnis geht wie jeder Scrape ins CSV-Format (`csv-spalten.md`) und durch `listen-qualitaet`.
+**Die Tabelle ist keine Rangfolge.** `datenbeschaffung-quellenstrategie` prüft zuerst in DealSupply, ob die tatsächliche Maps-Kategorie, ein Firmenmerkmal, eine Rolle, ein Anlass oder ähnliche Firmen die Zielgruppe treffen. Nur bei belegter Lücke, ausdrücklichem Quellenwunsch oder ohne DealSupply-Konto extern ergänzen. Beispiel: Der Nachweis einer Shop-Technik ergänzt bekannte Firmen, er macht sie nicht zu neuen Leads. Für Fachverzeichnisse ohne eigenen Weg `datenbeschaffung-individuell` nutzen.
 
-**Quellenwahl nach Zielgruppe:** Lokale Betriebe und Handwerk über Google Maps, B2B-Dienstleister über Sales Navigator, Onlineshops über Store Leads oder myip.ms, gemischte Zielgruppen über Apollo. Wer für eine lokale Zielgruppe Sales Navigator nutzt, findet die Hälfte der Betriebe nicht - viele Handwerker haben kein Profil.
-
-Apollo ist als Quelle in Europa DSGVO-verifiziert - bei Rückfragen ist „die Daten stammen aus Apollo" eine belastbare Antwort.
+Preise sind ungeprüfte Richtwerte. Vor Kosten den aktuellen Tarif klären, genaue Leistung und harten Gesamtdeckel ausdrücklich bestätigen lassen (`zugriff.md`). Erst mit `datenbeschaffung-pilot` neue passende Firmen, Personen und ergänzte Merkmale getrennt bewerten, dann Menge planen. Herkunft, Datum und Beleg ins CSV bzw. den Begleitnachweis übernehmen (`csv-spalten.md`), keine pauschalen Zusicherungen aus einem Anbieternamen ableiten. Übergabe über `listen-qualitaet`.
 
 ## Listen-Qualitäts-Check
 
@@ -53,10 +50,10 @@ Die Stichprobe ist der wichtigste Punkt. 20 Leads durchklicken kostet 10 Minuten
 | Firmennamen normalisieren (GmbH, e. K., Zusätze entfernen; `companyClean` aus `build_csv.py`) | Sonst steht „Müller Bau GmbH & Co. KG" mitten im Satz. Die Copy nutzt standardmäßig `{{lead.company}}`; wo der Rohname bleibt, hilft der optionale Kurzname `firma` (`outreach-copy`) |
 | Vornamen prüfen | Leere, abgekürzte oder vertauschte Vornamen brechen die Anrede (`{{ai.hallo}}` nutzt den Vornamen als Quelle). Leer lassen statt raten |
 | Dubletten entfernen | Zwei Mails an dieselbe Firma aus zwei Postfächern wirken wie Spam |
-| Rollen-Adressen bewusst behandeln | info@ und kontakt@ bouncen selten, landen aber oft bei niemandem |
-| Website-Feld füllen | Ohne Website kann die AI-Personalisierung nichts recherchieren |
+| Rollen-Adressen bewusst behandeln | Bei kleinen Betrieben erreicht info@ oft die Leitung. Den Adresstyp kennzeichnen, nicht als persönliche Adresse ausgeben. |
+| Website-Feld prüfen | Eine eigene Website hilft bei der Recherche. Einen Plattformlink separat führen. |
 
-Das Website-Feld ist die Grundlage für den individuellen Bezug. Leads ohne Website bekommen zwangsläufig den schwächsten Opener-Angle - deshalb entweder nachrecherchieren oder aussortieren.
+Fehlt eine Website, konkrete Belege aus der Quelle prüfen, etwa eine Rezension oder ein Produkt. Ein solcher Beleg ersetzt weder die nötige Kontaktidentität noch eine geprüfte E-Mail-Adresse.
 
 ## Die zentrale Sperrliste
 
@@ -69,9 +66,16 @@ Jede Kampagne prüft beim Import gegen eine zentrale Sperrliste. Was dort hinein
 
 Der letzte Punkt gilt dauerhaft und über alle Kampagnen und Postfächer hinweg, nicht nur für die laufende Aussendung. Wer nach einer Abmeldung weiter angeschrieben wird, klickt auf Spam - und die Beschwerdequote ist der Wert, an dem die Zustellung aller Domains hängt. Ein Lead aus der Kampagne zu nehmen reicht dafür nicht, er muss in die zentrale Liste.
 
-In DealSupply ist das der globale Kontaktstatus: Abmeldungen als `do_not_contact`, bereits Angeschriebene als `contacted` (setzen mit `mark_leads_contacted`, aus Instantly per Kontaktstatus-Sync). Der Abgleich vor dem Scrape und vor dem Import (`export_leads(format="index")`, `check_leads_exist`, siehe `outreach-uebergabe.md`) berücksichtigt ihn. Bestandskunden und Wettbewerber, die nie als Lead in DealSupply standen, gehören als Domains in die Query-Ausschlüsse bzw. den Anti-ICP.
+Ohne DealSupply ist das die eigene Sperrliste aus dem CRM-Export (`sperrliste.py`) plus die
+Blocklist in Instantly, mit Domains statt Adressen bei Firmen (`ohne-dealsupply.md`).
+
+In DealSupply den bestehenden Kontaktstatus im ausgewählten Workspace lesen: `do_not_contact` hart ausschließen, `contacted` nicht erneut einplanen. Bei der Beschaffung keine Status setzen, zurücksetzen oder durch eine neue Adresse umgehen. Vor kostenpflichtiger Anreicherung und vor dem beauftragten Import gegen `export_leads(format="index")` und `check_leads_exist` prüfen (`outreach-uebergabe.md`). Bestandskunden und Wettbewerber, die nie als Lead in DealSupply standen, gehören als Domains in die Query-Ausschlüsse bzw. den Anti-ICP.
 
 ## Volumen richtig planen
+
+Aus 100 Rohzeilen bleiben nach Sperrliste, Prüfung der Adressen und Stichprobe etwa 55
+versandbereit (Kaskade aus dem Kurshandbuch, Kap. 9, in `listen-qualitaet`). Und keine Liste nutzen,
+die älter als sechs Monate ist (Kap. 2): Nachschub frisch beschaffen.
 
 Bei 300 Mails pro Tag und einer Sequenz mit Entry Mail plus Follow-Ups braucht eine Kampagne dauerhaft Nachschub. Die Liste für die nächste Runde entsteht während der laufenden Kampagne, nicht erst wenn die aktuelle leer ist - sonst entsteht eine Lücke in der Pipeline.
 

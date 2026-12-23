@@ -6,19 +6,19 @@
     {
       "name": "outreach",
       "source": "./plugins/outreach",
-      "description": "Kampagnen anlegen, Cold-Mail-Copy nach SOP, Leads qualifizieren, recherchieren und Mails generieren, Launch vorbereiten – mit MCP-Verbindung und Live-Ansicht in Claude Code.",
+      "description": "Vom ersten Angebot zur Kampagne: Zielgruppe, Türöffner, Copy, Leadverarbeitung, Versandvorbereitung und Auswertung. Neue Antworten zuerst im Überblick, einzelne Fälle erst nach Auswahl.",
       "category": "productivity"
     },
     {
       "name": "datenbeschaffung",
       "source": "./plugins/datenbeschaffung",
-      "description": "Leads beschaffen mit Apify oder Outscraper im eigenen Konto, Liste prüfen und als CSV importieren.",
+      "description": "Kleine Suchtests in DealSupply vergleichen, zusätzliche passende Firmen und Kosten pro Quelle auswerten. Externe Datenquellen gezielt ergänzen, Listen bereinigen und geprüft übergeben.",
       "category": "productivity"
     },
     {
       "name": "fulfillment",
       "source": "./plugins/fulfillment",
-      "description": "Das Marketing-Offer einer Kampagne liefern: Demo-Webseite, SEO-Ergebnis, Anzeigen, Leadliste oder Muster-Kampagne für einen Lead bauen, nicht auffindbar veröffentlichen und den Link am Lead speichern.",
+      "description": "Persönliche Skills für wiederkehrende Angebote erstellen. Individuelle Websites, Anzeigen, Videos und weitere Entwürfe lokal vorbereiten. Veröffentlichung und Speicherung getrennt bestätigen.",
       "category": "productivity"
     }
   ]

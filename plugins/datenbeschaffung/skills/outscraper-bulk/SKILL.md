@@ -11,25 +11,17 @@ description: Stufe 2 des Datenbeschaffungs-Pakets — Google-Maps-Massenabruf ü
 > ein Lauf mehrere Bundesländer oder Kantone in einem Rutsch abräumen soll und der Nutzer die
 > Wartezeit ausdrücklich akzeptiert. Diese Warnung gehört ungefragt in den ersten Satz, bevor irgendein Job startet.
 
-Sinnvoll ab: **>10.000 Leads**, ganze Länder, wiederkehrende Flächen-Scrapes. Darunter ist der
-Apify-Weg schneller, billiger zu steuern und iterativ korrigierbar.
+**Volumen allein ist kein Grund für einen Anbieterwechsel.** Bei Geschenk oder persönlicher Demo sofort an `demo-leadliste` abgeben, kein Import. Sonst zuerst mit `datenbeschaffung-quellenstrategie` in DealSupply die erreichbaren Gebiete und einzelnen Maps-Kategorien prüfen. Outscraper nur bei belegter Abdeckungslücke, ausdrücklichem Wunsch oder ohne DealSupply-Konto. Über 10.000 Leads sind eine Größenordnung zum Vergleichen, kein Startsignal.
 
-## Pilot-Pflicht (Pilot-Regel des Masters — gilt HIER erst recht)
+## Pilot vor dem Flächenjob
 
-Kein Flächenjob ohne Pilot: Bei 12–24 h Laufzeit merkt der Nutzer eine falsche Kategorie
-oder Region erst einen Tag und viel Geld später. Deshalb VOR dem großen Job:
-
-1. **Pilot über `weg-c-local-maps`** (Apify, Minuten statt Stunden) mit denselben Kategorien
-   auf EINER repräsentativen Stadt der Zielfläche — 30–50 Places reichen.
-2. **~70 %-Schwelle:** Passen mindestens ~70 % der Pilot-Treffer zum ICP-Satz, ist die
-   Kategorien-Wahl bestätigt. Darunter: Kategorien nachschärfen und Pilot wiederholen —
-   NICHT den Flächenjob starten.
-3. Erst danach den Outscraper-Job bauen (Schritt 2) — mit exakt den pilot-bestätigten Kategorien.
+1. `datenbeschaffung-pilot` erhält je tatsächlicher Kategorie eine repräsentative Teilregion. Vorhandene DealSupply- oder Apify-Proben nutzen, nicht eigens einen zweiten Anbieter beauftragen. Sie ersetzen keinen Nachweis für Outscrapers Kategorien und Datenqualität.
+2. Erst einen kleinen, gedeckelten Ausschnitt beim gewählten Anbieter testen. Vor jedem bezahlten Schritt einschließlich Test den aktuellen Tarif, Region, Kategorie, Zahl der Orte, Extras und harten Gesamtdeckel samt Teilbeträgen ausdrücklich bestätigen lassen. Ohne durchsetzbare Obergrenze kein Job.
+3. Standorte über `place_id` abgleichen, dann zusätzliche passende Firmen, E-Mail-Quote und Kosten pro neuer Firma ausweisen. Bei schwacher Passung oder hoher Überschneidung stoppen. Erst nach separater Mengenentscheidung den Flächenjob für genau diese Kategorie planen.
 
 ## Zugang (nicht Apify)
 
-Outscraper ist ein eigener Anbieter mit eigenem Konto und eigenem Schlüssel — `zugriff.md` gilt hier
-nicht. Gebraucht wird ein `OUTSCRAPER_API_KEY`; Jobs laufen gegen `POST /tasks` mit dem Header
+Outscraper ist ein eigener Anbieter mit eigenem Konto und eigenem Schlüssel. Aus `../datenbeschaffung-referenzen/references/zugriff.md` gelten die Kostenregeln, nicht die Apify-Parameter. Gebraucht wird ein `OUTSCRAPER_API_KEY`; Jobs laufen gegen `POST /tasks` mit dem Header
 `X-API-KEY`, der Status über `GET /requests/{id}`.
 
 Drei Regeln, die sonst Arbeit kosten:
@@ -71,22 +63,21 @@ Kategorie-Werte gehören mit Datum nach `../datenbeschaffung-referenzen/referenc
 Der Job ist eine JSON-Konfiguration für `google_maps_service_v2`. Die Regeln, die den Unterschied
 machen:
 
-- **Maximal ~10 Kategorien je Job** — mehr treibt nur die Duplikatenrate.
+- **Eine beim Anbieter bestätigte Kategorie je Job.** Beispiele oben vorab prüfen. Die zurückgegebene `category` getrennt vom Suchbegriff erhalten.
 - **Ein Land je Job.** `region` und die `locations` müssen zusammenpassen; Länder mischen macht
   Dedup und CSV-Split kaputt.
 - **`ui: true`** (siehe oben).
 - `locations` im Format `"<Land>><Region>"`, z. B. `CH>Kanton Zürich`, `DE>Bayern`, `AT>Wien` —
   Regionen des Ziellandes, nicht Städte.
-- `enrichments: ["contacts_n_leads", "emails_validator_service"]` — Kontaktdaten plus SMTP-Prüfung;
-  ohne die zweite ist der Filter in Schritt 4 nicht möglich.
-- `limit` (Gesamt) und `organizationsPerQueryLimit` (je Query) bewusst setzen — sie deckeln die Kosten.
+- `enrichments: ["contacts_n_leads", "emails_validator_service"]` nur wenn beide Extras ausdrücklich enthalten sind. Ohne Validator Schritt 4 überspringen, Adressen als ungeprüft an `listen-qualitaet` geben.
+- `limit` und `organizationsPerQueryLimit` begrenzen die Treffermenge. Nur wenn daraus auch für alle Extras ein garantierter Höchstpreis folgt oder der Anbieter ein hartes Geldlimit durchsetzt, ist das Budget gesichert.
 - `dropDuplicates: "true"`, `useZipCodes: true` für tiefere Abdeckung.
 - `ignoreWithoutEmails: false` lassen: aussortiert wird später mechanisch, nicht beim Scrape
   (Trichter-Prinzip).
 
 Kosten je Lauf vorab beim Anbieter kalkulieren und dem Nutzer nennen — die Kostenfreigabe des
 Masters gilt auch hier, obwohl `kosten.md` nur Apify-Preise belegt. Der Job läuft im eigenen
-Outscraper-Konto des Kunden; gestartet wird nur nach ausdrücklicher Freigabe genau dieses Umfangs.
+Outscraper-Konto des Kunden; gestartet wird nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
 ## Schritt 3 — Ergebnis holen
 
@@ -138,6 +129,8 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in outscraper.json
 
 Deduplizierung über Läufe hinweg macht `../datenbeschaffung-referenzen/scripts/dedup.py` gegen den Bestandsindex — nicht von
 Hand, und nicht über eine eigene Konsolidierungs-Datei.
+
+**Personalisierungs-Hebel** wie bei Weg C: Bewertung, Rezension, Region (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 
 ## Schritt 6 — Übergabe
 

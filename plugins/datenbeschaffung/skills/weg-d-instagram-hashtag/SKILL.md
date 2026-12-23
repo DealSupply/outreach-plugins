@@ -10,7 +10,11 @@ Der Weg für B2C-Coaches, die bei Google nicht auftauchen, aber regelmäßig pos
 sieht, wie sich jemand positioniert, bevor man einen Cent für Profildaten ausgibt.
 
 Voraussetzungen vom Master: bestätigter ICP-Satz, Zugriffsweg steht (`../datenbeschaffung-referenzen/references/zugriff.md`),
-Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs.
+Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
+
+Zuerst über `datenbeschaffung-quellenstrategie` in DealSupply die passenden Personen, Firmen und verfügbaren Aktivitätssignale prüfen. Öffentliche Beiträge nur bei belegter Lücke, ausdrücklichem Quellenwunsch oder ohne DealSupply-Konto ergänzen. Für Geschenk oder persönliche Demo vor jedem Zugriff an `demo-leadliste`, kein Import.
+
+**Schon die Referenzsuche kann kosten.** Vor jedem bezahlten Abruf die aktuellen Preise je Referenzpost, Hashtag-Ergebnis und Profil ermitteln. Erst nach ausdrücklichem Ja zu den konkreten Quellen, Filtern, Stückzahlen und harten Teildeckeln innerhalb des Gesamtbudgets starten. Keine Folgeabfrage aus einem ungenutzten Restbudget ableiten.
 
 ## Ehrliche Erwartungswerte (vor dem ersten Lauf nennen)
 
@@ -98,9 +102,7 @@ Zusätzlicher Ausschluss: Accounts mit durchgehend zweistelligem Engagement bei 
 Followerzahl und ohne jedes Angebot sind Hobby-Accounts.
 
 **Orientierung für die Pilot-Entscheidung:** 20–40 % klare Treffer sind ausgezeichnet, 10–20 % solide,
-5–10 % mittelmäßig (engere Tags wählen), unter 5 % heißt: die Tags sind zu generisch, neu wählen und
-den Piloten wiederholen. Skaliert wird — wie überall — ab ~70 % ICP-Fit in der Treffergruppe. Die
-gemessene Quote je Tag-Typ gehört mit Datum nach `../datenbeschaffung-referenzen/references/erfahrungswerte.md`.
+5 bis unter 10 % mittelmäßig (engere Tags wählen). Bei weniger als 5 % die Tags neu bewerten. Vor der Menge mit `datenbeschaffung-pilot` die bestätigte kleine Profilprobe aus Schritt 5 prüfen. Je Tag Posts, eindeutige Anbieter, davon neue passende Anbieter und davon solche mit Kontaktweg ausweisen. Referenzkonten und bereits über Google bekannte Profile nicht als neu zählen. Datum und Link des Beitrags als Beleg mitgeben. Ein deutscher Hashtag ist kein Standortnachweis. Erst nach eigenem Mengenangebot weiter.
 
 ## Schritt 5 — Skalierung und Profil-Anreicherung
 
@@ -123,6 +125,9 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in profile.json \
 
 `instagram_url`, `follower`, `bio`, `link_typ` und `gefunden_via_hashtag` als Zusatzspalten mitgeben
 (`csv-spalten.md`) — die beste Caption ist der stärkste Personalisierungs-Anker dieses Wegs.
+
+**Personalisierungs-Hebel:** Positionierung und Angebot in eigenen Worten (Bio, Headline,
+Caption) und die Reichweite (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 
 ## Schritt 7 — Übergabe
 

@@ -35,6 +35,10 @@ Dauerhaft in Claude Code: `/plugin` → Reiter „Marketplaces“ → `outreach-
 Die Änderungen stehen in `CHANGELOG.md` im Repo `DealSupply/outreach-plugins`. Nenne dem Nutzer die
 Punkte seit seiner installierten Version, wenn er danach fragt.
 
+## Aktualisierung ohne Testlauf prüfen
+
+Nach dem Neuladen prüfen, ob `datenbeschaffung-quellenstrategie`, `datenbeschaffung-pilot` und `datenbeschaffung-individuell` zusammen mit dem Einstieg sichtbar sind. Fehlt ein Baustein, Installationsort und alte Kopien prüfen. Keine Suche zum Test starten. Bei geänderten Preisen oder Actor-Eingaben alte Aufträge nicht wiederholen: vor dem Pilot oder einer Ausweitung ein neues konkretes Angebot mit hartem Kostendeckel bestätigen lassen. Die Aktualisierung löst weder Import noch Versand aus.
+
 ## Wenn danach noch alte Skills auftauchen
 
 Doppelte oder veraltete Skills stammen meist aus früheren `npx skills add`-Kopien →

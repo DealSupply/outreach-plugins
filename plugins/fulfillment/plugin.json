@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fulfillment",
-  "version": "0.1.6",
-  "description": "Das Marketing-Offer einer Kampagne liefern: Demo-Webseite, SEO-Ergebnis, Anzeigen, Leadliste oder Muster-Kampagne für einen Lead bauen, nicht auffindbar veröffentlichen und den Link am Lead speichern.",
+  "version": "0.2.2",
+  "description": "Persönliche Skills für wiederkehrende Angebote erstellen. Individuelle Websites, Anzeigen, Videos und weitere Entwürfe lokal vorbereiten. Veröffentlichung und Speicherung getrennt bestätigen.",
   "author": {
     "name": "DealSupply"
   },
@@ -18,7 +18,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Fulfillment",
-        "shortDescription": "Demos für Leads bauen, veröffentlichen und zurückmelden",
+        "shortDescription": "Persönliche Skills und individuelle Demos erstellen",
         "developerName": "DealSupply",
         "category": "Productivity",
         "capabilities": [

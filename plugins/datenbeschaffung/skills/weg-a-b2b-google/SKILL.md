@@ -13,10 +13,11 @@ manuell: Actor im eigenen Apify-Konto starten, Ergebnis prüfen, als CSV an `lis
 dort Import nach DealSupply (Oberfläche oder MCP `import_leads`).
 
 Voraussetzungen vom Master: bestätigter ICP-Satz, Zugriffsweg steht (`../datenbeschaffung-referenzen/references/zugriff.md`),
-Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs.
+Vorab-Abgleich gelaufen (`check_leads_exist` bzw. `export_leads(format="index")` + `dedup.py`, falls MCP verbunden). Der Lauf beim Anbieter (Apify o. ä.) geschieht im eigenen Konto des Kunden außerhalb von DealSupply; Kosten fallen dort an, kostenpflichtige Läufe nur nach ausdrücklicher Freigabe genau dieses Umfangs. Ohne DealSupply (Modus vom Master) ersetzt die eigene Sperrliste den Vorab-Abgleich, jede Zeile braucht am Ende eine Adresse, und wo hier steht, dass die Recherche die Adresse sucht, schließen `impressum-enrichment` bzw. `kontaktseiten-fallback` die Lücke (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`).
 
-Braucht der Nutzer Kontaktdaten ab Werk und ist die Zielgruppe über Firmografien beschreibbar,
-ist `weg-a-apollo` der kürzere Weg — einmal erwähnen, dann hier weitermachen.
+`datenbeschaffung-quellenstrategie` prüft zuerst in DealSupply die beschriebene Leistung über `find_companies`, bei lokalen Anbietern passende einzelne Maps-Kategorien. Google ergänzt nur belegte Lücken wie spezialisierte Leistungsseiten, eine ausdrücklich gewünschte Suche oder die Beschaffung ohne DealSupply-Konto. Geschenk oder persönliche Demo direkt an `demo-leadliste`, nie importieren.
+
+`datenbeschaffung-pilot` erhält je Suchvariante neue passende Firmendomains samt Leistungsbeleg und Fund-URL. Eine Stadt im Seitentitel kann bloß das Einsatzgebiet sein. Weder Sitz noch Branchenzuordnung aus der Suchphrase übernehmen. Bei fehlenden Personen statt fehlenden Firmen die Rollen auf bekannten Domains prüfen, nicht nochmals die Firmen suchen.
 
 ## Schritt 1 — Query-Strategie je Branche
 
@@ -73,8 +74,7 @@ harter Deckel ≤ 0,50 $ für den Piloten.
 python3 ../datenbeschaffung-referenzen/scripts/process_serp.py --in serp-pilot.json --out domains-pilot.csv --report
 ```
 
-Auswertung gegen den ICP: **ab ~70 % Fit skalieren.** Darunter erst Queries schärfen (spezifischer
-statt mehr Seiten) und Piloten wiederholen. Der `--report` nennt die häufigsten gefilterten
+Auswertung gegen den ICP: Unter rund 70 % Fit die Queries schärfen (spezifischer statt mehr Seiten). Auch darüber erst den zusätzlichen Ertrag und die Probe mit `datenbeschaffung-pilot` bewerten. Jede Wiederholung neu anbieten. Der `--report` nennt die häufigsten gefilterten
 Domains — Portale, die durchgerutscht sind, gehören in `noise-domains.md`, bevor skaliert wird.
 
 Kein Lead ist, was zwar eine eigene Website hat, aber selbst kein Dienstleister ist: Verzeichnis
@@ -89,7 +89,7 @@ Alle Stadt-mal-Query-Kombinationen eines Landes gehen in EINEN Lauf; das spart A
 nicht Geld. Danach alle Datasets zusammenführen und einmal durch `process_serp.py` schicken —
 der Dedup auf Root-Domain wirkt dadurch über Städte hinweg.
 
-Deckel: kalkulierte Kosten + 50 %. Läuft ein Lauf länger als ein paar Minuten: pollen, nicht neu starten.
+Vor Pilot und Menge jeweils den aktuellen Seitenpreis prüfen und die genauen Queries, Seiten und Länder samt hartem Gesamtdeckel bestätigen lassen. Pro Land nur den genehmigten Teilbetrag setzen. Läuft ein Lauf länger: Status prüfen, nicht neu starten.
 
 ## Schritt 4 — Kontaktdaten holen (optional)
 
@@ -113,6 +113,10 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in impressum.json 
   --quelle "apify:<serp-actor>+impressum <datum>" --land <de|at|ch> \
   --out leads-<branche>-<region>-<datum>.csv
 ```
+
+**Personalisierungs-Hebel** (Kurshandbuch Kap. 4): Der Suchtreffer selbst trägt keinen. Funding,
+LinkedIn-Post, Tech-Stack und neue Einstellungen notiert der Nutzer je Lead von Hand oder mit der
+KI aus LinkedIn und Website (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 
 ## Schritt 6 — Übergabe
 

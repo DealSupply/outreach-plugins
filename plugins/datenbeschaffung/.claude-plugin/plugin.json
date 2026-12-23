@@ -1,7 +1,7 @@
 {
   "name": "datenbeschaffung",
-  "version": "0.5.5",
-  "description": "Leads beschaffen mit Apify oder Outscraper im eigenen Konto, Liste prüfen und als CSV importieren.",
+  "version": "0.7.0",
+  "description": "Kleine Suchtests in DealSupply vergleichen, zusätzliche passende Firmen und Kosten pro Quelle auswerten. Externe Datenquellen gezielt ergänzen, Listen bereinigen und geprüft übergeben.",
   "author": {
     "name": "DealSupply"
   },

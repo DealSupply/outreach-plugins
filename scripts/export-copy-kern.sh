@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Exportiert den Copy-Kern in den Heartbeat-Skill cold-mail-copy.
-# Quelle ist immer plugins/outreach/skills/outreach-copy/kern/, im Ziel wird nichts von Hand gepflegt.
+# Quelle ist immer kern/ an der Wurzel dieses Repos, im Ziel wird nichts von Hand gepflegt.
 #
 #   scripts/export-copy-kern.sh           kopiert den Kern ins Ziel
 #   scripts/export-copy-kern.sh --check   meldet nur Abweichungen (Exit-Code 1 bei Drift)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-KERN="$ROOT/plugins/outreach/skills/outreach-copy/kern"
+KERN="$ROOT/kern"
 HB="${HEARTBEAT_SKILLS_PATH:-$ROOT/../heartbeat-skills}"
 SKILL="$HB/plugins/cold-mail-copy/skills/cold-mail-copy"
 
@@ -47,7 +47,7 @@ cat > "$SKILL/references/kern/README.md" <<'EOF'
 # Copy-Kern (generiert)
 
 Diese Dateien und `scripts/check_copy.py` werden aus dem Copy-Kern exportiert
-(outreach-plugins, `plugins/outreach/skills/outreach-copy/kern/`, Befehl
+(outreach-plugins, `kern/`, Befehl
 `scripts/export-copy-kern.sh`). Hier nicht bearbeiten: Eine Änderung hier wird beim
 nächsten Export überschrieben und erzeugt genau den Drift, den der Kern verhindern soll.
 

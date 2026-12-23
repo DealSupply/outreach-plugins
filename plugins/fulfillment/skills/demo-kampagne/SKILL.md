@@ -1,74 +1,37 @@
 ---
 name: demo-kampagne
-description: "Baut eine fertige, hochpersonalisierte Muster-Akquise-Kampagne für einen Lead, der selbst Kunden gewinnen will (Agenturen, Coaches, Berater, Webdesigner, Dienstleister): Zielgruppe, Marketing-Offer, 4er-Mail-Sequenz und drei Beispiel-Mails an echte Wunschkunden des Leads. Verwenden bei „Demo-Akquise-Kampagne“, „KI-Akquise-System als Demo“, „Muster-Kampagne für den Lead“, „Outreach-Kampagne für … entwerfen“, „Kaltakquise-Demo“ oder wenn das Offer der Kampagne ein Akquise-System ist. Nichts wird versendet."
+description: Entwirft eine zugesagte Musterkampagne oder Beispielsequenz für die eigenen Zielkunden des ausgewählten Empfängers. Für „Demo-Akquise-Kampagne“, „Mailsequenz als Türöffner“ oder „Musterkampagne für den Lead“. Keine echte Kampagneneinrichtung, kein Import, kein Versand.
 ---
 
 # Demo-Kampagne
 
-Dem Lead zeigen, wie seine eigene Kaltakquise aussehen würde: fertig durchdacht, mit echten
-Beispiel-Mails an echte Firmen aus seiner Zielgruppe. Das ist der stärkste Beweis für ein
-KI-Akquise-System, weil der Lead die Personalisierung an Firmen sieht, die er kennt.
+Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer Antwort“) beachten: Übersicht über `outreach-inbox`, Auswahl eines Falls, danach tatsächlich gesendete Variante und Verlauf prüfen. Ohne Plugin den Nutzer auswählen und den Verlauf belegen lassen. Bei Empfänger- oder Postfachwechsel stoppen.
 
-**Verbindlich:** `outreach-copy` (Plugin outreach) für alle Mail-Texte: Offer-Karten, Anatomie der
-Entry-Mail, Feinheiten-Satz, Sequenz, Verbote, Selbstprüfung. Ist das Plugin outreach nicht
-installiert, auf `fulfillment-setup` verweisen; ohne `outreach-copy` keine Mail-Texte.
+Der Empfänger der Demo ist der **gedachte Absender** der Beispielkampagne. Die Beispiele sind ein lokales Dokument für ihn. Keine Kampagne anlegen, keine Kontakte importieren oder anschreiben. Für eine reine Firmenliste `demo-leadliste` nutzen.
 
-Wissen (alle unter `../fulfillment-referenzen/references/`): `qualitaet.md`, `recht-und-grenzen.md`, `webseiten-bauplan.md`.
+## 1. Den Betrieb verstehen
 
-## Abgrenzung
+Aus belegten Website-Inhalten oder Angaben des Nutzers ein Kurzbriefing bilden: Was verkauft der Betrieb, wem, mit welchen Belegen? Welche Tonalität passt? Lücken markieren. Bei synthetischen Proben nur fiktive Firmen verwenden, keine echten Kontakte suchen.
 
-- **Nichts wird versendet**, keine Kampagne im Konto des Nutzers angelegt, keine Leads importiert.
-  Alles ist ein Dokument für den Lead.
-- Beispiel-Mails sind deutlich als Beispiele markiert und gehen an niemanden.
+## 2. Zielgruppe und Angebot
 
-## Ablauf
+- Zielgruppe: „[Branche] mit [Größe] in [Region], erkennbar an [Merkmal]. Nicht: [Ausschluss].“ Nur sinnvolle und belegte Kriterien übernehmen.
+- Einen konkreten Türöffner wählen, den der Betrieb selbst liefern kann. In einem Satz begründen, wie er zur eigentlichen Leistung führt. `../fulfillment-referenzen/references/demo-katalog.md` als Machbarkeitshilfe nutzen. Keine erfundene Vorarbeit oder Frist.
 
-### 1. Den Lead verstehen (5 Min.)
+## 3. Sequenz entwerfen
 
-Website des Leads lesen: Was verkauft er, an wen, mit welchen Belegen (Referenzen, Zahlen,
-Fallstudien)? Daraus ein Kurz-Briefing wie in `outreach-campaign`: Angebot, Zielgruppe, USPs,
-Tonalität. Nur Belegtes; Lücken markieren.
+Die versprochene Zahl der Mails und Beispiele einhalten. Ohne feste Vorgabe die aktuelle Standardfolge aus `outreach-copy` wählen. Ein kürzeres angefordertes Beispiel als Ausschnitt kennzeichnen, keinen unvollständigen Blueprint als fertig bezeichnen. Anrede und Sprache nach Vorgabe, sonst im Deutschen `du`. Mit `outreach-copy` und vollständigen Teilen `["intro"]` und `["mails"]` von `get_copy_rules` die geltenden Regeln für Betreff, Einstieg, Angebot und Folge anwenden. Vor Ausgabe die „Prüfung des Blueprints“ aus `outreach-copy` und die Prüflisten der App durchgehen. Bei einer ausdrücklich gewünschten Variablenansicht Platzhalter wie `{{ai.hallo}}` und `{{ai.intro}}` nur im gekennzeichneten Vorlagenabschnitt zeigen.
 
-### 2. Zielgruppe und Offer (5 Min.)
+Ohne `outreach-copy` oder ohne vollständige aktuelle Regeln aus `get_copy_rules` nur Ziel, Angebot, Material und Reihenfolge skizzieren. Keine fertigen Mailtexte, Variablen-Prompts oder behauptete Prüfung. Den nächsten Abschnitt erst mit verfügbarem Regelstand ausführen.
 
-- ICP-Satz für die Kunden des Leads: „[Branche] mit [Größe] in [Region], erkennbar an [Merkmal].
-  Nicht: [Ausschluss].“
-- Marketing-Offer für den Lead nach `outreach-copy` (Karte wählen und in einem Satz begründen,
-  Deliverable statt Gespräch). Das Offer muss etwas sein, das der Lead selbst liefern kann.
-- Lieferbarkeit mit `../fulfillment-referenzen/references/demo-katalog.md` prüfen und zeigen, wie
-  er es liefern würde. Das zeigt dem Lead das ganze System: Akquise **und** Lieferung.
+## 4. Beispiel-Mails ausarbeiten
 
-### 3. Sequenz (10 Min.)
+1. Bei zugesagten echten Beispielen passende Firmen aus belegten öffentlichen Quellen oder einer bereits vorliegenden `demo-leadliste` auswählen. Keine neue kostenpflichtige Suche starten. Fehlen Belege, Lücke nennen. Synthetische Beispiele ersetzen keine zugesagten echten Fälle.
+2. Je Firma ein konkretes Merkmal wählen, etwa eine spezialisierte Leistung. Austauschtest: Passt der Einstieg unverändert zur nächsten Firma, ist er zu allgemein.
+3. Die erste Mail je Beispiel ausformulieren. Keine privaten Namen oder erfundenen Ansprechpartner, bei fehlendem Namen die Regel der App anwenden, nicht selbst eine andere Anrede festlegen. Nur tatsächlich belegte Aussagen, keine Platzhalter im ausformulierten Text.
 
-Vier Mails nach `outreach-copy` (Entry-Mail mit Variablen `{{ai.hallo}}`, `{{ai.intro}}`, drei
-Follow-ups). Anrede nach `outreach-copy`: Standard `du`; `sie` nur, wenn der Nutzer oder der Lead
-es ausdrücklich wählt (die Branche allein ist kein Grund). Die Selbstprüfung aus `outreach-copy`
-vollständig durchlaufen.
+## 5. Darstellen und prüfen
 
-### 4. Drei Beispiel-Mails an echte Wunschkunden (10 Min.)
+Als lokale Seite nach `../fulfillment-referenzen/references/webseiten-bauplan.md` oder ohne Dateien als Text im Chat zeigen. Inhalt: Entwurfshinweis, Zielgruppe, Angebot und Lieferweg, vereinbarte Sequenz, deutlich markierte Beispiele samt kurzem Hinweis auf den jeweiligen Bezug. Keine erfundenen Antwortquoten oder Kapazitäten.
 
-1. Drei echte Firmen aus der Zielgruppe des Leads finden (Websuche; oder aus `demo-leadliste`).
-2. Je Firma nach den Recherche-Regeln einen Anker finden (Bewertungslob, abhebendes Website-Detail),
-   Austauschtest bestehen.
-3. Je Firma die fertige Mail 1 ausformulieren (Anrede, Intro, Offer, Feinheiten-Satz, CTA,
-   Signatur des Leads).
-4. Firmennamen dürfen stehen (öffentliche Firmen), **keine Namen von Ansprechpartnern**: Anrede
-   „Hallo [Vorname],“ als sichtbarer Platzhalter mit Hinweis, dass die Recherche ihn findet.
-   (Einzige erlaubte Klammer, ausdrücklich als Beispiel-Platzhalter markiert.)
-
-### 5. Darstellen
-
-Eine Seite (HTML, schlicht, `webseiten-bauplan.md` als Grundlage):
-
-1. „So könnte die Kaltakquise von [Lead] aussehen“, Entwurfs-Hinweis von [Absender]
-2. Zielgruppe (ICP-Satz) und warum
-3. Das Offer und wie es geliefert wird
-4. Die Sequenz (4 Mails, Abstände in Tagen)
-5. Drei Beispiel-Mails, je mit Kasten „Woher der Bezug kommt“ (die Quelle des Ankers)
-6. Was das System pro Woche leisten kann: nur Angaben des Nutzers (z. B. „100 recherchierte
-   Mails pro Woche“), keine erfundenen Antwortquoten
-
-### 6. Prüfen und ausliefern
-
-`qualitaet.md` (harte Punkte), Selbstprüfung aus `outreach-copy` für alle Mails, dann
-`demo-ausliefern`.
+`../fulfillment-referenzen/references/qualitaet.md` nur als Checkliste nutzen. Getrennte Empfängerversion auf richtige Absenderrolle, zugesagte Anzahl, klare Trennung der Beispiele, Quellen und fehlende Fremddaten prüfen. Keine internen Notizen oder Kontakte beilegen. Prüfstand nennen und stoppen. Kein Upload, kein Speichern am Lead oder im Postfach, kein Versand.
