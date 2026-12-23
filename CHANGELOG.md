@@ -5,7 +5,7 @@
 Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 
 - **Angehängte Mail:** `outreach-kampagne-aendern` und `outreach-launch` sagen vor der Übertragung, dass Instantly auch Leads wieder aktiviert, die mit der Sequenz schon fertig sind ([Hilfe von Instantly](https://help.instantly.ai/en/articles/13924383-how-to-add-new-steps-to-an-active-campaign)), und fragen eigens.
-- **Abmeldungen:** `do_not_contact` stoppt eine laufende Sequenz in Instantly nicht. `outreach-launch` lässt den Kontakt zuerst dort stoppen. `mark_leads_contacted` bekommt `lead_ids` und `source`; `unmatched_emails` heißt: nicht gesperrt.
+- **Abmeldungen:** `do_not_contact` stoppt eine laufende Sequenz in Instantly nicht. `outreach-launch` lässt den Kontakt zuerst dort stoppen. Ab MCP 4.112.0 nennt die Antwort `removal_jobs`: Aufträge, die übertragene, noch nicht angeschriebene Leads aus Instantly entfernen sollen. Jeden prüfen, bei `failed` dort von Hand entfernen. `mark_leads_contacted` bekommt `lead_ids` und `source`; `unmatched_emails` heißt: nicht gesperrt.
 - **Übertragung:** Vor `push_leads_to_instantly` müssen `mapping_checked`, `unmapped_required_count` und `sequence_outdated` stimmen. Zweite Personen gehen mit jedem bestätigten Aufruf mit. Eine gestörte Verknüpfung (`linked: false` mit gefüllter `instantly_campaign_id`) überträgt weiter. `only_deliverable=false` gibt zurückgehaltene Adressen frei. Eine zurückgenommene Freigabe holt nichts aus Instantly zurück.
 - **Export:** `scope="selection"` für den Versand nur mit nicht kontaktierten Leads. Der Vermerk „exportiert“ ist kein Kontaktstatus.
 - **Texte:** Der Server nimmt leere Texte als gespeichert an, `outreach-generate` und `lead-agent` prüfen den Inhalt vorher.
