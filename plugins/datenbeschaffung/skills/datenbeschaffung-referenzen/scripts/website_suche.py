@@ -10,8 +10,12 @@
 
 Die Anfrage lautet `"<Rechtsträger>" <Ort>` bzw. `"<Produkt>" <Ort>`. Übernommen wird der erste
 Treffer, dessen Domain zum Firmen- oder Produktnamen passt und kein Portal ist
-(noise-domains.md). Ohne passenden Treffer bleibt `website` leer und `hinweis` nennt den Grund.
+(noise-domains.md). Der Vergleich ist grob: Für „Autohaus Müller“ gilt auch auto.de als passend. Die gefundenen
+Websites deshalb vor der Übergabe ansehen, sonst geht die Mail an eine andere Firma. Ohne passenden Treffer
+bleibt `website` leer und `hinweis` nennt den Grund.
 Kosten: 1.000 Firmen = 1.000 Suchseiten, mit dem primären SERP-Actor etwa 0,50 $ (kosten.md).
+Firmen mit Umlaut im Namen kosten auch, werden aber oft nicht gefunden: Das Skript liest „Müller“ als
+„muller“ und erkennt mueller.de nicht.
 """
 from __future__ import annotations
 

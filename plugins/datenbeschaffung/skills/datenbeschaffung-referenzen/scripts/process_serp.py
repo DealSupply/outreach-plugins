@@ -8,7 +8,10 @@ Akzeptiert beide Actor-Formate:
 - apify/google-search-scraper: [{"searchQuery":{...},"organicResults":[{"url","title",...}],...}, ...]
 
 Filtert gegen references/noise-domains.md (inkl. *-Wildcards wie 11880-*.com), erkennt
-geschlossene/Baustellen-Shops am Titel/Snippet und dedupliziert auf Root-Domain.
+geschlossene/Baustellen-Shops am Titel/Snippet und dedupliziert auf den Host ohne www. Subdomains bleiben
+eigene Zeilen: firma.de und shop.firma.de kosten beim Anreichern zweimal. Das Wort „Wartungsarbeiten“ im
+Suchtreffer gilt als geschlossener Shop, auch bei Handwerkern, die Wartung anbieten. Deshalb bei Handwerk
+die gefilterten Domains mit --report ansehen.
 Baukasten-Plattformen (jimdo, wordpress.com, wix, ...) werden NUR als Plattform-Domain
 gefiltert — Kunden-Subdomains (betrieb.jimdosite.com) sind Leads und bleiben drin.
 --report zeigt, was gefiltert wurde — Portale, die durchrutschen, gehören in

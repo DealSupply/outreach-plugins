@@ -7,14 +7,16 @@
 --index: Antwort von export_leads(format="index") — {"index": [{"e","d","s","se"?}, ...]}
          (auch als reines Array akzeptiert). Älter als 24 h → Warnung.
          `e` ist die E-Mail des Leads (ab MCP 4.0.0 leer bei Leads ohne E-Mail, auch null
-         möglich), `se` seine Zweitadressen, `d` die Website-Domain.
+         möglich), `se` seine Zweitadressen, `d` die Website-Domain.         Nicht im Index stehen eine abweichende Versandadresse und die Adresse der zweiten Person
+         einer Firma. Adressen vor dem Import deshalb zusätzlich mit check_leads_exist prüfen.
 Entfernt: exakte E-Mail-Treffer (E-Mail und Zweitadressen), do_not_contact-Treffer
 (hart: jede Adresse einer Zelle, dazu Website und Adress-Domain gegen die gesperrten Firmen, auch
 als Subdomain; private Postfächer und Plattformen wie Instagram zählen nie als Firma), und Zeilen ohne E-Mail, deren
 Website-Host schon ein Lead ohne E-Mail im Bestand trägt (der Import würde sie nur verknüpfen).
 Domains wie check_leads_exist nach ganzen Labels (ohne `www.`, Umlaut-Domains in Punycode):
 Derselbe Lead nur bei exakt gleichem Host; eine Zeile `praxis.de` gegen einen Bestands-Lead auf
-`shop.praxis.de` ist nur eine Warnung, `baeckerei-praxis.de` trifft nie.
+`shop.praxis.de` ist nur eine Warnung (ist dieser Lead gesperrt, fällt die Zeile meist weg),
+`baeckerei-praxis.de` trifft nie.
 Spalten erkennt das Skript am Namen (email, E-Mail; website, Webseite, URL), Trennzeichen von
 selbst. Fehlen Adresse und Website ganz, bricht es ab, statt ungeprüfte Zeilen durchzulassen.
 Markiert: übrige Domain-Treffer ("Firma schon im Bestand") in der Spalte `hinweis`: kein
@@ -120,6 +122,19 @@ def read_table(path: str) -> tuple[list[str], list[dict]]:
     return list(reader.fieldnames or []), list(reader)
 
 
+def spellings(address: str) -> set[str]:
+    """googlemail.com und gmail.com sind dasselbe Postfach."""
+    name, _, domain = address.rpartition("@")
+    return {f"{name}@gmail.com", f"{name}@googlemail.com"} if domain in ("gmail.com", "googlemail.com") else {address}
+
+
+def warn_unread(path: str, fields: list[str], rows: list[dict], read: list[str]) -> None:
+    """Spalten nennen, die Adressen enthalten, aber nicht als Adressspalte erkannt sind."""
+    missed = [f for f in fields if f not in read and any(ADDRESS.search(str(r.get(f) or "")) for r in rows)]
+    if missed:
+        print(f"WARNUNG: {path}: In {', '.join(missed)} stehen Adressen, die Spalte wird NICHT gelesen. "
+              f"In E-Mail umbenennen und neu starten.", file=sys.stderr)
+
 def columns(fields: list[str], exact: str, hints: tuple[str, ...]) -> list[str]:
     """Alle Spalten, die nach dem Gesuchten heißen, die mit dem Standardnamen zuerst."""
     return sorted((f for f in fields if any(h in f.strip().lower() for h in hints)),
@@ -185,8 +200,9 @@ def main() -> int:
         addresses = [address(r.get("e")), *(address(se) for se in r.get("se") or [])]
         for a in addresses:
             if a:
-                if known_emails.get(a) != "do_not_contact":
-                    known_emails[a] = status
+                for spelling in spellings(a):
+                    if known_emails.get(spelling) != "do_not_contact":
+                        known_emails[spelling] = status
                 if status == "do_not_contact" and mail_domain(a):
                     blocked_domains.add(mail_domain(a))
         d = host_key(r.get("d"))
@@ -216,6 +232,7 @@ def main() -> int:
         print(f"FEHLER: {args.infile} hat keine Spalte für Adresse oder Website ({', '.join(fields)}). "
               f"Nichts abgeglichen, keine Datei geschrieben.", file=sys.stderr)
         return 2
+    warn_unread(args.infile, fields, table, [*mail_cols, *web_cols])
     if "hinweis" not in fields:
         fields.append("hinweis")
     for row in table:

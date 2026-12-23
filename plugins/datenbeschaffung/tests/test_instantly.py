@@ -61,7 +61,7 @@ class SperrlisteTest(unittest.TestCase):
             lines = fh.read().split()
         self.assertEqual(lines[0], "Blocked")
         self.assertEqual(sorted(lines[1:]), sorted(["exkunde-b.de", "kunde-a.de", "wettbewerber.de",
-                                                    "privat.c@gmail.com", "zweit@gmx.de"]))
+                                                    "privat.c@gmail.com", "privat.c@googlemail.com", "zweit@gmx.de"]))
         self.assertNotIn("linkedin.com", lines)  # Profil-Link ist keine Firmen-Domain
         self.assertNotIn("gmail.com", lines)  # privates Postfach sperrt nie die ganze Domain
         self.assertIn("3 Domains, 2 einzelne Adressen", report)
@@ -141,6 +141,13 @@ class SperrlisteTest(unittest.TestCase):
         self.assertEqual(blocked, ["kunde-c.jimdofree.com"])
         self.assertEqual([r["email"] for r in kept], ["a@neu.de", "b@neu.de"])
         self.assertIn("NICHT gesperrt", result.stderr)
+
+    def test_googlemail_is_the_same_mailbox_and_unread_addresses_are_named(self) -> None:
+        blocked, kept, result = self.block("Firma;Kontakt;E-Mail\nA;chef@gmail.com;\nB;;weg@googlemail.com\n",
+                                           "email\nweg@gmail.com\nneu@neu.de\n")
+        self.assertEqual(blocked, ["weg@gmail.com", "weg@googlemail.com"])
+        self.assertEqual([r["email"] for r in kept], ["neu@neu.de"])
+        self.assertIn("In Kontakt stehen Adressen", result.stderr)
 
     def test_a_known_subdomain_blocks_the_company(self) -> None:
         _, kept, _ = self.block("website\nhttps://shop.kunde-d.de\n",

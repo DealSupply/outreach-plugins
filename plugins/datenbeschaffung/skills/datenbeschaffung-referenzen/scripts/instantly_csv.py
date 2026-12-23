@@ -18,9 +18,13 @@ Wahrheitswerte (true/false); eine Zusatzspalte wird zur eigenen Variable `{{Spal
   place_id, inhaber_rolle, connections, link_typ, gefunden_via_hashtag) fallen weg.
 - Fehlen Vor- und Nachname, aber steht ein Inhaber aus dem Impressum da, wird er nur dann zu
   FirstName/LastName, wenn er eindeutig aus Vorname und Nachname besteht (Titel wie Dr. werden
-  abgezogen). Mehrere Namen, Firmennamen oder unklare Formen bleiben leer; der Name steht dann nur
+  abgezogen). Mehrere Namen, Firmennamen mit Rechtsform und unklare Formen bleiben leer. Ein Firmenname
+  aus zwei Wörtern ohne Rechtsform („Elektro Muster“) wird aber zu Vor- und Nachname, solche Zeilen vor
+  dem Import ansehen. Bleibt der Name leer, steht er nur
   in der Variable Inhaber. --keine-namen-aus-inhaber schaltet das ab.
 - Zeilen ohne E-Mail kann Instantly nicht einlesen: Sie fallen weg und werden gezählt.
+- Ob eine Adresse geprüft ist, sieht das Skript nicht nach. Geratene Adressen (`geratene-adresse` in hinweis)
+  gehen ohne Warnung mit. Vorher in listen-qualitaet prüfen und aussortieren.
 """
 from __future__ import annotations
 
@@ -57,7 +61,8 @@ def is_title(token: str) -> bool:
 
 
 def split_owner(owner: str) -> tuple[str, str]:
-    """Inhaber -> (Vorname, Nachname), nur bei eindeutiger Form, sonst ("", "")."""
+    """Inhaber -> (Vorname, Nachname), wenn nach Abzug der Titel genau zwei Wörter in Namensform bleiben,
+    sonst ("", ""). Ob es ein Mensch ist, prüft das Skript nicht."""
     owner = (owner or "").strip()
     if not owner or re.search(r",|&|/|\bund\b|\band\b|\(", owner, re.I):
         return "", ""

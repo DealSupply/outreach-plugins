@@ -50,7 +50,7 @@ def auswerten(plan):
         summe[einheit] += kosten
         reserviert[einheit] += betrag(weg['deckel'])
         if kosten > betrag(weg['deckel']) or reserviert[einheit] > grenzen[einheit]:
-            raise ValueError('Kosten über Einzelgrenze oder Gesamtbudget. Stoppen und klären.')
+            raise ValueError('Kosten über der Einzelgrenze oder alle Einzelgrenzen zusammen über dem Gesamtbudget. Stoppen und klären.')
         firmen = {}
         for zeile in weg['probe']:
             if not isinstance(zeile, list) or len(zeile) != 4:

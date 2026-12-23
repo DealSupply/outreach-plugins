@@ -5,7 +5,8 @@
     python3 linkedin_saas.py vorbereiten --orte "Hamburg" --out li-hamburg seg1.json seg2.json ...
        -> li-hamburg.json (Firmen mit Sitz in der Region) + li-hamburg.tsv (slug, Name, Tagline, Follower)
     # 2. Claude ordnet jede Zeile der TSV einer Klasse zu (weg-f-saas, Schritt 4) -> klassen.tsv
-    # 3. Details nur für SaaS, die noch keine andere Quelle kennt
+    # 3. Details nur für SaaS, deren LinkedIn-Seite die Dateien hinter --bekannt noch nicht nennen.
+    #    Firmen, die dort nur mit Name oder Website stehen, kosten die Details trotzdem.
     python3 linkedin_saas.py details --in li-hamburg.json --klassen klassen.tsv \
         --bekannt omr.json --out details-input.json
        -> Input für den Details-Actor ({"companies": [...]})

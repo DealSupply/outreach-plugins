@@ -164,6 +164,12 @@ class DedupTest(unittest.TestCase):
             self.assertEqual(len(kept), text.count("\n") - 1)
             self.assertIn("1 gesperrte Leads haben nur einen Profil-Link", result.stderr)
 
+    def test_googlemail_is_the_same_mailbox_and_unread_addresses_are_named(self) -> None:
+        index = {"index": [{"e": "weg@googlemail.com", "d": None, "s": "do_not_contact"}]}
+        kept, result = run_raw("email,Kontakt\nweg@gmail.com,\nneu@neu.de,wer@anders.de\n", index)
+        self.assertEqual([r["email"] for r in kept], ["neu@neu.de"])
+        self.assertIn("In Kontakt stehen Adressen", result.stderr)
+
     def test_every_address_column_counts(self) -> None:
         kept, _ = run_raw("email,E-Mail 2,website,Homepage\nok@neu.de,info@gesperrt.de,,\n"
                           "ok@neu.de,,https://neu.de,https://gesperrt.de\nneu@neu.de,,https://neu.de,\n")

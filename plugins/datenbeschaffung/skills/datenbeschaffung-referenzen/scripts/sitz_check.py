@@ -16,7 +16,8 @@ entscheiden die Merkmale im Umfeld der Anschrift (HRB, Firmenbuch, Schweiz …).
 --nur-dach behält Zeilen mit Sitz in DE, AT oder CH. Ohne erkannten Sitz bleiben nur Zeilen aus
 Quellen mit gesichertem DACH-Sitz (`quellen` enthält linkedin oder startbase); reine
 Verzeichnis-Zeilen (OMR) fallen dann heraus. Seiten, die das Impressum erst per JavaScript laden,
-sind Kandidaten für impressum-enrichment.
+bekommen hier keinen Sitz. impressum-enrichment kostet Geld und füllt diese Lücke nur schlecht, deshalb
+nur für kleine, wertvolle Restmengen nehmen.
 
 Gedacht für Quellen ohne Sitzangabe (OMR Reviews, Google-Suche, LinkedIn-Standortsuche, die auch
 Niederlassungen internationaler Konzerne liefert). Ruft je Domain höchstens zwei Seiten ab.
@@ -155,7 +156,8 @@ def check(row: dict) -> dict:
         out["city"] = place
     if not row.get("email") and not row.get("emails"):
         # Alle Adressen übergeben; die Versandadresse wählt build_csv.py (eigene Domain vor
-        # fremder, persönliche vor Rollen-Adresse, nie bewerbung@ oder datenschutz@ zuerst).
+        # fremder, persönliche vor Rollen-Adresse, bewerbung@ und datenschutz@ innerhalb derselben
+        # Domain zuletzt).
         raw = html.unescape(imprint + " " + home).replace("[at]", "@").replace("(at)", "@")
         found = sorted({e.lower().rstrip(".") for e in EMAIL.findall(raw) if not BAD_EMAIL.search(e)})
         if found:

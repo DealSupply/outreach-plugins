@@ -113,6 +113,19 @@ def read_table(path: str) -> tuple[list[str], list[dict]]:
     return list(reader.fieldnames or []), list(reader)
 
 
+def spellings(address: str) -> set[str]:
+    """googlemail.com und gmail.com sind dasselbe Postfach."""
+    name, _, domain = address.rpartition("@")
+    return {f"{name}@gmail.com", f"{name}@googlemail.com"} if domain in ("gmail.com", "googlemail.com") else {address}
+
+
+def warn_unread(path: str, fields: list[str], rows: list[dict], read: list[str]) -> None:
+    """Spalten nennen, die Adressen enthalten, aber nicht als Adressspalte erkannt sind."""
+    missed = [f for f in fields if f not in read and any(ADDRESS.search(str(r.get(f) or "")) for r in rows)]
+    if missed:
+        print(f"WARNUNG: {path}: In {', '.join(missed)} stehen Adressen, die Spalte wird NICHT gelesen. "
+              f"Im CRM-Export mit --email-spalten angeben, in der Lead-Liste in E-Mail umbenennen.", file=sys.stderr)
+
 def hosts(cell: str | None) -> list[str]:
     """Alle Domains einer Zelle; Wörter ohne Domain-Form fallen weg."""
     found = (host_key(part) for part in re.split(r"[\s,;|<>\"']+", cell or ""))
@@ -163,7 +176,7 @@ def main() -> int:
 
     def take(address: str) -> None:
         if is_freemail(address):
-            emails.add(address)
+            emails.update(spellings(address))
         else:
             dom = host_key(address.split("@", 1)[1])
             if dom:
@@ -185,6 +198,7 @@ def main() -> int:
                   f"--email-spalten bzw. --domain-spalten setzen.", file=sys.stderr)
             return 2
         print(f"{path}: {len(rows)} Zeilen, gelesen aus {', '.join([*mail_cols, *web_cols])}")
+        warn_unread(path, fields, rows, [*mail_cols, *web_cols])
         skipped = []
         for number, row in enumerate(rows, 1):
             mails = [a for col in mail_cols + web_cols for a in addresses(row.get(col))]
@@ -211,7 +225,7 @@ def main() -> int:
 
     # Eine Adresse unter einer gesperrten Domain ist schon gesperrt.
     emails = {a for a in emails if not blocked(a.rsplit("@", 1)[1], domains)}
-    report = f"Sperrliste: {len(domains)} Domains, {len(emails)} einzelne Adressen (private Postfächer)"
+    report = f"Sperrliste: {len(domains)} Domains, {len({min(spellings(a)) for a in emails})} einzelne Adressen (private Postfächer)"
 
     if args.blocklist:
         with open(args.blocklist, "w", encoding="utf-8", newline="") as fh:
@@ -229,6 +243,7 @@ def main() -> int:
             print(f"FEHLER: {args.infile} hat keine Spalte für Adresse oder Website ({', '.join(fields)}). "
                   f"Nichts geprüft, keine Datei geschrieben.", file=sys.stderr)
             return 2
+        warn_unread(args.infile, fields, rows, [*mail_cols, *web_cols])
         # Ist nur shop.kunde.de bekannt, ist auch kunde.de derselbe Kunde.
         parents = {".".join(d.split(".")[i:]) for d in domains for i in range(1, d.count("."))}
         parents = {d for d in parents if not is_shared(d)}

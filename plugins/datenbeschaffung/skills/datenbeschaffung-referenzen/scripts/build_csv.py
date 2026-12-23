@@ -6,6 +6,8 @@
         [--uebergabe kontakt|email] [--verworfen verworfen.csv]
 
 --in nimmt ein Apify-Dataset (JSON) oder eine CSV (z. B. domains.csv aus process_serp.py).
+Die CSV braucht Kommas, UTF-8 und Spalten wie `email` und `website`. Eine Datei aus deutschem Excel
+(Semikolon, `E-Mail`, `Webseite`) vorher umwandeln, sonst gelten Leads mit Adresse als Leads ohne Adresse.
 
 Versteht die Feldnamen der gepinnten Actors (Maps: title/website/emails/phone/city/categoryName,
 totalScore/reviewsCount/placeId/reviewsTags/reviews/impressum; Outscraper: name/site/rating/
@@ -43,7 +45,8 @@ FIELDS = ["email", "firstName", "lastName", "company", "website", "phoneNumber",
           "kategorie", "quelle", "companyClean", "hinweis"]
 ROLE_PREFIXES = ("info@", "kontakt@", "office@", "mail@", "hallo@", "hello@", "service@",
                  "kontakt.", "buero@", "zentrale@", "post@")
-# Adressen, die nie die Versandadresse sein sollen, solange es eine andere gibt.
+# Diese Adressen kommen erst dran, wenn es unter derselben Domain keine andere gibt. Eine bewerbung@
+# der eigenen Domain geht trotzdem vor info@gmx.de oder der Adresse einer fremden Firma.
 UNWANTED_PREFIXES = ("bewerbung", "jobs@", "job@", "karriere@", "career", "ausbildung@",
                      "datenschutz@", "privacy@", "noreply", "no-reply", "rechnung", "buchhaltung@",
                      "invoice", "abuse@", "webmaster@", "presse@", "press@")
@@ -285,7 +288,8 @@ def normalize(row: dict) -> dict:
 
 def best_email(row: dict, host: str) -> str:
     """Versandadresse wählen: Adresse der eigenen Domain vor fremder (Webagentur, Portal),
-    persönliche vor Rollen-Adresse, Bewerbungs-/Datenschutz-Adressen nur ohne Alternative.
+    persönliche vor Rollen-Adresse, Bewerbungs-/Datenschutz-Adressen nur, wenn es unter
+    derselben Domain keine andere gibt.
     Das Impressum (Maps-Kontaktanreicherung) ist Ersatzquelle, aber nur mit eigener Domain oder
     Freemail (eine fremde Firmen-Domain im Impressum ist meist die Webagentur)."""
     candidates: list[str] = []
