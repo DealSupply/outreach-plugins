@@ -24,7 +24,7 @@
 
 - **Gemeinsame Tabelle:** Nutzer und KI arbeiten in derselben Tabelle, in einer Liste oder direkt in der Kampagne. Die Liste entsteht zuerst, der Nutzer bekommt den Link und sieht zu. Was er von Hand einträgt, bleibt stehen.
 - **Lücken mit einem Angebot:** Telefon, Ansprechpartner, E-Mail, Mitarbeiterzahl und Branche, Google-Bewertung, „Wirbt gerade“ und eine kostenlose Prüfung der Websites kommen aus einem Angebot (`quote_table_fill`). Ein Ja startet es, auf Wunsch zuerst mit fünf Leads. Welche Suchen es gibt, hängt vom Konto ab.
-- **Ein Ja im Chat genügt,** auch für Aufträge des Datenkatalogs. Mehrere Suchen laufen in einem Aufruf, passende Treffer kommen per Nummer in die Liste.
+- **Ein Ja im Chat genügt,** auch für Aufträge des Datenkatalogs. Ein einzelner Abruf kostet ohne andere Angabe höchstens 2 Credits. Mehrere Suchen laufen in einem Aufruf, passende Treffer kommen per Nummer in die Liste.
 - **Jede weitere Angabe** aus dem Datenkatalog lässt sich als Spalte füllen, etwa Follower. Eine schon bezahlte Antwort gilt 7 oder 30 Tage weiter. Noch einmal suchen kostet wieder, wenn dafür neu eingekauft wird.
 - **Funktioniert auch ohne die neue Tabelle:** Der Skill sieht zuerst nach, was das Konto kann. Fehlen Tabelle oder Datenkatalog, arbeitet er mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
 - **Anrufliste als Datei** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
