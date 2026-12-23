@@ -139,7 +139,7 @@ Die einzelnen Einträge zeigt `list_prospect_entries(search_id, outcome?, reason
 
 Die Leads liegen in der Liste der Suche. Verarbeitet werden sie erst in einer Kampagne. Den Nutzer fragen, ob und wohin:
 
-- `get_prospect_search_status` nennt vorab `hand_over_leads` (so viele würde eine Übergabe nehmen) und `hand_over_held_back` (so viele bleiben draußen).
+- `get_prospect_search_status` nennt vorab `hand_over_leads` (so viele würde eine Übergabe nehmen) und `hand_over_held_back` (so viele bleiben draußen). Nach einer Übergabe gelten beide Zahlen nur für die Kampagne der letzten Übergabe (`campaign`). Eine andere Kampagne bekommt die schon übergebenen Leads nicht, und `new_campaign_name` legt sie trotzdem leer an: das vorher sagen und nicht auf Verdacht eine zweite anlegen.
 - `hand_over_prospect_search(search_id, campaign_id)` für eine bestehende Kampagne (`list_campaigns`) oder `hand_over_prospect_search(search_id, new_campaign_name)` für eine neue. Genau eines von beiden. Kostet keine Credits.
 - Übergeben werden nur Leads mit Kontaktstatus `not_contacted`, die in keiner anderen Kampagne stecken. Die übrigen zählt `held_back`: dem Nutzer nennen, damit niemand doppelt angeschrieben wird. Ab MCP 4.62.0 nennt `held_back_by` den Grund in drei Gruppen, deren Summe `held_back` ist: `in_campaign` (schon in dieser Kampagne, aber kontaktiert oder auch in einer anderen), `contacted` (kontaktiert oder gesperrt), `other_campaign` (nie kontaktiert, aber in einer anderen Kampagne). Den Grund mitnennen; der Status trägt dieselben Gruppen vorab in `hand_over_held_back_by`.
 - Ab MCP 4.76.0 trägt die Antwort `address_search`: `leads` zählt die Leads der Suche in der Kampagne ohne Website und ohne E-Mail, `takeover_on` sagt, ob das Power-up E-Mail in der Qualifizierung der Kampagne an ist; ab MCP 4.93.0 dazu `available` (die Adresssuche ist für das Konto verfügbar) und `price` (Credits je gesetzter Adresse). Ist `leads` über 0, das dem Nutzer sagen (Abschnitt „Betriebe ohne eigene Website“); die Übergabe schaltet nichts ein.
@@ -234,10 +234,10 @@ Der Server antwortet mit `<code>: <Meldung>`.
 | `lead_mutation_busy` | Eine andere Änderung an den Leads läuft | kurz warten und wiederholen |
 | `workspace_mismatch`, `campaign_not_found`, `list_not_found` | Kampagne, Liste und Suche liegen nicht im selben Workspace oder sind unbekannt | Workspace prüfen (Skill `outreach`) |
 | `workspace_read_only` | Betrachter im Workspace | nur lesen; starten kann ein Mitglied oder Admin |
-| `prospect_search_not_found` | Suche unbekannt | `list_prospect_searches` |
+| `prospect_search_not_found` (Signal-Suche: `search_not_found`) | Suche unbekannt | `list_prospect_searches` bzw. `list_signal_searches` |
 | `signal_search_running` | Im Workspace läuft schon eine Signal-Suche | deren Stand zeigen, warten oder auf Wunsch abbrechen |
 | `budget_too_small` | Das Budget der Signal-Suche liegt unter `limits.min_budget` | Budget erhöhen, neues Angebot |
-| `validation_failed` | Eingabe ungültig | Eingabe nach der Meldung korrigieren |
+| `validation_failed`, oder „Invalid parameters“ ohne Code | Eingabe ungültig | Eingabe nach der Meldung korrigieren |
 
 ## Verwandt
 
