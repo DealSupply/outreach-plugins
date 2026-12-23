@@ -4,6 +4,8 @@
 #
 #   scripts/export-copy-kern.sh           kopiert den Kern ins Ziel
 #   scripts/export-copy-kern.sh --check   meldet nur Abweichungen (Exit-Code 1 bei Drift)
+#
+# Exit-Code 1 kommt auch, wenn beispiele.md die Prüfung nicht besteht. Exit-Code 2: Zielordner fehlt.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

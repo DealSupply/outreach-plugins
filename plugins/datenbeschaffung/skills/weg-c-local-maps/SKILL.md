@@ -34,7 +34,7 @@ kostet entsprechend; die Liste nicht mit Synonymen aufblähen.
 
 ## Schritt 2 — Pilot (Pflicht)
 
-Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`** (Maps-Kategorie). Vor Pilot, Wiederholung und Skalierung den aktuellen Tarif für Places, Filter, Kontaktfelder und Rezensionen prüfen. Nur ausdrücklich bestätigte Extras einschalten. Anzahl, Gebiet, Kategorie und harten Teildeckel je Suche innerhalb des genehmigten Gesamtbudgets festlegen. Übersteigt der Mindestdeckel den erlaubten Betrag, nicht starten. Beispiel mit beiden Extras:
+Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`** (Maps-Kategorie). Vor Pilot, Wiederholung und Skalierung den aktuellen Tarif für Places, Filter, Kontaktfelder und Rezensionen prüfen. Nur ausdrücklich bestätigte Extras einschalten. Anzahl, Gebiet, Kategorie und harten Teildeckel je Suche innerhalb des genehmigten Gesamtbudgets festlegen. Übersteigt der Mindestdeckel den erlaubten Betrag, nicht starten. Beispiel mit Kontaktsuche, ohne Rezensionen:
 
 ```json
 {
@@ -45,11 +45,7 @@ Actor: **Primär aus `../datenbeschaffung-referenzen/references/apify-actors.md`
   "website": "withWebsite",
   "skipClosedPlaces": true,
   "scrapeContacts": true,
-  "maxReviews": 10,
-  "reviewsSort": "newest",
-  "reviewsOrigin": "google",
-  "reviewsStartDate": "18 months",
-  "scrapeReviewsPersonalData": false
+  "maxReviews": 0
 }
 ```
 
@@ -58,14 +54,15 @@ Was die Felder bringen:
 - `scrapeContacts`: E-Mail, Telefon und Social-Links von der Website, dazu das Impressum mit
   Inhaber bzw. Geschäftsführer. Den Inhaber übernimmt `build_csv.py`; einen eigenen
   Entscheider-Lauf braucht es nicht.
-- `maxReviews: 10` mit `newest`: Etwa ein Drittel der Rezensionen hat keinen Text, zehn ergeben
-  meist die fünf Texte, die der Import nutzt. Bewertung und Anzahl kommen auch ohne diese Option
-  und kosten nichts extra; die Rezensions-Stichworte nur mit Rezensionen.
-- `reviewsStartDate: "18 months"`: Ältere Rezensionen nutzt die Plattform nicht als Einstieg. Mit
-  der Grenze kamen im Test weniger als halb so viele Rezensionen je Place (3,3 statt 7,7); bezahlt
-  werden auch Rezensionen ohne Text und der Aufschlag für die Ortsdetails.
-- `scrapeReviewsPersonalData: false`: keine Namen und Profile der Verfasser. Sie dürfen nicht in die
-  Liste und werden auch nicht gebraucht.
+- `maxReviews: 0`: Rezensionen kosten extra und sind deshalb aus. Mit DealSupply liest die Recherche im
+  Server-Lauf die Google-Bewertungen selbst, im Preis enthalten; die `place_id` reicht dafür. Bewertung
+  und Anzahl kommen auch ohne diese Option.
+- **Rezensionstexte nur** für den Abo-Lauf, ohne DealSupply oder wenn die Google-Bewertungen in der Kampagne
+  aus sind: Aufpreis nennen und erst nach dem Ja `"maxReviews": 10, "reviewsSort": "newest",
+  "reviewsOrigin": "google", "reviewsStartDate": "18 months", "scrapeReviewsPersonalData": false` setzen.
+  Etwa ein Drittel der Rezensionen hat keinen Text, zehn ergeben meist die fünf Texte, die der Import nutzt.
+  Bezahlt werden auch Rezensionen ohne Text und der Aufschlag für die Ortsdetails. Namen und Profile der
+  Verfasser dürfen nicht in die Liste.
 - Nicht einschalten: die Zusätze für Business-Leads (Entscheider), E-Mail-Verifizierung, Social-
   Profile, Bilder. Begründung und Preise in `datenumfang.md`.
 
