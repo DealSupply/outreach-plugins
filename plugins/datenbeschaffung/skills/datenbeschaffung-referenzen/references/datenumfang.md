@@ -16,7 +16,8 @@
 |---|---|
 | Qualifizierung | Startseite, Kontakt- und Angebotsseite, Screenshots mobil und Desktop. Importierte Kategorie, Bewertung, Reichweite und Ort nutzt sie als Hilfsevidenz. |
 | Recherche | 3 bis 20 Seiten der Website, je nach Recherche-Tiefe der Kampagne (`quick` 3 bis 5, `standard` 8 bis 12, `deep` 10 bis 20); das Impressum ist Pflicht. Findet den Ansprechpartner mit Rolle und ersetzt eine Rollen-Adresse (info@) durch die persönliche Adresse, wenn sie eine findet. Dazu 2, 3 oder 5 Websuchen (Register, Bewertungen, Presse). |
-| Nicht | Google Maps und Google-Bewertungen abrufen, LinkedIn, Instagram, Shop-Technologie, Daten von Verkaufsplattformen. Was davon in die Mail soll, muss mit dem Import kommen. |
+| Google-Bewertungen | Im Server-Lauf liest die Recherche die neuesten Google-Rezensionen selbst, im Preis enthalten und ab Werk an. Am sichersten mit `place_id`, sonst über Name und Ort. Im Abo-Lauf nicht. |
+| Nicht | LinkedIn, Instagram, Shop-Technologie, Daten von Verkaufsplattformen. Was davon in die Mail soll, muss mit dem Import kommen. |
 
 Daraus folgt:
 
@@ -24,7 +25,8 @@ Daraus folgt:
   Firmenbeschreibungen von der Website. Das macht die Recherche, und sie prüft es auch.
 - **Immer beschaffen:** die Liste selbst (wer gehört zur Zielgruppe), je Lead eine E-Mail-Adresse
   **oder** die eigene Website (ab MCP 4.0.0; ohne Adresse sucht die Recherche sie) und alles,
-  was nur auf der Quelle steht und einen Einstieg trägt: Google-Bewertungen und Rezensionen,
+  was nur auf der Quelle steht und einen Einstieg trägt: bei Google Maps `place_id`, Schnitt und Anzahl der
+  Bewertungen (Rezensionstexte nur für den Abo-Lauf oder ohne DealSupply kaufen),
   Follower und Bio, Plattform-Bewertung, Shop-Technologie.
 
 ## Pflichtfelder je Lead
@@ -41,7 +43,7 @@ Daraus folgt:
 
 | Quelle | Spalten | Was es kostet | Warum |
 |---|---|---|---|
-| **Google Maps** (Weg C, Outscraper) | `rating`, `reviews_count`, `place_id`, `reviews_tags`, `kategorie`, `google_rezensionstexte` (5 neueste mit Text), `inhaber` und `inhaber_rolle` aus dem Impressum | Bewertung und Anzahl sind im Grundpreis. Stichworte und Rezensionstexte kommen mit den Ortsdetails: rund 0,2 bis 0,3 Cent je Lead (0,00105 $ Ortsdetails plus 0,00026 $ je Rezension, Stufe GOLD); mit `reviewsStartDate: "18 months"` nur für Rezensionen, die die Plattform nutzt, etwa halb so viele. Der Inhaber steckt in der Kontaktanreicherung, die ohnehin läuft. | Die Recherche sucht nicht mehr selbst nach Bewertungen, wenn Rezensionstexte importiert sind (eine Websuche weniger, rund 0,7 Cent plus Tokens). Ohne Import fand sie im Praxistest bei 43 % der Leads keinen Rezensionstext. Bewertung ab 30 Rezensionen und 4,5 Sternen ist ein bewährter Einstieg. |
+| **Google Maps** (Weg C, Outscraper) | `rating`, `reviews_count`, `place_id`, `reviews_tags`, `kategorie`, `google_rezensionstexte` (5 neueste mit Text), `inhaber` und `inhaber_rolle` aus dem Impressum | Bewertung und Anzahl sind im Grundpreis. Stichworte und Rezensionstexte kommen mit den Ortsdetails: rund 0,2 bis 0,3 Cent je Lead (0,00105 $ Ortsdetails plus 0,00026 $ je Rezension, Stufe GOLD); mit `reviewsStartDate: "18 months"` nur für Rezensionen, die die Plattform nutzt, etwa halb so viele. Der Inhaber steckt in der Kontaktanreicherung, die ohnehin läuft. | Im Server-Lauf liest die Recherche die Rezensionen selbst, im Preis enthalten. Dafür reicht die `place_id`; gekaufte Rezensionstexte machen den Lauf nicht billiger. Sie lohnen für den Abo-Lauf, ohne DealSupply oder wenn die Google-Bewertungen in der Kampagne aus sind. Bewertung ab 30 Rezensionen und 4,5 Sternen ist ein bewährter Einstieg. |
 | **LinkedIn** (Weg D) | `firstName`, `lastName`, `position`, `headline`, `linkedin_url`, `connections` | im Profilpreis | Die Plattform liest LinkedIn nicht. |
 | **Instagram** (Weg D) | `instagram_url`, `follower`, `bio`, `link_typ`, `gefunden_via_hashtag` | im Profilpreis | Die Plattform liest Instagram nicht; Follower und Bio sind der Einstieg. |
 | **Verkaufsplattformen** (Weg E) | `plattform`, `seller_url`, `bewertung`, `bewertungen_anzahl`, `verkaeufe`, `kategorie` | im Actor-Preis | Plattform-Bewertung und Verkäufe stehen nicht auf der eigenen Website. |
@@ -78,8 +80,8 @@ Was eine Lücke kostet:
 | Weg | Kosten je Lead |
 |---|---|
 | Impressum-Actor vorab (`impressum-enrichment`) | rund 0,2 Cent je Domain plus Startgebühr, Batches ab etwa 50 Domains (`kosten.md`) |
-| DealSupply-Server-Lauf | Qualifizierung plus Recherche, rund 2 bis 3 Cent je Lead, auch wenn am Ende keine Adresse kommt; dazu ein Platz im Lead-Kontingent |
-| Abo-Lauf | kein Geld, aber Abo-Kontingent je Lead |
+| DealSupply-Server-Lauf | Qualifizierung plus Recherche in Credits, auch wenn am Ende keine Adresse kommt: im Standardmodell etwa 0,65 (`basis`), 0,9 (`smart`) oder 1,9 (`deep`) je Lead, ein aussortierter Lead 0,25. Bezahlte Power-ups kommen dazu. Verbindlich ist das Angebot von `quote_lead_run`. Dazu ein Platz im Lead-Kontingent |
+| Abo-Lauf | Abo-Kontingent je Lead, keine Credits für die KI. Eingeschaltete bezahlte Power-ups kosten auch hier Credits |
 
 Entscheidung, jeweils mit dem Nutzer:
 
@@ -114,7 +116,7 @@ aussprechen:
 | Liste | Empfehlung |
 |---|---|
 | Lokale Betriebe mit Website und Rezensionstexten | `basis`: Impressum, Startseite und Rezensionen reichen für Anrede und Einstieg. |
-| Kleine Firmen ohne Rezensionen, oder viele Leads ohne Adresse | `smart`: Fehlt die Adresse auf der Website, sucht die Recherche einmal gezielt nach dem Impressum. |
+| Kleine Firmen ohne Rezensionen, oder viele Leads ohne Adresse | `smart`: Fehlt nach der Website ein guter Aufhänger, sucht die Recherche einmal im Web, meist nach Bewertungen. Eine fehlende Adresse sucht sie nicht eigens, dafür lohnt der Aufpreis gegenüber `basis` nicht. |
 | Größere Firmen, die Informationen von Drittquellen brauchen | `deep` |
 
 Die Empfehlung ändert nichts von selbst; der Nutzer entscheidet in der Kampagne. Die Tiefe steuert

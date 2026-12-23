@@ -24,8 +24,12 @@ python3 ../datenbeschaffung-referenzen/scripts/dedup.py --index bestand-index.js
 Der Index gilt nur für den Workspace, aus dem er stammt. Wird in einen anderen Workspace importiert,
 dort neu ziehen.
 
+Ein Aufruf liefert höchstens 10.000 Leads. Ist `remaining` größer als 0, mit `offset` weiterlesen und alle
+Einträge in einer Datei zusammenführen. Sonst fehlen bekannte und gesperrte Leads im Abgleich.
+
 `dedup.py` entfernt: exakte E-Mail-Treffer (inkl. secondaryEmails),
-`do_not_contact`-Leads (hart, landen in einer eigenen Report-Zeile) und Zeilen ohne E-Mail, deren
+`do_not_contact`-Leads (hart, landen in einer eigenen Report-Zeile; auch jede neue Zeile, deren Website
+oder Firmenadresse zu einem gesperrten Lead gehört, samt Subdomains) und Zeilen ohne E-Mail, deren
 Website-Host schon ein Lead ohne E-Mail im Bestand trägt (derselbe Lead, nur bei exakt gleichem
 Host). Domains vergleicht es wie `check_leads_exist` nach ganzen Labels (ohne `www.`, Umlaut-Domains
 als Punycode): `mueller.de` trifft nie `baeckerei-mueller.de`, ein Bestands-Lead auf
@@ -53,8 +57,11 @@ ohne Adresse prüfen (ab MCP 4.0.0). Für eine Zeile ohne E-Mail ist ein Domain-
 bekannt“ (Warnung, kein Ausschluss). Liefert der Server kein `match_kind` (älterer Server,
 Teilstring-Vergleich), selbst nachprüfen: derselbe Lead nur, wenn der Host der `website` des
 Treffers (ohne `www.`) gleich der geprüften Domain ist.
-Ergebnis dem Nutzer zeigen: „X neu, Y schon im Bestand (werden nur verlinkt), Z do_not_contact
-(werden nie angeschrieben)."
+**Treffer mit `do_not_contact` vor dem Import aus der Liste nehmen.** Der Import erkennt gesperrte Leads nur an
+ihrer eigenen und ihrer Versandadresse. Bei einer weiteren Adresse oder der zweiten Person der Firma kann sonst
+ein neuer Lead entstehen, der angeschrieben wird.
+Ergebnis dem Nutzer zeigen: „X neu, Y schon im Bestand (werden nur verlinkt), Z gesperrt (aus der Liste
+genommen).“
 
 ### 2. Liste anlegen — mit Herkunft
 
@@ -146,7 +153,8 @@ Tool höchstens 1000 Leads je Aufruf (sonst `limit_reached`); größere Listen i
 verlinken (siehe `outreach-lists`). Die Oberfläche kennt Listen noch nicht, eine Liste lässt sich
 dort nicht ganz einer Kampagne zuordnen. Danach startet
 `start_lead_run` die Qualifizierung nach einem Preis-Angebot (`quote_lead_run`), oder die Leads laufen
-als Abo-Lauf ohne Credits. NICHT automatisch, der Nutzer entscheidet.
+als Abo-Lauf. Dort kostet die KI keine Credits, eingeschaltete bezahlte Power-ups aber schon
+(`run_power_up` bucht jeden Aufruf sofort). NICHT automatisch, der Nutzer entscheidet.
 
 ### 5. Aufräumen nach Test-Läufen
 
@@ -160,6 +168,9 @@ Gelöscht werden nur nie kontaktierte Leads ohne Kampagne und ohne andere Liste 
 entkoppelt und gemeldet. Das gibt auch die Plätze im Lead-Limit sofort wieder frei; schon gebuchte
 Credits für gelöschte Leads werden nicht erstattet.
 
+**Nur nach ausdrücklichem Ja des Nutzers.** Das Löschen ist endgültig. Es trifft auch Leads, die schon vor dem
+Import im Bestand waren, wenn sie unkontaktiert sind und in keiner Kampagne und keiner anderen Liste stehen.
+
 ## CSV-Fallback (DealSupply-Konto, aber kein MCP verbunden)
 
 Ohne DealSupply-Konto gilt dieser Abschnitt nicht: Dann endet der Lauf mit einer Datei für
@@ -172,3 +183,5 @@ Zeilen mit Grund im Ergebnis). Läuft die App noch mit einem älteren Server (un
 Übergabe-CSV mit `build_csv.py --uebergabe email` bauen.
 Der Vorab-Abgleich entfällt dann — im Bericht ausdrücklich sagen, dass Duplikate erst der
 App-Import abfängt und `do_not_contact` NICHT vorab geprüft werden konnte.
+Der App-Import erkennt gesperrte Leads nur an ihrer eigenen und ihrer Versandadresse. Bekannte Abmeldungen
+deshalb vorher aus der Datei nehmen.

@@ -7,9 +7,10 @@
 >
 > **Was „GOLD-Tier" heißt:** Apify staffelt die Pay-per-Event-Preise nach Konto-Tier
 > (FREE/BRONZE/SILVER/GOLD — abhängig vom Monatsumsatz). Diese Tabelle nennt GOLD-Preise;
-> **Free-/Starter-Konten zahlen je Einheit MEHR** (teils 20–50 %). Bei der Pflicht-Kostennennung
-> für einen Neukunden deshalb dazusagen: „Zahlen sind GOLD-Tier — dein Konto zahlt anfangs etwas
-> mehr; das eigene Tier steht in der Apify-Konsole unter Billing."
+> **Im kostenlosen Plan kostet Google Maps etwa das Doppelte bis knapp Dreifache, das Prüfen von Adressen ein
+> Vielfaches** (Tabellen unten). Bei der Pflicht-Kostennennung für einen Neukunden deshalb dazusagen:
+> „Die Zahlen gelten für die höchste Preisstufe. Dein Konto zahlt mehr, im kostenlosen Plan deutlich mehr.
+> Deine Stufe steht in der Apify-Konsole unter Billing.“ Dann mit der Stufe des Kunden rechnen.
 
 ## Belegte Ist-Kosten
 

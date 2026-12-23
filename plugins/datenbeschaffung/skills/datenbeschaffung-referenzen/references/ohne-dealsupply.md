@@ -19,6 +19,11 @@ in Instantly (oder ein anderes Versandtool)?“ Auch mit DealSupply-Konto darf d
 Instantly-Datei wählen; dann gelten die Regeln hier, und der Bestandsabgleich aus DealSupply läuft
 trotzdem vorher, wenn die Verbindung steht.
 
+**Mit DealSupply-Konto dazusagen:** Leads, die direkt nach Instantly gehen, stehen nicht in DealSupply. Kommen sie
+später dort hinein, gelten sie erst einmal als neu und können noch einmal angeschrieben werden. Deshalb nach so
+einem Import und vor der ersten Freigabe die Angeschriebenen mit `mark_leads_contacted` eintragen, Abgemeldete mit
+`status="do_not_contact"`, und `unmatched_emails` prüfen.
+
 ## Was du ohne DealSupply brauchst
 
 | Was | Warum |
@@ -74,6 +79,10 @@ python3 ../datenbeschaffung-referenzen/scripts/sperrliste.py --crm kunden.csv [-
 - Firmenadressen werden zur **Domain** (sperrt die ganze Firma), private Postfächer (gmail.com,
   gmx.de …) bleiben einzelne Adressen (Kap. 9: „Domain immer, wenn eine Firmenadresse da ist“).
 - `--in/--out` nimmt gesperrte Zeilen aus der eigenen Liste, auch Subdomains der gesperrten Firma.
+  Ein Treffer in einer Adresse oder Website genügt, dann fällt die ganze Zeile weg.
+- Dateien aus deutschem Excel (Semikolon, Spalten wie `E-Mail` und `Webseite`) liest das Skript direkt.
+- **Jede WARNUNG dem Nutzer zeigen.** Kunden ohne Adresse und ohne Website kann das Skript nicht sperren,
+  es nennt ihre Zeilen. Diese von Hand klären, bevor eine Mail hinausgeht.
 - Vor dem bezahlten Anreichern laufen lassen, die Domains zusätzlich in die Query-Ausschlüsse geben.
 - Die Abmeldungen und Beschwerden aus Instantly beim nächsten Lauf als weiteren Export mitgeben.
 

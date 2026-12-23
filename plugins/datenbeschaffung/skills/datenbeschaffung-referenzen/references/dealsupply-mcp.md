@@ -26,8 +26,9 @@ sobald eine Zeile ohne gültige E-Mail dabei ist. Welcher Kontrakt gilt, entsche
   optional in eine Liste (`create_list`, `list_id`).
 - Kosten fallen beim Anbieter an. DealSupply erfasst sie nicht; wer sie festhalten will, trägt sie in
   `source` der Liste ein (`costUsd`).
-- Import und Listen kosten in DealSupply keine Credits; Credits kostet nur die KI-Verarbeitung im
-  Server-Lauf (`start_lead_run`). Jeder neue Lead belegt aber einen Platz im Lead-Limit des Plans.
+- Import und Listen kosten in DealSupply keine Credits. Credits kosten die KI-Verarbeitung im
+  Server-Lauf (`start_lead_run`), Leads finden, die Personensuche und bezahlte Zusätze wie E-Mail-Check,
+  E-Mail-Suche und Werbe-Check. Vorher immer den Preis zeigen und ein Ja einholen. Jeder neue Lead belegt aber einen Platz im Lead-Limit des Plans.
 - Es gibt keinen Probelauf als Produktfunktion. Der Pilot ist ein kleiner, freigegebener Scrape beim
   Anbieter.
 
@@ -155,6 +156,11 @@ Antwort: `email_matches[]` (`query`, `lead_id`, `email`, `contact_status`, `in_c
 `contact_status`, `match_kind`) und `summary` mit `emails_checked`, `emails_found`, `emails_new`,
 `domains_checked`, `domains_matched`, `do_not_contact_hits`, `truncated`. Vor bezahlter Anreicherung und noch einmal unmittelbar vor
 `import_leads` ausführen. `do_not_contact`-Leads niemals in eine Kampagne importieren.
+Treffer mit `contact_status: do_not_contact` vor jedem Import aus der Liste nehmen, auch ohne Kampagne.
+Der Import erkennt einen gesperrten Lead nur an seiner eigenen und seiner Versandadresse. Steht die
+Adresse dort nur als weitere Adresse (`matched_via: secondary`) oder gehört sie der zweiten Person der
+Firma (`second_person`), kann sonst ein neuer Lead entstehen, der angeschrieben wird. Eine abweichende
+Versandadresse findet umgekehrt nur der Import, nicht diese Prüfung.
 
 ### export_leads
 
@@ -263,6 +269,8 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
   eine, wird sie Versand- und Identitätsadresse. Findet sie keine, scheidet der Lead aus
   (`no_contact_email`) und bekommt nie eine Mail. Bis dahin kostet er Qualifizierung und Recherche
   und belegt einen Platz im Lead-Kontingent.
+  Ist in der Kampagne der E-Mail-Check an, kommen dessen Kosten dazu, zum Beispiel 1 Credit für eine
+  gefundene und bestätigte Adresse. `quote_lead_run` zeigt den Preis vorher.
 - Eine ungültige E-Mail neben einer brauchbaren Website wird verworfen, der Lead kommt ohne E-Mail
   rein (Hinweis `invalid_email_ignored`).
 - Zeilen ohne E-Mail werden über die Website (Host) dedupliziert: Eine zweite Zeile mit derselben
@@ -374,6 +382,19 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
   `exported_to_instantly` setzt nur der Instantly-Push. Leads ohne E-Mail nur über `lead_ids`. Nicht gefundene Einträge stehen in
   `unmatched_emails` beziehungsweise `unmatched_lead_ids`. Dient dazu, extern kontaktierte Leads
   abzugleichen, damit niemand doppelt angeschrieben wird.
+  **Der Status stoppt keine laufende Sequenz in Instantly,** auch `do_not_contact` nicht. Wer dort schon eine
+  Mail bekommen hat, bekommt weiter Folgemails. Deshalb den Kontakt zuerst in Instantly stoppen oder
+  entfernen (unter der Versandadresse, bei zwei Personen je Firma auch Person 2), dann hier sperren. Das dem
+  Nutzer jedes Mal sagen. Wer übergeben ist, aber noch keine Mail hat: Ab MCP 4.112.0 nennt die Antwort dafür
+  `removal_jobs`. Jeden Job mit `get_job_status` prüfen. Endet er mit `failed` oder nennt er Leads, die bleiben,
+  diese in Instantly von Hand entfernen.
+  **`emails` findet nicht jeden Lead:** Gesucht wird nur nach der eigenen Adresse des Leads und der von Person 2,
+  nicht nach einer abweichenden Versandadresse. Die Antwort sagt trotzdem `success`. Was in `unmatched_emails`
+  steht, ist nicht gesperrt (die Liste nennt höchstens 50, die ganze Zahl steht in `unmatched`). Diese Leads mit
+  `search_leads(filter={"v":1,"search":"<Adresse>"})` suchen und mit `lead_ids` wiederholen.
+  **`source` immer mitgeben** (woher der Kontakt stammt), sonst überschreibt „mcp“ die Herkunft. Leads, deren
+  Herkunft mit `instantly:` beginnt, nicht noch einmal auf `contacted` setzen, sondern `sync_instantly` für ihre
+  Kampagne aufrufen. Sonst kann der Schutz verloren gehen, der sie vor dem Zurücksetzen bewahrt.
   Zurückgesetzt werden nur kontaktierte Leads ohne Reaktion (keine Antwort, kein Interesse, keine
   Abmeldung, kein Bounce) und mit beendeter Instantly-Sequenz. Ein zurückgesetzter Lead bekommt
   beim nächsten `start_lead_run` neue Recherche und neue E-Mail, braucht eine neue Freigabe und
@@ -391,6 +412,9 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
   angeschrieben, die zu keinem Lead des Kontos gehört, bleiben sie gesperrt, und das Ergebnis nennt sie und zählt die
   unbekannten Adressen. Vor 4.23.0
   stehen exportierte Leads als `exported` in `reset_blocked`.
+  **Vor dem Zurücksetzen eigens fragen:** Die Leads sind danach wieder anschreibbar. Bei schon angeschriebenen
+  Leads kosten Recherche und E-Mail im nächsten Server-Lauf noch einmal Credits. Zahl der Leads nennen und erst
+  nach einem Ja `confirm_reset=true` setzen.
 
 ## Aufräumen
 
@@ -405,6 +429,9 @@ rückgängig und gibt die Plätze im Lead-Limit sofort wieder frei; schon gebuch
 gelöschte Leads werden nicht erstattet. Antwort: `deleted_list`,
 `leads_deleted`, `leads_detached`. Das Löschen von Leads ist unwiderruflich: nur auf ausdrücklichen
 Wunsch. `lead_mutation_busy` meldet `add_leads_to_campaign` schon auf älteren Servern.
+Vor dem Ja dazusagen: Gelöscht werden auch Leads, die schon vor diesem Import im Bestand waren, wenn sie
+unkontaktiert sind und in keiner Kampagne und keiner anderen Liste stehen. Leads, die schon als Datei oder nach
+Instantly exportiert wurden, bleiben. Auch ohne `delete_leads` ist die Liste sofort weg, ohne Rückfrage.
 
 ## Ausscheiden ohne Adresse
 
@@ -424,5 +451,5 @@ Nach dem Import: Liste prüfen (`get_list`), auf Wunsch einer bestätigten Kampa
 Lauf kostet Credits und startet nie von selbst. `start_lead_run` nimmt keine `list_id`; die Auswahl der Leads
 erfolgt über die Kampagne, ab MCP 4.32.0 auch über einen Filter oder eine Ansicht der Kampagne
 (`outreach-pipeline`). Vorher aktive Lead-Läufe prüfen (`list_lead_runs`). Der KI-Lauf kostet
-Credits je Lead, vorher zeigt `quote_lead_run` den Preis; im Abo-Lauf kostet er
-keine Credits. Beides ist getrennt vom Scrape beim Anbieter abzustimmen.
+Credits je Lead, vorher zeigt `quote_lead_run` den Preis. Im Abo-Lauf kostet die KI keine Credits,
+eingeschaltete bezahlte Power-ups aber schon: `run_power_up` bucht jeden Aufruf sofort. Vorher fragen. Beides ist getrennt vom Scrape beim Anbieter abzustimmen.
