@@ -33,7 +33,9 @@ Netlify hat einen offiziellen Connector (MCP-Server `https://netlify-mcp.netlify
 - **Claude Code:** `claude mcp add --transport http netlify https://netlify-mcp.netlify.app/mcp`,
   danach `/mcp` zum Anmelden.
 
-Damit kann die KI ein Projekt anlegen und die Dateien direkt veröffentlichen. Vor dem Veröffentlichen Erst nach seinem Ja zu genau dieser Vorschau veröffentlichen, auch bei jeder Aktualisierung.
+Damit kann die KI ein Projekt anlegen und die Dateien direkt veröffentlichen. Vor dem Veröffentlichen
+den Projektnamen nach dem Schema unten setzen und dem Nutzer zeigen, was veröffentlicht wird.
+Erst nach seinem Ja zu genau dieser Vorschau veröffentlichen, auch bei jeder Aktualisierung.
 Ob der Connector in claude.ai Dateien ohne lokalen Ordner hochladen kann, beim ersten Mal prüfen;
 klappt es nicht, Netlify Drop nehmen.
 
@@ -46,7 +48,7 @@ npx netlify-cli deploy --create-site <projektname> --dir <ordner> --prod
 npx netlify-cli deploy --dir <ordner> --prod --site <projektname>
 ```
 
-Die Befehle vor dem Ausführen nennen. Melden die Optionen einen Fehler (Versionen ändern sich), `--prod` stellt die Seite sofort öffentlich ins Netz. Deshalb Ordner, Adresse und mögliche Kosten zeigen und erst nach einem Ja ausführen.
+Die Befehle vor dem Ausführen nennen. `--prod` stellt die Seite sofort öffentlich ins Netz. Deshalb Ordner, Adresse und mögliche Kosten zeigen und erst nach einem Ja ausführen. Melden die Optionen einen Fehler (Versionen ändern sich),
 `npx netlify-cli deploy --help` lesen und anpassen, nicht raten.
 
 ## Pflicht in jeder Demo
