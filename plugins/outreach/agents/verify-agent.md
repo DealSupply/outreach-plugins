@@ -41,7 +41,8 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
    `angleWritten` (`chance` oder `lob`); ohne Winkel und nach einer Änderung von Hand ist es `null`. Eine Zeile mit `fallback: true` (ohne eigene
    Zeile zusätzlich `notStored: true`) ist nur bei vorhandener Hauptvariante A eine weitere Intro-Variante im Rückfall: Sie zeigt den
    aktuellen Text von Variante A (erste Intro-Variable, meist `intro`) und wird mit ihr geprüft. Kein
-   fehlender Wert, und dass sie gleich lautet wie Variante A, ist kein Befund.   Auch eine Betreff-Variante ohne eigenen Text trägt `fallback: true` und zeigt den aktuellen Betreff von Variante A (unten „Betreff B“).
+   fehlender Wert, und dass sie gleich lautet wie Variante A, ist kein Befund.
+   Auch eine Betreff-Variante ohne eigenen Text trägt `fallback: true` und zeigt den aktuellen Betreff von Variante A (unten „Betreff B“).
    Ab MCP 4.11.0: Eine Zeile mit `offerRole` ist ein Angebotsblock. Mit `templateState: template` steht
    dort die Vorlage des Schwerpunkts (`offerFocus` nennt ihn), ein Serverwert: kein Befund zu Wortlaut oder
    Länge, nur prüfen, ob der Schwerpunkt zum Lead passt. Mit `adapted` hat das Modell den Block angepasst
@@ -91,7 +92,8 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
    | AUSGABE | OUTPUT |
    | RANGFOLGE | PRECEDENCE |
    | ZWEITE PERSON | SECOND PERSON |
-   | CHANCE-WINKEL | OPPORTUNITY ANGLE |   | ANREDE UND BEGRÜSSUNG | GREETING |
+   | CHANCE-WINKEL | OPPORTUNITY ANGLE |
+   | ANREDE UND BEGRÜSSUNG | GREETING |
 
    In `grund` den Blocknamen nennen, wie er im `systemPrompt` des Leads steht.
    **Englische Kampagne** (`campaign.language` bzw. `lead.emailGeneration.language` ist `en`): Alle Variablen

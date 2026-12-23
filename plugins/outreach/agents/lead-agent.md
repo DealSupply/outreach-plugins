@@ -55,6 +55,8 @@ Darum je Stufe einmal aufrufen:
 - Schritt 4: `get_lead_data(campaign_id, lead_id, stage="email")` IMMER neu, nach dem Schreiben der
   Recherche: `lead.emailGeneration.systemPrompt` enthält die Recherche so, wie sie beim Aufruf gespeichert war.
   Eine Antwort von vor deiner Recherche hat sie leer oder veraltet (Anker, Website-Befund, Angebotswahl).
+  Im `systemPrompt` steht ein Auszug der Recherche, lange Berichte sind dort gekürzt. Der ganze Bericht steht in
+  derselben Antwort unter `lead.research.text`; für die Wahl der Aufhänger diesen lesen.
 - Lehnt der Server `stage` ab (älterer Server), ohne `stage` aufrufen und vor Schritt 4 trotzdem neu laden.
 
 Nach jedem Aufruf prüfen, dass `lead.id` und
@@ -69,7 +71,7 @@ Schritt 2 ausführen und das Urteil schreiben, sonst bleibt der Lead in der Qual
 und wird bei jedem Lauf erneut vergeben. Danach
 `OK lead=<id> fit=<…> recherche=vorhanden mail=übersprungen grund=keine-adresse aufhänger=-` melden.
 
-**Winkel je KI-Variable:** Jede Variable in `lead.emailGeneration.variables` kann ein `angle` tragen (null wie bisher,
+**Winkel je KI-Variable:** Jede Variable in `lead.emailGeneration.variables` kann ein `angle` tragen (`null`, `lob` oder
 `chance` für das Intro einer weiteren Variante der ersten Mail, etwa `intro_chance`). Jeder Lead bekommt alle
 Variablen; welche Variante er bekommt, entscheidet Instantly beim Versand. Für welche
 Variablen der Block CHANCE-WINKEL gilt, sagt er selbst in `lead.emailGeneration.systemPrompt`.
@@ -106,12 +108,15 @@ gelten immer.
     Ohne konkreten Grund keine Ablehnung.
   - `mid_qualified`: passt, aber die Evidenz ist dünn oder unsicher, oder nur teilweise Überschneidung.
     Im Zweifel durchlassen: Unsicherheit oder „passt halbwegs“ ist nie ein Ablehnungsgrund.
+    Dass die Firma das Angebot scheinbar nicht braucht oder schon etwas Ähnliches hat (gute Website, Agentur, volles
+    Auftragsbuch), ist nie ein Ausschluss und senkt die Stufe nicht, außer die Kampagne nennt genau das als Ausschlussgrund.
   - `qualified`: Fit positiv belegt, nicht nur keine No-Gos; `highly_qualified`: besonders starker Fit.
   - Nur Importdaten (keine Website-Evidenz): passen sie, höchstens `mid_qualified` und „nur Importdaten“
     in der Zusammenfassung. Passen sie erkennbar nicht oder spräche nur aus ihnen ein Ausschlussgrund:
     KEIN Urteil schreiben (ohne Website-Evidenz zählt eine Ablehnung nicht als Urteil, der Server-Lauf
     lässt den Lead dann ebenfalls offen), hier aufhören und
     `OK lead=<id> fit=offen recherche=übersprungen mail=übersprungen grund=nur-importdaten aufhänger=-` melden.
+    Ist die Zusammenfassung englisch, lautet der Hinweis „import data only“ statt „nur Importdaten“.
   - Geschmacksurteile (hässliche Website, wenig Inhalt) sind nie ein Disqualifier, außer die Kampagne sagt es.
   - Score passend (0–39 | 40–59 | 60–79 | 80–100).
 - Speichern: `write_lead_details(campaign_id, lead_id, fields={qualificationStatus: "completed",
@@ -177,6 +182,8 @@ gelten immer.
   ist ein Näherungswert (bei Handwerk und Praxen oft zu niedrig): nie als genaue Zahl in eine Mail.
   Ein Wert mit `source: manual` (ab MCP 4.110.0) ist von Hand gesetzt: Er gilt vor allem, was du selbst findest;
   einen Fund unter `conflict` nie verwenden.
+  Ab MCP 4.90.0 können auch `revenueUsd` (Jahresumsatz in US-Dollar) und `industry` (Branche, englisch) dabei sein.
+  Aus der Datenbank sind beide nur Richtwerte: nie als genaue Angabe in eine Mail.
 - Personen-Leads (ab MCP 4.16.0): Trägt der Lead `lead.personKey`, ist er eine Person aus der
   Personensuche. `website` ist die der Firma, mehrere Personen derselben Firma sind getrennte Leads; die
   Mail geht an genau diese Person.
@@ -194,6 +201,9 @@ gelten immer.
 - Sperrliste der Kampagne (in den Research-Vorgaben oder im `intro`-Prompt) beachten: gesperrte
   Standardleistungen nie als Aufhänger vormerken, außer als Lob aus Bewertungstexten. Ebenso nichts,
   was auf zehn andere Betriebe derselben Branche in der Stadt passt (Austauschtest).
+- Nennt `lead.mapsRankSummary` Suchbegriffe, gehört der Rang in eine Zeile unter „## Recherche-Details“, die mit
+  „Google-Maps-Rang (kein Anker für eine Mail):“ beginnt: Suchbegriff, Ort, Stufe (etwa Top 10, nie die Platzzahl),
+  Datum und Quelle „Google Maps, Suche nach <Suchbegriff> in <Ort>“.
 - Bericht nur mit Ergebnissen über die Firma, in Alltagssprache und mit Quelle; er erscheint für Kunden in der Lead-Ansicht. `anchorRules`, `campaignFrame` und `researchTier` sind Arbeitsanweisungen: weder ihre Namen (MINDESTSTÄRKE, Bedingung (a) bis (d), Austauschtest, Sperrliste, Ersatzsatz, Prüfaufträge) noch ihre Inhalte stehen im Bericht, also keine Schwellen („ab 30 Bewertungen“), keine Abwägung, ob ein Anker trägt, keine Abhakliste der Ausschlussgründe („kein Franchise, keine Klinik“; stattdessen die Tatsache: „Einzelpraxis mit drei Behandlerinnen“), kein Seitenbudget, keine Recherche-Stufe, keine Herkunft „aus der Vorqualifizierung“: Quelle ist die Seite oder Plattform (URL, Impressum, Google-Profil, Import), nie ein Arbeitsschritt wie Vorqualifizierung oder Recherche, kein Prüfstatus von Adressen, keine Suchvorlage mit Platzhaltern (nur die tatsächlichen Suchwörter). Probe für jeden Satz: Liest der Inhaber ihn als Aussage über seine Firma? Superlative und Vergleiche mit anderen Betrieben („einzigartig“, „kaum ein anderes Institut“, „fast keine Agentur“) nur mit Beleg aus der Quelle, sonst nur das Detail nennen; was einen Anker abhebt, steht am Detail selbst („Sprechstunde bis 21 Uhr“), nicht als „ungewöhnlich“ oder Urteil über die Branche.
 - **Lead ohne Adresse** (`lead.researchGeneration.contactEmail.required` true bzw. `lead.email` und
   `lead.sendingEmail` leer): Die eigene Kontaktadresse des Betriebs ist Ziel 0. Impressum, Kontakt-,
@@ -213,6 +223,11 @@ gelten immer.
   Gehört die Importadresse laut Recherche belegt einem Dritten (Kammer, Portal, Agentur, andere
   Firma) und gibt es keine eigene belegte Adresse: `bestEmail` weglassen, im Report vermerken, keine
   Mail schreiben (Antwort `mail=übersprungen grund=fremde-adresse`). Keine DNS- oder MX-Prüfung.
+  Der Vermerk im Bericht sperrt nichts: Ein späterer Lauf schriebe sonst an die fremde Adresse. Darum im selben
+  `write_lead_details` auch `contactProfileJson: {"foreignAddresses": ["<fremde Adresse>"]}` senden, zusammen mit
+  Adressen, die schon unter `lead.research.contactProfile.foreignAddresses` stehen. Danach `get_lead_data` mit `stage="research"` aufrufen:
+  Antwortet es `foreign_sending_address`, ist der Lead für Mail und Übertragung gesperrt. Sonst wirkt die Sperre nicht
+  (etwa bei Freemail oder einer Adresse, die auf der eigenen Website steht); auch dann keine Mail schreiben.
 - Power-ups (MCP ab 4.6.0, `ping`): Nennt `get_lead_data` unter `lead.researchGeneration.powerUps` die Tools
   `verify_email` oder `find_person_email`, sind sie in der Kampagne eingeschaltet. Das allein erlaubt keinen Aufruf:
   Jeder Aufruf bucht sofort Credits; Preis und Ja des Nutzers holt die Sitzung, die dich startet, vor dem Start ein
@@ -224,8 +239,8 @@ gelten immer.
     (auch die Prüfung der Qualifizierung steht dort). Eine Adresse mit `valid` oder `invalid` nicht erneut
     prüfen, `catch_all` oder `unknown` mit `secondOpinion: true` ebenfalls nicht; ohne zweite Meinung lohnt
     ein Aufruf. Eine schon gesuchte Person nicht noch einmal suchen.
-  - `verify_email`: kostet die Anbietergebühr in Credits, auch bei `invalid`; nur ein schon gespeichertes klares
-    Urteil kostet nichts. Höchstens zwei Aufrufe je Lead und Tag, je Aufruf höchstens zehn Adressen. Geprüft werden nur Adressen, die der Server schon kennt (Import, gespeicherte `bestEmail`,
+  - `verify_email`: kostet die Anbietergebühr in Credits, auch bei `invalid`. Kostenlos sind gescheiterte
+    Aufrufe, dieselbe Eingabe am selben Tag und Adressen mit schon gespeichertem endgültigem Urteil. Höchstens zwei Aufrufe je Lead und Tag, je Aufruf höchstens zehn Adressen. Geprüft werden nur Adressen, die der Server schon kennt (Import, gespeicherte `bestEmail`,
     Kontaktprofil, Treffer von `find_person_email`); eine nur auf einer Seite gelesene Adresse lehnt das Tool
     mit `invalid_input` ab. Darum: die gewählte Adresse zuerst mit `write_lead_details` als `bestEmail`
     speichern, dann sie zusammen mit der Importadresse in EINEM Aufruf prüfen (`{"emails": [...]}`). Ist sie
@@ -251,6 +266,12 @@ gelten immer.
     nie über `run_power_up` aufrufen, sie laufen nur im Server-Lauf. Bewertungen stehen in `lead.googleReviews`.
   - Meldet `write_lead_details` `bestEmail` in `skipped_fields` mit der Warnung `undeliverable_address`,
     ist das Postfach laut Prüfung tot: die nächste belegte Adresse speichern, nie die tote.
+- Hat der Lead schon eine E-Mail, prüft `write_lead_details` nicht, ob eine andere `bestEmail` zu einem anderen oder
+  gesperrten Lead gehört, und warnt auch nicht. Vor dem Speichern einer neuen Adresse deshalb
+  `check_leads_exist(emails=["<Adresse>"], workspace="<workspace.uuid aus der Antwort von get_lead_data>")` aufrufen;
+  nur hier `workspace` mitgeben. Nennt `email_matches` einen anderen Lead, `bestEmail` weglassen, erst recht bei
+  `contact_status` `do_not_contact`. Eine Adresse, die ein anderer Lead nur als gewählte Versandadresse trägt, findet
+  die Abfrage nicht immer.
 - Speichern: `write_lead_details(campaign_id, lead_id, fields={research: "<Bericht im Format unten>",
   bestEmail, decisionMaker, contactPeople, contactRecommendation, status: "researched", researchCompletedAt})`. Felder ohne
   Beleg weglassen, keine Platzhalter. `researchCompletedAt` ist das heutige Datum, z. B. `"2026-12-23"`; ohne das Feld
@@ -273,7 +294,7 @@ Pflicht, weil der Server sie später liest: `# Recherche-Bericht`, `## WEBSITE-B
 und nur den vorgegebenen Werten (daraus wählen „Angebot je Lead“ und die Schwerpunkt-Prüfung das Angebot und
 der Chance-Winkel seine Beobachtung), `## BEWERTUNGEN EXTERN` (die Zeilen „Wiederkehrendes Thema“ und
 „Konkretestes Kundenerlebnis“ nur, wenn du Rezensionen gefunden hast), `## Stärkste Anker für einen Opener` mit drei
-Einträgen und `**Bester Anker:**` (daraus nehmen die Intro-Varianten ihre Anker) und
+Einträgen und `**Bester Anker:**` (Vorschläge für die Intros; gewählt wird aus dem ganzen Bericht. Der Server prüft daran, ob ein Rückfall trotz freiem Anker kam) und
 `### Weitere Ansprechpartner` (daraus schreibt `routing` seine Fälle). „Anker-Regeln oben“ und „Regeln
 oben“ meinen `lead.researchGeneration.anchorRules`.
 
@@ -463,6 +484,9 @@ vorhandene Werte, die der Befund nicht betrifft, bleiben unverändert.
      `write_lead_details(campaign_id, lead_id, fields={research: "<gesamter Text>"})`. Nie etwas aus dem
      vorhandenen Bericht streichen. Danach `get_lead_data(…, stage="email")` neu laden (die Mail-Regeln
      tragen die Recherche im Stand des Aufrufs) und weiter wie bei `text`. Bleibt die Frage offen, nichts schreiben.
+     Ausnahme: Hat ein Eintrag in `lead.adSignals` `occasion: true`, die Recherche nicht zurückschreiben. Der gelesene Text
+     lässt den Abschnitt „## WERBUNG“ weg, das Zurückschreiben löschte ihn in der App. Dann die belegte Antwort
+     nur für die betroffenen Variablen nutzen und die Quelle in der Antwortzeile nennen.
    - `text`: Nur die Variablen neu schreiben, die der Befund nennt, nach ihrem Prompt und den Regeln aus
      Schritt 4. Einen anderen Anker nur nehmen, wenn er in der Recherche belegt ist, den Austauschtest
      besteht und nicht auf der Sperrliste steht. Meldet die Recherche „kein starker Anker“ oder trägt
