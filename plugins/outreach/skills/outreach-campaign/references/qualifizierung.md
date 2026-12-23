@@ -12,8 +12,7 @@
   nicht eine Checkliste, die jeder Lead vollständig erfüllen muss. Der „Passt, wenn …"-Satz nennt ein
   Merkmal der Zielbranche („Passt, wenn Behandlungen an Haut oder Gesicht angeboten werden"), nie eines,
   das jede Nachbarbranche auch erfüllt („eigenständiger Betrieb mit eigenem Behandlungsangebot"): Das
-  lesen Modelle als Eintrittskarte, im Blindtest 23.10. kamen so Massagepraxen, Hotels und eine
-  proktologische Praxis in eine Ästhetik-Kampagne.
+  lesen Modelle als Eintrittskarte, dann kommen auch Betriebe aus Nachbarbranchen in die Kampagne.
 - **disqualifiers: NUR harte No-Gos, die ein Agent öffentlich prüfen kann.** Falsche Branche,
   Wettbewerber, Konzern, Größenschwelle, kein Geschäftsbetrieb (belegt: Betrieb aufgegeben, dauerhaft
   geschlossen, Domain ohne Firma dahinter), explizite Ausschlüsse des Kunden. „Kein Geschäftsbetrieb“

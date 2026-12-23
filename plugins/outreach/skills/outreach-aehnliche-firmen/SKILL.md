@@ -65,7 +65,7 @@ Je Aufruf genau eine Quelle.
 
 Hat eine Kampagne oder ein Lead keine oder wenige Firmen, hat meist noch niemand danach gefragt. Warten hilft nicht, auch nicht nach einem Lauf. Anbieten: `find_similar_companies` mit den Websites von ein bis fünf guten Leads. Diese Firmen erscheinen nicht unter `lead_id` oder `campaign_id`, Angebot und Übernahme laufen dann über `example_domains`. Nur Server vor MCP 4.64.0 sammeln sie nach einem Lauf noch selbst.
 
-**Beispiel-Websites:** `find_similar_companies(example_domains)` mit einer bis fünf Domains oder Adressen (etwa `elektro-ehret.de`). Die Antwort trägt `companies` und `counts` (`new`, `known`, `blocked`).
+**Beispiel-Websites:** `find_similar_companies(example_domains)` mit einer bis fünf Domains oder Adressen (etwa `elektro-muster.example`). Die Antwort trägt `companies` und `counts` (`new`, `known`, `blocked`).
 
 - Sagt die Beschreibung des Werkzeugs in der Tool-Liste, dass es nur gespeicherte Vorschläge liest („Read up to 25 previously saved suggestions“, „Never starts a new search“), holt der Aufruf nichts Neues: Er liefert nur Sätze, die der Workspace schon hat, und antwortet sonst mit `order_required` (Fehlertabelle). Neue Beispiele bestellt der Nutzer dann in der App.
 - Der Aufruf bucht nichts und legt keinen Lead an. Ein neuer Abruf zählt aber gegen ein Tageslimit der Person; Beispiele, die DealSupply schon kennt, zählen nicht. Deshalb nicht auf Verdacht mit wechselnden Beispielen probieren, sondern die Beispiele mit dem Nutzer abstimmen.
