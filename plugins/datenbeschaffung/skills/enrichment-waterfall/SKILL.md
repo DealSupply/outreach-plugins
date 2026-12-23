@@ -115,7 +115,9 @@ Mobilnummern kommen praktisch keine heraus. Nur bei kleinen Mengen und knappem B
    **Vor dem Schreiben warnen:** `bestEmail` gilt sofort als Versandadresse, auch für freigegebene Mails,
    die noch nicht in Instantly sind. Hat der Lead schon eine Adresse, etwa info@, prüft
    `write_lead_details` nicht, ob ein anderer Lead bereits an die neue Adresse sendet. Auch
-   `check_leads_exist` erkennt das nicht immer. Dann bekäme dieselbe Person zwei Mails. Bei solchen Leads
+   `check_leads_exist` erkennt das nicht immer. Instantly nimmt eine Adresse normalerweise nur einmal an, einer der beiden
+   Leads fällt dann aus. Nach dem Zurücksetzen in eine andere Kampagne oder über eine Export-Datei kann dieselbe
+   Person aber zwei Mails bekommen. Bei solchen Leads
    die neue Adresse deshalb in der App als Versandadresse eintragen, dort wird das geprüft. Leads, die
    schon an Instantly übergeben oder kontaktiert sind, lehnt `write_lead_details` mit `contact_gate` ab.
 
