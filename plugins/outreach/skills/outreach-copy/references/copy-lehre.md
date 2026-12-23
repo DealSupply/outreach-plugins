@@ -49,7 +49,7 @@ Aber der Opener ist kein Kompliment-Generator, sondern ein Beweis. Er beweist, d
 
 **Wann:** NUR bei regionaler Zielgruppe + Dialekt-Tonalität. Nicht als Standard-Angle verwenden. Funktioniert nur, wenn der Absender selbst aus der Region kommt und Dialekt authentisch rüberkommt. Das Grußwort („Servus“) ist dann eine Einstellung der Kampagne (`update_campaign_setting` mit `greeting_word`, ab MCP 4.100.0; vorher steht es im `hallo`-Prompt), nie ein Platzhalter.
 
-| Echtes Beispiel |
+| Beispiel |
 |:----------------|
 | „Servus Max, i hab mi' vor kurzem mit einem Unternehmer aus unserer Region über Marketing unterhalten. Er hat mir erzählt, dass es immer schwieriger wird, online aufzufallen. I dad mi' interessieren, wie läuft die Neukundengewinnung bei dir?" |
 

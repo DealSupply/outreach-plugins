@@ -6,7 +6,7 @@ description: Richtet das Outreach-Plugin ein und prüft die Einrichtung. Verwend
 # Outreach einrichten
 
 Ziel: Das Plugin ist installiert, die Verbindung zur Outreach-App steht, es gibt keine doppelten
-alten Skills, und der Nutzer weiß, wo er anfängt. **Nichts Kostenpflichtiges** in diesem Ablauf –
+alten Skills, und der Nutzer weiß, wo er anfängt. **Nichts Kostenpflichtiges** in diesem Ablauf:
 keine Lead-Läufe, kein Scraping, keine Generierung. Nur lesende Prüfungen.
 
 **Beratung zuerst.** Für Zielgruppe, Angebot und eine Demo im Gespräch brauchst du keine Verbindung.
@@ -170,7 +170,8 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
   ohne die Option im Tarif fehlt die Kachel dort. In beiden Modi aus `account` die Leads im Account (`leads_in_account` von
   `lead_limit`, `-1` = unbegrenzt) nennen. Steht `subscription_required` auf `true`, lässt sich
   nichts anlegen. Den Grund nennt `purchase.blocker`: Bei `payment_pending`, `wallet_blocked` oder
-  `not_payer` keinen Plankauf vorschlagen (offene Zahlung klären, oder die zahlende Person fragen), sonst
+  `not_payer` keinen Plankauf vorschlagen (`payment_pending`: die offene Rechnung bezahlen, `wallet_blocked`: an den Support wenden,
+  `not_payer`: die zahlende Person fragen), sonst
   wählt der Nutzer zuerst in der App einen Plan.
 
 ## 2b. Workspace wählen
@@ -223,7 +224,7 @@ In Claude Code sind Updates fremder Marketplaces standardmäßig aus. Empfehlen:
 ## 6. Erste Schritte
 
 - **Claude Code:** Die Live-Ansicht zeigt Lead-Vorschauen und laufende Lead-Runs über dem Prompt;
-  `/outreach-status` holt alle laufenden Läufe ins Band (`zu`/`auf` klappt es ein und aus).
+  `/outreach-status` holt die laufenden Läufe des Standard-Workspace ins Band (`zu`/`auf` klappt es ein und aus).
 - Weiter mit dem Einstieg `outreach` oder direkt mit `outreach-campaign`.
 - Kam der Nutzer mit einem Start-Satz aus der App („Richte mit outreach die Kampagne #123 ein.“),
   nach der Einrichtung direkt damit weiter: `outreach-campaign`, Ablauf „Genannte leere Kampagne
