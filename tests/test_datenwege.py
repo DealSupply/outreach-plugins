@@ -216,6 +216,45 @@ class Uebergang(unittest.TestCase):
         self.assertIn('nur wenn `search_data_tools`', zeile)
 
 
+    def test_ohne_quelle_keine_liste(self):
+        # In a test talk Claude knew the source was missing and still filled a list with other companies.
+        text = skill('outreach-data')
+        seite = text.split('## Schritt 0')[0]
+        self.assertIn('**Keine Quelle, keine Liste.**', seite)
+        self.assertIn('warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot', seite)
+        self.assertIn('sobald feststeht, dass eine Quelle', seite)
+        zeile = next(z for z in text.splitlines() if z.startswith('| Händler und Marken auf Marktplätzen'))
+        self.assertIn('absagen und fragen', zeile)
+
+
+class Anrufliste(unittest.TestCase):
+    def test_wer_anrufen_will_landet_bei_outreach_data(self):
+        self.assertIn('ich will sie anrufen', skill('outreach-data').split('---', 2)[1])
+        self.assertIn('zuerst outreach-data', skill('outreach-leads-finden').split('---', 2)[1])
+        self.assertIn('lade zuerst `outreach-data`', skill('outreach-leads-finden').split('## Die eine Regel')[0])
+        zeile = next(z for z in skill('outreach').splitlines() if 'ich will sie anrufen' in z)
+        self.assertIn('| `outreach-data`', zeile)
+
+    def test_jede_firma_wird_vorher_an_ihrer_website_geprueft(self):
+        text = skill('outreach-data').split('## Schritt 8:')[1]
+        for wort in ('**Vor jeder Anrufliste und bei kleinen Listen jede Firma prüfen**', '`remove_table_rows`',
+                     'Ein Verdacht steht nie unter den Empfohlenen', 'gleich als Datei (`export_table`'):
+            self.assertIn(wort, text)
+        weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]
+        self.assertLess(weg.index('Kostenlos zuerst'), weg.index('Startseite lesen'))
+
+    def test_der_kostenlose_weg_wird_nicht_ueberschaetzt(self):
+        # The free check fills shop system, career page and profiles; it never sees that a business has closed.
+        probe = skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0]
+        self.assertIn('findet aber nur tote Websites', probe)
+        self.assertIn('nennst du schon im ersten Angebot', probe)
+
+    def test_pausierte_suche_heisst_nicht_fertig(self):
+        ergebnis = skill('outreach-leads-finden').split('### 6. Ergebnis berichten')[1].split('### 7.')[0]
+        for wort in ('nur bei `stop_reason: areas_exhausted`', '`areas[].status: done`', 'bei `resumable: true` nie'):
+            self.assertIn(wort, ergebnis)
+
+
 class Einbindung(unittest.TestCase):
     def test_verweise_auf_den_skill(self):
         for name in ('outreach', 'outreach-leads-finden', 'outreach-personensuche', 'outreach-aehnliche-firmen',

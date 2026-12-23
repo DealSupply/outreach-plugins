@@ -26,6 +26,16 @@ Vor der Übergabe 20 zufällige Leads von Hand prüfen, bei kleinen Listen alle.
 
 Die Schwelle gilt für die fertige Liste. Im Vergleich zweier Wege zählt, welcher mehr passende neue Firmen je Credit bringt.
 
+## Firmen an der Website prüfen
+
+Vor jeder Anrufliste alle Firmen, sonst die Stichprobe. Ein Eintrag bei Google sagt nicht, ob der Betrieb noch offen ist.
+
+1. **Kostenlos zuerst:** „Websites prüfen“ im Angebot der Tabelle. Es zeigt, welche Website nicht erreichbar ist. Vom Text der Seite sagt es nichts.
+2. **Startseite lesen:** Quelle mit `search_data_tools` suchen („read a web page“), Preis je Seite nennen, alle Seiten in einem Auftrag und einem Aufruf. Der Preis steht schon im ersten Angebot, zusammen mit der Suche: „Die Suche kostet höchstens …, das Prüfen der Websites höchstens …“. Dann genügt ein Ja für beides.
+3. **Entscheiden:** offen, richtige Tätigkeit, richtiger Ort, kein Großhändler, keine Filiale, wenn der Nutzer Betriebe sucht. Fehlt eine Telefonnummer oder der Inhaber, dieselbe Quelle für das Impressum nehmen.
+4. **Aussortieren:** aus der Liste nehmen (der Lead bleibt im Konto) und dem Nutzer Name und Grund nennen.
+5. **Nicht prüfbar:** Ist die Seite nicht lesbar oder fehlt dem Konto der Datenkatalog, sag „nicht geprüft“ und stell die Firma getrennt von den geprüften dar.
+
 ## Was von einer Rohliste übrig bleibt
 
 Plane mit der eigenen Probe. Zeige getrennt: Rohzeilen, eindeutige Betreiber, neue Firmen, belegte Pflichtmerkmale, bestätigte persönliche Adressen und tatsächlich gesetzte Versandadressen. Bei kleinen oder verzerrten Proben keine feste Ausbeute zusagen.
