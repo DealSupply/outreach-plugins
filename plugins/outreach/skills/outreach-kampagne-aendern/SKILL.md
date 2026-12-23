@@ -315,7 +315,7 @@ Erst `get_campaign_part(part="mail")` lesen: je Variante `id`, `letter`, `active
 - **Schalten:** `update_mail_variant(…, active)`. Jede Mail behält eine aktive Variante (`last_active_variant`).
   Bei Mails in Instantly `confirm_instantly` (oben).
 - **Variante anlegen** nur auf ausdrücklichen Wunsch: `add_mail_variant(campaign_id, mail, kind, subject?,
-  body?)`, `kind` `own` (eigener Text), `copy` (A wörtlich, dann ändern) oder `intro_test` (nur Mail 1, legt
+  body?)`, `kind` `own` (eigener Text), `copy` (A wörtlich, dann ändern; folgt späteren Änderungen an A nicht) oder `intro_test` (nur Mail 1, legt
   `intro_b` … mit dem Prompt von `intro` an). Die Variante ist sofort an, und der Test der Mail beginnt neu. Bei
   `intro_test` senden Leads mit fertigen Mails den Text von A, bis sie neu geschrieben sind (kostet). Vorher
   `part="variables"` lesen: Gibt es zum nächsten Buchstaben schon eine Variable aus einem früheren Test, überschreibt
@@ -349,7 +349,7 @@ Je Aufruf genau eine Einstellung, `preview` wie oben.
 | `research_tier` | `basis`, `smart`, `deep` oder `null` (wie im Konto) | Ändert den Preis (`price_changes`), den neuen zeigt `quote_lead_run`. `research_tier_locked`: Werkzeuge oder Agent legen die Stufe fest; `deep` gibt es im Test nicht: Der Server lehnt mit `research_tier_unavailable` ab oder speichert es ohne Hinweis, und die Recherche läuft bis zum Ende des Tests als Smart. Gilt für neue Recherchen, bestehende bleiben |
 | `research_instruction` | Text bis 20.000 Zeichen; leer oder `null` entfernt ihn | Das ist der Recherche-Auftrag. Die Sperrliste steht gleichlautend im `intro`-Prompt: beide ändern. Der Aufruf stellt die Werkzeuge der Recherche auf den Standard des Agenten, wie der Reiter Einstellungen; das vorher sagen. Dadurch kann auch die Recherche-Stufe und mit ihr der Preis wechseln: danach `quote_lead_run` |
 | `recipients_per_company` | `1` oder `2` | Person 2 braucht das E-Mail-Power-up und kann je Lead eine weitere Adresse kosten. Bei verknüpfter Instantly-Kampagne schaltet `2` dort sofort den Firmen-Stopp ein, für alle Leads darin und ohne eigene Rückfrage (`also_changed`): vorher sagen und Ja abwarten. `1` schaltet ihn nicht wieder aus |
-| `qualification.target_customer_profile`, `.offer_summary`, `.fit_criteria`, `.disqualifiers`, `.additional_prompt`, `.taxonomy_instructions` | Text; `''` leert, `null` lehnt der Server ab | Stellt eigene Werkzeuge der Qualifizierung auf den Standard des Agenten. Bestehende Urteile bleiben nach den alten Kriterien. Zahl der Urteile nennen; neu urteilen (`requalify_not_qualified`) kostet und läuft nur nach Angebot und Ja (`outreach-pipeline`) |
+| `qualification.target_customer_profile`, `.offer_summary`, `.fit_criteria`, `.disqualifiers`, `.additional_prompt`, `.taxonomy_instructions` | Text; `''` leert, `null` lehnt der Server ab | Stellt eigene Werkzeuge der Qualifizierung auf den Standard des Agenten. Bestehende Urteile bleiben nach den alten Kriterien. Zahl der Urteile nennen (`count_leads(place="campaign", campaign_id, view_id="all", facets=["campaign.qualification"])`); neu urteilen (`requalify_not_qualified`) kostet und läuft nur nach Angebot und Ja (`outreach-pipeline`) |
 
 Ton der Mails (`emailTone`), Zusatzanweisung der Mails, Seitenbudget und Ziele der Recherche und Agenten haben
 kein Werkzeug: Vollersatz (`outreach-campaign`) oder App.

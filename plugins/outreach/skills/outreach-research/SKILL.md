@@ -225,7 +225,8 @@ Abschluss-Report + Hinweis: "Nächster Schritt: /outreach-generate — AI-Variab
 | `duplicate_website` | Ein anderer Lead trägt schon diese Website: `website` weglassen und den Rest neu schreiben, im Report vermerken, nicht wiederholen |
 | `lead_run_active` | Parallel läuft ein Server-Lauf — Batch pausieren, `get_lead_run_status` bis Terminal-Status, dann fortsetzen (Queue ist idempotent) |
 | Sub-Agent Timeout/Crash | Als Fehler zählen, Lead bleibt in der Queue |
-| MCP-Verbindungsfehler (JSON-RPC-Fehler ohne Tool-Ergebnis, Transport weg) | 1x Retry, dann STOP |
+| JSON-RPC-Fehler `-32602` | Ein Parameter hat den falschen Typ, die Meldung nennt ihn. Kein Verbindungsfehler: korrigieren und erneut senden |
+| MCP-Verbindungsfehler (anderer JSON-RPC-Fehler ohne Tool-Ergebnis, Transport weg) | 1x Retry, dann STOP |
 
 ## Verwandt
 
