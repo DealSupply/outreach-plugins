@@ -36,7 +36,7 @@ Preise sind ungeprüfte Richtwerte. Vor Kosten den aktuellen Tarif klären, gena
 ## Listen-Qualitäts-Check
 
 - [ ] **Spalten vorhanden:** E-Mail oder eigene Website je Zeile (ab MCP 4.0.0; ältere Server: E-Mail), Firma, Website, Vorname, Nachname (optional: Branche, MA-Größe, Region); Format nach `csv-spalten.md`
-- [ ] **E-Mails verifiziert:** Verifier-Schritt in `listen-qualitaet` oder in Instantly (Bounce Rate unter 3 % halten). Adressen, die erst die Recherche der Plattform findet, laufen nicht durch den Verifier: vor dem Versand in Instantly prüfen
+- [ ] **E-Mails verifiziert:** Verifier-Schritt in `listen-qualitaet` oder in Instantly (Bounce Rate unter 3 % halten). Adressen, die erst die Recherche der Plattform findet, laufen nicht durch den Verifier. Sie vor der Übertragung nach Instantly prüfen, bei automatischer Übertragung also vor der Freigabe. In DealSupply zeigt `quote_address_check` mit den `lead_ids` Menge und Credits, `start_address_check` startet erst nach ausdrücklichem Ja. In der Testphase und mit eigenem OpenRouter-Schlüssel gibt es diese Prüfung nicht, dann in Instantly prüfen
 - [ ] **Sperrliste abgeglichen:** Bestandskunden, bereits kontaktierte Leads, Wettbewerber entfernt
 - [ ] **ICP-Check:** Stichprobe von 20 Leads manuell prüfen - sind das wirklich potenzielle Kunden? (Schwelle: `listen-qualitaet`, Schritt 4)
 - [ ] **Nur geschäftliche Adressen:** keine privaten Postfächer in der Liste
@@ -57,7 +57,7 @@ Fehlt eine Website, konkrete Belege aus der Quelle prüfen, etwa eine Rezension 
 
 ## Die zentrale Sperrliste
 
-Jede Kampagne prüft beim Import gegen eine zentrale Sperrliste. Was dort hineingehört:
+Gleiche jede Liste vor dem Import mit einer zentralen Sperrliste ab. Das passiert nicht von selbst: Der Import in DealSupply erkennt nur Leads, die im Workspace schon gesperrt sind, und nur an derselben Adresse, Place ID oder, ohne E-Mail, an derselben Website. Eine zweite Person einer gesperrten Firma kann als neuer Lead durchkommen. Was in die Sperrliste gehört:
 
 - Bestandskunden und ehemalige Kunden
 - Wettbewerber
@@ -65,11 +65,12 @@ Jede Kampagne prüft beim Import gegen eine zentrale Sperrliste. Was dort hinein
 - **Jeder, der um Abmeldung gebeten hat**
 
 Der letzte Punkt gilt dauerhaft und über alle Kampagnen und Postfächer hinweg, nicht nur für die laufende Aussendung. Wer nach einer Abmeldung weiter angeschrieben wird, klickt auf Spam - und die Beschwerdequote ist der Wert, an dem die Zustellung aller Domains hängt. Ein Lead aus der Kampagne zu nehmen reicht dafür nicht, er muss in die zentrale Liste.
+**Eine Sperre in DealSupply stoppt keine laufende Sequenz in Instantly.** Wer dort schon eine Mail bekommen hat, bekommt weitere, bis er in Instantly gestoppt oder entfernt ist. Meldet sich jemand am Telefon oder über ein anderes Postfach ab, deshalb beides sofort erledigen: in Instantly stoppen und in DealSupply auf `do_not_contact` setzen.
 
 Ohne DealSupply ist das die eigene Sperrliste aus dem CRM-Export (`sperrliste.py`) plus die
 Blocklist in Instantly, mit Domains statt Adressen bei Firmen (`ohne-dealsupply.md`).
 
-In DealSupply den bestehenden Kontaktstatus im ausgewählten Workspace lesen: `do_not_contact` hart ausschließen, `contacted` nicht erneut einplanen. Bei der Beschaffung keine Status setzen, zurücksetzen oder durch eine neue Adresse umgehen. Vor kostenpflichtiger Anreicherung und vor dem beauftragten Import gegen `export_leads(format="index")` und `check_leads_exist` prüfen (`outreach-uebergabe.md`). Bestandskunden und Wettbewerber, die nie als Lead in DealSupply standen, gehören als Domains in die Query-Ausschlüsse bzw. den Anti-ICP.
+In DealSupply den bestehenden Kontaktstatus im ausgewählten Workspace lesen: `do_not_contact` hart ausschließen, `contacted` nicht erneut einplanen. Bei der Beschaffung keine Status setzen, zurücksetzen oder durch eine neue Adresse umgehen. Vor kostenpflichtiger Anreicherung und vor dem beauftragten Import gegen `export_leads(format="index")` und `check_leads_exist` prüfen (`outreach-uebergabe.md`). Bestandskunden und Wettbewerber, die nie als Lead in DealSupply standen, kennt DealSupply nicht. Sie vor Anreicherung und Import mit `sperrliste.py --crm kunden.csv --in leads.csv --out leads-ohne-sperre.csv` aus der Liste nehmen, das geht auch mit DealSupply-Konto. Query-Ausschlüsse und Anti-ICP helfen zusätzlich, ersetzen den Abgleich aber nicht.
 
 ## Volumen richtig planen
 

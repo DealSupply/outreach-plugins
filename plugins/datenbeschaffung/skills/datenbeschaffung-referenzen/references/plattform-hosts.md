@@ -3,7 +3,9 @@
 > Stand: MCP 4.0.0, abgeglichen am 16.10.2026 mit der Server-Liste (`Model/Web/SharedHosts`).
 > **Maßgeblich ist der Server.** Die aktuelle Liste liefert die App unter
 > `GET /api/leads/import-rules` (`platformHosts`, `platformBrands`, `builderHosts`). Weicht sie ab,
-> kostet das nur eine Ablehnung mit Grund `platform_only_website`, keine Daten. Dann hier nachziehen.
+> hält `build_csv.py` den Link für eine eigene Website. Eine bezahlte Anreicherung liefe dann auf das Portal, und ohne
+> E-Mail lehnt der Import die Zeile am Ende mit Grund `platform_only_website` ab. Deshalb vor einer bezahlten
+> Anreicherung hier nachziehen.
 
 Ab MCP 4.0.0 darf ein Lead ohne E-Mail importiert werden, wenn er eine **eigene** Website hat;
 die Recherche sucht dort die Kontaktadresse. Ein Link auf ein Profil bei einer Plattform ist keine
@@ -45,12 +47,65 @@ eigene Website: Ohne E-Mail lehnt der Import solche Zeilen ab. Mit E-Mail bleibt
 - kosmetikstudios-24.de
 - widimedia.com
 - speisekartenweb.de
+- fb.com
+- fb.me
+- m.me
+- instagr.am
+- threads.net
+- youtu.be
+- whatsapp.com
+- wa.me
+- t.me
+- telegram.me
+- bit.ly
+- tinyurl.com
+- lnk.bio
+- linkin.bio
+- taplink.cc
+- calendly.com
+- booking.com
+- shore.com
+- stan.store
+- elopage.com
+- etsy.com
+- ebay.de
+- ebay.com
+- kleinanzeigen.de
+- provenexpert.com
+- werkenntdenbesten.de
+- dastelefonbuch.de
+- myhammer.de
+- koeln.de
+- kununu.com
+- trustpilot.com
+- branchenbuch.de
+- hotfrog.de
+- zahnarztportal.com
+- firmenmap.com
+- local.ch
+- search.ch
+- herold.at
+- firmenabc.at
+- firmenwissen.de
+- northdata.de
+- handelsregister.de
+- wikipedia.org
+- bing.com
+- indeed.com
+- stepstone.de
+- amazon.de
 
 ## Marken mit Länderdomains (treatwell.es, doctolib.fr …)
 
 - treatwell
 - doctolib
 - pinterest
+- yelp
+- tripadvisor
+- google
+- lieferando
+- fresha
+- planity
 
 ## Baukästen (nur die Plattform-Domain selbst zählt nicht, Kunden-Subdomains sind eigene Websites)
 

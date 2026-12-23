@@ -44,5 +44,5 @@ ist hier kein Fehlerzeichen, sondern die Erwartung.
 ## Pilot
 
 Der Pilot ist hier doppelt wichtig: gleiche Actor-Preise, aber weniger Adressen, also höhere
-Kosten je versandfähigem Lead. Eine Stadt, Kosten vorher nennen, Deckel setzen. Das Ergebnis mit
+Kosten je versandfähigem Lead. Eine Stadt, Kosten vorher nennen, Deckel setzen und erst nach ausdrücklichem Ja starten. Das Ergebnis mit
 Land und Datum in `erfahrungswerte.md` eintragen: Es ist dann der erste echte Messwert für das Land.

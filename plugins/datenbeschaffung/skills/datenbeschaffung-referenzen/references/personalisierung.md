@@ -6,11 +6,14 @@
 
 Ein Hebel ist ein Fakt über den Lead, an dem die Mail zeigt, dass es um ihn geht. Der alte Kurs
 verlangt je Lead mindestens Firma, Website, Position und Branchen-Kontext (Kap. 2). Beschafft wird
-nur, was die Quelle ohnehin mitliefert; kein Hebel wird eigens gekauft.
+nur, was die Quelle ohnehin mitliefert. Google-Rezensionstexte gehören nicht dazu, sie kosten bei Google Maps einen
+Aufpreis. Nur für den Abo-Lauf, ohne DealSupply oder bei ausgeschalteten Google-Bewertungen kaufen, und nur nach
+ausdrücklichem Ja (`datenumfang.md`).
 
 - **Mit DealSupply** liest die Recherche Website und Impressum, aber nicht LinkedIn, Instagram,
   Shop-Technologie und Plattformdaten (`datenumfang.md`). Genau diese Hebel müssen mit der Liste
-  kommen, sonst fehlen sie der Mail.
+  kommen, sonst fehlen sie der Mail.  Google-Bewertungen liest die Recherche im Server-Lauf selbst, im Preis enthalten. Dafür reicht die
+  `place_id`, Rezensionen nicht zusätzlich kaufen.
 - **Ohne DealSupply** kommt jeder Hebel nur über die Liste (als Variable in Instantly,
   `ohne-dealsupply.md`) oder über das, was der Nutzer sich beim Ansehen der Leads notiert.
 

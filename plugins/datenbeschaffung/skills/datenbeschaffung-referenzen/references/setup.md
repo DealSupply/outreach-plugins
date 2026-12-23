@@ -24,7 +24,8 @@ In dieser Reihenfolge prüfen — der erste verfügbare gewinnt. Details und Auf
 
 1. **Apify-MCP** (`mcp.apify.com`) — der Standardweg in Claude (Desktop-Connector oder Claude Code).
 2. **REST-API** mit `Authorization: Bearer <token>` — funktioniert in jeder Umgebung, die HTTP kann.
-3. **Apify-CLI** (`npm i -g apify-cli && apify login`) — für Terminal-Umgebungen.
+3. **Apify-CLI** (`npm i -g apify-cli && apify login`): für Terminal-Umgebungen, aber nur zum Abholen fertiger Ergebnisse.
+   Für einen bezahlten Lauf Weg 1 oder 2 mit Kostendeckel nehmen (`zugriff.md`, Weg C).
 
 ## Selbsttest (Pflicht, bevor Geld ausgegeben wird)
 

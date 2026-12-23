@@ -11,9 +11,15 @@
 | Primär | `compass/crawler-google-places` | 0,0015 $/Place · Filter +0,000525 $/Place/Filter · Kontakt-Anreicherung +0,00105 $/Place · Rezensionen +0,00105 $/Place (Ortsdetails) + 0,00026 $/Rezension · Mindestdeckel 0,50 $ | 644k Nutzer (Stand 11.10.2026). Belegt: 440 SHK-Places Köln in 10 Min, **77 % mit E-Mail** direkt aus `scrapeContacts` — der Impressum-Schritt ist nur noch Lückenfüller. `scrapeContacts` liefert auch das Impressum mit Inhaber (11.10.2026). Add-ons Leads-Enrichment (Entscheider, 0,004 $/Lead) und E-Mail-Verify (0,002 $) aus lassen: übernimmt die Plattform bzw. `listen-qualitaet` |
 | Fallback | `vortex_data/google-maps` | 0,0007 $/Place · Kontakte +0,0012 $ nur bei Fund | Belegt: 50 Places Düsseldorf, 80 % E-Mail, 0,084 $ gesamt. Kleine Nutzerbasis (1,6k), sichtbar mehr Kontakt-Noise — Fallback, nicht Standard |
 
-Standard-Input Weg C: `searchStringsArray` (englische GMaps-Kategorien!), `locationQuery` (eine Stadt/Region),
-`language: "de"`, `website: "withWebsite"`, `skipClosedPlaces: true`, `scrapeContacts: true`,
-`maxReviews: 10`, `reviewsSort: "newest"`, `reviewsOrigin: "google"`, `scrapeReviewsPersonalData: false`.
+Standard-Input Weg C: `searchStringsArray` (ein geprüftes Suchwort je Suche; englische Kategorien treffen nicht immer, dann das deutsche Wort nehmen, siehe `erfahrungswerte.md`),
+`locationQuery` (eine Stadt/Region), `maxCrawledPlacesPerSearch` (die bestätigte Höchstmenge, nie weglassen), `language: "de"`,
+`website: "withWebsite"`, `skipClosedPlaces: true`, `scrapeContacts: true`, `maxReviews: 0`.
+
+**Rezensionen kosten extra und sind deshalb aus.** Mit DealSupply liest die Recherche im Server-Lauf die Google-Bewertungen selbst.
+Das ist im Preis enthalten und ab Werk an, die `place_id` reicht dafür. Gekaufte Rezensionen machen den Lauf nicht billiger.
+Sie lohnen nur für den Abo-Lauf, ohne DealSupply oder wenn die Google-Bewertungen in der Kampagne aus sind. Dann den Aufpreis
+nennen und nur nach ausdrücklichem Ja einschalten: `maxReviews: 10`, `reviewsSort: "newest"`, `reviewsOrigin: "google"`,
+`reviewsStartDate: "18 months"`, `scrapeReviewsPersonalData: false`.
 
 ## Google SERP (Wege A, B, D-Google)
 
@@ -41,7 +47,8 @@ Geotargeting unterhalb Land ist unnötig, solange der Ort in der Query steht (be
 | Ausgeschlossen | `code_crafter/leads-finder` | 0,0015 $/Lead | verlangt Vollzugriff auf das Apify-Konto |
 | Nicht getestet | `pipelinelabs/*`, `olympus/b2b-leads-finder`, `atomus/leads-finder` | 0,0008–0,006 $/Lead | erst mit Mini-Pilot und Verifizierung |
 
-Für B2B nach Firmografie ist **Google Maps der erste Weg** (Suchwort der Branche plus Bundesland),
+Mit DealSupply zuerst die Firmensuche und die Personensuche dort prüfen (`datenbeschaffung-quellenstrategie`). Bleibt eine Lücke oder gibt es kein Konto,
+ist für B2B nach Firmografie **Google Maps der erste externe Weg** (Suchwort der Branche plus Bundesland),
 danach die LinkedIn-Firmensuche plus Impressum; Datenbanken erst, wenn beides nicht trägt
 (`erfahrungswerte.md`, B2B-Quellen im Vergleich).
 
@@ -99,6 +106,6 @@ HRB/USt-Id) + Pflege-Risiko (Ein-Entwickler-Actors nur mit Fallback) + Account-/
 Kunden (Login-pflichtige Actors sind ausgeschlossen). **Ausgeschlossen sind auch Actors, die
 Vollzugriff auf das Apify-Konto verlangen** (Meldung „requires full access to your account“): Sie
 könnten mit dem Token des Kunden alles im Konto tun. Beispiel: `code_crafter/leads-finder`
-(11.10.2026), trotz 48k Nutzern. Mini-Pilot mit hartem Deckel (≤ 0,50 $), Ergebnis
+(11.10.2026), trotz 48k Nutzern. Mini-Pilot nur nach ausdrücklichem Ja zu Umfang und Preis, mit hartem Deckel (≤ 0,50 $), Ergebnis
 vorlegen, Fund HIER dokumentieren. Mindestwerte im Input beachten (manche Actors verlangen
 z. B. mindestens 100 Ergebnisse); sie stehen erst in der Fehlermeldung.

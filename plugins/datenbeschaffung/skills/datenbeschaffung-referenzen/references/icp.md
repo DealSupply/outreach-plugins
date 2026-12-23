@@ -48,8 +48,8 @@ Qualitäts-Check, Datenqualität vor dem Import, zentrale Sperrliste, Volumenpla
 Die Liste muss NICHT perfekt sein. Jede Stufe filtert für die nächste: Der Scrape darf Beifang
 enthalten, die Qualifizierung in der App arbeitet bewusst offen (im Zweifel qualifiziert, Research
 klärt), erst Review und 20er-Sample sind streng. Investiert wird in gute Filter und gute Prompts —
-nicht in stundenlanges Handpolieren der Rohliste. Einzige harte Grenze: `do_not_contact`-Leads
-werden auf keiner Stufe angefasst.
+nicht in stundenlanges Handpolieren der Rohliste. Harte Grenze: `do_not_contact`-Leads
+werden auf keiner Stufe angefasst, und schon kontaktierte Leads werden nicht erneut eingeplant.
 
 ## Wenn gar keine Zielgruppe klar ist
 

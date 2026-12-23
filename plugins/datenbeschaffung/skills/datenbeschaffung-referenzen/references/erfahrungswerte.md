@@ -145,8 +145,9 @@ Quellen 624. Apify-Kosten der ganzen Testreihe 8,67 $.
 4. **Englische Begriffe im B2B mitnehmen** (`Executive Coach`, `Leadership Coach`) — viele
    B2B-Anbieter positionieren sich international. Rein englische Queries allein liefern im
    DACH-Raum aber oft leere oder internationale Treffer, deutsche Variante also immer dazu.
-5. **Zu generische Queries kosten Trefferquote, nicht Geld** — der Filter wirft sie weg, aber die
-   Liste wird kürzer als geplant. Spezifischer formulieren statt mehr Seiten scrapen.
+5. **Zu allgemeine Queries kosten Trefferquote und Geld.** Der Filter entfernt nur bekannte Portale und
+   geschlossene Shops. Unpassende Firmen bleiben in der Liste und kosten beim Anreichern und Prüfen mit, die
+   Suchseiten sind dann schon bezahlt. Spezifischer formulieren statt mehr Seiten scrapen.
 
 ## `-site:`-Ausschlüsse in der Query
 

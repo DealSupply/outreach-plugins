@@ -28,9 +28,12 @@ Zürich, Bern, Basel, Luzern, Genf
 1. **Pilotstadt zuerst.** Eine mittelgroße Stadt (nicht Berlin — zu viel Noise, nicht zu klein —
    zu wenig Signal). Bewährt: Köln, Stuttgart, Hannover.
 2. **Ballungsraum-Dopplung beachten:** Köln/Leverkusen, Düsseldorf/Neuss, Frankfurt/Offenbach,
-   Essen/Dortmund/Bochum liefern überlappende Treffer — der Dedup (dedup.py, Root-Domain) fängt das,
-   aber beim Volumen-Schätzen einrechnen.
+   Essen/Dortmund/Bochum liefern überlappende Treffer. `dedup.py` fängt das nicht, es vergleicht nur mit dem
+   Bestand. Doppelte in einer Datei entfernen `process_serp.py` (gleiche Domain) und `build_csv.py` (gleiche E-Mail,
+   ohne E-Mail gleiche Website). Ergebnisse mehrerer Läufe deshalb vor einer bezahlten Anreicherung zusammenführen und
+   noch einmal durch `build_csv.py` schicken. Beim Volumen-Schätzen einrechnen.
 3. **Google Maps braucht keine Stadt-Schleife:** `locationQuery` kann ein ganzes Bundesland oder
    Land sein — der Actor teilt intern in Subregionen. Die Städteliste gilt vor allem für
-   SERP-Queries („<begriff> <stadt>").
+   SERP-Queries („<begriff> <stadt>").   Große Flächen werden schnell teuer: erst Pilot, dann in Abschnitten mit `maxCrawledPlacesPerSearch`, eigenem Deckel und
+   ausdrücklichem Ja je Lauf.
 4. Bei Maps gilt: **ein Land pro Lauf** (DE/AT/CH getrennt) — das hält Dedupe und CSV-Split sauber.
