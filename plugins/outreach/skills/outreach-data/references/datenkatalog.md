@@ -83,6 +83,7 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 
 - Der Nutzer zahlt je Abruf höchstens den genannten Deckel und je Auftrag höchstens dessen Betrag.
 - Dieselbe Frage zahlt der Workspace nur einmal: Antworten gelten 30 Tage, bei schnell Veraltendem (Seiten, Suchen, Stellen, Preise, Werbung) 7 Tage. Sag dazu, von wann die Antwort ist. Eine frische kostet neu (`fresh: true`).
+- **Ein einzelner Abruf kostet ohne andere Angabe höchstens 2 Credits.** Ist eine Quelle teurer, nenn den Preis je Abruf und frag, bevor du `max_credits` höher setzt.
 - `max_credits` knapp über den erwarteten Preis setzen. Ein Sammelweg fragt sonst weiter bis zum Deckel.
 - Höchstens 500 Credits je Auftrag, 500 je Tag und 2.000 je Monat für ein Guthaben. Beim Tageslimit nennt der Server die Uhrzeit, ab der es weitergeht.
 - Karten- und E-Mail-Suche gibt es hier in der Regel nicht, weil „Leads finden“ und die Tabelle sie anbieten. Dann dorthin wechseln.

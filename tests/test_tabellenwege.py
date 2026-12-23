@@ -116,6 +116,17 @@ class Verfuegbarkeit(unittest.TestCase):
         # Ein älterer Server kennt das Feld noch nicht.
         self.assertIn('wenn es das Feld gibt, `goal`', skill('outreach-data'))
 
+    def test_ein_abruf_kostet_ohne_zustimmung_hoechstens_zwei_credits(self):
+        self.assertIn('höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt', skill('outreach-data'))
+        katalog = (REF / 'datenkatalog.md').read_text(encoding='utf-8')
+        self.assertIn('kostet ohne andere Angabe höchstens 2 Credits', katalog)
+        # Kein Beispiel setzt selbst einen höheren Deckel je Abruf.
+        for datei in REF.glob('*.md'):
+            for aufruf in ERZEUGER.beispiele(datei.read_text(encoding='utf-8')):
+                if aufruf['tool'] in ('run_data_tool', 'apply_data_tool'):
+                    for feld in ('max_credits', 'max_credits_per_row'):
+                        self.assertLessEqual(aufruf['arguments'].get(feld, 0), 2, datei.name)
+
     def test_noch_einmal_suchen_kostet_wieder(self):
         for text in (skill('outreach-data'), (REF / 'tabellen.md').read_text(encoding='utf-8')):
             self.assertIn('**Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird.', text)

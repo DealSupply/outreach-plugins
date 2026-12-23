@@ -102,10 +102,11 @@ Sag dem Nutzer: „12 von 15 passen, 2 sind Ketten, 1 Website ist tot. Der Rest 
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja im Chat genügt.** Der Nutzer muss dafür nicht in die App.
+- **Ein Ja im Chat genügt,** ohne Umweg über die App.
 - Zahlen kommen aus dem Angebot, nie aus dem Gedächtnis. Nenne auch, was danach noch kostet.
+- **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Sag das, bevor der Nutzer Ja sagt.
-- Nennt der Nutzer einen Rahmen („bis 40 Credits“), rechne mit und frag, bevor er überschritten wird.
+- Nennt der Nutzer einen Rahmen, rechne mit und frag, bevor er überschritten wird.
 
 ## Schritt 5: Die Liste bauen
 
@@ -127,9 +128,9 @@ Sag dem Nutzer: „12 von 15 passen, 2 sind Ketten, 1 Website ist tot. Der Rest 
 
 ## Schritt 6: Lücken füllen
 
-Fehlt `get_table`, gilt „Ohne gemeinsame Tabelle“ in `references/grenzen.md`. Sonst lies vor der ersten Bearbeitung `references/tabellen.md`. Kurz: `get_table` lesen, `quote_table_fill` fragen, jede Zeile und die Summe nennen, Probe anbieten, nach dem Ja `start_table_fill`.
+Lies vor der ersten Bearbeitung `references/tabellen.md`. Kurz: `get_table` lesen, `quote_table_fill` fragen, jede Zeile und die Summe nennen, Probe anbieten, nach dem Ja `start_table_fill`.
 
-- **Biete nur an, was im Angebot steht.** Welche Suchen es gibt, hängt vom Konto ab.
+- **Biete nur an, was im Angebot steht.**
 - **Andere Angabe,** etwa Follower: Quelle mit `search_data_tools` suchen und als Spalte anbieten. Der Ablauf bleibt gleich.
 - **Was auf der Website steht,** liest du mit dem Katalog und trägst es mit `write_table_cells` ein, jeden Wert mit seiner Seite.
 - **Angeschriebene Leads dürfen ergänzt werden.** Kontaktstatus und Versandadresse bleiben, wie sie sind.

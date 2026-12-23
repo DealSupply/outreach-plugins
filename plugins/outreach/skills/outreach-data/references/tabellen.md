@@ -1,6 +1,6 @@
 # Die gemeinsame Tabelle
 
-Listen, Kampagnen und „Alle Leads“ sind in der App dieselbe Tabelle. Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table` in deiner Werkzeugliste, nimm „Ohne gemeinsame Tabelle“ in `grenzen.md`.
+Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table` in deiner Werkzeugliste, nimm „Ohne gemeinsame Tabelle“ in `grenzen.md`.
 
 **Adresse der Tabelle** in jedem Aufruf: `"list:12"`, `"campaign:7"` oder `"all"`. In einer Kampagne arbeitest du direkt mit `campaign:7`, eine Hilfsliste ist nicht nötig. Nur `"all"` braucht zusätzlich `workspace`, wenn es nicht der Standard ist. Sonst triffst du die falschen Leads.
 
@@ -21,7 +21,7 @@ Listen, Kampagnen und „Alle Leads“ sind in der App dieselbe Tabelle. Was du 
 - `columns` zeigt jede Spalte mit Füllstand, `rows` die Werte, `fills` laufende Suchen, `person_changes` die letzten Änderungen des Nutzers.
 - `states` nennt den Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
 - Mit `details: true` siehst du, von wem und von welcher Seite ein Wert stammt.
-- Vorhandene Spalten benutzen.
+- Vorhandene Spalten benutzen, keine zweite anlegen.
 
 ## Lücken füllen: ein Angebot, ein Ja
 
@@ -76,8 +76,8 @@ Etwa Follower oder verlinkende Websites.
 ```
 
 - Platzhalter: `{{lead.domain}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.linkedin}}` und jede eigene Spalte mit `{{lead.attr.<Spalte>}}`, etwa eine Profiladresse.
-- `max_credits_per_lead` klein halten. Ein Sammelweg fragt sonst auch teure Quellen.
-- Immer erst fünf testen: Das Feld (`path`) kann bei dieser Quelle anders heißen.
+- `max_credits_per_lead` klein halten, ohne Zustimmung höchstens 2. Ein Sammelweg fragt sonst auch teure Quellen.
+- Immer erst fünf testen: Das Feld (`path`) kann anders heißen.
 
 Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
