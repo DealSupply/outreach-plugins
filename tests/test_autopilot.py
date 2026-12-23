@@ -52,12 +52,12 @@ class Autopilot(unittest.TestCase):
 
     def test_direkt_nennt_ungepruefte_adressen_und_das_mindestbudget(self):
         speichern = abschnitt('### 3. Speichern')
-        for satz in ('ungeprüfte und unsichere E-Mail-Adressen', 'only_deliverable=true', 'minimum_daily_credits', 'daily_budget_below_minimum'):
+        for satz in ('ungeprüfte und unsichere E-Mail-Adressen', 'only_deliverable=true', 'minimum_daily_credits', 'daily_budget_below_minimum', 'held_back', 'Was ein Mensch freigegeben hat, überträgt er nicht'):
             self.assertIn(satz, speichern)
 
     def test_mehr_ausgeben_braucht_ein_ja_auch_bei_laufendem_autopiloten(self):
         regeln = abschnitt('## Die drei Regeln')
-        for satz in ('höheres Tagesbudget', 'größeres Gebiet', '`direct`', 'nie abschalten'):
+        for satz in ('höheres Tagesbudget', 'größeres Gebiet', '`direct`', 'gibt es nichts abzuschalten'):
             self.assertIn(satz, regeln)
 
     def test_lead_limit_und_guthaben_sind_unterscheidbar(self):

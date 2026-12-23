@@ -28,7 +28,7 @@ Der Autopilot gehört zu genau einer Kampagne. Eingeschaltet schaut er mehrmals 
 
 Pausieren und Abschalten brauchen keine Rückfrage, wenn der Nutzer es verlangt: Sie stoppen Ausgaben.
 
-**Während der Einrichtung (`setup`) nie abschalten und die Instantly-Verknüpfung nicht lösen.** Dort läuft nichts und kostet nichts. Beides setzt den Autopiloten auf `off`, und ohne bestandenen Testlauf lässt er sich dann nicht mehr einschalten, weil es den Testlauf nur in der Einrichtung gibt. Ist das schon passiert (`off` und `trial_missing`), nichts ausprobieren, sondern nach der Melde-Regel an DealSupply melden.
+**Während der Einrichtung (`setup`) gibt es nichts abzuschalten.** Dort kauft und verschickt er nichts von allein, `disable` antwortet `autopilot_state_changed`. Wird dabei die Instantly-Verknüpfung gelöst, bleibt die Einrichtung mit allen Eingaben stehen und nennt `no_instantly_link`: neu verknüpfen und weitermachen.
 
 ## Voraussetzungen
 
@@ -141,8 +141,8 @@ set_up_autopilot(
 **Art der Freigabe.** Im Zweifel `manual`. `direct` nur setzen, wenn der Nutzer es ausdrücklich will, und ihm vorher diese Punkte sagen:
 
 1. Kein Mensch liest die Mails, bevor sie rausgehen.
-2. Auch ungeprüfte und unsichere E-Mail-Adressen werden angeschrieben, ohne weitere Rückfrage. Nur Adressen, die als nicht zustellbar bekannt sind, bleiben liegen. Wer das nicht will, schaltet für die Kampagne „nur zustellbare Adressen“ ein: `set_instantly_auto_push(campaign_id, only_deliverable=true)`, wenn `ping.features` `instantly_transfer` nennt, sonst im Reiter „Versand“ der App. Das gilt für alle Übertragungen der Kampagne und braucht sein Ja. Nur zusammen mit der Adressprüfung (Power-up E-Mail) empfehlen: Ohne sie bleibt fast alles liegen, und die liegengebliebenen Leads zählen weiter als Vorrat. Der Autopilot meldet dann genug Vorrat und kauft nicht nach, während nichts rausgeht (`situation.supply.approved_unpushed` bleibt hoch).
-3. Beim Umstellen von `manual` gehen auch Leads mit, die schon warten: Mails des laufenden Durchgangs werden freigegeben, und bereits freigegebene, noch nicht übertragene Leads des Autopiloten gehen mit der nächsten Übertragung raus. `situation.supply.pending_review` und `approved_unpushed` vorher nennen.
+2. Auch ungeprüfte und unsichere E-Mail-Adressen werden angeschrieben, ohne weitere Rückfrage. Nur Adressen, die als nicht zustellbar bekannt sind, bleiben liegen. Wer das nicht will, schaltet für die Kampagne „nur zustellbare Adressen“ ein: `set_instantly_auto_push(campaign_id, only_deliverable=true)`, wenn `ping.features` `instantly_transfer` nennt, sonst im Reiter „Versand“ der App. Das gilt für alle Übertragungen der Kampagne und braucht sein Ja. Nur zusammen mit der Adressprüfung (Power-up E-Mail) empfehlen. Zurückgehaltene Leads stehen in `situation.supply.held_back`. Bei `held_back_replaced: true` zählen sie nicht als Vorrat, und der Autopilot kauft Ersatz. Bei `false` zählen sie weiter, und er kauft nicht für sie nach, weil Neues ebenso liegen bliebe: Entweder ist die Adressprüfung aus (`addresses_checked: false`), oder es bleiben mehr als 20 Leads liegen und zugleich mehr, als je bei Instantly ankamen. Dann Prüfung einschalten, Adressen prüfen lassen oder den Filter ausschalten.
+3. Beim Umstellen von `manual` gibt er auch die wartenden Mails des laufenden Durchgangs frei (`situation.supply.pending_review` vorher nennen). Was ein Mensch freigegeben hat, überträgt er nicht: Es wartet auf die Übertragung durch den Nutzer (Skill `outreach-launch`; Zahl in `situation.supply.awaiting_transfer`) und zählt so lange als Vorrat, außer die automatische Übertragung der Kampagne ist an.
 
 ### 4. Testlauf
 
@@ -256,7 +256,7 @@ Dem Nutzer den Vorschlag mit der Begründung zeigen. Auf sein Wort `answer_autop
 
 - `pause`: Er beginnt sofort nichts Neues mehr. Was schon bezahlt ist (eine laufende Suche, ein laufender Lead-Lauf), läuft zu Ende. Das dem Nutzer sagen.
 - `resume`: setzt fort und prüft die Bedingungen erneut. Braucht das Wort des Nutzers wie das Einschalten.
-- `disable`: schaltet ab. Die Einstellungen bleiben, mit bestandenem Testlauf lässt er sich wieder einschalten. In `setup` nicht verwenden (siehe oben).
+- `disable`: schaltet ab. Die Einstellungen bleiben, mit bestandenem Testlauf lässt er sich wieder einschalten. In `setup` nicht nötig (siehe oben).
 
 `autopilot_state_changed` heißt, dass er nicht in dem Zustand ist, den die Aktion braucht: `get_autopilot` lesen und neu entscheiden.
 
