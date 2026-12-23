@@ -10,6 +10,13 @@ Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 - **Export:** `scope="selection"` für den Versand nur mit nicht kontaktierten Leads. Der Vermerk „exportiert“ ist kein Kontaktstatus.
 - **Texte:** Der Server nimmt leere Texte als gespeichert an, `outreach-generate` und `lead-agent` prüfen den Inhalt vorher.
 - **Kosten:** Bewertungsfilter in Leads finden sparen ab MCP 4.91.0 Geld. Google-Bewertungen sind enthalten, wo der Server `billed: false` meldet. Neue Kampagnen übernehmen die Power-up-Standards ihres Workspace, auch bezahlte. Eine neue Ansprache kostet Recherche und Mail erneut.
+- **Gesperrte Leads beim Import:** Der Import erkennt eine Adresse nur an der eigenen und der Versandadresse eines Leads. `outreach-import` und `outreach-lists` nehmen Zeilen mit einem Treffer `do_not_contact` deshalb vorher heraus. `outreach-personensuche` wählt Personen ab, die nur am Namen erkannt werden: Sie würden sonst neu angelegt und berechnet.
+- **Löschen:** `delete_leads` mit Vorschau und eigenem Ja. `delete_list` hat keine Vorschau und kann ältere Leads mitnehmen. „Angebot je Lead“ ausschalten löscht die je Lead geschriebenen Texte endgültig.
+- **Freigabe:** Mit automatischer Übertragung löst sie Versand aus, alle Skills sagen das vorher. Freigegebene Leads bekommen geänderte feste Texte ohne neue Prüfung.
+- **Copy:** Anfang des Angebotssatzes je Lead (`{{ai.uebergang}}`, ab MCP 4.96.0). Die Routing-Prompts sind wieder zeichengleich mit der App. Das Beispiel-Blueprint trägt den ganzen Routing-Prompt statt eines Platzhalters, den der Server ablehnt. `angles` nie senden.
+- **Kampagne:** Leere Kampagne mit `name` (ab MCP 4.107.0). Eine gekürzte `variants`-Liste löscht Varianten ohne Rückfrage. Gründe für „passt nicht“ mit Semikolon oder Zeile trennen.
+- **Einrichtung:** Fähigkeiten bis MCP 4.112.0, Knopf „Zugriff erlauben“. In Clients ohne Plugins (Cursor) löscht das Aufräumen keine Skill-Ordner mehr, denn sie sind dort die Installation. Bei offener Zahlung keinen Plankauf vorschlagen.
+- **Live-Ansicht:** Texte wie in der App („Guthaben reichte nicht“, „beim KI-Anbieter gestoppt“). `/outreach-status` sagt, dass es nur den Standard-Workspace zeigt.
 
 ## 2026-12-20 · outreach 0.22.1, fulfillment 0.2.2 · DS-557 (freiwillige Vorlagen nach dem Kampagnenabschluss)
 
