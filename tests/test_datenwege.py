@@ -237,6 +237,17 @@ class Anrufliste(unittest.TestCase):
         zeile = next(z for z in skill('outreach').splitlines() if 'ich will sie anrufen' in z)
         self.assertIn('| `outreach-data`', zeile)
 
+    def test_firmen_samt_ansprechpartner_gehoeren_nicht_der_personensuche(self):
+        # „7 Agenturen mit Geschäftsführer“ went to the people search, which checks no company.
+        self.assertIn('Agenturen mit Geschäftsführer', skill('outreach-data').split('---', 2)[1])
+        self.assertIn('zuerst outreach-data', skill('outreach-personensuche').split('---', 2)[1])
+        self.assertIn('lade zuerst `outreach-data`', skill('outreach-personensuche').split('## Die eine Regel')[0])
+
+    def test_was_das_impressum_sagt_wird_nicht_noch_einmal_gekauft(self):
+        luecken = skill('outreach-data').split('## Schritt 6:')[1].split('## Schritt 7:')[0]
+        self.assertIn('**Nicht doppelt zahlen:**', luecken)
+        self.assertLess(luecken.index('Impressum'), luecken.index('`quote_table_fill`'))
+
     def test_jede_firma_wird_vorher_an_ihrer_website_geprueft(self):
         text = skill('outreach-data').split('## Schritt 8:')[1]
         for wort in ('**Vor jeder Übergabe prüfen**', 'bei Anruflisten und bis 50 Firmen jede', '`remove_table_rows`',

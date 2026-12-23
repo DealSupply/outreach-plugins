@@ -1,34 +1,34 @@
 ---
 name: outreach-data
-description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem Nutzer eine fertige Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „Liste anreichern“, „Fehlendes ergänzen“, „Spalte ergänzen“, „Telefonnummern ergänzen“, „Ansprechpartner finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „Datenkatalog“, „Shops finden“, „Amazon-Händler“ und „Adressen prüfen“. Wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, prüft die Firmen und füllt Lücken in der Tabelle. Nur eine einzelne Suche bedienen: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import für eine fertige Datei.'
+description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem Nutzer eine fertige Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „Liste anreichern“, „Fehlendes ergänzen“, „Spalte ergänzen“, „Telefonnummern ergänzen“, „Ansprechpartner finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Datenkatalog“, „Shops finden“, „Amazon-Händler“ und „Adressen prüfen“. Wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, prüft die Firmen und füllt Lücken in der Tabelle. Nur eine einzelne Suche bedienen: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import für eine fertige Datei.'
 ---
 
 # Von der Zielgruppe zur fertigen Liste
 
 > Es gelten die Workspace-Regel und die Melde-Regel aus dem Skill `outreach`.
 
-Du baust die Liste mit dem Nutzer. Er sieht dieselbe Tabelle in der App und kann eingreifen.
+Du baust die Liste mit dem Nutzer: Er sieht dieselbe Tabelle in der App.
 
 **So läuft es ab:**
 
 1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie?
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle die Gesuchten findet.
-3. **Probe mit fünf:** wenige Firmen holen und ansehen, bevor es viel kostet.
+3. **Probe mit fünf:** wenige Firmen ansehen, bevor es viel kostet.
 4. **Preis nennen:** Suchen, Prüfen und Ergänzen in einem Angebot, je mit Höchstbetrag.
 5. **Ein Ja im Chat,** dann läuft alles Genannte ohne neue Frage.
 6. **Prüfen:** jede Firma an ihrer Website, Unpassende heraus.
 7. **Ergänzen,** was bei den Passenden fehlt: Telefon, Ansprechpartner, weitere Angaben.
 8. **Übergeben:** Datei, Anrufliste oder Kampagne.
 
-Gibt es die Liste schon, geht es bei den Lücken weiter (Schritt 6). Eine Datei des Nutzers holst du zuerst mit `outreach-import` herein, ihre Werte bleiben stehen. Will er nur einen Preis wissen, starte nichts. Eine Anrufliste braucht weder E-Mail noch Kampagne.
+Gibt es die Liste schon, weiter mit Schritt 6. Eine Datei des Nutzers holst du zuerst mit `outreach-import` herein, ihre Werte bleiben stehen. Will er nur einen Preis wissen, starte nichts. Eine Anrufliste braucht weder E-Mail noch Kampagne.
 
 **Fünf Regeln gelten immer:**
 
 - **Keine Quelle, keine Liste.** Findet heute keine Quelle diese Art Firma, sag das zuerst, biete einen Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
-- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau, was du mit Zweck und Höchstbetrag genannt hast. „Mach mal“ ohne genannten Betrag ist keines.
-- **Erst proben, dann die Menge.** Sagt der Nutzer vorab „wenn es passt, mach weiter“, gilt das bis zum genannten Höchstbetrag.
+- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau, was du mit Zweck und Höchstbetrag genannt hast. „Mach mal“ ohne Betrag ist keines.
+- **Erst proben, dann die Menge.** „Wenn es passt, mach weiter“ gilt bis zum genannten Höchstbetrag.
 - **Erst prüfen, dann empfehlen.** Vor dem Blick auf die Website ist eine Firma nur ein Fund: keine Empfehlung, keine Datei, keine Auswahl „zum Anfangen“.
-- **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“. Lücken bleiben leer, nichts wird erfunden.
+- **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“. Lücken bleiben leer.
 
 ## Schritt 0: Was dieses Konto kann
 
@@ -55,10 +55,10 @@ Eine geschenkte Liste für einen Interessenten baut `demo-leadliste` (Plugin ful
 | Merkmal ist … | Beispiel | Folge |
 |---|---|---|
 | **suchbar:** eine Quelle filtert danach | Branche in den Karten, Land, Rolle | bestimmt den Weg |
-| **prüfbar:** steht auf der Website oder im Profil | Leistung, Inhaberführung, eigene Marke, Follower | wird eine Spalte zum Aussortieren |
+| **prüfbar:** steht auf Website oder Profil | Leistung, Inhaberführung, Follower | wird eine Spalte zum Aussortieren |
 | **nicht belegbar** | Größe kleiner Betriebe, Umsatz | vorher sagen, dass es offen bleibt |
 
-Sag kurz, wie du suchst und was offen bleibt. Suchwörter und Fehltreffer: `references/suchbegriffe.md`.
+Sag kurz, wie du suchst und was offen bleibt. Fehltreffer: `references/suchbegriffe.md`.
 
 ## Schritt 2: Den Weg wählen
 
@@ -69,13 +69,14 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 | örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), ein Gebiet je Ort | verwandte Branchen, sonst Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche, jede Website prüfen |
 | Software, Agenturen, Industrie | `find_companies` mit Land, Größe und Leistung im Satz | Firmensuche des Katalogs |
-| Berater, eine Rolle in vielen Firmen | Personensuche (`outreach-personensuche`) | Google-Suche und Impressum |
+| eine Rolle in bestimmten Firmen | erst die Firmen finden und prüfen, dann die Rolle (Schritt 7) | Personensuche |
+| Berater und andere Einzelpersonen | Personensuche (`outreach-personensuche`) | Google-Suche und Impressum |
 | wie gute Kunden | ähnliche Firmen (`outreach-aehnliche-firmen`) | `find_companies` |
 | mit Anlass: wirbt, stellt ein | Signal-Suche je Stadt (`outreach-leads-finden`) | Werbebibliothek und Stellensuche des Katalogs |
 | Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` heute eine Quelle für diesen Marktplatz nennt. Sonst „Keine Quelle, keine Liste“: absagen und fragen | Händlername über Websuche und Impressum zur Firma |
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
 | Onlineshops nach Sortiment | Google-Suche mit kurzen Produktbegriffen | `find_companies` |
-| Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz: kostenlos, nicht gemessen | „Shop-System“ in `references/rezepte.md` |
+| Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz | „Shop-System“ in `references/rezepte.md` |
 | Aussteller, Verbandsmitglieder | Verzeichnis suchen und auslesen | mitgebrachte Datei |
 
 - **Schritte je Zielgruppe:** `references/rezepte.md`. Bekannte Lücken: `references/grenzen.md`.
@@ -85,14 +86,14 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 
 ## Schritt 3: Proben und vergleichen
 
-- Mit fünf Zeilen anfangen. Ist der bessere Weg offen, zwei Wege klein vergleichen.
+- Mit fünf Zeilen anfangen. Ist der Weg offen, zwei klein vergleichen.
 - **Je Firma an der Website entscheiden:** passt, passt nicht, nicht prüfbar. „Websites prüfen“ der Tabelle ist kostenlos, findet aber nur tote Websites. Tätigkeit, Ort und Hinweise auf eine Schließung zeigen Startseite und Impressum: mit dem Katalog lesen (`search_data_tools`: „read a web page“), bis zu 25 Seiten in einem Aufruf.
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Betrieb im Nachbarort. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
 - **Nie mit Unpassenden auffüllen.** Fehlen welche zur Zahl, such im genannten Rahmen weiter oder liefere weniger und sag es.
 - **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma drin, der Wert heißt „unbekannt“.
 - Was schon im Bestand ist, zählt nicht als neu.
-- `find_companies` und jedes Angebot sind kostenlos. Eine Personensuche kann schon beim Zählen kosten: vorher aus `get_people_search` `search_cost.per_call` und `max_per_search` nennen.
-- Passt weniger als die Hälfte, Suchmerkmal oder Weg ändern, nicht mehr davon kaufen.
+- `find_companies` und Angebote sind kostenlos. Eine Personensuche kann schon beim Zählen kosten: vorher `search_cost.per_call` und `max_per_search` aus `get_people_search` nennen.
+- Passt weniger als die Hälfte: Suchmerkmal oder Weg ändern.
 
 ## Schritt 4: Kosten nennen und Ja abwarten
 
@@ -102,11 +103,10 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, auch den Auftrag fürs Lesen von Startseite und Impressum (Prüfen, Telefon, Inhaber). Nenne jeden Höchstbetrag und die Summe. Nach dem Ja startest du alle, ohne noch einmal zu fragen. Neu fragen nur, wenn etwas dazukommt oder teurer wird.
+- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, auch den Auftrag fürs Lesen von Startseite und Impressum (Prüfen, Telefon, Inhaber). Nenne jeden Höchstbetrag und die Summe. Nach dem Ja startest du alle, ohne noch einmal zu fragen. Neu fragen nur, wenn etwas dazukommt oder teurer wird. Einen Rahmen des Nutzers nie überschreiten.
 - Zahlen kommen aus dem Angebot.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Sag das vor dem Ja.
-- Einen Rahmen des Nutzers nie ohne Frage überschreiten.
 
 ## Schritt 5: Die Liste bauen
 
@@ -122,17 +122,18 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 | Firmen- und Personenzeilen des Katalogs | `import_data_rows`, erst Vorschau, dann übernehmen |
 
 - **Eine Firma braucht ihre eigene Website.** Marktplatz, Buchungsportal, Verzeichnis und Netzwerkprofil sind keine.
-- **Bekannte Leads** werden nur dazugehängt. Neue und bekannte getrennt nennen.
+- **Bekannte Leads** werden nur dazugehängt.
 - **Gesperrte Leads** (`do_not_contact`) bleiben gesperrt, auch mit einer anderen Adresse derselben Person.
 - **Was der Nutzer herausnimmt,** trägst du nicht wieder ein.
 
 ## Schritt 6: Lücken füllen
 
-Der Ablauf im Einzelnen: `references/tabellen.md`. Nur Lücken der passenden Firmen, Vorhandenes bleibt.
+Nur für passende Firmen, Vorhandenes bleibt. Einzelheiten: `references/tabellen.md`.
 
+- **Nicht doppelt zahlen:** Telefon und Inhaber stehen meist im Impressum, das du fürs Prüfen ohnehin liest. Erst daraus eintragen, dann nur für den Rest `quote_table_fill`.
 - **Biete nur an, was im Angebot steht.**
 - **Andere Angabe,** etwa Follower: mit `search_data_tools` suchen, als Spalte anbieten.
-- **Was auf der Website steht,** trägst du mit `write_table_cells` ein, jeden Wert mit seiner Seite.
+- **Selbst Gelesenes** trägst du mit `write_table_cells` ein, jeden Wert mit seiner Seite.
 - **Angeschriebene Leads dürfen ergänzt werden.** Kontaktstatus und Versandadresse bleiben, wie sie sind.
 
 ## Schritt 7: Ansprechpartner und Adresse
@@ -144,12 +145,12 @@ Der teuerste Teil: eine Person je Firma, zuletzt und nur für Firmen, die passen
 | Inhaber oder Geschäftsführung | Suche „Ansprechpartner“ der Tabelle, wenn das Angebot sie nennt. Sonst Impressum lesen und eintragen |
 | bestimmte Rolle, etwa Einkauf | `contact_role` im Angebot der Tabelle, wenn es das Feld gibt. Sonst Personensuche mit den Domains der Firmen |
 | E-Mail zu dieser Person | Suche „E-Mail des Ansprechpartners“, wenn das Angebot sie nennt. Personen aus der Personensuche: `quote_people_email_search` |
-| Liste geht ohnehin in eine Kampagne | Recherche und E-Mail-Power-up dort holen Person und Adresse (`outreach-pipeline`) |
+| Liste geht ohnehin in eine Kampagne | Recherche und E-Mail-Power-up dort (`outreach-pipeline`) |
 
 - **Findet sich die Rolle nicht,** sag es und gib keine andere Person dafür aus.
 - **Nie Adressen raten.** Geprüft heißt: Das Postfach nimmt Mails an und gehört dieser Person bei dieser Firma. info@ bleibt eine Sammeladresse.
 - **Firma ohne gesuchte Person:** Eine geprüfte Adresse ihrer Website wird Versandadresse nur, wenn der Nutzer das ausdrücklich will. Nenne sie Geschäftsadresse.
-- Vorhandene Adressen prüfen: in der Kampagne `quote_address_check`, sonst `references/datenkatalog.md`. Versandadresse nur auf Wunsch wechseln (`switch_primary_email`).
+- Adressen prüfen: in der Kampagne `quote_address_check`, sonst `references/datenkatalog.md`. Versandadresse nur auf Wunsch wechseln (`switch_primary_email`).
 
 ## Schritt 8: Prüfen und übergeben
 
