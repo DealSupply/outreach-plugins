@@ -5,31 +5,32 @@
 
 ## Die Anker-Hierarchie (Server kennt sie — dein Fokus verstärkt sie fürs Angebot)
 
-Maßgeblich ist die Anker-Reihenfolge des Servers (`lead.emailGeneration.systemPrompt`, Block
-ANKER-REIHENFOLGE); die Regel selbst im Teil `intro`
-der Copy-Regeln der App (`get_copy_rules`). Für die Recherche heißt das:
+Den Aufhänger wählt erst der Mail-Schritt (`lead.emailGeneration.systemPrompt`, Block AUFHÄNGER; die
+Regel selbst im Teil `intro` der Copy-Regeln der App, `get_copy_rules`). Die Recherche liefert dafür
+belegte Funde in dieser Rangfolge:
 
-1. **Anzahl und Schnitt der Bewertungen mit Worten zum Inhalt:** nur bei mindestens 30 Bewertungen
-   und einem Schnitt ab 4,5 und nur, wenn ein Lob mit Inhalt belegt ist. Deshalb Anzahl und Schnitt
-   mit Quelle notieren und dazu, was die Bewertungen konkret loben und wie viele Rezensionen genau
-   dieses Lob tragen (der Opener verallgemeinert erst ab drei).
-2. **Lob aus Bewertungstexten** (immer zuerst recherchieren): Google-Bewertungen über Bewertungsportale
-   und Verzeichnisse, Trusted Shops, Shop-Bewertungen. Konkrete, paraphrasierbare Aussagen über DIESEN
-   Betrieb; eine einzelne Rezension trägt nur, wenn sie aus den letzten 18 Monaten stammt (Datum
-   notieren).
-3. **Abhebendes Detail von der Website**: eigener Name oder eigenes Konzept, ungewöhnliche Zeit oder
-   Zahl, eigenes Verfahren, seltene Spezialisierung, Projekt, Auszeichnung oder Siegel (ohne
-   Altersgrenze), Firmengeschichte mit ihrem Ereignis. Auch Stellenanzeigen/Wachstum: festhalten, was
+1. **Erlebnis eines einzelnen Kunden** aus einer Rezension der letzten 18 Monate, mit greifbarem Detail
+   (Anlass, Ablauf, Zeit, Person im Betrieb) und Datum. „Nettes Team“ ist kein Erlebnis. Bewertungen
+   deshalb immer zuerst recherchieren (Google, Bewertungsportale der Branche, Shop-Bewertungen).
+2. **Wiederkehrendes Lob mit eigenem Gegenstand**, das mindestens drei Rezensionen der letzten 18 Monate
+   tragen, mit Zahl der Rezensionen. Ab 30 Bewertungen und einem Schnitt ab 4,5 stehen Anzahl und
+   Schnitt mit Quelle dabei.
+3. **Abhebendes Detail über den Betrieb**: eigenes Projekt mit dem, was dort gemacht wurde, eigenes
+   Konzept oder Verfahren, seltene Spezialisierung, Auszeichnung mit Jahr, Firmengeschichte mit ihrem
+   Ereignis. Zertifikate, Siegel, Maschinen und Ausstattung sind nur schwache Anker. Auch Stellenanzeigen/Wachstum: festhalten, was
    die Anzeige über den Betrieb verrät (Wachstum, Spezialisierung, Projekt), nicht nur dass gesucht wird.
 4. **Anzahl und Schnitt allein**, ohne Worte zum Inhalt: dieselben Schwellen (30 Bewertungen, 4,5),
-   nie vor einer Kundenstimme oder einem abhebenden Detail. Werte aus dem Import (Google-Profil in den
+   nie vor einer Kundenstimme oder einem abhebenden Detail. Das erste Intro nennt Anzahl und Schnitt nur,
+   wenn der `intro`-Prompt sie ausdrücklich verlangt. Werte aus dem Import (Google-Profil in den
    Lead-Attributen) gelten als Quelle; widersprechen sich Quellen, den kleineren Wert notieren. Reicht
    Google nicht, dürfen Anzahl und Schnitt eines anderen Bewertungsportals der Branche stehen
    (Treatwell, Jameda …), mit denselben Schwellen auf diesem Portal und mit dem Portal als Quelle.
-5. **Ersatzsatz der Kampagne** (Branche/Region): steht im `intro`-Prompt, nicht in der Recherche.
+5. **Ersatzsatz der Kampagne** (ein ganzer Satz, was der Betrieb macht und wo, ohne Eignung oder
+   Wertung): steht im `intro`-Prompt, nicht in der Recherche. Ein schwaches, aber echtes Detail geht ihm vor.
 
-**Bezug zum Angebot:** Bestehen mehrere Anker, nimmt der Opener den, der zum Angebot der Kampagne
-passt (bei einem Hotel und Tagungsgästen die Rezension zum Seminarraum, nicht das Lob fürs Essen).
+**Bezug zum Angebot:** Zuerst zählt, wie greifbar ein Fund ist. Unter ähnlich greifbaren nimmt der Opener
+den, der zum Angebot der Kampagne passt (bei einem Hotel und Tagungsgästen die Rezension zum
+Seminarraum, nicht das Lob fürs Essen); vor einem festen „Deswegen“ kommt der Bezug zuerst.
 Der Fokus-Text darf deshalb nennen, welche Funde zum Angebot passen; die Recherche kennt das Angebot
 sonst nicht.
 
@@ -43,9 +44,9 @@ dieser Branche auf der Leistungsseite?). Sie steht gleichlautend im
 Lachgas, Sedierung/Narkose, Kinderbehandlung, Notdienst, Prophylaxe/Dentalhygiene, digitaler
 Scan/Abdruck, Implantate allgemein. Ein gesperrtes Thema zählt nur als Lob aus Bewertungstexten.
 
-Anker sind POSITIV verwendbar (der Opener ist ein Lob). Schmerzpunkte und Lücken sind trotzdem
-wertvoll — für die Qualifizierung, für `pain_point`-Variablen und die Kontakt-Empfehlung — aber
-sie gehören NIE in den Opener-Anker.
+Anker sind POSITIV verwendbar (der Opener ist ein Lob). Schwächen, Lücken und vermuteten Bedarf hält der
+Recherchebericht nicht fest: Den Bedarf beurteilt die Qualifizierung. Keine Variable anlegen, die ein
+Problem des Leads benennt.
 
 ## So formulierst du `researchAgentConfig` / Frage 9 des Guides
 
@@ -59,8 +60,7 @@ Pro Lead herausfinden:
 2. Was den Betrieb von anderen seiner Branche abhebt (eigenes Verfahren wie ein 3D-Rundgang vor der
    Badsanierung, ungewöhnliche Zeiten, seltene Spezialisierung, Auszeichnung). Austauschtest: passt
    der Fund auf zehn andere Betriebe der Stadt, ist er kein Anker.
-3. Zustand des Web-Auftritts sachlich: Alter/Technik der Website, lokale Auffindbarkeit
-   (für Qualifizierung und pain_point - NICHT für den Opener).
+3. Ein eigenes Projekt mit dem, was dort gemacht wurde, Material, Ort oder Ergebnis (eines, keine Liste).
 4. Entscheider mit Vornamen und Rolle (Impressum/Team-Seite), inkl. Quelle; bei generischen Adressen
    wie info@ ist er die Person für die Anrede.
 5. Region/Einzugsgebiet, falls das Offer regional argumentiert.
@@ -81,17 +81,19 @@ und importierte Daten, Bewertungszahlen aus dem Import), `smart` (danach höchst
 wenn kein starker Anker belegt ist) oder `deep` (Websuche nach Bedarf, auch Presse, Verzeichnisse,
 Register). Der Schlüssel ist optional; ohne ihn gilt die Stufe des Kontos (neue Konten Smart). Nur
 setzen, wenn der User es für diese Kampagne will, z. B. `deep` für größere B2B-Unternehmen. „Zuerst die
-Bewertungen“ im Fokus wirkt bei Basis und Smart über die Import-Werte und die eine Smart-Suche, nicht
-über zusätzliche Suchen.
+Bewertungen“ im Fokus wirkt bei Basis und Smart über das Power-up Google-Bewertungen (ab MCP 4.50.0 ab Werk
+an und im Preis enthalten), die Import-Werte und die eine Smart-Suche, nicht über zusätzliche Suchen.
 
 Die Stufe bestimmt auch den Credit-Preis je Lead im Server-Lauf (im Standardmodell etwa Basis 0,75,
 Smart 1, Deep 2 Credits; verbindlich ist das Angebot von `quote_lead_run`). `deep` deshalb nur mit
-Zustimmung des Nutzers setzen. Im Abo-Lauf kostet keine Stufe Credits, Deep braucht dort mehr Kontingent.
+Zustimmung des Nutzers setzen. In der Testphase mit Karte läuft Deep nur als Smart. Im Abo-Lauf kostet keine Stufe Credits, Deep braucht dort mehr Kontingent.
 
 ## Anti-Muster
 
 - „Alles über die Firma herausfinden" — der Agent verbrennt Budget auf Irrelevantem.
 - Nur Defizite suchen lassen — dann gibt es keinen Lob-Anker und der Opener wird generisch.
+- Eigene Überschriften, einen eigenen Aufbau oder eine Zeichengrenze für den Bericht vorgeben: Das
+  Format steht fest, der Mail-Schritt findet die Aufhänger nur unter seinen Überschriften.
 - Fakten verlangen, die Websites fast nie zeigen (Umsatz, Marge) — erzeugt Halluzinationsdruck;
   der Server verbietet Erfundenes, also kommt dann schlicht nichts.
 - Mehr als 5 Punkte — Priorität schlägt Vollständigkeit (die Sperrliste zählt nicht mit).

@@ -9,7 +9,8 @@ Hier steht bewusst keine Fassung der Copy-Regeln.
 - **Der Skill `outreach-copy`** ist vor jeder Zeile Sequenz oder Variablen-Prompt VERBINDLICH zu laden. Er
   führt, was die App nicht liefert: Offer-Karten A-E mit den festen Überleitungen, Werttest, fester zweiter
   Satz und Schlussfrage je Karte, Anrede im Blueprint (`emailAgentConfig.salutation`), erlaubte Platzhalter,
-  Prompts von `hallo`, `intro` (nur Kampagnenspezifisches) und `routing` (wörtlich aus dem Guide), für
+  Prompts von `hallo`, `intro` (nur Kampagnenspezifisches), `uebergang` (ab MCP 4.96.0) und `routing`
+  (wörtlich: deutsch aus dem Guide, englisch aus `references/routing-baustein.md`), für
   Erfahrene Tests in Mail 1 und „Angebot je Lead“, die Tabelle „Welcher Teil wofür“ und die Prüfung des
   ganzen Blueprints.
 - Dort außerdem: `references/marketing-offer.md`, `references/beispiel-blueprint.md` (vollständiger
