@@ -18,6 +18,12 @@ Bei einem konkreten Auftrag genau dort einsteigen. „Ändere den Betreff“ ist
 
 Für Wiederaufnahme, Chatwechsel, getrennt installierte Plugins und konkurrierende Aufträge `references/uebergaben.md` beachten. Keine Installation voraussetzen, keine Übergabe als Arbeitsfreigabe behandeln.
 
+## Quellen und Nachprüfung
+
+Listenbeschaffung und bezahlte Daten nur über DealSupply. Bei bestehenden Kampagnenleads darf die Hauptsitzung im KI-Abo öffentliches Weblesen nach Stufenregeln nutzen, nicht um neue Listen aufzubauen. Vorhandene Belege zuerst, keine Käufe durch Unteraufträge. Für Kosten und Quellen `../outreach-data/references/verarbeitung.md` beachten. Ohne Freigabe keine kostenpflichtigen Abrufe. Geschenklisten nur aus vorliegenden Firmendaten oder über ausdrücklich bestätigte importfreie DealSupply-Wege. Lokale Dateien, UI-Links und gesondert beauftragte Exporte bleiben möglich.
+
+**Tabelle, Lücken und Anruflisten:** Steht `get_table` in der Werkzeugliste, arbeitest du mit dem Nutzer in derselben Tabelle, in einer Liste oder direkt in der Kampagne: `outreach-data`, Anleitung in `../outreach-data/references/tabellen.md`. Den Datenkatalog bietest du nur an, wenn `search_data_tools` in der Liste steht.
+
 ## Quellenvergleich vor Menge
 
 Für jede Beschaffung mit offener Quellenwahl `outreach-data` nutzen: Es übersetzt die Zielgruppe in Suchmerkmale, wählt zwischen den Wegen von „Leads finden“ (Kartensuche, Firmensuche mit `find_companies`, Personensuche, ähnliche Firmen, Signale) und dem Datenkatalog und probt vor der Menge. Im gleichen Workspace Bestand und einzelne tatsächlich verfügbare Maps-Kategorien auf Eignung prüfen. Signale und Datenkatalog nur bei vorhandenen Werkzeugen. Für die Firmensuche Land und Größe im Satz oder strukturierte Filter ohne Satz; bei Satzsuche nicht blind über Offset blättern. Treffer sind Firmen, nicht verifizierte Ansprechpartner.
@@ -67,7 +73,7 @@ Für jeden Vergleich: gleiche Zielkriterien und Region, je Weg kleine Stichprobe
 | einen Abo-Lauf direkt ausführen oder fortsetzen („Abo-Lauf“, „im Abo“, „ohne Server“, „als Workflow“) | `outreach-abo-lauf` |
 | Leads einer Kampagne als Excel oder CSV herunterladen (Freigaben, für Instantly, fürs CRM) | `outreach-export` |
 | Versand vorbereiten: Domains, Postfächer, Warm-up, Instantly-Übergabe | `outreach-launch` |
-| Zielgruppen, die „Leads finden“ nicht kennt (Coaches auf Instagram, Onlineshops, Marken auf Marktplätzen; Firmen, die werben oder einstellen, wo das Konto keine Signal-Suche hat oder sie nicht reicht) | `outreach-data` mit dem Datenkatalog, wo `search_data_tools` in der Tool-Liste steht. Was DealSupply heute nicht liefert, sagt der Skill, bevor Geld fließt |
+| Zielgruppen, die „Leads finden“ nicht kennt (Coaches auf Instagram, Onlineshops, Marken auf Marktplätzen; Firmen, die werben oder einstellen, wo das Konto keine Signal-Suche hat oder sie nicht reicht) | `outreach-data` mit dem Datenkatalog, wo `ping.features` den Eintrag `data_catalog` enthält, `search_data_tools` angeboten wird und die Berechtigung vorliegt. Was DealSupply heute nicht liefert, sagt der Skill, bevor Geld fließt |
 | Ausgewählte Zusage für eine konkrete Firma erfüllen | `fulfillment` wenn vorhanden, sonst nur den belegten Teil als Chatentwurf liefern. Keine Veröffentlichung. |
 | Guthaben, Credits, Preise, Limits, freie Plätze im Account, Nachkauf | kein eigener Skill: direkt `get_credit_balance` (nur lesend) aufrufen und erklären, siehe unten |
 | eine in der App eingerichtete Kampagne freigeben (`setup_state: open`, `start_lead_run` meldet `setup_open`) | `outreach-campaign`, Schritt „Freigeben“: `release_campaign` nur nach ausdrücklichem Ja (ab MCP 4.9.0) |
@@ -159,9 +165,10 @@ Nicht jeder Versand erzeugt sofort einen Eintrag in Close. Die App spiegelt Lead
   (`quote_lead_run`), Leads finden (`quote_prospect_search`), die Übernahme von Personen
   (`quote_people_import`), die E-Mail-Suche (`quote_people_email_search`) und die Übernahme ähnlicher
   Firmen (`quote_similar_companies_import`).
-- Der Datenkatalog hat kein Angebot je Schritt, sondern einen Auftrag mit Zweck und Obergrenze
-  (`open_data_order`), den der Nutzer in der App freigibt. Vorher wird nichts abgerufen, danach nur
-  innerhalb der Obergrenze. Ablauf in `outreach-data`.
+- Lücken einer Tabelle haben ein Angebot (`quote_table_fill`), gestartet wird nach dem Ja mit
+  `start_table_fill`. Der Datenkatalog hat einen Auftrag mit Zweck und Höchstbetrag
+  (`open_data_order`). Auch dafür genügt das Ja im Chat. Vorher wird nichts abgerufen, danach nur
+  innerhalb des Betrags. Ablauf in `outreach-data`.
 - Eine bereits beantwortete Einstiegsfrage nicht wiederholen. Für reine Angebotsberatung ohne App-Zugriff entfallen Versions- und Workspace-Prüfung.
 
 ## Versions-Regel

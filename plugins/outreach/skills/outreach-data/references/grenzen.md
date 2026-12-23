@@ -6,17 +6,18 @@ Stand der Messungen vom Dezember 2026. Den Stand von heute nennt `get_data_catal
 |---|---|---|
 | **Alle Shops mit einem bestimmten Shop-System** | Keine vollständige Liste belegt. Für Shopify und WooCommerce gibt es eine begrenzte Kandidatensuche. Für Shopware liegt keine Probe vor. | Siehe „Shop-System“ in `rezepte.md`. Bei Deutschland den Länderfilter nutzen. Shopbetrieb und Betreiber mit DealSupply-Belegen prüfen. Alternativ nach Sortiment suchen oder eine mitgebrachte Liste importieren (`outreach-import`). |
 | **Technik einer bekannten Website als Spalte** (Tracking, CRM, Baukasten) | Die Einzelabfrage war teuer und unzuverlässig. Die Suche nach Domains zu einer Technik belegt nicht die Abdeckung einer vorhandenen Liste. | Erst vorhandene Belege prüfen, dann bei Bedarf an einer Domain proben. Trägt es nicht, ein Merkmal nehmen, das auf der Seite steht. |
-| **Käufer auf Amazon** | Weder Produkt, Rezension noch Rang belegen, wer für ein Unternehmen gekauft hat. | Keine Käufer erfinden. Wenn ein Bedarfssignal genügt, diesen Zielwechsel zuerst abstimmen und getrennt ausweisen. |
+| **Käufer auf Amazon** | Weder Produkt noch Rezension oder Rang belegen, wer gekauft hat. | Keine Käufer erfinden. Vielleicht genügt ein anderes Merkmal, etwa Händler derselben Produkte: den Wechsel vorher abstimmen. |
 | **Verkäufer auf eBay** | Produktdetails können Hinweise zum Verkäufer geben. Keine vollständige Händlerliste belegt. | Erst eine kleine Produktprobe anbieten. Händler von Marke trennen und über Betreiberseite und Impressum bestätigen. |
 | **Verkäufer auf Etsy mit Verkaufszahl** | Nur über einen Umweg: Die Produktsuche nennt Shops, die Verkaufszahl steht nicht im Treffer und muss je Shop-Seite geprüft werden. Vollständig ist das nicht | Shops über die Produktsuche, dann eine kleine Auswahl einzeln prüfen. Vor der Menge sagen, was eine Zeile kostet |
-| **Marken auf Amazon mit der Firma dahinter** | Produkte belegen keinen Verkäufer. Ein Teil der Marken konnte zugeordnet werden. | Über Produktsuche, Markenbeleg und Impressum prüfen. Nur bei tatsächlich unterstütztem Signal einen Standardweg anbieten. |
+| **Händler und Marken auf Amazon mit der Firma dahinter** | Nur, wenn die Marktplatzquellen für das Konto offen sind. Ein Teil lässt sich keiner Firma zuordnen. | Weg „Amazon-Händler“ in `rezepte.md`: Produkt, Händler, Profil, eigene Website, Impressum. Mit fünf Händlern beginnen. |
 | **Alle Firmen einer Art in einer Region, vollständig** (etwa alle Softwarefirmen einer Stadt) | Keine Quelle erhebt eine Region vollständig. Filter nach Stadt taugen in Firmendaten kaum | Eine gute Liste ohne Anspruch auf Vollständigkeit: mehrere Wege kombinieren (`find_companies`, Firmensuche des Katalogs, Stellensuche), Sitz über das Impressum prüfen. Sagen, dass Firmen fehlen können |
-| **Verlässliche Mitarbeiterzahl kleiner Betriebe** | Größen fehlen oft oder sind geschätzt | Teamseite prüfen. Weder Bewertungen noch ein gekauftes Band allein belegen die Größe. |
-| **Zimmerzahl, Umsatz, Zahl der Standorte und ähnliche Kennzahlen** | Nicht belegbar, außer sie stehen auf der Website | Die Seite lesen, wenn es wenige Firmen sind. Sonst als „unbekannt“ führen |
+| **Verlässliche Mitarbeiterzahl kleiner Betriebe** | Fehlt oft oder ist geschätzt. In einer Messung hatten 30 von 100 kleinen Betrieben überhaupt eine Angabe | Die Suche „Firmendaten“ füllt, was es gibt. Danach die Teamseite ansehen, bevor du aussortierst |
+| **Zimmerzahl, Umsatz, Zahl der Standorte und ähnliche Kennzahlen** | Nur belegbar, wenn sie auf der Website stehen | Seite lesen und mit Quelle in eine eigene Spalte schreiben. Sonst leer lassen und sagen |
 | **Berater und Coaches über LinkedIn-Profile** | Die Profilsuche des Katalogs trug in der Messung kaum | Personensuche von „Leads finden“, ergänzend Google-Suche und Impressum |
 | **Coaches mit engem Followerband** | Geht, aber unwirtschaftlich: Die meisten Profile fallen aus dem Band | Das Band weiter fassen oder die Menge senken. Kosten je passendem Profil vorher nennen |
 | **Werbung bei Google, LinkedIn oder TikTok mit Anzeigentext** | Nur Einzelquellen, teils ohne Text. Für Meta gibt es einen Sammelweg | Meta-Werbebibliothek nehmen, wo sie passt. Sonst an einer Firma proben |
-| **Sehr große Kartenmengen in einem Zug** | Der Katalog liefert bis zu 100 Betriebe je Suchbegriff, ohne Blättern | Kartensuche von „Leads finden“ Gebiet für Gebiet, mit Budget je Gebiet |
+| **Kartensuche mit freiem Suchbegriff** | Im Katalog nicht offen, „Leads finden“ sucht nach Branchen | Drei bis fünf verwandte Branchen nehmen und aussortieren. Ergänzend Google-Suche mit Begriff und Ort |
+| **Name des Chefs bei jedem Handwerksbetrieb** | Bei örtlichen Betrieben steht seltener ein Name bereit als bei Agenturen oder Softwarefirmen | Die Suche „Ansprechpartner“ liest zuerst das Impressum und kostet nur bei einem Fund. Vorher sagen, dass Lücken bleiben |
 | **Ziele außerhalb des deutschsprachigen Raums** | Die Abdeckung hängt von der Suche ab | Länderfilter des Standardwegs prüfen. Sonst Katalog, kleine Probe, Kontaktseite statt Impressum (`suchbegriffe.md`) |
 
 ## Konto mit eigenem KI-Schlüssel
@@ -32,9 +33,25 @@ Was du anbietest:
 
 Nicht verwechseln: `own_ai_key: true` bei `billing_mode: credits` ist ein Credit-Konto, dessen KI über den eigenen Schlüssel läuft. Dort gibt es Credits, und sie zahlen die Daten wie sonst.
 
+## Ohne gemeinsame Tabelle
+
+Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit diesen Werkzeugen. Der Ablauf bleibt: proben, Preis nennen, Ja abwarten. Der Nutzer sieht die Liste in der App unter seinen Leads.
+
+| Aufgabe | Weg |
+|---|---|
+| Firmen eintragen | `import_leads` mit `list_id`, kostenlos. Jede Zeile braucht die eigene Website, eine E-Mail oder die Google-Place-ID. Weitere Spalten brauchen `attribute_mappings` (`outreach-import`) |
+| Liste lesen | `get_list` blättert durch die Leads, `export_leads` mit `list_id` bringt auch Telefon und Name |
+| Werte nachtragen | Am besten gleich beim Import als Spalte. Danach `bulk_set_lead_attributes` mit den `lead_ids`, die denselben Wert bekommen. Es kann vorhandene Werte ersetzen: vorher lesen. `write_lead_details` geht nur für Leads einer Kampagne |
+| Telefon | Die Kartensuche bringt es meist mit. In einer Kampagne `quote_phone_search`, wenn es in deiner Werkzeugliste steht |
+| Ansprechpartner | Personensuche mit den Domains der Firmen (`outreach-personensuche`), oder die Recherche der Kampagne |
+| E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
+| Datei oder Anrufliste | `export_leads` mit `list_id`. Leads mit `do_not_contact` nimmst du für eine Anrufliste heraus |
+
+Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst.
+
 ## Datenkatalog nicht freigeschaltet
 
-Steht `search_data_tools` nicht in der Tool-Liste, hat das Konto den Datenkatalog nicht. Dann gibt es die Wege von „Leads finden“ und den Import. Es entfallen die Datenquellen des Katalogs: Spalten über ein Katalog-Werkzeug ergänzen, Seiten und Impressen über den Katalog lesen, Werbebibliothek und Stellensuche des Katalogs, Profile in Netzwerken, Marktplätze, die Kartensuche mit freiem Suchbegriff. Es bleiben: die Signal-Suche von „Leads finden“ für Firmen, die werben oder einstellen (wenn das Konto sie hat), und eigene Spalten über den Import oder `bulk_set_lead_attributes`.
+Steht `search_data_tools` nicht in deiner Werkzeugliste, biete keine Katalogabrufe an. Es bleiben die Wege von „Leads finden“, die Suchen der Tabelle (wenn `quote_table_fill` da ist) und der Import. Ohne Katalog fehlen: Websuche, Seiten und Verzeichnisse lesen, Werbebibliothek, bundesweite Stellensuche, Profile in Netzwerken und Marktplätze.
 
 Was trotzdem geht: Die Recherche der Kampagne liest die Website jedes Leads und sucht die Kontaktadresse. Die E-Mail-Suche der Personensuche findet Adressen zu Personen. Die Kartensuche bringt auf Wunsch Rezensionstexte mit. Sag dem Nutzer, was sein Konto heute kann, und versprich nicht, wann der Katalog kommt.
 

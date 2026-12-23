@@ -1,9 +1,11 @@
 ---
 name: outreach-lists
-description: Use when user says "outreach:lists", "Listen anzeigen", "Liste anlegen", "Liste löschen", "was habe ich schon gescrapt", "Bestand prüfen", "Bestand exportieren", "Bestandsindex", "Liste in Kampagne", "bulk taggen", "wie viele Leads habe ich in …", "Leads filtern", "Ansicht speichern", "gespeicherte Ansichten", or wants to manage lead lists, lead filters and saved views in the Outreach app via MCP.
+description: Use when user says "outreach:lists", "Listen anzeigen", "Liste anlegen", "Liste löschen", "was habe ich schon an Leads", "Bestand prüfen", "Bestand exportieren", "Bestandsindex", "Liste in Kampagne", "bulk taggen", "wie viele Leads habe ich in …", "Leads filtern", "Ansicht speichern", "gespeicherte Ansichten", or wants to manage lead lists, lead filters and saved views in the Outreach app via MCP.
 ---
 
 # Outreach Lists — Listen verwalten über den MCP
+
+**Spalten, Werte und Lücken einer Liste:** Steht `get_table` in der Werkzeugliste, lies und bearbeite die Liste als Tabelle, wie der Nutzer sie sieht (`../outreach-data/references/tabellen.md`). Einen Teil der Leads machst du mit `create_list`, `table` und `selection` zu einer neuen Liste, `remove_table_rows` nimmt Leads heraus, ohne sie zu löschen.
 
 > **Live-Ansicht (Claude Code mit Plugin `outreach`):** Ergebnisse von `list_leads`, `import_leads`/`get_job_status` und Lead-Runs erscheinen dort als Karte bzw. im Band über dem Prompt. Dann die Liste **nicht noch einmal als Tabelle** wiederholen – nur kurz zusammenfassen, was der Nutzer wissen oder entscheiden muss. In anderen Umgebungen (Claude-Chat, ChatGPT, Codex) wie gewohnt als kurze Liste ausgeben.
 
@@ -27,13 +29,13 @@ Für die Auswahl Zielgruppe und Ausschlüsse aus „Kundengespräch v1“ und �
 
 | Aufgabe | Tool | Hinweise |
 |---|---|---|
-| „Was habe ich schon (gescrapt)?" | `list_lists` | Zähler je Liste: total, in Kampagnen, kontaktiert; Herkunft (`source`) zeigt, was der Nutzer dort hinterlegt hat (z. B. Tool/Actor/Query/Datum/Kosten) |
+| „Was habe ich schon?" | `list_lists` | Zähler je Liste: total, in Kampagnen, kontaktiert; Herkunft (`source`) zeigt, was der Nutzer dort hinterlegt hat (z. B. Weg, Suchbegriff, Datum, Kosten) |
 | Liste durchsehen | `get_list(list_id, limit, offset)` | Neutraler Browse (`limit` 1–200, Standard 25) mit Kampagnen-Mitgliedschaften — OHNE die Pipeline-Filterlogik von `list_leads` |
-| Liste anlegen | `create_list(name, description, source)` | `source` IMMER füllen (frei, z. B. {tool, actor, query, runAt, costUsd}) — sie ersetzt jedes manuelle Scrape-Log |
+| Liste anlegen | `create_list(name, description, source)` | `source` IMMER füllen (frei, z. B. {weg, suche, datum, kosten_credits}): Sie hält fest, woher die Liste kommt |
 | Leads hineinbekommen | `import_leads(leads, list_id, attribute_mappings)` | Dedupliziert selbst: Bestands-Leads werden nur verlinkt; läuft async (`job_id`, per `get_job_status` abwarten), das Job-Result nennt `linked_to_list` + `do_not_contact_hits` |
 | Bestand prüfen (Bulk) | `check_leads_exist(emails, domains)` | Bis 1.000 kombiniert je Call; E-Mail-Match inkl. Zweitadressen; Domain-Treffer nach ganzen Labels mit `match_kind`: `website_identity` = für eine Zeile ohne E-Mail derselbe Lead, `company_known` = „Firma bekannt" (Warnung, kein Ausschluss); ohne `match_kind` (älterer Server) derselbe Lead nur bei gleichem Host der `website`; Zeilen ohne E-Mail nur über `domains` prüfbar; Treffer gekappt (`summary.truncated`): alle Eingaben teilen sich einen Deckel von 10 mal Anzahl der Eingaben je Trefferliste, und bei `truncated` zählt die Zusammenfassung zu wenig (meist eine zu breite Domain wie „e.de“: Eingabe enger fassen); ab MCP 4.11.0 trifft eine E-Mail auch Person 2 einer Firma (`matched_via: second_person`); ab MCP 4.16.0 nennt ein Domain-Treffer `person_key`, wenn der Lead eine Person aus der Personensuche ist: ein solcher Treffer ist immer `company_known`, nie derselbe Lead, weitere Personen der Firma sind eigene Leads |
-| Bestand exportieren (Leads einer Kampagne als Datei: `outreach-export`) | `export_leads(format, list_id, contact_status, limit, offset, filter, view_id)` | `json`/`csv` für Menschen und Tools (Seiten bis 10.000 Zeilen, `limit`/`offset`; `email` kann null sein); **`index`** ist der kompakte Abgleichsindex ({e, d, s} je Lead, `e` leer bei Leads ohne E-Mail, dann nur über `d` bekannt) für den Vorab-Dedup vor externen Scrape-Läufen. Ab MCP 4.16.0 tragen `json` und `csv` je Lead `googlePlaceId` und `googleCid` (im CSV die letzten Spalten). Ab MCP 4.32.0 engen `filter` und `view_id` (Ort `global`) den Export zusätzlich ein |
-| Liste → Kampagne | `add_leads_to_campaign(campaign_id, list_id \| lead_ids \| filter/view_id)` | Überspringt `do_not_contact` IMMER und meldet es; verlinkte Leads starten als „processing", KI-Läufe startet erst `start_lead_run`. HARTES LIMIT 1000: Bei Listen > 1000 Leads wirft `list_id` `limit_reached`, dann IDs via `get_list` (limit max. 200, offset) paginiert holen oder per `export_leads(list_id=…, limit/offset)` und in Chunks bis 1000 über `lead_ids` verlinken. Ab MCP 4.32.0 auch die Leads eines Filters oder einer Ansicht der Lead-Datenbank (`filter`, `view_id`, genau eines von `list_id`, `lead_ids` oder Filter): mehr als 1000 Treffer lehnt der Server mit `limit_reached` ab, er schneidet nie ab |
+| Bestand exportieren (Leads einer Kampagne als Datei: `outreach-export`) | `export_leads(format, list_id, contact_status, limit, offset, filter, view_id)` | `json`/`csv` für Menschen und Tools (Seiten bis 10.000 Zeilen, `limit`/`offset`; `email` kann null sein); **`index`** ist der kompakte Abgleichsindex ({e, d, s} je Lead, `e` leer bei Leads ohne E-Mail, dann nur über `d` bekannt) für den Abgleich einer eigenen Datei vor dem Import. Ab MCP 4.16.0 tragen `json` und `csv` je Lead `googlePlaceId` und `googleCid` (im CSV die letzten Spalten). Ab MCP 4.32.0 engen `filter` und `view_id` (Ort `global`) den Export zusätzlich ein |
+| Liste → Kampagne | `add_leads_to_campaign` mit `campaign_id` und bestätigten `lead_ids` | Je Aufruf bis 1000 IDs. `do_not_contact` wird übersprungen. Die Zuordnung startet weder `start_lead_run` noch Versand. |
 | Batch taggen | `bulk_set_lead_attributes(lead_ids \| filter/view_id, attributes, create_missing)` | Gleiche Attributwerte auf bis zu 1.000 Leads in EINEM Call; für je-Lead-verschiedene Werte `write_lead_details`. Ab MCP 4.32.0 statt `lead_ids` auch `filter`/`view_id` (dann `workspace` nach der Workspace-Regel, der Filter hat keine Objekt-ID) |
 | Global suchen/filtern | `search_leads(query, attribute_key/attribute_value, in_campaign, filter, view_id)` | Strukturfilter erlauben leere Text-Query; `in_campaign="none"` = noch unverplantes Rohmaterial. Ab MCP 4.32.0 engen `filter` und `view_id` zusätzlich ein, `query` darf dann leer sein |
 | Wonach lässt sich filtern? | `describe_lead_filters(place, campaign_id)` | Ab MCP 4.32.0, nur lesend: Kategorien, Felder, Operatoren und feste Werte des Filters der App, dazu die Ansichten des Orts. Vor jedem Filter-Ausdruck lesen, Feldnamen nie raten |
@@ -58,7 +60,7 @@ Zahl gefragt ist („wie viele …?“): zählen statt Seiten laden.
 **Orte (`place`):** `global` ist die Lead-Datenbank des Workspaces (Standard), `campaign` der
 Leads-Reiter einer Kampagne, `review` der Review einer Kampagne; die beiden letzten brauchen
 `campaign_id`. Ein Filter gilt für seinen Ort: `search_leads`, `export_leads`,
-`add_leads_to_campaign`, `mark_leads_contacted` und `bulk_set_lead_attributes` nehmen Filter und
+`mark_leads_contacted` und `bulk_set_lead_attributes` unterstützen technisch Filter und
 Ansichten des Orts `global`, `list_leads`, `quote_lead_run` und `start_lead_run` die des Orts
 `campaign` (`outreach-pipeline`). Am Ort `global` haben die Aufrufe keine Objekt-ID: `workspace`
 nach der Workspace-Regel mitgeben. **Welcher Ort:** Fragt der Nutzer nach dem Bestand („wie viele
@@ -177,15 +179,15 @@ löschen darf nur, wer sie angelegt hat, oder ein Admin des Workspaces (`forbidd
 `delete_lead_view(view_id)` nur nach Bestätigung; die Leads bleiben unberührt, die Ansicht ist weg,
 auch für alle anderen, wenn sie für den Workspace galt.
 
-**Schreiben mit Filter:** `add_leads_to_campaign`, `mark_leads_contacted` und
+**Schreiben mit Filter:** `mark_leads_contacted` und
 `bulk_set_lead_attributes` nehmen `filter`/`view_id` statt `lead_ids` (nie beides). Der Server
 schneidet dabei nie ab: Mehr als 1000 Treffer lehnt er mit `limit_reached` ab, einen Filter ohne
 Bedingung mit `validation_failed`, null Treffer mit `no_leads_matched`. Bei mehr als 1000 den
 Filter enger fassen (etwa nach `list.id` oder `lead.created_at`) und in mehreren Aufrufen arbeiten.
 
-**Wann der alte Weg bleibt:** Eine ganze Liste in eine Kampagne schieben geht weiter mit `list_id`.
+**Auswahl vor der Bestätigung festhalten:** Für die Kampagnenzuordnung einen Filter, eine Ansicht oder die ganze Liste zuerst vollständig in konkrete IDs auflösen. Auswahl und Zahl abgleichen. Vor dem Schreiben erneut Mitgliedschaft und Sperren prüfen, keine neuen Treffer hinzunehmen. Auch bei einer Gesamtwahl nur die bestätigten IDs übertragen. Keine laufende Synchronisierung.
 Ein Lead nach Name, Adresse oder Domain finden: `search_leads` mit `query`. Dubletten vor einem
-Import prüfen: `check_leads_exist`. Der Abgleichsindex vor einem Scrape: `export_leads(format="index")`.
+Import prüfen: `check_leads_exist`. Der Abgleichsindex für eine eigene Datei: `export_leads(format="index")`.
 
 **Fehler:** `validation_failed: <Grund> at filter.<Pfad>` (bei einer Ansicht `at view_id.<Pfad>`)
 nennt die Stelle im Ausdruck: mit `describe_lead_filters` korrigieren. `not_found`: unbekannte,
@@ -224,13 +226,12 @@ für Zeilen ohne E-Mail die Domain-Treffer mit `match_kind: website_identity`, d
 importiert oder angeschrieben), W „Firma bekannt“ (Warnung).
 
 **„Gib mir den Abgleichsindex"** → `export_leads(format="index")` → als Datei speichern —
-damit gleicht der Nutzer die extern gescrapten Ergebnisse lokal ab, bevor Anreicherung oder Verifizierung Geld kostet.
+damit gleicht der Nutzer eine eigene Datei lokal ab, bevor Anreicherung oder Adressprüfung Geld kostet.
 
 **„Wie viele Leads aus Wien sind noch in keiner Kampagne?“** (ab MCP 4.32.0, Bestand) →
 `describe_lead_filters(place="global")` → Ausdruck bauen (Stadt als `key`, also `"wien"`) →
 `count_leads(place="global", filter=…)` → die Zahl nennen. Erst wenn
-der Nutzer die Leads sehen oder nutzen will, `search_leads(filter=…)`, `export_leads(filter=…)` oder
-`add_leads_to_campaign(campaign_id, filter=…)` mit demselben Ausdruck.
+der Nutzer die Leads sehen oder nutzen will, mit `search_leads(filter=…)` oder `export_leads(filter=…)` dieselbe Auswahl lesen. Für die Zuordnung ausschließlich die vor dem Ja festgehaltenen IDs wie unten verwenden.
 
 **„Welche Städte habe ich im Bestand?“** (ab MCP 4.32.0) →
 `count_leads(place="global", facets=["location.city"])` → die Werte (`label`) mit Zahlen als kurze
@@ -246,10 +247,9 @@ Kampagne) → `describe_lead_filters(place="campaign", campaign_id=80)` →
 `count_leads(place="campaign", campaign_id=80, facets=["location.city"])` → der erste Wert; bei
 Gleichstand beide nennen. Gezählt sind alle Leads der Kampagne, nicht nur die mit offener Arbeit.
 
-**„Schieb Liste X in Kampagne Y"** → erst `get_list` (Zahlen + kontaktiert-Anteil zeigen) →
-Bestätigung → `add_leads_to_campaign(campaign_id, list_id)` → Report (added / already / dnc-skipped).
-Bei > 1000 Leads in der Liste: IDs paginiert holen (`get_list` mit limit max. 200 oder `export_leads(format="json", list_id=…, limit=1000, offset hochzählen)`), je 1000 als
-`lead_ids`-Chunk verlinken, Reports aufsummieren — `list_id` direkt würde `limit_reached` werfen.
+**„Schieb Liste X in Kampagne Y“** → `get_list` seitenweise lesen, Workspace, Ziel und genaue Auswahl abgleichen. Zahlen, Kontaktstatus und Ausschlüsse zeigen. Bei unveränderter bestätigter Teilmenge nur die geprüften `lead_ids` verwenden. Nach letzter Abwahl nichts übernehmen. Bei Abweichung erneut klären.
+
+Bei einer konkreten Auswahl vor dem Ja die IDs pro Quelle festhalten. Neu hinzugekommene Zeilen nicht aufnehmen. `add_leads_to_campaign` nach Zustimmung mit `lead_ids` aus dem bestätigten Stand, nicht mit einer später neu gelesenen `list_id` oder einem verschobenen Filter. Über 1000 Leads die IDs paginiert lesen und die geprüfte Auswahl in Paketen bis 1000 verlinken. Erledigte, bekannte und gesperrte Zeilen getrennt zählen.
 Bei Teilfehlern erledigte Pakete und offene IDs trennen, unklare Mitgliedschaften mit `get_list` prüfen. Die Verknüpfung endet mit dem Report. Nur bei eigenem Laufauftrag zu `outreach-pipeline` wechseln, vor `start_lead_run` den Stand mit `list_lead_runs(active_only=true)` prüfen. `quote_lead_run` vorlegen und vor dem Start die Zustimmung zum konkreten Angebot abwarten.
 
 ## Grenzen (ehrlich benennen)

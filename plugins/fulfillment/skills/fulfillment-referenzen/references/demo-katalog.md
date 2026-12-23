@@ -19,7 +19,7 @@ Fünf bis zehn Minuten eigener Arbeit pro Interessent sind ein Ziel, keine starr
 | Sichtbarkeit in KI-Suchmaschinen: was ChatGPT & Co. davon abhält, die Firma zu nennen, plus fertige `llms.txt` | `demo-seo` | 10–15 Min. | keine | keine Messung echter KI-Antworten, nur die Voraussetzungen |
 | 3 fertige Werbeanzeigen (Meta oder Google) mit Texten und Bildideen | `demo-anzeigen` | 15–20 Min. | keine; Bildgenerierung optional mit Freigabe | keine Schaltung, kein Werbekonto |
 | Fertige Stellenanzeige / Recruiting-Anzeige | `demo-anzeigen` | 15 Min. | keine | Gehaltsangaben nur vom Lead |
-| Geprüfte Auswahl passender Firmen mit Begründung, Anzahl nur nach tatsächlichem Ergebnis | `demo-leadliste` | 20–30 Min. | Scraping-Kosten im Konto des Nutzers (harter Deckel 2 $) | nur Firmendaten, keine Privatpersonen |
+| Geprüfte Auswahl passender Firmen mit Begründung, Anzahl nur nach tatsächlichem Ergebnis | `demo-leadliste` | 20 bis 30 Min. | keine; Credits nur bei eigenem Beschaffungsauftrag mit kleiner, bestätigter Obergrenze | nur Firmendaten, keine Privatpersonen |
 | Fertige Akquise-Kampagne: Zielgruppe, Offer, Mail-Sequenz, 3 personalisierte Beispiel-Mails | `demo-kampagne` | 25–30 Min. | keine (optional Leadliste) | nichts wird versendet |
 | 30-Tage-Content-Plan (Social Media, Blog) | `demo-anzeigen` (Abschnitt Content-Plan) | 15 Min. | keine | Themen nur aus belegten Leistungen |
 | Hochformatmotiv oder statisches Anzeigenbild | `demo-creative` | nach Material | lokal oder gesondert beauftragt | Konzept und fertige Bilddatei unterscheiden |

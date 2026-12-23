@@ -139,7 +139,7 @@ class Angebot(unittest.TestCase):
 
     def test_vorlagen_nach_kampagne_und_feedback(self):
         skill = lesen(OFFER/'SKILL.md')
-        self.assertLess(skill.index('## 5. Offer-Briefing'), skill.index('## 6. Nach der Kampagnenvorbereitung'))
+        self.assertLess(skill.index('## 5. Offer-Briefing'), skill.index('## 6. Persönlicher Skill nur auf Wunsch'))
         self.assertLess(skill.index('Richtungsfeedback'), skill.index('references/vorlagen.md'))
         self.assertIn('assets/vorlagen.html', skill)
         self.assertTrue((OFFER/'assets/vorlagen.html').is_file())
