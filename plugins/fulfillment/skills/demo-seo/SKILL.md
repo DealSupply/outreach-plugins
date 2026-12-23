@@ -67,7 +67,7 @@ Die gesendete Zusage bestimmt die Bausteine. Nur bei freien Mustern ohne Vorgabe
 | C: Bessere Titel | Neue Title-Tags und Meta-Beschreibungen für Startseite und 2 Leistungsseiten, alt gegen neu | keiner (Website lesen) | 0 |
 | D: KI-Suchmaschinen | Was ChatGPT, Perplexity & Co. davon abhält, ihn zu nennen, plus eine fertige `llms.txt` | keiner (Website lesen) | 0 |
 
-Summe nennen und freigeben lassen: „Das kostet etwa 20 RankM8-Credits. Okay?“
+Summe aus der Tabelle berechnen, nennen und freigeben lassen: „Das kostet etwa [Summe] RankM8-Credits. Okay?“ Beispiel: A und zwei Suchbegriffe aus B sind etwa 20, mit drei Suchbegriffen etwa 25.
 
 ## Schritt 3: Daten holen
 

@@ -27,13 +27,13 @@ Nach der Veröffentlichung Adresse öffnen, Inhalt, Bilder, Links und `noindex` 
 
 ## C. Einen bereits geprüften Link am Lead speichern
 
-Nur auf **separaten Speicherauftrag**. Richtigen Workspace, genau einen Lead, bestehende Werte, freigegebene Adresse und Datum vorab zeigen. Bei unklarer Zuordnung, fehlendem Schreibrecht oder bestehendem abweichendem Link stoppen. Kein testweises Schreiben. Mit passender Verbindung und bestätigter Vorschau:
+Nur auf **separaten Speicherauftrag**. Richtigen Workspace, genau einen Lead, bestehende Werte, freigegebene Adresse und Datum vorab zeigen. Bei unklarer Zuordnung, fehlendem Schreibrecht oder bestehendem abweichendem Link stoppen. Kein testweises Schreiben. Mit passender Verbindung und bestätigter Vorschau: Der Aufruf überschreibt vorhandene Werte ohne Rückfrage. Bei angeschriebenen Leads zeigt `get_lead_data` sie nicht (`contact_gate`). Deshalb den Nutzer vorher in der App am Lead nachsehen lassen, ob dort schon ein Link steht. Beim ersten Mal auch sagen, dass die Felder `demo-url` und `demo-datum` neu im Workspace entstehen.
 
 ```
 bulk_set_lead_attributes(lead_ids=[<lead_id>], attributes={"demo-url": "<adresse>", "demo-datum": "<JJJJ-MM-TT>"}, create_missing=true)
 ```
 
-Schlüssel mit Bindestrich, siehe `../fulfillment-referenzen/references/demo-link.md`. Ergebnis einschließlich `attributes_created` prüfen, nur tatsächlich bestätigte Änderungen berichten. Weder Veröffentlichung noch Versand anschließen.
+Schlüssel mit Bindestrich, siehe `../fulfillment-referenzen/references/demo-link.md`. Ergebnis einschließlich `attributes_created` prüfen, nur tatsächlich bestätigte Änderungen berichten. Weder Veröffentlichung noch Versand anschließen. Gespeichert ist der Link nur, wenn `updated` 1 ist und `missing_lead_ids` leer bleibt. `status: success` kommt auch dann, wenn der Lead nicht gefunden wurde.
 
 ## Nur ein Antworttext?
 
