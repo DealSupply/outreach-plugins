@@ -27,10 +27,11 @@ Ein Konto mit `billing_mode: byok` zahlt die KI mit eigenem Schlüssel und hat k
 Was du anbietest:
 
 - Eine eigene Datei importieren (`outreach-import`), vorher bereinigen nach `listenqualitaet.md`. Der Import kostet nichts.
+- Mit der gemeinsamen Tabelle arbeiten, wenn das Konto sie hat: lesen, eintragen, als Datei oder Anrufliste ausgeben. „Websites prüfen“ ist kostenlos und geht auch hier. Alle anderen Suchen der Tabelle brauchen Credits.
 - Bei bestehender Kampagne kann die Recherche Kontaktadressen suchen. Vorher nach `outreach-pipeline` Laufart und zusätzliche Kosten klären. Kein Fund ist garantiert.
 - Die Zielgruppe trotzdem sauber fassen (Schritt 1 des Skills) und die Suchmerkmale nennen, mit denen der Nutzer seine eigene Quelle filtert.
 - Ist das Plugin `datenbeschaffung` noch installiert, geht die Suche dort mit einem eigenen Konto bei einem Datenanbieter weiter.
-- Für alles andere braucht es ein Konto mit Credits. Das sagst du einmal und klar, ohne zu drängen.
+- Für neue Firmen und Personen aus DealSupply, auch für `find_companies`, braucht es ein Konto mit Credits. Das sagst du einmal und klar, ohne zu drängen.
 
 Nicht verwechseln: `own_ai_key: true` bei `billing_mode: credits` ist ein Credit-Konto, dessen KI über den eigenen Schlüssel läuft. Dort gibt es Credits, und sie zahlen die Daten wie sonst.
 
