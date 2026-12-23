@@ -18,7 +18,7 @@ description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem
 7. **Ergänzen,** was bei den Passenden fehlt: Telefon, Ansprechpartner, weitere Angaben.
 8. **Übergeben:** Datei, Anrufliste oder Kampagne.
 
-Gibt es die Liste schon, prüfst du sie (Schritt 3) und füllst Lücken (Schritt 6). Eine Datei des Nutzers holst du zuerst mit `outreach-import` herein, ihre Werte bleiben stehen. Will er nur einen Preis wissen, starte nichts. Eine Anrufliste braucht weder E-Mail noch Kampagne.
+Gibt es die Liste schon, prüfst du sie (Schritt 3) und füllst Lücken (Schritt 6). Eine Datei des Nutzers holst du mit `outreach-import` herein, ihre Werte bleiben. Will er nur einen Preis wissen, starte nichts. Eine Anrufliste braucht weder E-Mail noch Kampagne.
 
 **Fünf Regeln gelten immer:**
 
@@ -86,7 +86,6 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Nachbarort, wenn kein Umkreis gilt. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
 - **Nie mit Unpassenden auffüllen.** Fehlen welche zur Zahl, such im genannten Rahmen weiter oder liefere weniger und sag es.
 - **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma drin, der Wert heißt „unbekannt“.
-- Was schon im Bestand ist, zählt nicht als neu.
 - `find_companies` und das Angebot der Kartensuche sind kostenlos. Eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.per_call` und `max_per_search` aus `get_people_search` nennen und das Ja abwarten.
 - Passt weniger als die Hälfte: Suchmerkmal oder Weg ändern.
 
@@ -148,11 +147,11 @@ Der teuerste Teil: eine Person je Firma, zuletzt und nur für Firmen, die passen
 
 ## Schritt 8: Übergeben
 
-**Vor jeder Übergabe prüfen** (Schritt 3): bei Anruflisten und bis 50 Firmen jede, sonst 20 zufällige. Unpassende mit `remove_table_rows` herausnehmen (fehlt es: nur nennen, nie `delete_leads`) und mit Grund nennen, Einträge des Nutzers nur nach Frage. Ein Verdacht steht nie unter den Passenden. Zahlt der Nutzer das Prüfen nicht oder ist eine Website nicht lesbar, steht „nicht geprüft“ dabei. Unter 16 von 20 die Ursache beheben (`references/listenqualitaet.md`).
+**Vor jeder Übergabe prüfen** (Schritt 3): bei Anruflisten und bis 50 Firmen jede, sonst 20 zufällige. Unpassende mit `remove_table_rows` herausnehmen (fehlt es: nur nennen, nie `delete_leads`), Einträge des Nutzers nur nach Frage. Ein Verdacht steht nie unter den Passenden. Zahlt der Nutzer das Prüfen nicht oder ist eine Website nicht lesbar, steht „nicht geprüft“ dabei. Unter 16 von 20 die Ursache beheben (`references/listenqualitaet.md`).
 
 **Will der Nutzer anrufen,** gib ihm nach dem Prüfen die Datei (`export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`).
 
-**Bericht:** Liste mit Link und Weg. Wie viele passen, neu und bekannt getrennt, was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf „Bitte prüfen“. Kosten insgesamt und je passender Firma.
+**Bericht:** Liste mit Link und Weg. Wie viele passen, neu und bekannt getrennt. Was herausfiel und warum, auch Funde, die nie in die Liste kamen, etwa ohne Website. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf „Bitte prüfen“. Kosten insgesamt und je passender Firma.
 
 **Anbieten, nicht selbst starten:** Kampagne (`add_leads_to_campaign`, `outreach-campaign`), Verarbeitung (`outreach-pipeline`). Du startest keinen Lauf und keinen Versand.
 

@@ -262,6 +262,10 @@ class Anrufliste(unittest.TestCase):
         weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]
         self.assertLess(weg.index('Kostenlos zuerst'), weg.index('Startseite lesen'))
 
+    def test_der_bericht_nennt_was_herausfiel(self):
+        # In two test talks the report kept quiet about profiles without a website.
+        self.assertIn('Was herausfiel und warum, auch Funde, die nie in die Liste kamen', skill('outreach-data').split('**Bericht:**')[1])
+
     def test_der_kostenlose_weg_wird_nicht_ueberschaetzt(self):
         # The free check fills shop system, career page and profiles; it never sees that a business has closed.
         probe = skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0]
