@@ -1,10 +1,8 @@
 # Die gemeinsame Tabelle
 
-Listen, Kampagnen und „Alle Leads“ sind in der App dieselbe Tabelle. Was du schreibst, sieht der Nutzer sofort.
+Listen, Kampagnen und „Alle Leads“ sind in der App dieselbe Tabelle. Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table` in deiner Werkzeugliste, nimm „Ohne gemeinsame Tabelle“ in `grenzen.md`.
 
-Diese Anleitung gilt, wenn `get_table` in deiner Werkzeugliste steht. Fehlt es, nimm „Ohne gemeinsame Tabelle“ in `grenzen.md`.
-
-**Adresse der Tabelle** in jedem Aufruf: `"list:12"`, `"campaign:7"` oder `"all"`. In einer Kampagne arbeitest du direkt mit `campaign:7`, eine Hilfsliste ist nicht nötig.
+**Adresse der Tabelle** in jedem Aufruf: `"list:12"`, `"campaign:7"` oder `"all"`. In einer Kampagne arbeitest du direkt mit `campaign:7`, eine Hilfsliste ist nicht nötig. Nur `"all"` braucht zusätzlich `workspace`, wenn es nicht der Standard ist. Sonst triffst du die falschen Leads.
 
 **Welche Leads gemeint sind,** sagst du immer ausdrücklich:
 
@@ -23,7 +21,7 @@ Diese Anleitung gilt, wenn `get_table` in deiner Werkzeugliste steht. Fehlt es, 
 - `columns` zeigt jede Spalte mit Füllstand, `rows` die Werte, `fills` laufende Suchen, `person_changes` die letzten Änderungen des Nutzers.
 - `states` nennt den Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
 - Mit `details: true` siehst du, von wem und von welcher Seite ein Wert stammt.
-- Vorhandene Spalten benutzen, keine zweite dafür anlegen.
+- Vorhandene Spalten benutzen.
 
 ## Lücken füllen: ein Angebot, ein Ja
 
@@ -37,7 +35,7 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 |---|---|---|
 | Websites prüfen | Shop-System, Website-System, Karriereseite, Profile | nichts |
 | Telefon | Telefonnummer der Firma | je gesuchtem Lead, auch ohne Treffer |
-| Ansprechpartner und Position | wer die Firma führt | je gefundener Person |
+| Ansprechpartner und Position | wer die Firma führt, oder die Rolle aus `contact_role` | je gefundener Person |
 | E-Mail des Ansprechpartners | bestätigte Adresse genau dieser Person | je gefundener Adresse |
 | Firmendaten | Mitarbeiterzahl, Branche, LinkedIn-Seite in einem Abruf | je Lead mit neuer Angabe |
 | Google-Bewertung | Note und Zahl der Bewertungen | je gefundener Bewertung |
@@ -46,10 +44,11 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 **Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, hat das Konto sie nicht: den Ersatz nennen (Impressum, Personensuche, Recherche der Kampagne). Preise nie aus dieser Tabelle ableiten.
 
 1. **Nur bestimmte Spalten:** `columns` mit Adressen aus `get_table`, etwa `["lead:phone"]`. Bestimmte Suchen: `searches` mit Schlüsseln aus einem früheren Angebot.
-2. **Dem Nutzer sagen:** Zahl der Leads, die ersten Namen, jede Zeile mit dem Satz aus `pays.text`, die Summe `max_credits`. Nennt das Angebot `spending`, auch was die Liste bisher gekostet hat.
-3. **Weitergeben, was das Angebot dazu sagt:** `options` nennt Leads, die der Nutzer dazunehmen kann, etwa mit nur einer allgemeinen Adresse. Nur wenn er will, neu fragen mit `options` und dem `key`. `mails` sagt, was mit fertigen Mails passiert.
-4. **Probe anbieten,** wenn `test` da ist: fünf Leads zu `test.max_credits`. Bei `trial_only` geht zuerst nur die Probe.
-5. **Nach dem Ja starten:**
+2. **Bestimmte Rolle:** Kennt `quote_table_fill` das Feld `contact_role`, nimm den passenden Wert daraus. Es füllt nur Leads ohne Ansprechpartner.
+3. **Dem Nutzer sagen:** Zahl der Leads, die ersten Namen, jede Zeile mit dem Satz aus `pays.text`, die Summe `max_credits`. Nennt das Angebot `spending`, auch was die Liste bisher gekostet hat.
+4. **Weitergeben, was das Angebot dazu sagt:** `options` nennt Leads, die der Nutzer dazunehmen kann, etwa mit nur einer allgemeinen Adresse. Nur wenn er will, neu fragen mit `options` und dem `key`. `mails` sagt, was mit fertigen Mails passiert.
+5. **Probe anbieten,** wenn `test` da ist: fünf Leads zu `test.max_credits`. Bei `trial_only` geht zuerst nur die Probe.
+6. **Nach dem Ja starten:**
 
 ```json
 {"tool": "start_table_fill", "arguments": {"offer_id": "<id aus dem Angebot>", "approved_max_credits": 2.5, "mode": "test"}}
@@ -63,7 +62,7 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 
 **Stand, Pause, Ende:** `control_table_fill` mit `fill_id`. Ohne `action` liest es nur. `pause` lässt sich fortsetzen, `end` ist endgültig. `on_their_way` kann in beiden Fällen noch kosten, nenne den Betrag vorher. Mit `outcome: "not_found"` bekommst du die Leads hinter einer Zahl.
 
-**Ergebnis ehrlich zählen:** `written` steht in der Tabelle. `proposed` wartet auf die Entscheidung des Nutzers. `not_found` heißt gesucht und nichts gefunden, das ruht 30 Tage. `unreachable` heißt, die Quelle war gestört, das kostet nichts und lässt sich gleich wiederholen.
+**Ergebnis ehrlich zählen:** `written` steht in der Tabelle. `proposed` wartet auf die Entscheidung des Nutzers. `not_found` heißt gesucht, nichts gefunden, das ruht meist 30 Tage. `unreachable` heißt, die Quelle war gestört, das kostet nichts und lässt sich gleich wiederholen.
 
 ## Eine Angabe, für die es keine Suche gibt
 
@@ -117,7 +116,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
 - Die Anrufliste enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
 - Danach `get_lead_export(export_id)` lesen, bis `ready`, und den Link geben. Er gilt 24 Stunden.
-- Excel ist der Standard und behält führende Nullen. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
+- Die Anrufliste kommt als Excel und behält führende Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
 - Eine Zentrale ist keine Durchwahl. So sagen, wie es in der Spalte „Art der Nummer“ steht.
 - Mailtexte und Versanddateien: `outreach-export`.
 

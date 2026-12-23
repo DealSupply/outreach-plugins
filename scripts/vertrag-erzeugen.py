@@ -48,7 +48,7 @@ def schluessel(wert):
 
 def genannt(text):
     """Alles, was der Text als Werkzeug, Eingabe, Feld oder Meldung nennt."""
-    skills = {p.name for p in SKILLS.iterdir()} | {'fulfillment'}
+    skills = {p.name for p in SKILLS.iterdir()} | {'fulfillment', 'datenbeschaffung'}
     namen = set()
     for stelle in re.findall(r'`([^`\n]+)`', re.sub(r'```.*?```', '', text, flags=re.S)):
         if stelle in skills or stelle.endswith(('.md', '.py')) or (QUELLE.match(stelle) and not stelle.startswith('ergebnis')

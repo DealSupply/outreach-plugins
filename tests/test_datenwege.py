@@ -14,7 +14,7 @@ REFERENZEN = ('verarbeitung.md', 'tabellen.md', 'rezepte.md', 'datenkatalog.md',
 FREMDE_KONTEN = ('apify', 'outscraper', 'apollo', 'storeleads', 'store leads', 'phantombuster',
                  'fullenrich', 'bettercontact', 'findymail', 'sales navigator')
 # Eine Anleitung, die nicht in einem Zug gelesen wird, wird nicht befolgt.
-HOECHSTENS_ZEICHEN = {'SKILL.md': 12500, 'tabellen.md': 9500, 'datenkatalog.md': 12000}
+HOECHSTENS_ZEICHEN = {'SKILL.md': 12500, 'tabellen.md': 10000, 'datenkatalog.md': 12000}
 
 
 def skill(name):

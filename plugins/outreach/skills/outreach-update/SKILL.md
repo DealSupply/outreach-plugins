@@ -36,8 +36,9 @@ von Hand:
    alte Version, dort „Update now“ wählen, oder im Terminal
    `claude plugin update outreach@outreach-plugins`. Ebenso `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Das frühere Plugin
    datenbeschaffung ist nur noch ein Wegweiser: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`.
-   Ist es noch installiert, nur bei geklärtem Ersatz vorschlagen, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins`),
-   nur nach Bestätigung. Liegt ein Plugin nur in einem Projekt
+   **Vor seinem Update warnen:** Bis 0.7.1 enthält es die alten Wege, ab 0.8.0 nicht mehr. Hat der Nutzer kein Konto
+   mit Credits und braucht er sie, dieses Plugin nicht aktualisieren. Ab 0.8.0 kann es weg
+   (`/plugin uninstall datenbeschaffung@outreach-plugins`), nur nach Bestätigung. Liegt ein Plugin nur in einem Projekt
    (Projekt-Scope), den Befehl in diesem Projekt mit `--scope project` ausführen.
 3. **Laden:** `/reload-plugins` oder eine neue Sitzung starten.
 4. **Auto-Update auf Wunsch einschalten:** `/plugin` → Reiter „Marketplaces“ → `outreach-plugins` → Auto-Update

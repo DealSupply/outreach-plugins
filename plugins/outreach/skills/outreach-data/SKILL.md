@@ -30,7 +30,7 @@ Gibt es die Liste schon, beginne bei Schritt 6. Will der Nutzer nur einen Preis 
 
 ## Schritt 0: Was dieses Konto kann
 
-Einmal je Gespräch, kostenlos: `ping`, `get_credit_balance` und ein Blick in deine Werkzeugliste. Was dort fehlt, ist für das Konto nicht freigeschaltet: nicht versprechen, sondern den Ersatz nehmen. Dasselbe gilt für ein Feld, das ein Werkzeug nicht kennt: weglassen.
+Einmal je Gespräch, kostenlos: `ping`, `get_credit_balance` und ein Blick in deine Werkzeugliste. **Fehlen `ping` und alle anderen DealSupply-Werkzeuge,** fehlt nur die Verbindung: `outreach-setup` anbieten und bis dahin beraten. Sonst gilt: Was in der Liste fehlt, ist für das Konto nicht freigeschaltet. Nicht versprechen, sondern den Ersatz nehmen. Dasselbe gilt für ein Feld, das ein Werkzeug nicht kennt: weglassen.
 
 | Werkzeug | Dafür | Ersatz |
 |---|---|---|
@@ -45,6 +45,8 @@ Einmal je Gespräch, kostenlos: `ping`, `get_credit_balance` und ein Blick in de
 `billing_mode: byok` heißt: keine Credits, also keine Suche. Dann `references/grenzen.md`. `account.free_slots` nennt die freien Plätze für neue Leads.
 
 ## Schritt 1: Zielgruppe in Suchmerkmale übersetzen
+
+Eine geschenkte Liste für einen Interessenten baut `demo-leadliste` (Plugin fulfillment), nie ein Import hier.
 
 Übernimm, was `Kundengespräch v1` und `Offer-Briefing v1` schon festlegen. Frag nur, was fehlt, eine Frage je Runde mit deiner Empfehlung. Dann ordne jedes Merkmal ein:
 
@@ -71,12 +73,13 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 | Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` heute eine Quelle für diesen Marktplatz nennt. Sonst gleich sagen, dass es nicht geht | Händlername über Websuche und Impressum zur Firma |
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
 | Onlineshops nach Sortiment | Google-Suche mit kurzen Produktbegriffen | `find_companies` |
+| Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz: kostenlos, nicht gemessen | „Shop-System“ in `references/rezepte.md` |
 | Aussteller, Mitglieder eines Verbands | Verzeichnis suchen und auslesen | mitgebrachte Datei (`outreach-import`) |
 
 - **Messwerte und Schritte** je Zielgruppe: `references/rezepte.md`. Bekannte Lücken: `references/grenzen.md`.
 - **Den heutigen Stand** nennt `get_data_catalog_guide`. Widerspricht ein Rezept, gilt die App.
 - **Bewährt:** Kartensuche je Ort mit eigenem Budget und drei bis fünf verwandten Branchen. Bei `find_companies` den Satz ändern statt blättern. Größenangaben sind Spannen, bei kleinen Betrieben oft geschätzt. Im Impressum steht, wer die Firma vertritt.
-- **Kein passendes Rezept?** Nimm das nächste mit derselben Art zu finden (Ort, Firmenmerkmal, Person, Anlass, Netzwerk).
+- **Kein passendes Rezept?** Nimm das nächste mit derselben Art zu finden.
 - **Trägt kein Weg,** sag das und biete den nächsten brauchbaren Ausschnitt an.
 
 ## Schritt 3: Proben und vergleichen
@@ -87,7 +90,7 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 - `find_companies` und Angebote der Kartensuche sind kostenlos. Eine Personensuche kann schon beim Zählen kosten: vorher `get_people_search` lesen und `search_cost.per_call` und `max_per_search` nennen.
 - Passt weniger als die Hälfte, Suchmerkmal oder Weg ändern, nicht mehr davon kaufen.
 
-Bei mehr als zwei Wegen rechnet `scripts/vergleich.py` lokal aus, was jeder Weg an neuen nutzbaren Firmen bringt und was eine davon kostet (Beispiel in `scripts/README.md`, nur Firmenkürzel eingeben).
+Ab drei Wegen rechnet `scripts/vergleich.py` den Vergleich aus (`scripts/README.md`).
 
 Sag dem Nutzer: „12 von 15 passen, 2 sind Ketten, 1 Website ist tot. Der Rest kostet höchstens …“
 
@@ -114,7 +117,7 @@ Sag dem Nutzer: „12 von 15 passen, 2 sind Ketten, 1 Website ist tot. Der Rest 
 | Kartensuche, Signale | landen von selbst dort |
 | Personensuche, ähnliche Firmen | `import_people`, `import_similar_companies` |
 | `find_companies`, selbst Recherchiertes | `add_table_rows` mit Website, Firma und `source`, ohne Tabelle `import_leads` mit `list_id` |
-| Websuche des Katalogs | `add_table_rows` mit `hits`: nur die Nummern der passenden Treffer |
+| Websuche des Katalogs | `add_table_rows` mit `hits`: nur die Nummern der passenden Treffer. Ohne Tabelle `import_leads` mit `list_id` |
 | Firmen- und Personenzeilen des Katalogs | `import_data_rows`, erst Vorschau, dann übernehmen |
 
 - **Eine Firma ist erst eine Firma, wenn du ihre eigene Website kennst.** Marktplatz, Buchungsportal, Verzeichnis und Netzwerkprofil sind keine.
@@ -138,14 +141,14 @@ Der teuerste Teil: eine Person je Firma und erst für Firmen, die passen.
 | Lage | Weg |
 |---|---|
 | Inhaber oder Geschäftsführung | Suche „Ansprechpartner“ der Tabelle, wenn das Angebot sie nennt. Sonst Impressum lesen und eintragen |
-| bestimmte Rolle, etwa Einkauf | Personensuche mit den Domains der Firmen (`outreach-personensuche`) |
+| bestimmte Rolle, etwa Einkauf | `contact_role` im Angebot der Tabelle, wenn es das Feld gibt. Sonst Personensuche mit den Domains der Firmen (`outreach-personensuche`) |
 | E-Mail zu dieser Person | Suche „E-Mail des Ansprechpartners“, wenn das Angebot sie nennt. Personen aus der Personensuche: `quote_people_email_search` |
 | Liste geht ohnehin in eine Kampagne | Recherche und E-Mail-Power-up dort holen Person und Adresse (`outreach-pipeline`). Erst vergleichen, dann kaufen |
 
 - **Findet sich die Rolle nicht,** sag es und gib keine andere Person dafür aus. Bei örtlichen Betrieben steht seltener ein Name bereit.
 - **Nie Adressen raten.** Geprüft heißt: Das Postfach nimmt Mails an und gehört dieser Person bei dieser Firma. info@ bleibt eine Sammeladresse.
 - **Firma ohne gesuchte Person:** Eine geprüfte Adresse von ihrer Website darf Versandadresse werden, wenn der Nutzer das ausdrücklich will. Nenne sie Geschäftsadresse.
-- Vorhandene Adressen prüfen: in der Kampagne `quote_address_check`, sonst `references/datenkatalog.md`. Eine Versandadresse wechselst du nur auf Wunsch (`switch_primary_email`).
+- Vorhandene Adressen prüfen: in der Kampagne `quote_address_check`, sonst `references/datenkatalog.md`. Ohne beides geht es nicht. Eine Versandadresse wechselst du nur auf Wunsch (`switch_primary_email`).
 
 ## Schritt 8: Prüfen und übergeben
 

@@ -190,8 +190,9 @@ zusätzlich zum Plugin und sind oft veraltet.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
 4. Vom früheren Plugin `datenbeschaffung` gibt es nur noch einen Wegweiser, seine Aufgaben trägt `outreach-data` im Plugin
    `outreach`. Ist es noch installiert (Claude Code: `/plugin` → „Installed“; Claude App: Customize →
-   Plugins), den Altzugang wie oben prüfen. Nur bei geklärtem Ersatz vorschlagen, es zu entfernen
-   (Claude Code: `/plugin uninstall datenbeschaffung@outreach-plugins`). Nur nach Bestätigung.
+   Plugins), zuerst die Version ansehen. Ab 0.8.0 ist es nur der Hinweis: Entfernen anbieten
+   (Claude Code: `/plugin uninstall datenbeschaffung@outreach-plugins`). Davor enthält es noch die alten Wege:
+   den Altzugang wie oben prüfen und sagen, dass sie mit dem nächsten Update wegfallen. Nur nach Bestätigung.
 
 In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schritt.
 
