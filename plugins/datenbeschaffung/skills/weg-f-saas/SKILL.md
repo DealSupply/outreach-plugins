@@ -144,7 +144,7 @@ python3 ../datenbeschaffung-referenzen/scripts/quellen_zusammenfuehren.py --out 
 ```
 
 Startbase-Firmen ohne Website, die keine andere Quelle kennt, sucht danach die Google-Suche nach
-Rechtsträger und Ort. Nur diese Zeilen kosten:
+Rechtsträger und Ort. Das Skript nimmt dabei alle Zeilen ohne Website, auch Firmen von LinkedIn. Jede ist eine bezahlte Suchseite, also vorher die Zahl nennen, die `anfragen` ausgibt:
 
 ```
 python3 ../datenbeschaffung-referenzen/scripts/website_suche.py anfragen --in kandidaten.json --out serp-input.json

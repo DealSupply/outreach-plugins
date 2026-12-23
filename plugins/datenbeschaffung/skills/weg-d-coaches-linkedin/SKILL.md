@@ -88,8 +88,8 @@ settings", 0 Ergebnisse). Bei Segmentierung stattdessen `autoQuerySegmentationTa
 
 ## Schritt 4 — Full-Mode nur für die validierte Menge
 
-Der Full-Mode (vollständiges Profil, optional mit E-Mail-Suche) kostet ein Vielfaches des
-Short-Profils — Preise in `kosten.md`, Varianten in `apify-actors.md`. Deshalb die Kostenlogik
+Der Full-Mode (vollständiges Profil, optional mit E-Mail-Suche) kostet mehr als das
+Short-Profil, mit E-Mail-Suche rund das Vierfache — Preise in `kosten.md`, Varianten in `apify-actors.md`. Deshalb die Kostenlogik
 dieses Wegs: **Short entdeckt, Full reichert an.** Erst wenn die Short-Liste steht und der Nutzer
 sie gesichtet hat, läuft Full über genau diese Profile. Beide Kostenstufen vorher benennen und den
 Nutzer zwischen „nur Profildaten" und „mit E-Mail-Suche" wählen lassen.

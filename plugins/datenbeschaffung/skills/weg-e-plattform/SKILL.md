@@ -103,7 +103,7 @@ Deduplizierung: `build_csv.py` dedupliziert auf E-Mail, ohne E-Mail auf die Webs
 Actor eine Seller-ID oder einen Firmennamen, zusätzlich darauf prüfen: derselbe Händler taucht
 über mehrere Listings auf. Als `website` zählt nur die eigene Händler-Domain: Seller- und
 Shop-Seiten auf dem Marktplatz (amazon.de, etsy.com, ebay.de) sind Profil-Links, sie gehören in
-`seller_url`, nie in `website`.
+`seller_url`, nie in `website`. Bei Links auf andere Länderseiten wie amazon.fr oder amazon.it merken das weder Skript noch Import: Sie zählen dort als eigene Website, und die Recherche kostet Credits, ohne den Händler zu finden. Solche Links vor dem Import aus `website` entfernen.
 
 **Personalisierungs-Hebel:** Plattform-Bewertung, Verkäufe und Kategorie aus den Spalten oben
 (`../datenbeschaffung-referenzen/references/personalisierung.md`).
@@ -129,7 +129,7 @@ auf dem Marktplatz eine eigene Website. Zwei Wege, die billigste zuerst:
 
 Sobald die Website steht, greift der normale Weg über das Impressum. Die Marktplatz-Domains selbst (amazon.de, etsy.com, ebay.de)
 werden **nie** angereichert — sie gehören in die `domainBlacklist` aus `noise-domains.md`, sonst
-werden sie voll berechnet.
+werden sie voll berechnet. Die Liste kennt nur amazon.de, amazon.com, ebay.de und etsy.com. Andere Länderseiten wie amazon.fr, amazon.it oder ebay.com selbst ergänzen.
 
 ## Schritt 7 — Übergabe
 

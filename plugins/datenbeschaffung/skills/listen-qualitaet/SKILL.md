@@ -43,8 +43,9 @@ Adressen verifizieren. Dieser Modus ist keine abgeschlossene Übergabe.
   frisch beschaffen oder mindestens alle Adressen neu prüfen (Kurshandbuch Kap. 2 und FAQ: Personen
   wechseln, Firmen schließen, Adressen verfallen)
 - Einstiegsdaten prüfen (`../datenbeschaffung-referenzen/references/datenumfang.md`): Bei einer
-  Google-Maps-Liste müssen `rating`, `reviews_count` und `google_rezensionstexte` als Spalten da
-  sein. Fehlende, aber erhobene Felder aus den Rohdaten mit `build_csv.py` wiederherstellen. Nicht erhobene Werte als unbekannt ausweisen, nie erfinden oder ungefragt nachkaufen. Anteil mit Rezensionstext berichten. Bei LinkedIn, Instagram,
+  Google-Maps-Liste müssen `rating`, `reviews_count` und `place_id` als Spalten da sein. Rezensionstexte braucht
+  nur, wer ohne DealSupply oder im Abo-Lauf arbeitet. Im Server-Lauf liest die Recherche die neuesten
+  Google-Rezensionen selbst, im Preis enthalten und ab Werk an. Fehlende, aber erhobene Felder aus den Rohdaten mit `build_csv.py` wiederherstellen. Nicht erhobene Werte als unbekannt ausweisen, nie erfinden oder ungefragt nachkaufen. Anteil mit Rezensionstext berichten. Bei LinkedIn, Instagram,
   Verkaufsplattformen und StoreLeads entsprechend die Plattformspalten.
 - Auffälligkeiten aus `hinweis` zusammenfassen: Anteil `rollen-adresse` (info@ ist ok, mit
   DealSupply sucht die Recherche die persönliche Adresse; ohne DealSupply bleibt info@ die
@@ -64,9 +65,9 @@ export_leads(format="index")  →  bestand-index.json
 python3 ../datenbeschaffung-referenzen/scripts/dedup.py --index bestand-index.json --in roh.csv --out neu.csv
 ```
 
-Index, Prüfung und Import im selben Workspace (`dealsupply-mcp.md`, Abschnitt „Workspace“).
+Index, Prüfung und Import im selben Workspace (`dealsupply-mcp.md`, Abschnitt „Workspace“). Der Index bringt höchstens 10.000 Leads je Abruf. Steht `remaining` über 0, mit `offset` weiterladen und alle Seiten in eine Datei zusammenführen, sonst fehlen bekannte Leads und Sperren. Kommen beim Anreichern neue Adressen dazu, `dedup.py` danach noch einmal laufen lassen, auch wenn der Master schon abgeglichen hat.
 
-Der Report nennt: behalten / schon im Bestand / **do_not_contact entfernt** (namentlich, die werden
+Der Report nennt: behalten / schon im Bestand / **do_not_contact entfernt** (die Zahl und die ersten 20 namentlich, alle werden
 NIE angeschrieben) / Domain-Warnungen / ohne E-Mail behalten. Zeilen ohne E-Mail, deren Website
 schon ein Lead ohne E-Mail im Bestand trägt, entfernt `dedup.py` als Dublette. Mit DealSupply-Konto,
 aber OHNE MCP entfällt dieser Schritt. Duplikate innerhalb der Datei hat `build_csv.py` bereits
@@ -81,9 +82,9 @@ python3 ../datenbeschaffung-referenzen/scripts/sperrliste.py --crm kunden.csv --
   --in roh.csv --out neu.csv
 ```
 
-Der Report nennt die gesperrten Leads; sie werden NIE angeschrieben. Die Blocklist-Datei geht mit
+Der Report nennt die Zahl der gesperrten Leads und die ersten 20 namentlich; sie werden NIE angeschrieben. Die Blocklist-Datei geht mit
 der Liste an den Nutzer (Schritt 5). Hat der Nutzer kein CRM und keine Bestandskunden, ausdrücklich
-festhalten, dass ohne Sperrliste übergeben wird.
+festhalten, dass ohne Sperrliste übergeben wird. Jede WARNUNG des Skripts dem Nutzer zeigen: Kunden ohne Adresse und ohne Website im CRM-Export sind nicht gesperrt und müssen von Hand geprüft werden. Kommen beim Anreichern neue Adressen dazu, das Skript vor der Übergabe noch einmal laufen lassen, auch wenn der Master schon abgeglichen hat.
 
 **Kontakt-Gate** (ab MCP 4.0.0): Zeilen mit E-Mail **oder** eigener Website gehen in die
 Übergabe. Zeilen nur mit Plattform-Link oder ganz ohne Kontaktmerkmal in eine eigene Datei
@@ -93,6 +94,8 @@ abspalten und die Zahl je Grund berichten:
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in neu.csv --out leads-….csv \
   --quelle "<wie roh>" --uebergabe kontakt --verworfen leads-…-ohne-kontakt.csv
 ```
+
+Vorher sagen, was Leads ohne Adresse kosten: Jeder neue belegt einen Platz im Lead-Limit. Im Server-Lauf kosten Qualifizierung und Recherche Credits, auch wenn keine Adresse gefunden wird. Dann geht keine Mail raus.
 
 Auf älteren Servern und **immer ohne DealSupply** (Modus `email`) gilt das **E-Mail-Gate**: Zeilen,
 die nach der Anreicherung immer noch keine E-Mail haben, in `leads-…-ohne-email.csv` abspalten
@@ -112,9 +115,12 @@ So wird das Ergebnis des Verifiers gelesen (Test vom 11.10.2026, 200 Adressen):
 | `risky` + `smtp_unreachable` | wie `bad` |
 | Hinweis `geratene-adresse` | nur `good` behalten (geratene Adressen: 23 von 51 unzustellbar) |
 
-Verifiziert werden nur importierte Adressen. Adressen, die erst die Recherche der Plattform
-findet, laufen nicht durch den Verifier: vor dem Versand die Verifizierung in Instantly einschalten
-oder diese Adressen nachträglich prüfen (`export_leads`, Spalte `email`).
+Verifiziert werden hier nur die Adressen aus der Liste. Adressen, die erst die Recherche der Plattform
+findet, laufen nicht durch diesen Verifier. Vor der Übertragung nach Instantly gibt es drei Wege:
+in DealSupply prüfen (`quote_address_check` zeigt Zahl und Credits, erst nach dem Ja
+`start_address_check`), die Verifizierung in Instantly einschalten oder die Adressen selbst prüfen.
+Dafür zählt in `export_leads` die Spalte `sendingEmail`: Dorthin geht die Mail. `email` kann noch die
+alte Adresse aus der Liste sein.
 
 **Ohne DealSupply** gibt es eine zweite Möglichkeit: die Prüfung beim Import in Instantly
 („Verify leads“, laut Instantly 0,25 Credits je Lead, mit Catch-all-Erkennung; der alte Kurs
@@ -152,7 +158,7 @@ Vor der Übergabe je Quelle und Kategorie den Zusatznutzen nach Überschneidunge
 Mit DealSupply `../datenbeschaffung-referenzen/references/outreach-uebergabe.md` folgen, ohne
 DealSupply den letzten Punkt:
 
-- MIT MCP: `check_leads_exist` (Autoritäts-Check) → Platzprüfung wie in `datenbeschaffung`, Phase 3,
+- MIT MCP: `check_leads_exist` (Autoritäts-Check) und Treffer mit `do_not_contact` aus der Liste nehmen, denn der Import erkennt eine gesperrte Firma an einer neuen Adresse nicht → Platzprüfung wie in `datenbeschaffung`, Phase 3,
   wiederholen, wenn die bereinigte Liste mehr neue Adressen hat als geplant (`get_credit_balance`,
   `account.free_slots`; passt sie nicht, den Nutzer fragen, nie ungefragt `allow_partial=true`) → `create_list` (mit Herkunft + realen Kosten) →
   `import_leads(leads, list_id, attribute_mappings)` (Attributnamen genau wie in `outreach-uebergabe.md`, Schritt 3; die Google-Spalten erkennt der Import selbst) → `get_job_status` bis `completed` → Report-Zahlen
@@ -161,7 +167,7 @@ DealSupply den letzten Punkt:
   `do_not_contact_hits`. Abgelehnte Zeilen nicht wiederholen, sondern mit Grund nennen.
   Signaturen: `dealsupply-mcp.md`. In eine Kampagne (`add_leads_to_campaign`) nur auf ausdrücklichen Wunsch.
 - Mit DealSupply-Konto, aber OHNE MCP: finale CSV liefern + Import-Anleitung für die App, mit dem
-  ehrlichen Hinweis, welche Prüfungen (Bestand, do_not_contact) erst der App-Import übernimmt.
+  ehrlichen Hinweis: Den Abgleich mit dem Bestand macht erst der App-Import, und er erkennt einen gesperrten Lead nur an dessen eigener Adresse und Versandadresse, bei Zeilen ohne E-Mail an der Website. Eine andere Adresse einer Firma, die auf `do_not_contact` steht, lässt er durch. Gesperrte Firmen deshalb vorher von Hand aus der Liste nehmen.
 - **OHNE DealSupply:** aus der geprüften Übergabe-CSV der Schritte 2 und 3 (hier
   `leads-final.csv`) die Datei für Instantly bauen und mit der Blocklist übergeben:
 
