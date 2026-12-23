@@ -7,7 +7,7 @@ SKILLS = Path(__file__).resolve().parents[1] / 'plugins' / 'outreach' / 'skills'
 SKILL = (SKILLS / 'outreach-autopilot' / 'SKILL.md').read_text(encoding='utf-8')
 WERKZEUGE = ('get_autopilot', 'set_up_autopilot', 'suggest_autopilot_search_order', 'start_autopilot_trial', 'switch_autopilot', 'answer_autopilot_proposal')
 # AutopilotWaitingReason und AutopilotBlocker der App.
-WARTEGRUENDE = ('setup_open', 'review_backlog', 'credits_exhausted', 'lead_limit', 'plan_missing', 'instantly_error', 'area_exhausted', 'prospect_unavailable', 'run_blocked', 'ai_blocked', 'pace_unknown')
+WARTEGRUENDE = ('setup_open', 'review_backlog', 'credits_exhausted', 'lead_limit', 'plan_missing', 'instantly_error', 'area_exhausted', 'prospect_unavailable', 'run_blocked', 'ai_blocked', 'pace_unknown', 'addresses_unconfirmed')
 OFFENE_PUNKTE = ('feature_off', 'plan_missing', 'setup_open', 'sequence_missing', 'agent_unavailable', 'ai_blocked', 'no_instantly_link', 'no_instantly_connection', 'prospect_unavailable', 'email_finder_off', 'search_order_missing', 'max_area_missing', 'budget_missing', 'trial_missing')
 
 
