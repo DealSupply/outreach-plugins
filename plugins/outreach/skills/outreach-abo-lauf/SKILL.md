@@ -32,8 +32,8 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
   der Kampagne. Den Agents keinen Workspace mitgeben (Workspace-Regel im Skill `outreach`). Vor dem
   Start den Workspace nennen.
 - **Power-ups** (MCP ab 4.6.0): Vor dem Start `list_power_ups(campaign_id)` lesen und dem Nutzer
-  nennen, was eingeschaltet ist, was ein Treffer kostet (`credits_per_hit`) und dass jede andere Antwort die Anbietergebühr
-  kostet (meist Hundertstel Credits). Mit eingeschalteten Power-ups bucht also auch der Abo-Lauf
+  nennen, was eingeschaltet ist, was ein Treffer kostet (`credits_per_hit`; fand erst die weitere Suche die Adresse, `credits_per_second_stage_hit`, falls gesetzt) und dass jede andere
+  Antwort die Anbietergebühr in Credits kostet, höchstens `max_provider_cost_credits_per_call` je Aufruf. Bei `available: false` läuft ein Power-up trotz Schalter nicht. Mit eingeschalteten Power-ups bucht also auch der Abo-Lauf
   Credits. Ein aktiver Schalter ist keine Kostenzusage. Nur für bestätigte Werkzeuge, Stufen,
   Aufrufzahlen und Kostenobergrenzen je Lead den konkreten Rahmen als `powerUps` mitgeben.
   Lässt sich ein Gesamtbudget nicht sicher aufteilen, keine bezahlten Aufrufe parallel vergeben.
@@ -47,6 +47,8 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
   `ping`) ist kein Werkzeug, sondern ein fester Schritt nur im Server-Lauf: Im Abo-Lauf wirkt es nicht und
   kostet nichts, das dem Nutzer so sagen. Liegen Bewertungen aus einem früheren Server-Lauf oder aus Leads
   finden schon am Lead (`lead.googleReviews`), nutzt der `lead-agent` sie und sucht nicht selbst danach.
+  Der Werbe-Check (`ad_check`, ab MCP 4.79.0, nur falls gelistet) ist ebenso ein fester Schritt nur im Server-Lauf
+  und wirkt und kostet im Abo-Lauf nichts.
   Personen-Leads aus der Personensuche (`lead.personKey`, ab MCP 4.16.0) haben oft noch keine Adresse; der
   Abo-Lauf sucht sie nicht von selbst. Vorher die E-Mail-Suche anbieten (`outreach-personensuche`), sonst
   endet der Lead ohne Mail.
@@ -78,11 +80,14 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
    Nennen Agents einen Fehler, den sie nicht lösen konnten, nach dem Bericht einmal für alle zusammen
    nach der Melde-Regel im Skill `outreach` fragen (ab MCP 4.33.0); bei einem Ja je Fehlerbild eine
    Meldung mit `failed_call_id` aus `recent_failed_calls`, nie eine je Lead.
-4. **Rennschutz:** Meldet ein Agent `lead_run_active`, läuft parallel ein Server-Lauf über dieselben Leads.
+4. **Rennschutz:** Meldet ein Agent `lead_run_active`, läuft parallel ein Server-Lauf in dieser Kampagne. Umfasst er
+   Qualifizierung oder Recherche, sperrt er Urteile und Recherchen für alle Leads der Kampagne, auch für Leads, die er
+   gar nicht bearbeitet; Mail-Variablen sperrt er nur für Leads, deren Mail er noch vor sich hat.
    Abwarten (`get_lead_run_status`), dann nur offene Stufen nach „Abgebrochen? Fortsetzen“ prüfen.
 5. **Ohne Adresse:** `no_contact_email` (Lead ohne Versandadresse) beendet einen Lead ohne Fehler; nicht
    erneut starten. Dasselbe gilt für `undeliverable_address` (Postfach der Versandadresse existiert laut
-   Prüfung nicht, MCP ab 4.6.0); im Bericht als „Adresse unzustellbar“ zählen.
+   Prüfung nicht, MCP ab 4.6.0); im Bericht als „Adresse unzustellbar“ zählen, und für `foreign_sending_address`
+   (`grund=fremde-adresse`: Die Versandadresse gehört laut Recherche einer anderen Firma) als „fremde Adresse“.
 
 ## Workflow-Skript (Claude Code)
 
@@ -130,7 +135,7 @@ return ergebnis.map((r, i) => r ?? { bau: `FEHLER lead=${leads[i].id} stufe=work
 
 Je Lead kommt `{ bau, urteil? }` zurück. `PRÜFUNG` bezeichnet nur den Prüfauftrag, nie eine gespeicherte Mail. Fehlende oder zur falschen ID gehörende Antworten als offen zählen.
 
-- `bau`: `OK lead=… fit=… recherche=… mail=…` bzw. `FEHLER …`. `fit=not_qualified` heißt aussortiert, `fit=offen` (`grund=nur-importdaten`) heißt ohne Urteil: Website ohne Evidenz und die Importdaten allein passen nicht; der Lead bleibt offen und geht mit diesem Grund an den Nutzer.
+- `bau`: `OK lead=… fit=… recherche=… mail=…` bzw. `FEHLER …`. `fit=not_qualified` heißt aussortiert, `fit=offen` (`grund=nur-importdaten`) heißt ohne Urteil: Website ohne Evidenz und die Importdaten allein passen nicht; der Lead bleibt offen und geht mit diesem Grund an den Nutzer. Bei `fit=offen` mit `grund=fremde-adresse` gab der Server die Daten des Leads nicht heraus.
 - `urteil` (nur Stichprobe): `URTEIL lead=… ergebnis=<freigeben|ablehnen|hinweis> art=…`.
 - **Separater Folgeauftrag:** Erst die Urteile zeigen. Nur für ausdrücklich bestätigte Befunde `art=text|recherche|adresse` eine Runde Nachbessern und unabhängige Gegenprüfung nach `outreach-verify`, Schritt 4. Bei `UNVERÄNDERT`, offener Gegenprüfung, `art=fit` oder `art=recht` den Grund nennen und die Entscheidung dem Nutzer lassen.
 - Derselbe Befund bei drei oder mehr Leads ist systematisch: statt Einzelkorrekturen die Ursache zeigen und eine Änderung über `outreach-kampagne-aendern` vorschlagen. Diese erlaubt keine Neugenerierung.
@@ -146,7 +151,7 @@ Qualifizierungsurteile sind final und werden übersprungen, eine vorhandene Rech
 - Gleiche Sitzung: `Workflow({ scriptPath, resumeFromRunId })`. Fertige Agents kommen aus dem Cache.
   Ein Agent, der zurückgefragt statt gearbeitet hat, gilt dort als fertig: diesen Lead neu starten.
 - Nie einen `lead-agent` ohne Stufenangabe auf Leads mit gespeicherten Mail-Variablen ansetzen: Er
-  schreibt sie neu. Zum Prüfen vorhandener Mails `nur_pruefen: true`.
+  schreibt sie neu, und eine Freigabe oder Ablehnung endet damit. Zum Prüfen vorhandener Mails `nur_pruefen: true`.
 - Neue Sitzung: offene Leads mit `list_leads` wie beim Start ermitteln (für die Mail-Stufe
   `campaign_status="processing"`; kam die Auswahl aus einem Filter oder einer Ansicht, denselben
   `filter` bzw. dieselbe `view_id` mit denselben `run_stages` erneut aufrufen, erledigte Leads fallen
