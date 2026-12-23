@@ -18,6 +18,21 @@ Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 - **Einrichtung:** Fähigkeiten bis MCP 4.112.0, Knopf „Zugriff erlauben“. In Clients ohne Plugins (Cursor) löscht das Aufräumen keine Skill-Ordner mehr, denn sie sind dort die Installation. Bei offener Zahlung keinen Plankauf vorschlagen.
 - **Live-Ansicht:** Texte wie in der App („Guthaben reichte nicht“, „beim KI-Anbieter gestoppt“). `/outreach-status` sagt, dass es nur den Standard-Workspace zeigt.
 
+## In Vorbereitung: datenbeschaffung 0.7.1, fulfillment 0.2.3 (Sperren, Kosten und Zustimmung)
+
+**datenbeschaffung**
+- **Sperrliste und Abgleich:** `sperrliste.py` und `dedup.py` lesen auch Dateien aus deutschem Excel (Semikolon, Spalten wie `E-Mail` und `Webseite`). Jede Adresse und jede Website einer Zeile zählt, ein Treffer nimmt die ganze Zeile heraus. Bisher blieben gesperrte Personen in solchen Dateien ohne Meldung stehen. Private Postfächer und Plattformen wie Instagram gelten nie als Firma.
+- **Warnungen:** Beide Skripte nennen, was sie nicht sperren oder prüfen können, und brechen ab, wenn weder Adresse noch Website zu finden ist. Diese Warnungen dem Nutzer immer zeigen.
+- **Gesperrte Firmen:** Der Import erkennt sie nur an derselben Adresse oder genau derselben Website, die Personensuche gar nicht. Deshalb die Domains aller Zeilen vorher mit `check_leads_exist` prüfen, nach jeder Maps-Probe und nach dem Anreichern noch einmal.
+- **Versand:** Eine Sperre in DealSupply stoppt keine laufende Sequenz in Instantly. Mit automatischer Übertragung geht jeder freigegebene Lead ohne weitere Frage dorthin. `bestEmail` nur nach einer Prüfung der Adresse schreiben.
+- **Kosten:** Google-Rezensionen werden nicht mehr von Haus aus gekauft, weil der Server-Lauf sie selbst liest. Eine Maps-Probe bekommt ein Budget. Bezahlte Power-ups kosten auch im Abo-Lauf Credits. 47 weitere Portale zählen nicht mehr als eigene Website und werden nicht angereichert.
+
+**fulfillment**
+- **Antworten finden:** `list_leads` mit `view_id="all"` und `contact_status`. Bisher fehlten fast alle Leads, die geantwortet haben.
+- **Demo-Link:** Vor dem Speichern mit `count_leads` nachsehen, ob schon ein Link am Lead steht, denn das Speichern überschreibt ihn. Gespeichert ist er nur, wenn `updated` 1 ist.
+- **Zustimmung:** Vor jeder Veröffentlichung bei Netlify Ordner, Adresse und mögliche Kosten zeigen und das Ja abwarten.
+- **Leadliste als Geschenk:** Nicht über die Google-Maps-Suche in DealSupply, denn sie legt die Treffer sofort als Leads an und bucht Credits.
+
 ## 2026-12-20 · outreach 0.22.1, fulfillment 0.2.2 · DS-557 (freiwillige Vorlagen nach dem Kampagnenabschluss)
 
 - Einen persönlichen Skill für die Leistung erst einmalig anbieten, wenn die Kampagne in DealSupply vollständig eingerichtet, geprüft und bereit zur Freigabe ist. Ein lokaler Plan genügt nicht. Die Freigabe selbst und der Versand müssen noch nicht erfolgt sein.
