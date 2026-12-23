@@ -10,6 +10,10 @@ description: >-
 
 Bei einer **geschenkten Leadliste**, einer **Firmenliste als Demo** oder dem ausdrücklichen Modus `demo-leadliste` sofort an `demo-leadliste` übergeben und hier stoppen. Noch kein `ping`, keine Kontoprüfung und kein regulärer Pilot. Für das Geschenk gibt es **keinen Import, keine Skalierung und keinen Versand**. Fehlt der Demo-Skill, die Grenze erklären und stoppen. Eine kleine Probe für die eigene Kampagne ist nicht automatisch ein Geschenk. Ist der Zweck offen, zuerst klären, für wen die Liste ist.
 
+## Zuerst: Gibt es den neuen Weg schon?
+
+Dieses Plugin wird abgelöst. Steht der Skill `outreach-data` aus dem Plugin `outreach` in deiner Liste und zeigt `get_credit_balance` `billing_mode: credits`, sag das in einem Satz und mach dort weiter: Er baut die Liste direkt in DealSupply, ohne eigenes Konto bei einem Datenanbieter. Nennt er für die Zielgruppe keinen Weg, oder hat der Nutzer kein DealSupply-Konto oder kein Konto mit Credits, geht es hier weiter. Fehlt `outreach-data` nur, weil `outreach` veraltet ist, das Update anbieten (`outreach-update`). Nichts deinstallieren.
+
 ## Kundengespräch v1
 
 Bekannte Angaben aus dem Gespräch übernehmen, nichts erneut abfragen. In der Sprache des Kunden bleiben, keine Werkzeugnamen oder internen Abläufe erklären. Erst das Angebot verstehen, dann gemeinsam Gebiet, Ziel und geeignete Suchwege bestimmen. Eine begründete Empfehlung geben und nur die nächste offene Entscheidung erfragen. Ein Beratungswunsch löst keine Ausführung aus.

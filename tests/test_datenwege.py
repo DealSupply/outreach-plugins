@@ -201,6 +201,21 @@ class Skill(unittest.TestCase):
                 self.assertNotIn(zeichen, text, datei.name)
 
 
+class Uebergang(unittest.TestCase):
+    """Both packages side by side: the old entry hands over only where the new way works."""
+
+    def test_alter_einstieg_nennt_den_neuen_weg_und_seine_bedingungen(self):
+        text = (ROOT / 'plugins/datenbeschaffung/skills/datenbeschaffung/SKILL.md').read_text(encoding='utf-8')
+        hinweis = text.split('## Zuerst: Gibt es den neuen Weg schon?')[1].split('\n## ')[0]
+        for begriff in ('`outreach-data`', '`billing_mode: credits`', 'kein DealSupply-Konto', 'Nichts deinstallieren'):
+            self.assertIn(begriff, hinweis)
+        self.assertLess(text.index('## Zuerst: Gibt es'), text.index('## Phase 0'))
+
+    def test_marktplaetze_nur_mit_freigegebener_quelle(self):
+        zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Händler und Marken auf Marktplätzen'))
+        self.assertIn('nur wenn `search_data_tools`', zeile)
+
+
 class Einbindung(unittest.TestCase):
     def test_verweise_auf_den_skill(self):
         for name in ('outreach', 'outreach-leads-finden', 'outreach-personensuche', 'outreach-aehnliche-firmen',

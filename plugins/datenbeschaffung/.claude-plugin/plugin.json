@@ -1,6 +1,6 @@
 {
   "name": "datenbeschaffung",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Kleine Suchtests in DealSupply vergleichen, zusätzliche passende Firmen und Kosten pro Quelle auswerten. Externe Datenquellen gezielt ergänzen, Listen bereinigen und geprüft übergeben.",
   "author": {
     "name": "DealSupply"

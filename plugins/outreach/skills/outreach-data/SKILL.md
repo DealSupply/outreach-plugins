@@ -68,7 +68,7 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 | über Personen bestimmt: Berater, eine Rolle in vielen Firmen | Personensuche | Google-Suche und Impressum |
 | wie bekannte gute Kunden | ähnliche Firmen | `find_companies` |
 | über einen Anlass bestimmt: wirbt, stellt ein | Signal-Suche je Stadt | Werbebibliothek und Stellensuche des Katalogs |
-| Händler und Marken auf Marktplätzen | Produktsuche des Katalogs | Händlername über Websuche und Impressum zur Firma |
+| Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` heute eine Quelle für diesen Marktplatz nennt. Sonst gleich sagen, dass es nicht geht | Händlername über Websuche und Impressum zur Firma |
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
 | Onlineshops nach Sortiment | Google-Suche mit kurzen Produktbegriffen | `find_companies` |
 | Aussteller, Mitglieder eines Verbands | Verzeichnis suchen und auslesen | mitgebrachte Datei (`outreach-import`) |
