@@ -248,6 +248,14 @@ class Telefonieren(unittest.TestCase):
         self.assertIn('zuerst outreach-data', skill('outreach-personensuche').split('---', 2)[1])
         self.assertIn('lade zuerst `outreach-data`', skill('outreach-personensuche').split('## Die eine Regel')[0])
 
+    def test_im_genannten_rahmen_laeuft_die_suche_ohne_neue_frage_weiter(self):
+        # Three test talks stopped after a pause and asked again, although the agreed maximum was far from used.
+        kosten = skill('outreach-data').split('## Schritt 4:')[1].split('## Schritt 5:')[0]
+        for wort in ('**Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter', '**Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck',
+                     'E-Mail samt Prüfung'):
+            self.assertIn(wort, kosten)
+        self.assertIn('im schon zugesagten Höchstbetrag bleibt', skill('outreach-leads-finden'))
+
     def test_was_das_impressum_sagt_wird_nicht_noch_einmal_gekauft(self):
         luecken = skill('outreach-data').split('## Schritt 6:')[1].split('## Schritt 7:')[0]
         self.assertIn('**Nicht doppelt zahlen:**', luecken)
@@ -274,7 +282,7 @@ class Telefonieren(unittest.TestCase):
         # In a test talk a business of the next town filled up the wanted number.
         probe = skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0]
         for wort in ('**Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle', 'Nie mit Unpassenden auffüllen',
-                     'heißt „unbekannt“'):
+                     'heißt „unbekannt“', 'auch wenn genug andere passen'):
             self.assertIn(wort, probe)
 
     def test_keine_empfehlung_vor_der_pruefung_und_ein_ja_fuer_alles(self):
