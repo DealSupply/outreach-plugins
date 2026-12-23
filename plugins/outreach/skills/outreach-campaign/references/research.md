@@ -77,7 +77,7 @@ geraten, nie Plattform-, Verzeichnis- oder Agenturadressen).
 ## Recherche-Stufe (`researchAgentConfig.researchTier`)
 
 Wie viel der Agent im Netz sucht, steht nicht im Fokus-Text, sondern in der Stufe: `basis` (nur Website
-und importierte Daten, Bewertungszahlen aus dem Import), `smart` (danach höchstens eine Bewertungssuche,
+und importierte Daten, Bewertungszahlen aus dem Import; eine einzige Suche nur, wenn die Website gar nichts liefert), `smart` (danach höchstens eine Bewertungssuche,
 wenn kein starker Anker belegt ist) oder `deep` (Websuche nach Bedarf, auch Presse, Verzeichnisse,
 Register). Der Schlüssel ist optional; ohne ihn gilt die Stufe des Kontos (neue Konten Smart). Nur
 setzen, wenn der User es für diese Kampagne will, z. B. `deep` für größere B2B-Unternehmen. „Zuerst die
@@ -85,8 +85,8 @@ Bewertungen“ im Fokus wirkt bei Basis und Smart über das Power-up Google-Bewe
 an und im Preis enthalten), die Import-Werte und die eine Smart-Suche, nicht über zusätzliche Suchen.
 
 Die Stufe bestimmt auch den Credit-Preis je Lead im Server-Lauf (im Standardmodell etwa Basis 0,75,
-Smart 1, Deep 2 Credits; verbindlich ist das Angebot von `quote_lead_run`). `deep` deshalb nur mit
-Zustimmung des Nutzers setzen. In der Testphase mit Karte läuft Deep nur als Smart. Im Abo-Lauf kostet keine Stufe Credits, Deep braucht dort mehr Kontingent.
+Smart 1, Deep 2 Credits; verbindlich ist das Angebot von `quote_lead_run`). Steht dort `charging: guide`, sind das Richtpreise: Gebucht wird mindestens der Richtpreis, höchstens das Doppelte (`max_credits`). `deep` deshalb nur mit
+Zustimmung des Nutzers setzen. In der Testphase mit Karte läuft Deep nur als Smart. Im Abo-Lauf kostet keine Stufe Credits (eingeschaltete bezahlte Power-ups schon), Deep braucht dort mehr Kontingent.
 
 ## Anti-Muster
 

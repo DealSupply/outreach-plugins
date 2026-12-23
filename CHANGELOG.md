@@ -23,7 +23,7 @@ Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 **datenbeschaffung**
 - **Sperrliste und Abgleich:** `sperrliste.py` und `dedup.py` lesen auch Dateien aus deutschem Excel (Semikolon, Spalten wie `E-Mail` und `Webseite`). Jede Adresse und jede Website einer Zeile zählt, ein Treffer nimmt die ganze Zeile heraus. Bisher blieben gesperrte Personen in solchen Dateien ohne Meldung stehen. Private Postfächer und Plattformen wie Instagram gelten nie als Firma.
 - **Warnungen:** Beide Skripte nennen, was sie nicht sperren oder prüfen können, und brechen ab, wenn weder Adresse noch Website zu finden ist. Diese Warnungen dem Nutzer immer zeigen.
-- **Gesperrte Firmen:** Der Import erkennt sie nur an derselben Adresse oder genau derselben Website, die Personensuche gar nicht. Deshalb die Domains aller Zeilen vorher mit `check_leads_exist` prüfen, nach jeder Maps-Probe und nach dem Anreichern noch einmal.
+- **Gesperrte Firmen:** Je nach Stand des Servers erkennt der Import sie nur an derselben Adresse oder genau derselben Website, und die Personensuche nur Personen aus einer früheren Übernahme. Deshalb die Domains aller Zeilen vorher mit `check_leads_exist` prüfen, nach jeder Maps-Probe und nach dem Anreichern noch einmal.
 - **Versand:** Eine Sperre in DealSupply stoppt keine laufende Sequenz in Instantly. Mit automatischer Übertragung geht jeder freigegebene Lead ohne weitere Frage dorthin. `bestEmail` nur nach einer Prüfung der Adresse schreiben.
 - **Kosten:** Google-Rezensionen werden nicht mehr von Haus aus gekauft, weil der Server-Lauf sie selbst liest. Eine Maps-Probe bekommt ein Budget. Bezahlte Power-ups kosten auch im Abo-Lauf Credits. 47 weitere Portale zählen nicht mehr als eigene Website und werden nicht angereichert.
 

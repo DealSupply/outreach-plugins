@@ -58,7 +58,9 @@ Je Aufruf genau eine Quelle.
 
 - Je Firma kommen `domain`, `name`, `website`, `industry`, `keywords`, eine gekürzte `description` und `status`. Name, Branche, Stichworte und Beschreibung liefert der Server auf Englisch.
 - `status`: `new` würde ein neuer Lead, `known` ist schon Lead (`known_lead_id`; es zählen nur Firmen-Leads, eine Firma mit Leads aus der Personensuche kann trotzdem `new` sein und kostet dann), `blocked` steht auf der Sperrliste. Nur `new` wird übernommen und berechnet.
+- **`blocked` erkennt nicht jede gesperrte Firma.** Sicher findet der Server nur einen gesperrten Firmen-Lead mit genau derselben Website, mehr je nach Stand des Servers. Hat der gesperrte Lead keine Website oder eine Subdomain, oder kommt er aus der Personensuche, kann die Firma als `new` dastehen, Credits kosten und angeschrieben werden. Vor dem Angebot deshalb die `domain` aller neuen Firmen mit `check_leads_exist(domains=[…])` im selben Workspace prüfen. Treffer mit `contact_status` `do_not_contact` dem Nutzer nennen und bei `lead_id` über `domains` weglassen. Bei anderen Quellen lassen sich einzelne Firmen nicht weglassen: Will der Nutzer trotzdem übernehmen, diese neuen Leads vor jedem Lauf mit `mark_leads_contacted(lead_ids=[…], status="do_not_contact")` sperren.
 - Mit `campaign_id` gibt es eine Zeile je Firma, sortiert: zuerst Firmen von Leads mit Antwort, dann die, die von vielen Leads vorgeschlagen werden. `example_count` nennt, wie viele Leads der Kampagne die Firma vorschlagen, `from_responder`, ob ein Lead mit Antwort darunter ist. `summary` trägt die Zähler (`open`, `known`, `blocked`, `examples`, dazu dieselben für Leads mit Antwort: `open_from_replied`, `known_from_replied`, `blocked_from_replied`, `replied_examples`).
+- Bei `campaign_id` zählen nur Leads, die in dieser Kampagne die Qualifizierung bestanden haben. Vor der ersten Qualifizierung ist die Liste deshalb leer, auch wenn am Lead schon Firmen stehen; dann `lead_id` nehmen.
 - `count` ist die Zahl aller Firmen nach dem Filter `status`; geblättert wird mit `start` und `limit` (bis 100).
 
 Hat eine Kampagne oder ein Lead keine oder wenige Firmen, hat meist noch niemand danach gefragt. Warten hilft nicht, auch nicht nach einem Lauf. Anbieten: `find_similar_companies` mit den Websites von ein bis fünf guten Leads. Diese Firmen erscheinen nicht unter `lead_id` oder `campaign_id`, Angebot und Übernahme laufen dann über `example_domains`. Nur Server vor MCP 4.64.0 sammeln sie nach einem Lauf noch selbst.
@@ -94,6 +96,7 @@ Ohne Ziel gehen die Firmen einer Kampagne zurück in dieselbe Kampagne, die eine
 | `campaign_id` | die dieser Kampagne |
 | `lead_id`, der Lead steckt in genau einer Kampagne | die dieser Kampagne |
 | `lead_id` ohne Kampagne oder in mehreren Kampagnen, `example_domains` | keine (nie die Regeln des Kontos) |
+Auch die Sprache kommt nicht mit: Die neue Kampagne ist deutsch, auch wenn die Quelle englisch schreibt. Das vor dem ersten Lauf mit dem Nutzer klären.
 
 - Dem Nutzer **vor** dem Angebot sagen, welche Regeln die neue Kampagne tragen wird, und dass Mails noch fehlen. Ohne Regeln (letzte Zeile) als sicheren Weg eine Liste oder eine bestehende Kampagne vorschlagen.
 - Nach der Übernahme die übernommenen Regeln mit `get_campaign_part(campaign_id, part="settings")` zeigen und fragen, ob sie so gelten sollen; ändern geht gezielt mit `update_campaign_setting` (`outreach-kampagne-aendern`). Ein Blueprint über `edit_campaign` auf diese Kampagne braucht danach `confirm_overwrite`, weil die Regeln als Einstellungen des Kunden gelten; erst ohne Zustimmung senden und die Rückfrage vorlegen.
@@ -125,7 +128,7 @@ Vor der Frage nach der Zustimmung prüfen:
 | `companies.new` ist 0 | Alle Firmen sind schon Lead oder gesperrt | nicht fragen und nicht starten; andere Quelle vorschlagen |
 | `credits.blocked_reason` gesetzt | Das Guthaben ist gesperrt (`credits.sufficient` ist dann auch false) | zuerst prüfen: an den Support verweisen, keinen Kauf vorschlagen |
 | `credits.sufficient: false` | Das Guthaben reicht nicht für den Höchstbetrag | weniger Firmen (`lead_id` mit `domains`); Nachkauf nur bei `get_credit_balance.purchase.allowed` |
-| `limits.binds: true` | Es sind mehr neue Firmen, als der Plan Platz lässt (`limits.free_lead_slots`) | dem Nutzer sagen und wählen lassen: Plan erweitern oder ein neues Angebot mit `fit_to_free_slots=true`, das auf die freien Plätze kürzt. In diesem neuen Angebot bleibt `binds` true; es ist in Ordnung, solange `companies.units` über 0 liegt. Bei `units` 0 hilft nur ein größerer Plan |
+| `limits.binds: true` | Es sind mehr neue Firmen, als der Plan Platz lässt (`limits.free_lead_slots`) | dem Nutzer sagen und wählen lassen: Plan erweitern oder ein neues Angebot mit `fit_to_free_slots=true`, das auf die freien Plätze kürzt. In diesem neuen Angebot bleibt `binds` true; es ist in Ordnung, solange `companies.units` über 0 liegt. Bei `units` 0 helfen ein größerer Plan oder das Löschen nicht mehr benötigter Leads (nach Rückfrage, Skill `outreach-lists`) |
 | `lead_id` mit `domains` | Domains, die nicht zu den Firmen des Leads gehören, lässt der Server still weg | `companies.new`, `known` und `blocked` zusammen mit der Zahl der übergebenen Domains vergleichen |
 
 Das Angebot prüft das Ziel nicht. Eine unbekannte Liste oder Kampagne, ein volles Kampagnen-Limit bei `target_campaign_name` und ein fehlendes Abo lehnt erst die Übernahme ab, also nach dem Ja. Deshalb die ID des Ziels vorher aus `list_lists` bzw. `list_campaigns` nehmen und nie raten. Liegt eine Zielkampagne nicht im Standard-Workspace und ist die Quelle `example_domains`, `workspace=<uuid>` mitgeben, sonst antwortet der Server `campaign_not_found`.
@@ -142,13 +145,13 @@ Fragen, etwa: „Soll ich diese X Firmen als Leads übernehmen? Abgebucht werden
 
 Dann berichten:
 
-- `created` (neue Leads), `known` (inzwischen schon Lead), `blocked` (gesperrt), `over_limit` (vom Lead-Limit oder der Kürzung weggelassen);
+- `created` (neue Leads), `known` (schon Lead) und `blocked` (gesperrt), jeweils samt den Firmen, die schon das Angebot ausgelassen hat, `over_limit` (vom Lead-Limit oder der Kürzung weggelassen);
 - `credits.spent` (berechnet); der Rest von `credits.reserved` ist wieder frei;
 - wohin sie gegangen sind: `target` (`kind`, `name`), bei einer Kampagne der Link `app_url`.
 
 **Das Angebot hat sich geändert (`quote_changed`).** Die Meldung trägt das neue Angebot. Zeigen, neu zustimmen lassen, mit dem neuen `quote_hash` und einer neuen `request_id` starten.
 
-Ab MCP 4.42.0 kommt `quote_changed` nur noch, wenn sich ändert, was das Angebot zusagt: mehr oder weniger neue Firmen, ein anderer Preis, ein anderes Ziel oder andere freie Plätze bei `fit_to_free_slots`. Dass nur die Zahl bekannter oder gesperrter Firmen wandert, lehnt keinen Start mehr ab. Bei einer Kampagne als Quelle umfasst das Angebot immer alle neuen Firmen. Es ändert sich, wenn inzwischen jemand zu einem ihrer Leads neue Firmen angefordert hat oder angebotene Firmen schon Lead geworden sind (vor MCP 4.64.0 auch, weil nach einem Lauf von selbst weitere eintreffen). So damit umgehen:
+Ab MCP 4.42.0 kommt `quote_changed` nur noch, wenn sich ändert, was das Angebot zusagt: mehr oder weniger neue Firmen, ein anderer Preis, ein anderes Ziel oder andere freie Plätze bei `fit_to_free_slots`. Dass nur die Zahl bekannter oder gesperrter Firmen wandert, lehnt keinen Start mehr ab. Bei einer Kampagne als Quelle umfasst das Angebot alle neuen Firmen, mit `replied_only=true` nur die von Leads mit Antwort. Es ändert sich, wenn inzwischen jemand zu einem ihrer Leads neue Firmen angefordert hat, weitere Leads die Qualifizierung bestanden oder geantwortet haben oder angebotene Firmen schon Lead geworden sind (vor MCP 4.64.0 auch, weil nach einem Lauf von selbst weitere eintreffen). So damit umgehen:
 
 - Dem Nutzer ehrlich sagen, was passiert ist: Die Zahl der neuen Firmen oder der Preis hat sich geändert, es wurde nichts übernommen und nichts abgebucht. Die neuen Zahlen nennen („jetzt N Firmen für höchstens M Credits“).
 - **Einmal** neu zustimmen lassen. Scheitert auch dieser Start mit `quote_changed`, nicht weiter wiederholen.
@@ -193,7 +196,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 | `workspace_not_found` | Die `workspace`-uuid ist unbekannt | `list_workspaces` |
 | `insufficient_scope` | Die Verbindung darf Leads nicht schreiben (das braucht auch `find_similar_companies`) | nur ansehen; der Nutzer verbindet mit Schreibrecht für Leads neu |
 | `workspace_read_only` | Betrachter im Workspace | nur ansehen; übernehmen kann ein Mitglied oder Admin |
-| `validation_failed`, oder „Invalid parameters“ ohne Code | Eingabe ungültig: keine oder mehrere Quellen, mehr als ein Ziel, `replied_only` ohne `campaign_id`, `domains` ohne `lead_id`, mehr als fünf Beispiele, ein Kampagnenname unter 3 Zeichen, eine `request_id`, die keine UUID ist | Eingabe nach der Meldung korrigieren |
+| `validation_failed`, oder „Invalid parameters“ ohne Code | Eingabe ungültig: keine oder mehrere Quellen, mehr als ein Ziel, `replied_only` mit `lead_id` bei `list_similar_companies` (Angebot und Übernahme übergehen `replied_only` ohne `campaign_id` ohne Meldung und rechnen mit allen Firmen), `domains` ohne `lead_id`, mehr als fünf Beispiele, ein Kampagnenname unter 3 Zeichen, eine `request_id`, die keine UUID ist | Eingabe nach der Meldung korrigieren |
 
 ## Verwandt
 

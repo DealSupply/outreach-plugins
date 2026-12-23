@@ -1,20 +1,21 @@
 # Berichtsformat der Recherche (wie der Server)
 
 Wortlaut aus `LeadResearchPromptBuilder::reportFormat()` von DealSupply (Stand MCP 4.112.0). Der Server-Lauf schreibt
-jeden Recherchebericht genau so. Der Bericht gilt kampagnenübergreifend, also auch für spätere Server-Läufe und
+seine Rechercheberichte genau so, nur der SEO-Agent hat einen eigenen Aufbau. Der Bericht gilt kampagnenübergreifend, also auch für spätere Server-Läufe und
 andere Kampagnen. Darum schreiben Abo-Lauf und Manuell-Modus dasselbe Format, mit allen Abschnitten in dieser
 Reihenfolge und den Überschriften wörtlich.
 
 Diese Abschnitte liest der Server später maschinell, sie sind Pflicht:
 
-- `# Recherche-Bericht` (Titel) und die Zeile `**Bester Anker:**`: ohne beide gilt der Bericht als unvollständig.
+- `# Recherche-Bericht` (Titel) und die Zeile `**Bester Anker:**`: fehlt eins davon, gilt der Bericht als unvollständig.
 - `## WEBSITE-BEFUND` mit allen Zeilen der Vorlage und nur den vorgegebenen Werten (`ja (…)`, `nein (…)`,
   `nur Anfrageformular (…)`, `nur Telefon oder Mail (…)`, `nur Sammelseite (…)`, `unklar (…)`). Daraus wählen
   „Angebot je Lead“ und die Schwerpunkt-Prüfung das Angebot und der Chance-Winkel seine Beobachtung.
 - `## BEWERTUNGEN EXTERN` mit „Wiederkehrendes Thema“ und „Konkretestes Kundenerlebnis“ (sonst `keins`): Beide
   Zeilen liest auch die Mail. Ganz ohne Bewertungen steht dort nur die eine Zeile „keine gefunden (…)“.
-- `## Stärkste Anker für einen Opener` mit drei nummerierten Einträgen und `**Bester Anker:**`: Daraus nehmen
-  Intro-Varianten ihren Anker (`rueckfall_trotz_anker` misst daran).
+- `## Stärkste Anker für einen Opener` mit drei nummerierten Einträgen und `**Bester Anker:**`: Das sind
+  Vorschläge für die Intros. Gewählt wird aus dem ganzen Bericht, der „Beste Anker“ hat keinen Vorrang.
+  `rueckfall_trotz_anker` misst an dieser Liste, ob ein freier Anker übrig war.
 - `### Weitere Ansprechpartner` (höchstens zwei Personen oder genau eine Zeile „Routing nicht sinnvoll“):
   Daraus schreibt die Variable `routing` ihre Fälle.
 
@@ -22,6 +23,8 @@ Diese Abschnitte liest der Server später maschinell, sie sind Pflicht:
 Die eckigen Klammern sind Platzhalter: durch belegte Inhalte ersetzen, nie stehen lassen. Fehlt ein Wert,
 steht dort, was die Vorlage dafür vorsieht („nicht festgestellt“, „keine Hinweise gefunden“, „unklar (Grund)“,
 „keine“).
+Ausnahme: Die Quellentyp-Tags aus den Anker-Regeln, etwa `[Plattform: Google]` oder `[Selbstangabe Website]`,
+stehen mit Klammern im fertigen Bericht.
 
 ```markdown
 # Recherche-Bericht

@@ -65,7 +65,8 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgeme
 ## Phase 0b: Power-ups vor dem Start (ab MCP 4.6.0)
 
 Eingeschaltete Power-ups buchen auch in diesem Modus Credits: Die Sub-Agents rufen sie über `run_power_up`
-auf, und jeder Aufruf wird sofort gebucht. Darum vor dem ersten Agenten:
+auf, und jeder Aufruf mit Ergebnis wird sofort gebucht. Gescheiterte Aufrufe und Antworten aus früheren
+Prüfungen kosten nichts. Darum vor dem ersten Agenten:
 
 1. `list_power_ups(campaign_id)` lesen (nur lesend).
 2. Dem Nutzer nennen, was für die Recherche eingeschaltet ist (`stages`), laufen kann (`available`) und
@@ -75,6 +76,8 @@ auf, und jeder Aufruf wird sofort gebucht. Darum vor dem ersten Agenten:
    Deckel). Mit eingeschalteten Power-ups bucht also auch dieser Lauf Credits. Google-Bewertungen
    (`google_reviews`) und der Werbe-Check (`ad_check`) sind keine Werkzeuge, sondern feste Schritte nur im
    Server-Lauf (`runs_as: fixed_step`): hier wirken sie nicht und kosten nichts.
+   Dasselbe gilt für `adopt_business_email`: Es steht mit Preis in der Liste, läuft aber nur in der
+   Qualifizierung eines Server-Laufs. Dem Nutzer hier nicht als Kosten nennen.
 3. **Erst nach seinem Ja starten.** Sagt er nein, die Agents mit dem Zusatz „ohne Power-ups“ im Auftrag
    starten (dann ruft keiner `run_power_up` auf), oder das Power-up nach seinem Ja mit
    `set_power_up(campaign_id, power_up, enabled=false)` abschalten.
@@ -117,6 +120,7 @@ LEAD: {lead.company} (ID: {lead.id})
 1. Rufe get_lead_data(campaign_id={campaign.id}, lead_id={lead.id}, stage="research") auf (lehnt ein älterer Server stage ab: ohne).
 2. Lies lead.researchGeneration:
    - "config" = Research-Ziele/Prioritäten der Kampagne (researchGoals, researchPriorities, additionalPrompt). Sie sind MASSGEBLICH dafür, WONACH du suchst.
+   - "anchorRules" und "campaignFrame" (kann null sein) = was als Aufhänger zählt, die Anker-Reihenfolge und die Sperrliste der Kampagne und ihre Prüfaufträge. Beide vor der Recherche ganz lesen.
    - "agent.additionalPrompt" = zusätzliche Anweisung des Research-Agents; ein "config.additionalPrompt" der Kampagne ergänzt sie, beide gelten. Ab MCP 4.18.0 steht in "agent.additionalPrompt" nur noch die Anweisung, die das Agenten-Profil selbst mitbringt, sonst null; eine am Konto gespeicherte Anweisung kommt nicht mehr mit.
    - "researchTier" = wirksame Recherche-Stufe ("tier": basis, smart oder deep; "origin": campaign, account, tools, agent oder trial) mit "rules". Die Regeln sind VERBINDLICH dafür, WIE VIEL du im Netz suchen darfst; der Server-Lauf hält dieselben Grenzen ein, und dort hängt der Credit-Preis je Lead daran, im Abo das Kontingent. Fehlt "researchTier" (älterer Server), gilt Deep.
    - "contactEmail" (ab MCP 4.0.0) = {required, rules}. Ist "required" true (der Lead hat noch keine Adresse, `lead.contactEmailState` ist nicht "present"), ist die eigene Kontaktadresse des Betriebs ZIEL 0 der Recherche; "rules" sagen, welche Adressen zählen, und gehen den Plugin-Regeln unten vor.
@@ -140,6 +144,7 @@ LEAD: {lead.company} (ID: {lead.id})
      "research": "<Markdown-Bericht exakt im Format unten>",
      "bestEmail": "<gewählte Versandadresse nach der Regel unten>",
      "decisionMaker": "<Name, Rolle — nur wenn öffentlich belegt>",
+     "contactPeople": [{"firstName": "…", "lastName": "…", "role": "…", "methods": [{"type": "personal_email", "value": "…", "sourceUrl": "…"}]}],  (jede belegte Person; daraus nehmen Mail, Export und Instantly den Namen zur Versandadresse. "title" nur für Dr. oder Prof., "salutation" herr oder frau nur, wenn die Quelle es schreibt)
      "contactRecommendation": "<1-2 Sätze: wen wie ansprechen>",
      "status": "researched",
      "researchCompletedAt": "<jetzt, ISO 8601; ohne das Feld bleibt „Recherchiert am“ in der App leer>"
@@ -168,9 +173,14 @@ LEAD: {lead.company} (ID: {lead.id})
    `no_contact_email` aus und bekommt keine Mail.
    Fremde Importadresse: Gehört die Importadresse laut Recherche belegt einem Dritten (Kammer,
    Verband, Portal, Agentur, andere Firma) und findest du keine eigene belegte Adresse des
-   Betriebs, `bestEmail` weglassen und die fremde Adresse im Report vermerken. Der Lead bekommt
-   dann keine Mail (der Server überspringt ihn in der E-Mail-Stufe). Eine eigene DNS- oder
-   MX-Prüfung der Adresse gibt es nicht und gehört nicht zur Recherche.
+   Betriebs, `bestEmail` weglassen und die fremde Adresse im Report vermerken. Der Vermerk
+   allein sperrt nichts, eine spätere Mail ginge sonst an die fremde Firma. Darum im selben
+   `write_lead_details` auch `"contactProfileJson": {"foreignAddresses": ["<fremde Adresse>"]}` senden,
+   zusammen mit Adressen, die schon unter `lead.research.contactProfile.foreignAddresses` stehen. Danach
+   `get_lead_data` mit stage="research" aufrufen: Antwortet es `foreign_sending_address`, ist der Lead für
+   Mail und Übertragung gesperrt. Sonst wirkt die Sperre nicht (etwa bei Freemail): Das in der Antwortzeile
+   melden, damit keine Mail an diesen Lead geht. Eine eigene DNS- oder MX-Prüfung der Adresse gibt es
+   nicht und gehört nicht zur Recherche.
    Power-ups (MCP ab 4.6.0): Bei „ohne Power-ups“ nie kostenpflichtige Aufrufe tätigen. Sonst nur ausdrücklich im Auftrag zugelassene Aufrufe ausführen, sonst auslassen. Nennt `lead.researchGeneration.powerUps` die Tools `verify_email`
    oder `find_person_email`, prüft bzw. sucht der Sub-Agent die Adresse über
    `run_power_up(campaign_id, lead_id, tool, input)` nach den Regeln im `lead-agent` (schon geprüfte
@@ -213,7 +223,7 @@ Abschluss-Report + Hinweis: "Nächster Schritt: /outreach-generate — AI-Variab
 
 ## Versandadresse auf Wunsch des Users wechseln
 
-`switch_primary_email(campaign_id, lead_id, email, reason?)` macht eine Adresse, die schon am Lead steht (`get_lead_data`: `lead.email`, `lead.sendingEmail`, `lead.secondaryEmails`, `lead.research.bestEmail`, `lead.research.contactProfile`), zur Versandadresse. Bei einem Lead ohne jede Adresse gibt es nichts zu wählen: `unknown_address` mit leerer Kandidatenliste ist dann erwartet. Die Wahl gilt danach als Menschenwahl: weder Research noch `write_lead_details` überschreiben sie. Nur auf ausdrückliche Entscheidung des Users aufrufen, nie aus einem Sub-Agent und nie, um eine gerade recherchierte Adresse "aufzuräumen". `unknown_address` nennt die wählbaren Adressen; bei `address_conflict` versendet schon ein anderer Lead an diese Adresse: die beiden Leads zusammenführen statt doppelt zu schreiben. Leads mit Kontaktstatus `do_not_contact` lehnt das Tool ab; bei bereits kontaktierten Leads meldet es `already_contacted` (die an Instantly übergebene Adresse ändert sich dort nicht, und Antwort, Abmeldung oder Bounce der alten Adresse findet DealSupply nach dem Wechsel nicht mehr am Lead). Darum bei `contacted` oder `exported_to_instantly` vor dem Wechsel genau das sagen und das Ja abwarten. Eine laut Prüfung nicht existierende Adresse lehnt das Tool mit `undeliverable_address` ab, bei aktivem Lauf mit Research-Stufe kommt `lead_run_active`.
+`switch_primary_email(campaign_id, lead_id, email, reason?)` macht eine Adresse, die schon am Lead steht (`get_lead_data`: `lead.email`, `lead.sendingEmail`, `lead.secondaryEmails`, `lead.research.bestEmail`, `lead.research.contactProfile`), zur Versandadresse. Bei einem Lead ohne jede Adresse gibt es nichts zu wählen: `unknown_address` mit leerer Kandidatenliste ist dann erwartet. Die Wahl gilt danach als Menschenwahl: weder Research noch `write_lead_details` überschreiben sie. Nur auf ausdrückliche Entscheidung des Users aufrufen, nie aus einem Sub-Agent und nie, um eine gerade recherchierte Adresse "aufzuräumen". `unknown_address` nennt die wählbaren Adressen; bei `address_conflict` versendet schon ein anderer Lead an diese Adresse: nicht mit einer anderen Adresse umgehen. Zusammenführen lassen sich zwei Leads hier nicht. Mit dem Nutzer klären, welcher der beiden angeschrieben wird, und den anderen nach seinem Ja mit `remove_leads_from_campaign` aus der Kampagne nehmen. Leads mit Kontaktstatus `do_not_contact` lehnt das Tool ab; bei bereits kontaktierten Leads meldet es `already_contacted` (die an Instantly übergebene Adresse ändert sich dort nicht, und Antwort, Abmeldung oder Bounce der alten Adresse findet DealSupply nach dem Wechsel nicht mehr am Lead). Darum bei `contacted` oder `exported_to_instantly` vor dem Wechsel genau das sagen und das Ja abwarten. Eine laut Prüfung nicht existierende Adresse lehnt das Tool mit `undeliverable_address` ab, bei aktivem Lauf mit Research-Stufe kommt `lead_run_active`.
 
 ## Fehlerbehandlung
 
@@ -224,7 +234,7 @@ Abschluss-Report + Hinweis: "Nächster Schritt: /outreach-generate — AI-Variab
 | `contact_gate` | Kontaktstatus des Leads ist nicht `not_contacted` (kontaktiert, an Instantly übergeben, gesperrt …) — Lead überspringen, nicht erneut schreiben |
 | `foreign_sending_address` | Kommt schon von `get_lead_data`: Die Versandadresse gehört laut Recherche einer anderen Firma. Lead überspringen und melden |
 | write_lead_details error (sonstiger Code) | Fehler notieren, weiter mit nächstem Lead |
-| `bestEmail` in `skipped_fields` | Kein Fehler: eine manuell gewählte Versandadresse bleibt bestehen, oder (Warnung `address_conflict`, auch wenn ein paralleler Agent sie gerade übernommen hat) die Adresse gehört schon einem anderen Lead (Hinweis in `warnings`): respektieren, im Report vermerken, nicht wiederholen. Bei `undeliverable_address` ist das Postfach laut Prüfung tot: die nächste belegte Adresse schreiben |
+| `bestEmail` in `skipped_fields` | Kein Fehler: eine manuell gewählte Versandadresse bleibt bestehen, oder (Warnung `address_conflict`, nur bei einem Lead ohne eigene E-Mail, auch wenn ein paralleler Agent die Adresse gerade übernommen hat) die Adresse gehört schon einem anderen Lead (Hinweis in `warnings`): respektieren, im Report vermerken, nicht wiederholen. Bei `undeliverable_address` ist das Postfach laut Prüfung tot: die nächste belegte Adresse schreiben |
 | `identity_immutable` bei `email` | Die Identitätsadresse eines Leads ist nicht änderbar; nur `bestEmail` schreiben |
 | `validation_failed` bei `website` eines Leads ohne E-Mail | Die Website ist dann seine Identität: nicht leeren und nicht durch ein Plattform-Profil oder eine ungültige URL ersetzen. `website` weglassen und den Rest neu schreiben |
 | `duplicate_website` | Ein anderer Lead trägt schon diese Website: `website` weglassen und den Rest neu schreiben, im Report vermerken, nicht wiederholen |

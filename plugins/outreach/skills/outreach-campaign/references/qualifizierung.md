@@ -39,6 +39,8 @@
     der Kontaktstatus in DealSupply, nie der Kampagnentext;
   - der Bedarf, den das Angebot löst: Kein Ausschlussgrund schließt ihn aus („Praxis ohne
     Website“ bei einem Website-Angebot);
+  - ein Merkmal, dessen Fehlen nur fehlende Information wäre: „Selbstzahlerleistung erkennbar“
+    ist ein Fit-Kriterium (erkennbar: höherer Fit, sonst mid), kein Ausschlussgrund.
   Umgekehrt gehört hinein, wenn der Betrieb schon hat, was das Angebot liefert: Enthält das Angebot
   eine Online-Terminbuchung, ist „eigene Website bindet bereits eine Online-Terminbuchung ein oder
   verlinkt direkt darauf (eigenes Tool oder Anbieter wie Doctolib, OneDoc, Treatwell); ein bloßes
@@ -49,8 +51,6 @@
 - **Sprache:** Ist die Mail deutsch und enthält die Liste Schweizer Betriebe, gehört „Website
   ausschließlich französisch- oder italienischsprachig (Romandie, Tessin)“ in die Ausschlussgründe.
   „DACH“ allein schließt die Westschweiz nicht aus.
-  - ein Merkmal, dessen Fehlen nur fehlende Information wäre: „Selbstzahlerleistung erkennbar“
-    ist ein Fit-Kriterium (erkennbar: höherer Fit, sonst mid), kein Ausschlussgrund.
 - **Faustregel für die Erwartung:** In einer halbwegs sauberen Liste sollten grob 60–80 % durch
   die Qualifizierung kommen (überwiegend mid_qualified/qualified). Fallen regelmäßig > 50 %
   durch, sind die Kriterien zu streng ODER die Liste ist falsch — beides beim Nutzer ansprechen,
