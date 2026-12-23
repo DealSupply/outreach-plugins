@@ -201,6 +201,12 @@ class Skill(unittest.TestCase):
                 self.assertNotIn(zeichen, text, datei.name)
 
 
+class Marktplaetze(unittest.TestCase):
+    def test_marktplaetze_nur_mit_freigegebener_quelle(self):
+        zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Händler und Marken auf Marktplätzen'))
+        self.assertIn('nur wenn `search_data_tools`', zeile)
+
+
 class Einbindung(unittest.TestCase):
     def test_verweise_auf_den_skill(self):
         for name in ('outreach', 'outreach-leads-finden', 'outreach-personensuche', 'outreach-aehnliche-firmen',
@@ -222,12 +228,29 @@ class Einbindung(unittest.TestCase):
 
 
 class Abloesung(unittest.TestCase):
-    """The plugin datenbeschaffung is gone; no remaining skill names an account at a data provider."""
+    """Only a signpost is left of the plugin datenbeschaffung; no skill names an account at a data provider."""
 
-    def test_plugin_ist_entfernt(self):
-        self.assertFalse((ROOT / 'plugins' / 'datenbeschaffung').exists())
+    def test_vom_alten_plugin_bleibt_nur_der_wegweiser(self):
+        # Without the entry in the marketplace Claude refuses to load an installed copy and says nothing about the new way.
+        alt = ROOT / 'plugins' / 'datenbeschaffung'
+        dateien = sorted(str(p.relative_to(alt)) for p in alt.rglob('*') if p.is_file())
+        self.assertEqual(dateien, ['.claude-plugin/plugin.json', 'plugin.json', 'skills/datenbeschaffung/SKILL.md'])
         for rel in ('.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'):
-            self.assertNotIn('datenbeschaffung', (ROOT / rel).read_text(encoding='utf-8'), rel)
+            namen = [p['name'] for p in json.loads((ROOT / rel).read_text(encoding='utf-8'))['plugins']]
+            self.assertEqual(namen, ['outreach', 'fulfillment', 'datenbeschaffung'], rel)
+        for rel in ('.claude-plugin/plugin.json', 'plugin.json'):
+            manifest = json.loads((alt / rel).read_text(encoding='utf-8'))
+            self.assertTrue(manifest['description'].startswith('Abgelöst, nicht neu installieren.'), rel)
+            self.assertGreater(tuple(map(int, manifest['version'].split('.'))), (0, 7, 1), rel)
+
+    def test_wegweiser_fuehrt_zum_neuen_skill_und_startet_nichts(self):
+        text = (ROOT / 'plugins/datenbeschaffung/skills/datenbeschaffung/SKILL.md').read_text(encoding='utf-8')
+        for begriff in ('`outreach-data`', '`outreach-setup`', 'claude plugin update outreach@outreach-plugins',
+                        '/plugin uninstall datenbeschaffung@outreach-plugins', 'kein DealSupply-Konto',
+                        'nichts gesucht, gekauft oder importiert'):
+            self.assertIn(begriff, text)
+
+    def test_vergleichsrechner_ist_umgezogen(self):
         self.assertTrue((DATA / 'scripts' / 'vergleich.py').is_file())
 
     def test_kein_verbleibender_skill_nennt_ein_fremdes_konto(self):
@@ -242,7 +265,7 @@ class Abloesung(unittest.TestCase):
         # Lower case is the name of the old plugin; the German noun is capitalised.
         for datei in (ROOT / 'plugins').rglob('*.md'):
             if 'datenbeschaffung' in datei.read_text(encoding='utf-8'):
-                self.assertIn(datei.parent.name, ('outreach-setup', 'outreach-update'), str(datei.relative_to(ROOT)))
+                self.assertIn(datei.parent.name, ('datenbeschaffung', 'outreach-setup', 'outreach-update'), str(datei.relative_to(ROOT)))
 
     def test_shop_ausnahme_betrifft_vollstaendigkeit_nicht_die_kandidatensuche(self):
         doku = (ROOT / 'docs/abloesung-datenbeschaffung.md').read_text(encoding='utf-8')

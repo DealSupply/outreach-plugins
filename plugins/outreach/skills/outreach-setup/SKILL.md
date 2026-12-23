@@ -188,7 +188,7 @@ zusätzlich zum Plugin und sind oft veraltet.
 2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
    Ordner, die solche Skills enthalten, nie anfassen. Die konkreten Pfade zeigen und nachfragen.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
-4. Das frühere Plugin `datenbeschaffung` gibt es nicht mehr, seine Aufgaben trägt `outreach-data` im Plugin
+4. Vom früheren Plugin `datenbeschaffung` gibt es nur noch einen Wegweiser, seine Aufgaben trägt `outreach-data` im Plugin
    `outreach`. Ist es noch installiert (Claude Code: `/plugin` → „Installed“; Claude App: Customize →
    Plugins), den Altzugang wie oben prüfen. Nur bei geklärtem Ersatz vorschlagen, es zu entfernen
    (Claude Code: `/plugin uninstall datenbeschaffung@outreach-plugins`). Nur nach Bestätigung.

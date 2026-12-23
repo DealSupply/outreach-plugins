@@ -1,6 +1,6 @@
 # Ablösung des Plugins „datenbeschaffung“
 
-Entwurf vom 19.12.2026 (DS-630). Nach der Umstellung läuft die geführte Datenbeschaffung nur noch über DealSupply: über die Wege von „Leads finden“ und den Datenkatalog, geführt vom Skill `outreach-data` im Plugin `outreach`. Ein eigenes Konto bei einem Datenanbieter braucht dafür niemand mehr. Das Plugin `datenbeschaffung` (zuletzt 0.7.0, 23 Skills) entfällt.
+Entwurf vom 19.12.2026 (DS-630). Nach der Umstellung läuft die geführte Datenbeschaffung nur noch über DealSupply: über die Wege von „Leads finden“ und den Datenkatalog, geführt vom Skill `outreach-data` im Plugin `outreach`. Ein eigenes Konto bei einem Datenanbieter braucht dafür niemand mehr. Die 23 Skills des Plugins `datenbeschaffung` (zuletzt 0.7.1) entfallen. Unter dem alten Namen bleibt nur ein Wegweiser (0.8.0) mit einem Skill, damit bestehende Installationen einen Hinweis statt eines Ladefehlers bekommen.
 
 Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablösung gibt und was außerhalb dieses Repos nachzuziehen ist.
 
@@ -21,7 +21,7 @@ Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablös
 | `weg-a-apollo` | Entscheider aus einer Personendatenbank | Personensuche in „Leads finden“ (`outreach-personensuche`), Personensuche des Katalogs | abgelöst | Vergleich mit dem direkten Weg und Wegetest |
 | `impressum-enrichment` | Adresse und Vertretung aus dem Impressum | Seite lesen über den Katalog; die Recherche der Kampagne sucht die Kontaktadresse | abgelöst | 33 von 40 Impressen lesbar, 25 nennen die Vertretung |
 | `kontaktseiten-fallback` | Kontaktseiten als zweite Runde | Seite lesen über den Katalog | eingeschränkt | Seitenlesen verfügbar, Kontaktseiten als zweite Runde nicht separat gemessen |
-| `enrichment-waterfall` | persönliche Adresse über mehrere Anbieter | E-Mail-Suche des Katalogs als Sammelweg, Prüfung als zweiter Schritt; E-Mail-Suche der Personensuche | abgelöst | Vergleich mit dem direkten Weg |
+| `enrichment-waterfall` | persönliche Adresse über mehrere Anbieter | Suche „E-Mail des Ansprechpartners“ in der Tabelle, wenn das Angebot sie nennt; E-Mail-Suche der Personensuche; E-Mail-Power-up der Kampagne | abgelöst | Vergleich mit dem direkten Weg |
 | `listen-qualitaet` | Dubletten, Sperren, Prüfung, Stichprobe, Übergabe | `outreach-data`, Schritt 8 und `references/listenqualitaet.md`; Abgleich und Sperren macht der Server, die Adressprüfung der Katalog oder die Kampagne | eingeschränkt | Import und Bestandsprüfung im Workspace, kein lokaler Sperrlistenbau oder Versandexport ohne Konto |
 | `weg-b-ecom-google` | Onlineshops über die Google-Suche | Google-Suche des Katalogs, Shop-Seite lesen | abgelöst, bleibt ein Umweg | Gegenprüfung: 5 von 8 klar passend, 1 teilweise, 2 nicht prüfbar |
 | `weg-d-coaches-google` | Coaches über die Google-Suche | Personensuche in „Leads finden“, Google-Suche des Katalogs, Impressum | abgelöst | Gegenprüfung: 4 von 8 klar passende Business-Coaches, 3 teilweise, 1 nicht prüfbar |
@@ -29,8 +29,8 @@ Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablös
 | `weg-d-instagram-hashtag` | Coaches über Hashtags | Hashtag-Beiträge, Profil, Website über den Katalog | eingeschränkt, umständlich | 7 Coaches aus 10 geprüften Profilen |
 | `weg-d-coaches-linkedin` | Berater über die Suche nach Profilen | Personensuche in „Leads finden“; die Profilsuche des Katalogs trug kaum | eingeschränkt | Liste kam über Google und Impressum, 7 von 8 passend |
 | `weg-f-saas` | Softwarefirmen einer Region, möglichst vollständig | `find_companies`, Firmensuche und Stellensuche des Katalogs | eingeschränkt: gute Stichprobe, keine Vollständigkeit | 200 Zeilen mit eingehaltenem Land und Größenband |
-| `outscraper-bulk` | sehr große Kartenmengen in einem Zug | Kartensuche in „Leads finden“ Gebiet für Gebiet; der Katalog liefert bis zu 100 Betriebe je Suchbegriff | eingeschränkt | ein Pilot über den Katalog blieb unvollständig |
-| `weg-e-plattform` | Händler auf Marktplätzen | Amazon über die Produktsuche des Katalogs (eingeschränkt), Etsy und eBay nur über Produkt- und Betreiberprüfung | Ausnahme | Gegenprüfung: 6 von 8 klar passende Marken, kein Nachweis des Verkäufers allein durch die Marke |
+| `outscraper-bulk` | sehr große Kartenmengen in einem Zug | Kartensuche in „Leads finden“ Gebiet für Gebiet; die freie Kartensuche des Katalogs ist nicht offen | eingeschränkt | Menge je Lauf nicht mit dem alten Weg verglichen |
+| `weg-e-plattform` | Händler auf Marktplätzen | Amazon über die Produktsuche des Katalogs (eingeschränkt), Etsy und eBay nur über Produkt- und Betreiberprüfung, jeweils nur, wenn der Katalog für das Konto eine Quelle nennt | Ausnahme | Gegenprüfung: 6 von 8 klar passende Marken, kein Nachweis des Verkäufers allein durch die Marke |
 | `weg-b-storeleads` | Shops nach Shop-System aus einer Shop-Datenbank | Begrenzte Kandidatensuche für Shopify und WooCommerce über DealSupply, kein gleichwertiger Ersatz für eine vollständige Shop-Datenbank | Ausnahme | Vier Direktproben vom 19.12.2026 mit je 5 eindeutigen Domains und passender Technik. Kein Nachweis aktiver Shops, keine bezahlte Abnahme über die App. |
 | `datenbeschaffung-individuell` | Sonderquellen und eigene Dateien des Kunden | Quellen im Katalog über `outreach-data`; eine eigene Datei bleibt ein Import (`outreach-import`) | Ausnahme | nicht gemessen |
 
@@ -71,7 +71,16 @@ Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenq
 
 ## Für Nutzer mit installiertem altem Plugin
 
-Nach einer tatsächlich erfolgten Ablösung gilt: Ein installiertes `datenbeschaffung` bekommt keine Updates mehr und bleibt auf seinem letzten Stand liegen. `outreach-setup` und `outreach-update` nennen es als alte Kopie und schlagen vor, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins` bzw. in der App unter Customize, Plugins). Entfernt wird nur nach Bestätigung.
+Nachgestellt am 23.12.2026 mit Claude Code 2.1.357, leerem Testkonto und einer lokalen Kopie des Marketplace, Stand für Stand aktualisiert:
+
+| Was nach der Ablösung im Marketplace steht | Was jemand mit installiertem altem Plugin erlebt, sobald sein Marketplace aktualisiert ist |
+|---|---|
+| kein Eintrag `datenbeschaffung` mehr | Claude lädt auch die installierte Kopie nicht mehr: „failed to load, Plugin datenbeschaffung not found in marketplace outreach-plugins“. Alle alten Skills sind sofort weg, ohne Hinweis auf den neuen Weg |
+| Wegweiser `datenbeschaffung` 0.8.0 | Ohne Plugin-Update bleibt der alte Stand nutzbar. Mit Update bleibt ein Skill `datenbeschaffung`, der zu `outreach-data` führt und die Schritte dorthin nennt |
+
+Deshalb bleibt der Eintrag bestehen. Ihn später zu löschen ist ein eigener Schritt: erst, wenn kaum noch jemand das alte Plugin installiert hat. Claude Code aktualisiert fremde Marketplaces nicht von selbst, der Wechsel erreicht Bestandskunden also erst mit ihrem nächsten Update. Codex, ChatGPT Desktop und die Claude App sind nicht nachgestellt.
+
+`outreach-setup` und `outreach-update` nennen das alte Plugin und schlagen vor, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins` bzw. in der App unter Customize, Plugins). Entfernt wird nur nach Bestätigung.
 
 ## Was sich für einen Abo-Lauf und für Demos ändert
 

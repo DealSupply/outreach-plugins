@@ -217,7 +217,6 @@ class Uebergaben(unittest.TestCase):
         for name in ['demo-creative','demo-video','fulfillment-skill-builder']:
             self.assertIn(name,skill('fulfillment'))
         self.assertIn('`scripts/vergleich.py`', skill('outreach-data'))
-        self.assertFalse((ROOT / 'plugins' / 'datenbeschaffung').exists())
         self.assertNotIn('outreach-fulfillment',skill('outreach-inbox'))
         self.assertLess(skill('outreach-inbox').index('Hier anhalten'),skill('outreach-inbox').index('## 2.'))
         self.assertIn('gesendete Variante',skill('fulfillment'))

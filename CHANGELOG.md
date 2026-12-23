@@ -18,7 +18,7 @@
 
 ## In Vorbereitung: Datenbeschaffung über DealSupply
 
-**outreach 0.23.1, fulfillment 0.2.3**
+**outreach 0.23.1, datenbeschaffung 0.7.1, fulfillment 0.2.3**
 
 **Neuer Skill `outreach-data`:** Er führt von der Zielgruppe zur fertigen Liste. Er übersetzt die Zielgruppe in Suchmerkmale, wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, baut die Liste und füllt Lücken. Ein eigenes Konto bei einem Datenanbieter ist nicht nötig.
 
@@ -28,6 +28,8 @@
 - **Jede weitere Angabe** aus dem Datenkatalog lässt sich als Spalte füllen, etwa Follower. Eine schon bezahlte Antwort gilt 7 oder 30 Tage weiter. Noch einmal suchen kostet wieder, wenn dafür neu eingekauft wird.
 - **Funktioniert auch ohne die neue Tabelle:** Der Skill sieht zuerst nach, was das Konto kann. Fehlen Tabelle oder Datenkatalog, arbeitet er mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
 - **Anrufliste als Datei** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
+- **Marktplätze:** Händler auf Amazon, eBay oder Etsy bietet der Skill nur an, wenn der Datenkatalog dafür heute eine Quelle nennt.
+- **Plugin datenbeschaffung 0.7.1:** Der Einstieg weist auf `outreach-data` hin und gibt dorthin ab, wenn der Skill installiert ist und das Konto Credits hat. Alle bisherigen Wege bleiben.
 - **Angeschriebene Leads** dürfen ergänzt werden, etwa mit einer Telefonnummer. Kontaktstatus und Versandadresse bleiben unverändert, gesperrte Leads bleiben außen vor.
 - **Rezepte mit Messwerten** für 21 Zielgruppen, dazu Wege für Hotels, Amazon-Händler, Messeaussteller und Firmen mit offener Stelle, je an einer Liste gemessen. Für Shopify und WooCommerce gibt es eine Suche nach Kandidaten, keine vollständige Shop-Datenbank.
 - Im KI-Abo darf die Hauptsitzung öffentliche Belege für bestehende Kampagnenleads im Rahmen der Recherche-Stufe lesen, aber keine neuen Listen im Web beschaffen.
@@ -47,14 +49,14 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 
 ## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
-**outreach 0.24.2, fulfillment 0.2.4, datenbeschaffung entfällt**
+**outreach 0.24.2, fulfillment 0.2.4, datenbeschaffung 0.8.0 (nur noch ein Wegweiser)**
 
 Baut auf outreach 0.23.1 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
 
 - Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
 - Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
 - Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
-- Das Plugin `datenbeschaffung` (zuletzt 0.7.0: 23 Skills, Referenzen, Skripte und Tests) ist aus dem Repo und aus beiden Marketplaces entfernt. Der Marketplace liefert jetzt zwei Plugins.
+- Die 23 Skills des Plugins `datenbeschaffung` samt Referenzen, Skripten und Tests sind entfernt. Unter dem Namen bleibt ein Skill, der zu `outreach-data` führt und nichts sucht oder kauft. Grund: Fehlt der Eintrag im Marketplace, lädt Claude auch installierte Kopien nicht mehr und zeigt nur einen Fehler. Neu zu installieren sind weiterhin nur `outreach` und `fulfillment`.
 - `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
 - `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
 - `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.

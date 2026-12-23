@@ -35,7 +35,7 @@ von Hand:
 2. **Plugin aktualisieren, falls nötig:** Zeigt `/plugin` → Reiter „Installed“ bei `outreach` noch die
    alte Version, dort „Update now“ wählen, oder im Terminal
    `claude plugin update outreach@outreach-plugins`. Ebenso `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Das frühere Plugin
-   datenbeschaffung bekommt keine Updates mehr: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`.
+   datenbeschaffung ist nur noch ein Wegweiser: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`.
    Ist es noch installiert, nur bei geklärtem Ersatz vorschlagen, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins`),
    nur nach Bestätigung. Liegt ein Plugin nur in einem Projekt
    (Projekt-Scope), den Befehl in diesem Projekt mit `--scope project` ausführen.
