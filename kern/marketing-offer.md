@@ -170,7 +170,8 @@ Kein Verkauf, sondern Kooperation auf Augenhöhe: „Wir haben Kunden, die zu di
 
 ## Offer-Bibliothek: bewährte Formulierungen je Leistung
 
-Quelle: Kurs Outbound 3.0, Lektion 2.5. Alle folgen der Master-Formel (Lob → „Deswegen …“ → Offer
+Quelle: Kurs Outbound 3.0, Lektion 2.5. Bis auf die
+Marktrecherche zum Mitmachen folgen alle der Master-Formel (Lob → „Deswegen …“ → Offer
 → Feinheiten-Satz → „Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig unverbindlich
 natürlich.“; der Kurs trägt das „morgen“ noch im Halbsatz „… und werde morgen mit [dem
 Deliverable] fertig.“). Nur das Offer wechselt.

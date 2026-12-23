@@ -1,6 +1,7 @@
 # Copy-Kern
 
-Die software-freien Cold-Mail-Copy-Regeln für den Heartbeat-Skill ohne DealSupply:
+Die Cold-Mail-Copy-Regeln für den Heartbeat-Skill, der ohne DealSupply auskommt (einzelne Absätze
+erklären, wie es in DealSupply ist):
 Anatomie, Intro, Offer, Follow-ups, Betreff, Verbote, Selbstprüfung.
 
 Der Kern liegt an der Wurzel des Repos und gehört zu keinem Plugin: Kein Kunde bekommt ihn mit
@@ -11,7 +12,7 @@ Wortlaut der App (`get_copy_rules`, siehe `outreach-copy`, Abschnitt „Die Rege
 |---|---|
 | `copy-lehre.md` | die vollständige Copy-Lehre |
 | `marketing-offer.md` | Offer-Karten A bis E, Tests, Offer-Bibliothek |
-| `beispiele.md` | vollständige Sequenz und Entry Mails je Karte, zugleich Ausgabeformat |
+| `beispiele.md` | vollständige Sequenz und Entry Mails für die Karten A, B, C und E, zugleich Ausgabeformat |
 | `check_copy.py` | Prüfskript für die mechanisch prüfbaren Regeln |
 | `test_check_copy.py` | Tests des Prüfskripts, auch gegen `beispiel-sequenz.md` aus `outreach-copy` |
 

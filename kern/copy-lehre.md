@@ -548,7 +548,7 @@ Verboten im Schluss:
 | Stellenanzeige als Erkenntnis, Reaktion | „mir ist aufgefallen, dass du künftig deutlich mehr Eigenmarken ins Sortiment nimmst, das fand ich richtig sympathisch.“ |
 | Eigenes Konzept (Dental), Würdigung als Ausnahme | „beim Stöbern auf deiner Website hab ich dein Kronen-Konzept entdeckt, die Krone am selben Termin. Respekt, dass du das an einem Tag hinbekommst.“ |
 
-Gegenbeispiel gestapelte Lobpunkte (42 Wörter): „ich hab mir deine Bewertungen angeschaut, und
+Gegenbeispiel gestapelte Lobpunkte (39 Wörter): „ich hab mir deine Bewertungen angeschaut, und
 jemand schreibt, dass du ihm eine moderne, übersichtliche Website gebaut hast, die genau auf seine
 Bedürfnisse abgestimmt war, und dass sich seine Sichtbarkeit bei Google spürbar verbessert hat,
 dazu schnelle, zuverlässige Arbeit.“ Besser ein Detail: „ich hab mir deine Bewertungen angeschaut,
@@ -627,7 +627,7 @@ hat keinen eigenen Betreff mehr, Step 4 verabschiedet sich mit dem Routing-Hinwe
 
 **Wortzahlen sind Obergrenzen, keine Ziele.** Gezählt wird der Body ohne Betreff und Signatur,
 Anrede und Intro eingerechnet (das Intro mit bis zu 30 Wörtern). Bewährte Entry Mails liegen bei 55
-bis 86 Wörtern, die kürzeste empfohlene Erinnerung hat 14. Wenn drüber: kürzen, nicht
+bis 86 Wörtern, die kürzeste empfohlene Erinnerung hat 13. Wenn drüber: kürzen, nicht
 umformulieren. Aufgefüllt wird nie.
 
 Regeln für alle Follow-ups:
@@ -910,7 +910,7 @@ begründet werden muss.
 | Betreff-Platzhalter | kein Vorname im Betreff | hart |
 | Betreff-Pflicht | Step 1 mit Betreff, Step 2 bis 4 und Dringlichkeit ohne (Thread von Step 1) | hart |
 | Betreff ohne Schreien | kein Wort in Großbuchstaben (ab 4), kein „!“ | weich |
-| Ankündigung im Betreff | „… für …“, „Entwurf“, „Idee“, „ist fertig“ | weich |
+| Ankündigung im Betreff | „Website/Entwurf/Idee/Konzept/Angebot/Setup/Anzeigen … für …“, „ist fertig“ | weich |
 | Ein CTA | kein „oder … buchen/klicken/vereinbaren/anrufen/Termin“ neben der Antwort-Bitte | hart |
 | Kein Link in Mail 1 | kein „http“, „www.“, „calendly“ in Step 1 | hart |
 | Links ab Step 3 | höchstens einer | weich |
@@ -920,6 +920,9 @@ begründet werden muss.
 | Umlaute | keine Transliteration (fuer, ueber, gruess, koennen, moechte, persoenlich, waere …) | hart |
 | Keine Opt-out-Fachsprache | kein „STOPP“, „Stop“, „abmelden“, „abbestellen“, „austragen“, „unsubscribe“, „Opt-out“, auch nicht unter der Signatur | hart |
 | Abmeldezeile | Step 1 und 3 mit der festen Abmeldezeile unter der Signatur | weich |
+| Schlussfrage in Step 3 | Step 3 enthält eine Frage oder den neutralen Schluss | hart |
+| Kein „Link“ in einer Frage | das Wort „Link“ steht in keiner Frage | hart |
+| Betreff B | 3 bis 6 Wörter, kein Spam-Wort (auch „Angebot“), kein Vorname, kein „Re:“/„AW:“/„Fwd:“, kein „!“ oder „%“, höchstens ein Fragezeichen am Ende | hart |
 
 ## Das Wichtigste
 

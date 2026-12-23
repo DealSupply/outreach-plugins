@@ -26,6 +26,7 @@ zur Grußformel ("Viele Grüße" o. Ä., nach zwei Leerzeilen), dann die Signatu
 nach einer Leerzeile die Abmeldezeile (Step 1 und 3).
 
 Exit-Code 0: keine harten Fehler. Exit-Code 1: mindestens ein harter Fehler.
+Exit-Code 2: Aufruf falsch, Datei nicht lesbar oder keine Mail gefunden.
 Hinweise (weich) sind kein Fehler, müssen aber begründet werden können.
 """
 import re

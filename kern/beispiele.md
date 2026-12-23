@@ -5,7 +5,8 @@ die „Angaben des Absenders“ sind. In echter Copy kommt jede Zahl, jeder Name
 vom Absender. Die Texte zeigen Aufbau und Ton, nicht wörtlich übernehmen.
 
 Das Format ist zugleich das Ausgabeformat des Skills: Jede Mail steht unter einer Überschrift
-`## Step …`, darunter die Zeile `Betreff: …`, dann der Body bis einschließlich Signatur. So kann
+`## Step …`, darunter die Zeile `Betreff: …`, dann der Body bis einschließlich Signatur, in Step 1
+und Step 3 nach einer Leerzeile die Abmeldezeile. So kann
 `check_copy.py` die Datei prüfen.
 
 ---
@@ -103,7 +104,7 @@ Je Lead eines, nach den Regeln in `copy-lehre.md`, Teil 2:
 
 ---
 
-# Teil B: Entry Mails je Karte
+# Teil B: Entry Mails für die Karten A, B, C und E
 
 Aufgelöst dargestellt, wie sie beim Empfänger ankommen (Intro ausgeschrieben).
 
