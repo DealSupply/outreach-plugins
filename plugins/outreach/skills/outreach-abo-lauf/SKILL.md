@@ -40,7 +40,7 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
   Auch beim Einstieg aus der App keine Freigabe aus einem Schalter ableiten. Fehlt der Rahmen, vor dem Start die Wahl zwischen dem konkreten kostenbegrenzten Angebot und dem Lauf ohne Power-ups anbieten. Bei Wahl ohne Zusatzaufrufe auch in `stufen` ausdrücklich „ohne Power-ups“ angeben und im Bericht die ausgefallene Adressprüfung nennen. Dieselben Grenzen an alle Ersatzwege ohne Workflow weitergeben. Nur innerhalb dieses Rahmens arbeitet der `lead-agent`
   über `run_power_up` (Regeln dort). Ein Power-up nur mit ausdrücklicher Zustimmung des Nutzers per
   `set_power_up` einschalten, nie von sich aus. Jede Stufe hat ihren eigenen Schalter (`stage`:
-  `research` oder `qualification`; `stage` immer mitgeben, denn ohne sie gilt je nach Stand des Servers nur die Recherche oder beim Ausschalten jede Stufe; Status immer aus `list_power_ups` und `stages` lesen, keine pauschale Voreinstellung annehmen).
+  `research` oder `qualification`; `stage` immer mitgeben, denn ohne sie gilt je nach Stand des Servers nur die Recherche oder beim Ausschalten jede Stufe; Status immer aus `list_power_ups` und `stages` lesen, keine pauschale Voreinstellung annehmen). Will der Nutzer es ganz aus haben, jede Stufe abschalten, die in `stages` auf `true` steht, und danach in `stages` prüfen, dass keine mehr an ist, sonst kostet die andere weiter.
   Der Quali-Schalter prüft in Server-Läufen nach jedem passenden Urteil die Adressen des Leads; im
   Abo-Lauf erlaubt er `verify_email`, `find_person_email` nur der Recherche-Schalter. Im Bericht: Anzahl der Treffer und die gebuchten Credits
   (`credits` in den `run_power_up`-Antworten). Google-Bewertungen (`google_reviews`, ab MCP 4.16.0 laut
