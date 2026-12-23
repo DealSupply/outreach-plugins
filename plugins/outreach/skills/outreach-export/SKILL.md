@@ -34,7 +34,8 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
    - `overview` (Standard): Excel zum Anschauen. Alle Spalten, Blatt „Zusammenfassung“, eigene Blätter für
      Personen, Mails und Recherche; nichts fällt weg, Probleme sind markiert.
    - `crm`: CSV fürs CRM. Firma, Ansprechpartner, Kontaktwege, Urteil, Status, eigene Felder.
-3. **Welche Leads:** `scope` = `approved` (Standard), `approved_new` (Freigaben, die noch nicht exportiert sind),
+3. **Welche Leads:** `scope` = `approved` (Standard, nimmt auch schon exportierte Leads wieder mit), `approved_new`
+   (Freigaben, die noch nicht exportiert sind; für eine Folgeliste zum Versand diesen nehmen),
    `all` (alle der Kampagne) oder `selection` mit `lead_ids`.
    - **Auswahl nach Filter oder Ansicht (ab MCP 4.32.0):** `export_campaign_leads` nimmt selbst keinen Filter.
      Will der Nutzer nur einen Teil („nur die aus Wien“, „die Ansicht Score über 70“), die Leads mit

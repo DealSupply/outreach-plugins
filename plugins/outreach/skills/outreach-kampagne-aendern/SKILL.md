@@ -5,14 +5,14 @@ description: 'Use when user says "ändere Mail 2", "Betreff ändern", "Satz in M
 
 # Kampagne gezielt ändern
 
-> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. Alle Werkzeuge hier tragen eine `campaign_id` und laufen von selbst im Workspace der Kampagne; nie `workspace` mitgeben. Die Antwort nennt den Workspace: ihn vor dem Schreiben nennen.
+> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. Die ändernden Werkzeuge hier tragen eine `campaign_id` und laufen von selbst im Workspace der Kampagne; dort nie `workspace` mitgeben. Ausnahme ist `list_campaigns`: Ohne `workspace` nennt es nur die Kampagnen des Standard-Workspace. Die Antwort nennt den Workspace: ihn vor dem Schreiben nennen.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`. Will der Nutzer etwas ändern, wofür es kein Werkzeug gibt (Tabelle `references/wuensche.md`, Spalte „ohne Werkzeug“), das sagen und anbieten, es als Wunsch zu melden.
 
 Dieser Skill ändert eine Kampagne, die es schon gibt, Stück für Stück: eine Mail, eine Variante, eine
 Einstellung, eine KI-Variable, das Angebot, die Verwaltung. Jedes Werkzeug ändert nur das Genannte, so wie
 der Speichern-Knopf der App: Die anderen Mails, alle Varianten samt ihrem Stand in Instantly, die übrigen
-Einstellungen und Variablen und die erzeugten Werte aller Leads bleiben. Es braucht keinen Export und kein
+Einstellungen und Variablen und die erzeugten Werte der Leads bleiben. Ausnahmen: Wer eine Variable löscht oder „Angebot je Lead“ ausschaltet, verliert deren Werte bei allen Leads, und „Angebot je Lead“ ändert auch Mail 1 und Mail 3. Es braucht keinen Export und kein
 Blueprint, und beim Zurückschreiben geht nichts verloren.
 
 Nicht hier: eine Kampagne anlegen, eine leere Kampagne füllen (Start-Satz aus der App), eine Kampagne
@@ -43,8 +43,8 @@ Vollersatz (Abschnitt „Vollersatz nur in drei Fällen“ unten).
   - Ohne `change_preview` die Folgen aus `state` ableiten (`leads_with_mails`, `mails_in_instantly`); ist
     dort etwas, gilt der zweite Fall.
 - **Was nach außen wirkt, braucht ein eigenes Ja im Aufruf:** `confirm_instantly`,
-  `confirm_pushed_sequence_change`, `confirm_overwrite`, `confirm_own_prompt`, `confirm_delete`, `confirm` beim
-  Löschen. Nie vorab mitschicken, auch nicht, wenn ein Weg unter `way_out` das Argument schon nennt.
+  `confirm_pushed_sequence_change`, `confirm_overwrite`, `confirm_own_prompt`, `confirm_unchecked`, `confirm_cost`, `confirm_delete`, `confirm` beim
+  Löschen, Verknüpfen und Übertragen. Nie vorab mitschicken, auch nicht, wenn ein Weg unter `way_out` das Argument schon nennt.
 - **Kein Lauf ohne Ja.** Leads neu schreiben kostet erneut; den Preis nennt nur `quote_lead_run`.
 - **Tests nie von sich aus anbieten.** Eine Variante oder einen Test nur auf ausdrücklichen Wunsch anlegen.
 - **Schwerpunkte des Angebots** (`offerFocuses`) nicht ändern und keinen Ablauf darauf bauen. Will der
@@ -99,9 +99,9 @@ in `outreach-campaign` oder die App.
    1 = erste Mail), `sequence` (alle Mails mit Variantenzahl, mit `sequence_edit`), `variables`, `settings`,
    `offer` oder nur `state`. Die Antwort belegt, dass es die Kampagne gibt (sonst `campaign_not_found`), und
    trägt immer `state`:
-   - `setup_state: open`: Nicht gezielt ändern. Den Pfad bei Bedarf über `list_campaigns` zuordnen. Bei `setup_path: assistant` zur Weiche in `outreach-campaign` mit derselben ID und dort bei fehlender Verfügbarkeit in die App. Nur ein bestätigter leerer Entwurf mit `setup_path: ai` gehört zu „Genannte leere Kampagne füllen“. Unklaren Pfad zuerst klären, niemals still überschreiben. Für gesondert gewünschte Angebotsvorschläge ohne laufende Assistenten-Einrichtung zusätzlich `offer_suggestions` und das Werkzeug prüfen.
-   - `writing_mails`, `leads_being_written`, `active_run`: Es wird gerade geschrieben. Mails, Varianten-Texte,
-     Variablen, das Angebot sowie Land und Form der Mail sind dann gesperrt („Sperre beim Schreiben“).
+   - `setup_state: open`: Nicht gezielt ändern. Den Pfad bei Bedarf über `list_campaigns` zuordnen. Bei `setup_path: assistant` zur Weiche in `outreach-campaign` mit derselben ID und dort bei fehlender Verfügbarkeit in die App. Nur ein bestätigter leerer Entwurf mit `setup_path: ai` gehört zu „Genannte leere Kampagne füllen“. Unklaren Pfad zuerst klären, niemals still überschreiben. Neue Angebotsvorschläge (`suggest_offer_cards`, mit `offer_suggestions`) gibt es nur hier, solange die Einrichtung im Assistenten offen ist, nach der Freigabe nicht mehr.
+   - `writing_mails`: Bei `true` wird gerade geschrieben (`leads_being_written` nennt die Zahl). Mails, Varianten-Texte,
+     Variablen, das Angebot sowie Land und Form der Mail sind dann gesperrt. Ein `active_run` ohne die Stufe `email` sperrt nichts („Sperre beim Schreiben“).
    - `mails_in_instantly`, `instantly_outdated`: Die Mails stehen in Instantly, bzw. Instantly hält schon jetzt
      einen älteren Text („Instantly“ unten).
    - `leads_with_mails`, `leads_sent`: Leads, die schon Mails haben, davon als Datei exportiert oder nach Instantly übertragen.
@@ -215,11 +215,15 @@ Angebot zählt `stale_leads` die Leads, die schon Mails haben (`null`: keine):
 - `leads`, `sent`, `by_status` (`pending_review`, `approved`, `rejected`).
 - `rewrite_needed: false`: Nur der gemeinsame feste Text wechselte. Nicht versendete Leads bekommen ihn mit dem
   nächsten Export oder der nächsten Übertragung, ihre KI-Werte bleiben. Kein Lauf nötig; das so sagen. Auch
-  freigegebene Leads bekommen den neuen Text, ohne neue Prüfung: Die Zahl aus `by_status.approved` nennen.
+  freigegebene Leads bekommen den neuen Text, ohne neue Prüfung: Die Zahl aus `by_status.approved` als Obergrenze nennen:
+  Darin stecken auch schon versendete Leads (`sent`).
 - `rewrite_needed: true`: Die KI-Werte dieser Leads tragen den alten Stand (neuer Prompt, neue Einstellung,
   neuer Platzhalter, Angebot umgeschaltet). `rewritten_by_run` sagt, wie viele ein Lauf neu schreiben würde,
   `rewrite_covers`, wie viele ein Aufruf nimmt (höchstens 2.000 je Lauf), `rewrite` den Aufruf von
   `quote_lead_run` dafür.
+  **Freigegebene Leads bleiben dabei freigegeben** und gehen mit dem alten KI-Text hinaus: mit dem nächsten Export, bei
+  automatischer Übertragung (`auto_push_enabled`) nach der nächsten Freigabe von selbst. Das vor der Änderung sagen. Wer das
+  nicht will, nimmt vorher ihre Freigabe zurück oder schaltet die automatische Übertragung aus.
 
 Dem Nutzer die Zahlen nennen und fragen: „N Leads haben Mails nach dem alten Stand. Sollen sie neu geschrieben
 werden? Das kostet erneut; den Preis hole ich vorher.“ Nur nach einem Ja weiter mit `outreach-pipeline`
@@ -227,8 +231,11 @@ werden? Das kostet erneut; den Preis hole ich vorher.“ Nur nach einem Ja weite
 
 - Freigegebene Leads nimmt der Lauf nicht; ihre Freigabe muss vorher weg, und das nur nach einem eigenen Ja: mit
   `approval_reset` `reset_lead_approval(campaign_id, lead_ids)`, sonst `reject_lead_variables` einzeln mit
-  `lead_id` (mit `lead_ids` überspringt es freigegebene). Versendete Leads bleiben, wie sie rausgingen; aus
-  Instantly holt beides niemanden zurück.
+  `lead_id` (mit `lead_ids` überspringt es freigegebene). Leads in Instantly schreibt der Lauf nicht neu, und
+  beides holt dort niemanden zurück. **Vorher die Leads heraussuchen, die schon als Datei exportiert sind:**
+  `list_leads(campaign_id, filter={"v":1,"where":[{"field":"campaign.csv_exported_at","op":"is_set"}]}, limit=200)`. Sobald ihre Freigabe
+  zurückgenommen oder ihre Mail neu geschrieben ist, gelten sie wieder als neu: Auch `scope="approved_new"` nimmt sie
+  dann mit, und sie bekommen womöglich eine zweite erste Mail (`scope="approved"` nimmt schon Exportierte immer mit). Sie nur einschließen, wenn der Nutzer sicher ist, dass sie noch keine Mail haben.
 - **Die neuen Mails brauchen eine neue Freigabe, und die kann Versand auslösen:** Ist die automatische Übertragung
   an (`auto_push_enabled` in `get_instantly_status`), gehen freigegebene Leads kurz darauf von selbst nach Instantly,
   samt allen, die schon warten. Das vor der Freigabe sagen (`outreach-verify`).
@@ -256,8 +263,13 @@ Vor jedem Schritt mit Versandwirkung die Startprüfung in `outreach-launch` für
   `active`) und einen Test beenden (`decide_variant_test`, `end`) ändern bei Mails in Instantly sofort, was
   gesendet wird. Mit hinaus gehen alle Schalter der Kampagne, die Instantly noch nicht hat, auch die anderer Mails. Ohne `confirm_instantly=true` ist die Antwort eine Vorschau; erst nach dem Ja zu genau diesen
   Schaltern mit `confirm_instantly=true` wiederholen. `transfer` sagt, ob Instantly sie übernommen hat; auch wenn nicht, bleibt der Schalter hier gespeichert.
+  Bei `pushed: false` sendet Instantly weiter wie vorher, das deutlich sagen. `needs_transfer` kommt immer, wenn eine Mail angehängt oder
+  gelöscht und noch nicht übertragen ist: Dann wirkt der Schalter erst nach der Übertragung der Mails. Kommt neuer Text im selben
+  Aufruf mit, wird ohne `confirm_instantly` auch er nicht gespeichert.
 - **Mail löschen** bei Mails in Instantly: Die Zahlen dort hängen an der Position, danach stünden die Zahlen
   der gelöschten Mail an der nächsten. Das eigens fragen und erst dann `confirm_pushed_sequence_change=true`.
+  Dazusagen: Instantly sendet die gelöschte Mail weiter, bis die Mails neu übertragen sind. War es die einzige Mail, geht
+  keine Übertragung mehr (`no_sequence`): Dann muss der Nutzer die Kampagne in Instantly pausieren.
 - **Nie über den Tunnel:** Leads und Mails einer Instantly-Kampagne, die mit einer DealSupply-Kampagne
   verknüpft ist, nie mit `prepare_external_write` schreiben. Ab MCP 4.70.0 lehnt der Server das mit
   `use_campaign_tool` ab und nennt das Werkzeug: `transfer_mails_to_instantly` für die Mails,
@@ -275,7 +287,7 @@ Vor jedem Schritt mit Versandwirkung die Startprüfung in `outreach-launch` für
 Ausschnitt. Mail 1 braucht einen Betreff und hat keine Wartezeit; ab Mail 2 darf der Betreff leer sein, die
 Mail läuft dann im Thread. Wartezeit höchstens 60 Tage oder 1440 Stunden, `delay_unit` ohne Angabe wie
 gespeichert und allein nicht umgerechnet (aus 3 Tagen werden 3 Stunden), also immer beide Werte schicken; Betreff höchstens 255, Text höchstens 20.000 Zeichen. Eine unveränderte Test-Kopie (Variante B …)
-folgt der Änderung (`also_changed`), umgeschriebene Varianten bleiben. Hat die Mail Varianten, startet ein neuer
+folgt der Änderung (`also_changed`): eine Intro-Kopie nur, solange der neue Text den Intro-Platzhalter noch enthält; eine Kopie im Betreff-Test übernimmt den Text und behält ihren Betreff. Umgeschriebene Varianten bleiben. Hat die Mail Varianten, startet ein neuer
 Betreff oder Text ihren Test neu, und in Mail 1 kann der Typ einer Variante entfallen; die Antwort nennt beides nicht, also vorher sagen. `previous` nennt die Mail vor der
 Änderung. Hinweise in `notes`: `instantly_needs_transfer`, `leads_get_new_text` (nicht versendete Leads
 bekommen den neuen festen Text mit dem nächsten Export), `new_placeholder_without_values` (der Text nutzt eine
@@ -321,8 +333,8 @@ Erst `get_campaign_part(part="mail")` lesen: je Variante `id`, `letter`, `active
   `part="variables"` lesen: Gibt es zum nächsten Buchstaben schon eine Variable aus einem früheren Test, überschreibt
   der Aufruf ihren Prompt ohne Rückfrage, und Leads mit altem Wert senden den alten Text. Nutzt keine Mail sie mehr, sie
   vorher löschen, nach Ja; nutzt sie noch eine Variante, keinen `intro_test` anlegen. Einen Betreff-Test baut das Werkzeug nicht; eine eigene Variante
-  mit anderem Betreff geht. Jede Variante braucht genug Mails, bevor ein Unterschied etwas heißt (mindestens
-  100, besser 200 je Variante, `outreach-launch`). Mails in Instantly bekommen sie erst mit der nächsten
+  mit anderem Betreff geht. Jede Variante braucht genug Mails, bevor ein Unterschied etwas heißt: Das Ziel je Variante
+  nennt `test.target` (bei zwei Varianten rund 2.550 Mails je Variante). Vorher gibt es kein Urteil und keinen Gewinner zum Festhalten; das vor dem Anlegen sagen. Mails in Instantly bekommen sie erst mit der nächsten
   Übertragung.
 - **Variante löschen:** `delete_mail_variant(campaign_id, mail, variant)` ohne `confirm` ist die Vorschau
   (`moves_up`, `winner_variant_after`, `orphaned_variables`); nach dem Ja `confirm=true` mit `variant_id`. Hält
@@ -349,7 +361,7 @@ Je Aufruf genau eine Einstellung, `preview` wie oben.
 | `research_tier` | `basis`, `smart`, `deep` oder `null` (wie im Konto) | Ändert den Preis (`price_changes`), den neuen zeigt `quote_lead_run`. `research_tier_locked`: Werkzeuge oder Agent legen die Stufe fest; `deep` gibt es im Test nicht: Der Server lehnt mit `research_tier_unavailable` ab oder speichert es ohne Hinweis, und die Recherche läuft bis zum Ende des Tests als Smart. Gilt für neue Recherchen, bestehende bleiben |
 | `research_instruction` | Text bis 20.000 Zeichen; leer oder `null` entfernt ihn | Das ist der Recherche-Auftrag. Die Sperrliste steht gleichlautend im `intro`-Prompt: beide ändern. Der Aufruf stellt die Werkzeuge der Recherche auf den Standard des Agenten, wie der Reiter Einstellungen; das vorher sagen. Dadurch kann auch die Recherche-Stufe und mit ihr der Preis wechseln: danach `quote_lead_run` |
 | `recipients_per_company` | `1` oder `2` | Person 2 braucht das E-Mail-Power-up und kann je Lead eine weitere Adresse kosten. Bei verknüpfter Instantly-Kampagne schaltet `2` dort sofort den Firmen-Stopp ein, für alle Leads darin und ohne eigene Rückfrage (`also_changed`): vorher sagen und Ja abwarten. `1` schaltet ihn nicht wieder aus |
-| `qualification.target_customer_profile`, `.offer_summary`, `.fit_criteria`, `.disqualifiers`, `.additional_prompt`, `.taxonomy_instructions` | Text; `''` leert, `null` lehnt der Server ab | Stellt eigene Werkzeuge der Qualifizierung auf den Standard des Agenten. Bestehende Urteile bleiben nach den alten Kriterien. Zahl der Urteile nennen (`count_leads(place="campaign", campaign_id, view_id="all", facets=["campaign.qualification"])`); neu urteilen (`requalify_not_qualified`) kostet und läuft nur nach Angebot und Ja (`outreach-pipeline`) |
+| `qualification.target_customer_profile`, `.offer_summary`, `.fit_criteria`, `.disqualifiers`, `.additional_prompt`, `.taxonomy_instructions` | Text; `''` leert, `null` lehnt der Server ab | Stellt eigene Werkzeuge der Qualifizierung auf den Standard des Agenten. Bestehende Urteile bleiben nach den alten Kriterien. Zahl der Urteile nennen (`count_leads(place="campaign", campaign_id, view_id="all", facets=["campaign.qualification"])`); neu urteilen (`requalify_not_qualified`) kostet und läuft nur nach Angebot und Ja (`outreach-pipeline`). Es nimmt nur Leads mit dem Urteil „nicht passend“ ohne fertige Mail neu auf: Wer schon als passend gilt, bleibt es auch bei strengeren Kriterien und bekommt weiter Recherche und Mails |
 
 Ton der Mails (`emailTone`), Zusatzanweisung der Mails, Seitenbudget und Ziele der Recherche und Agenten haben
 kein Werkzeug: Vollersatz (`outreach-campaign`) oder App.
@@ -361,7 +373,7 @@ folgt dem Land), `resolved` (die Form, die gilt: `greeting_word`, `greeting_comm
 Form des Landes ohne eigene Felder), `proposal` (ein offener Vorschlag mit `variable`, `sentence`,
 `greeting_word`, `greeting_comma`, `after_greeting`, `hash`, sonst `null`) und `leads_in_instantly`. Die Zeile
 „Viele Grüße“ über `{{accountSignature}}` in den Mails ist die Grußformel der App. Die App ersetzt sie beim
-Versand durch die Grußformel der Form. Sie nicht von Hand ans Land anpassen.
+Versand durch die Grußformel der Form. Eine selbst geschriebene Zeile (etwa „Beste Grüße aus Bern“) lässt sie stehen, und ohne Land mit Regeln und ohne eigene Grußformel ersetzt sie nichts. Sie nicht von Hand ans Land anpassen.
 
 Ändert ein Aufruf die Form (`country`, eigene Felder, `mail_form_proposal`) und sind Leads schon in Instantly,
 lehnt der Server mit `confirm_mail_form_instantly` ab: Die Werte dieser Leads in Instantly bleiben, wie sie sind,
@@ -484,6 +496,8 @@ Nur mit `offer_per_lead_edit`, verfügbarem Werkzeug und ausdrücklichem Wunsch.
 - **Welches Angebot ein Lead bekam** (`offer_chosen`, ab MCP 4.72.0): `get_lead_variables` nennt an der Zeile
   von `angebot_ausfuehrung` `offerChosen` (`{number, name}`). Hilft beim Prüfen nach einer Änderung der Karten.
 - Danach: Leads mit altem Stand. Mails in Instantly behalten den alten Text bis zur Übertragung.
+  Nach dem Ausschalten die Mails gleich übertragen: Bis dahin fehlt den Angebots-Platzhaltern in Instantly die Quelle, und neu
+  übertragene Leads bleiben zurück oder bekommen eine Mail mit Lücke, bei automatischer Übertragung ohne weitere Frage.
 
 ### Verwaltung (`campaign_manage`)
 
@@ -491,9 +505,12 @@ Nur mit `offer_per_lead_edit`, verfügbarem Werkzeug und ausdrücklichem Wunsch.
   Vorschau (wie viele in der Kampagne, wie viele schon in Instantly). Nur die Zugehörigkeit geht; Leads in der
   Instantly-Kampagne bleiben dort und bekommen weiter Mails, bis der Nutzer sie in Instantly entfernt. Mails und
   Freigabe bleiben gespeichert und gelten wieder, wenn der Lead später zurück in die Kampagne kommt.
+  Ein früher freigegebener Lead kann nach der Rückkehr also ohne neue Prüfung nach Instantly gehen, bei automatischer Übertragung von selbst.
 - **Kampagne löschen:** `delete_campaign(campaign_id)` ohne `confirm_delete` ist die Vorschau. Nicht umkehrbar, laufende Läufe enden;
   die verknüpfte Instantly-Kampagne sendet weiter, bis der Nutzer sie dort stoppt. `delete_leads=true` nur auf
   ausdrücklichen Wunsch; es löscht nur Leads, die nichts anderes hält.
+  Mit der Kampagne verschwindet auch der Vermerk, wer schon als Datei exportiert wurde: Diese Leads gelten danach als nie
+  angeschrieben. Wer schon Mails bekommen hat, vorher mit `mark_leads_contacted` als kontaktiert markieren (`outreach-launch`, Phase 6).
 - **Kampagne kopieren** im selben Workspace: `duplicate_campaign(campaign_id, include_leads?)`, wie in der App:
   Einstellungen, Station, Mails mit Varianten (ohne Gewinner und ohne Stand in Instantly), Variablen. Die Kopie
   heißt „… (Kopie)“ (umbenennen mit `update_campaign_setting`), Power-ups folgen den Standards des Workspace, auch kostenpflichtige: danach `list_power_ups` lesen und es sagen. Jeder Aufruf legt eine weitere Kopie an. Mit
@@ -530,6 +547,7 @@ einen Vollersatz.
 | `usage_limit_exceeded` | kein aktiver Plan oder beim Kopieren das Kampagnen-Limit erreicht: `purchase.blocker` erklären, wie bei `credits_exhausted` |
 | `agent_unavailable` | der Standard-Agent des Kontos ist nicht nutzbar: in der App auf der Seite Agents prüfen |
 | `create_failed` | bei `create_ai_variable`: Name vergeben oder schon 25 Variablen; bei `add_mail_variant` etwa leerer Betreff in Mail 1 |
+| `lead_mutation_busy` | beim Herausnehmen von Leads oder Löschen der Kampagne mit Leads läuft gerade eine andere Änderung an den Leads (etwa ein Import): nichts geändert, kurz warten, einmal wiederholen |
 | `variants_full`, `sequence_full`, `ai_variables_full`, `cards_full` | Grenze erreicht; erst etwas löschen, nach Ja |
 | `confirm_instantly`, `confirm_pushed_sequence_change`, `confirm_own_prompt` | eigene Rückfrage an den Nutzer, erst nach Ja wiederholen |
 | `confirm_mail_form_instantly` | Die Werte der Leads schon in Instantly bleiben, die Vorlage wechselt mit der nächsten Übertragung, ihre Mails können beide Formen mischen. Die Person fragen, nach dem Ja denselben Aufruf mit `confirm_instantly: true` wiederholen |
