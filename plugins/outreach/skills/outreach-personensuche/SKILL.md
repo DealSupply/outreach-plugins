@@ -5,7 +5,7 @@ description: Use when user says "Personensuche", "Entscheider finden", "Ansprech
 
 # Personensuche: Entscheider in Firmen finden
 
-> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `create_people_search` und `list_prospect_searches` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alle Werkzeuge mit `search_id` laufen von selbst im Workspace der Suche.
+> **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`. `create_people_search`, `list_prospect_searches` und `find_companies` bekommen `workspace=<uuid>`, wenn der gewählte Workspace nicht der Standard ist. Alle Werkzeuge mit `search_id` laufen von selbst im Workspace der Suche.
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
@@ -16,7 +16,7 @@ Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröß
 | Firmen nach Beschreibung vorab (optional, ab MCP 4.51.0) | `find_companies` | nichts |
 | Suchen und blättern | `search_people_filter_values`, `create_people_search`, `list_people_results`, `update_prospect_search` | in der Regel nichts; ab MCP 4.25.0 kann eine neue Suche einen kleinen Betrag kosten (`search_cost`, siehe unten) |
 | Personen als Leads übernehmen | `quote_people_import`, dann `import_people` | Credits je Person, die ein neuer Lead wird |
-| E-Mail-Adressen suchen | `quote_people_email_search`, dann `start_people_email_search` | Credits je bestätigter persönlicher Adresse |
+| E-Mail-Adressen suchen | `quote_people_email_search`, dann `start_people_email_search` | Credits je bestätigter persönlicher Adresse; eine Adresse aus der weiteren Suche kann einen eigenen Preis haben |
 
 Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch keine E-Mail-Adresse. Anschreiben lässt er sich erst mit Adresse.
 
@@ -39,7 +39,7 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 
 1. `ping`: Die Werkzeuge gibt es ab MCP 4.16.0. Meldet `ping` eine ältere Version oder fehlen die Werkzeuge in der Tool-Liste, dem Nutzer sagen, dass sein Server die Personensuche noch nicht kennt.
 2. Workspace klären (Skill `outreach`).
-3. `get_credit_balance`: Bei `billing_mode: byok` geht die Personensuche nicht. Bei `account.subscription_required` zuerst einen Plan wählen lassen (ohne aktives Abo lehnt auch die E-Mail-Suche ab). `available` und `account.free_slots` merken.
+3. `get_credit_balance`: Bei `billing_mode: byok` geht die Personensuche nicht. Ein Credit-Konto mit der Option „Eigener KI-Schlüssel“ ist nicht betroffen. Bei `account.subscription_required` zuerst einen Plan wählen lassen (ohne aktives Abo lehnt auch die E-Mail-Suche ab). Nennt `purchase.blocker` dabei `payment_pending`, `wallet_blocked` oder `not_payer`, geht es um eine Zahlung oder darum, wer zahlt: dann keinen neuen Plan vorschlagen, sondern nach dem Skill `outreach` vorgehen. `available` und `account.free_slots` merken.
 
 ## Ablauf
 
@@ -98,7 +98,7 @@ Listenfelder: `job_titles`, `keywords`, `company_names`, `domains`, `business_mo
 `list_people_results(search_id, start?, limit?)` zeigt `count` (alle Treffer) und eine Seite der Personen mit Name, Rolle, Firmen-Domain, Mitarbeiterzahl, Branche und Ort. Dem Nutzer nennen:
 
 - die Zahl der Treffer und ein paar Beispiele;
-- wie viele schon im Konto sind (`in_workspace`), schon angeschrieben wurden (`contacted`) oder deren Firma schon bekannt ist (`company_known`);
+- wie viele schon im Konto sind (`in_workspace`), schon angeschrieben wurden (`contacted`; eine Kontaktsperre zeigt dieses Feld nicht) oder deren Firma schon bekannt ist (`company_known`);
 - `warnings`: Filterwerte, die die Datenbank nicht kannte;
 - bei unter 50 Treffern `loosened`: wie viele es ohne je einen Filter wären. So zeigt sich, welcher Filter die Suche leert.
 
@@ -127,12 +127,13 @@ Danach wieder `list_people_results`, bis der Nutzer mit der Auswahl zufrieden is
 
 `quote_people_import(search_id, count?, deselected?, website_only?, list_id | list_name, campaign_id | new_campaign_name)`. Der Aufruf startet keine Übernahme. Vor einer möglichen neuen Zählung auch hier die `search_cost`-Regel anwenden; das Ja zur Zählung erlaubt keinen Import.
 
-- `count`: die ersten n Personen in der Reihenfolge, in der `list_people_results` sie zeigt, ohne Angabe alle. Darunter können Personen sein, die schon im Konto sind; sie kosten nichts. Für die erste Übernahme eine kleine Zahl vorschlagen.
-- `deselected`: Personen (`id` aus `list_people_results`), die der Nutzer nicht will. Abgewählt wird zuerst, `count` zählt danach: bei 17 Treffern und 15 abgewählten Personen bleiben 2, auch ohne `count`. Bei einer kleinen Liste wählt man von Hand aus: alle übrigen abwählen und `count` weglassen. Bei vielen Treffern umgekehrt: einzelne Ausreißer aus den ersten Seiten abwählen und `count` setzen; `count` nimmt dann die ersten n der übrigen.
+- `count`: höchstens so viele **neue** Leads, von oben in der Reihenfolge, in der `list_people_results` sie zeigt, ohne Angabe alle. Kostenlos erkannte Personen zählen nicht mit: Die Übernahme geht dann weiter nach unten, auch zu Personen, die der Nutzer noch nicht gesehen hat. Für die erste Übernahme eine kleine Zahl vorschlagen.
+- `deselected`: Personen (`id` aus `list_people_results`), die der Nutzer nicht will. Abgewählt wird zuerst, `count` zählt danach: bei 17 Treffern und 15 abgewählten Personen bleiben 2, auch ohne `count`. Bei einer kleinen Liste wählt man von Hand aus: alle übrigen abwählen und `count` weglassen. Bei vielen Treffern umgekehrt: einzelne Ausreißer aus den ersten Seiten abwählen und `count` setzen; `count` nimmt dann von oben bis zu n neue Leads aus den übrigen.
+- **Schon bekannt, aber trotzdem berechnet:** Kostenlos bleibt nur, wen eine frühere Übernahme aus der Personensuche angelegt hat (der Lead trägt `personKey`). Wen `list_people_results` nur am Namen erkennt, etwa aus einer CSV (`in_workspace: true`), der wird ein zweiter Lead und kostet. War der erste Lead gesperrt, ist der neue wieder anschreibbar. Deshalb vor dem Angebot jede Person mit `in_workspace: true` und `taken_over: false` in `deselected` nehmen, außer ihr Lead (`lead_id`) trägt in `search_leads` als `personKey` denselben Wert wie `person_key` der Person. Bei Treffern, die du nicht angesehen hast, das vor dem Ja sagen.
 - `website_only` (Standard true): nur Personen mit Firmen-Website werden Leads. Aussortiert wird erst bei der Übernahme, nicht im Angebot: `people.reachable` und `people.max` zählen Personen ohne Website und Personen, die schon im Konto sind, noch mit; `people.max` und `credits.max` sind deshalb Obergrenzen. Nach der Übernahme stehen sie unter `people.free` und sind nicht berechnet.
-- Ziel: eine bestehende Liste oder der Name einer neuen; ohne beides entsteht eine neue Liste. Mit `campaign_id` oder `new_campaign_name` gehen die Personen am Ende gleich in diese Kampagne. Das Ziel gehört zum Angebot, ein anderes Ziel ist ein anderes Angebot. Deshalb **vor dem Angebot fragen**, wohin die Personen sollen: in eine bestehende Liste, in eine neue Liste (Name vorschlagen) oder gleich in eine Kampagne. Nennt der Nutzer nichts, sagen, dass eine neue Liste entsteht. **Weitere Übernahme aus derselben Suche:** Hat die Suche schon Personen übernommen, gehört die `list_id` ihres letzten Schritts in das Angebot (`get_people_search`, `steps[]`), damit die neuen Personen in dieselbe Liste kommen. Ohne `list_id` entsteht bei jeder Übernahme eine neue Liste mit demselben Namen. Will der Nutzer bewusst eine andere Liste, gilt seine Wahl.
+- Ziel: eine bestehende Liste oder der Name einer neuen; ohne beides entsteht eine neue Liste. Mit `campaign_id` oder `new_campaign_name` gehen die Personen am Ende gleich in diese Kampagne. Eine neue Kampagne übernimmt die Power-up-Standards des Workspace: vor dem ersten Lauf `list_power_ups(campaign_id)` lesen und dem Nutzer nennen, was an ist und kostet. Das Ziel gehört zum Angebot, ein anderes Ziel ist ein anderes Angebot. Deshalb **vor dem Angebot fragen**, wohin die Personen sollen: in eine bestehende Liste, in eine neue Liste (Name vorschlagen) oder gleich in eine Kampagne. Nennt der Nutzer nichts, sagen, dass eine neue Liste entsteht. **Weitere Übernahme aus derselben Suche:** Hat die Suche schon Personen übernommen, gehört die `list_id` ihres letzten Schritts in das Angebot (`get_people_search`, `steps[]`), damit die neuen Personen in dieselbe Liste kommen. Ohne `list_id` entsteht bei jeder Übernahme eine neue Liste mit demselben Namen. Will der Nutzer bewusst eine andere Liste, gilt seine Wahl.
 
-Dem Nutzer zeigen: den Satz aus `offer` (sinngemäß auf Deutsch, Zahlen unverändert), `people.max` (höchstens so viele werden neue Leads und kosten), `credits.max` (mehr wird nie abgebucht) und `credits.available`. Personen, die schon im Konto sind, kommen kostenlos in die Liste.
+Dem Nutzer zeigen: den Satz aus `offer` (sinngemäß auf Deutsch, Zahlen unverändert), `people.max` (höchstens so viele werden neue Leads und kosten), `credits.max` (mehr wird nie abgebucht) und `credits.available`. Wer an `personKey` erkannt wird, kommt kostenlos in die Liste; `offer` sagt das von allen Bekannten, das stimmt nicht (siehe oben).
 
 **Bei `people.max` 0 nicht fragen und nicht starten.** Das Angebot kommt auch dann mit `start_arguments`, wenn niemand übernommen werden kann: bei 0 Treffern (`people.found` 0) oder ohne freien Platz im Plan (`limits.free_lead_slots` 0). Ein Start endet dann mit `nothing_to_import`. Bei 0 Treffern die Filter lockern (Schritt 3), bei vollem Plan dem Nutzer das sagen.
 
@@ -146,7 +147,7 @@ Fragen, etwa: „Soll ich diese Personen als Leads übernehmen? Abgebucht werden
 
 Die Antwort nennt `import_id`. Stand: `get_people_search(search_id)` alle 10 bis 30 Sekunden, bis der Schritt in `steps[]` den Status `finished` hat. Dann berichten:
 
-- `people.created` (neue Leads), `people.free` (schon im Konto oder ohne Website, nie berechnet), `people.held_back` (nicht in die Kampagne gegangen, weil schon kontaktiert oder in einer anderen Kampagne); ab MCP 4.62.0 nennt `people.held_back_by` den Grund in den Gruppen `in_campaign`, `contacted` und `other_campaign` (`null` ohne Kampagne und bis die Übergabe fertig ist): den Grund mitnennen;
+- ab MCP 4.89.0 die Zahlen aus `people.summary` (`new_leads`, `known_leads`, `no_website`, `duplicates`, `failed`, `over_limit`, bei einer Liste `blocked_leads`), nicht `created` und `free`; auf älteren Servern `people.created` (neue Leads) und `people.free` (schon im Konto oder ohne Website, nie berechnet). Dazu `people.held_back` (nicht in die Kampagne gegangen, weil schon kontaktiert oder in einer anderen Kampagne); ab MCP 4.62.0 nennt `people.held_back_by` den Grund in den Gruppen `in_campaign`, `contacted` und `other_campaign` (`null` ohne Kampagne und bis die Übergabe fertig ist): den Grund mitnennen;
 - `credits.charged` (berechnet); der Rest der Reservierung ist wieder frei;
 - `stop_reason`: `done`, `cap_reached` (Höchstbetrag erreicht), `lead_limit_reached` (Plan voll), `cancelled`, `failed`.
 
@@ -156,10 +157,10 @@ Ab MCP 4.60.0 kann eine laufende Übernahme auf die Personendatenbank warten: `s
 
 Ohne Adresse lässt sich niemand anschreiben. Zwei Wege, den Nutzer wählen lassen:
 
-- **E-Mail-Suche hier:** `quote_people_email_search(search_id, count?)` liefert das Angebot. Nur eine bestätigte persönliche Adresse kostet; keine Adresse, eine nicht prüfbare Sammeladresse und eine Adresse, die schon ein anderer Lead hat, kosten nichts. Dem Nutzer `offer`, `people.open` (übernommen, ohne Adresse) und `credits.max` zeigen. Steht ab MCP 4.44.0 `subscription_required: true` im Angebot, hat das Konto kein aktives Abo, und der Start würde mit `limit_reached` ablehnen: das zusammen mit dem Angebot sagen, nicht um Zustimmung bitten und nicht starten, sondern zuerst einen Plan wählen lassen (in der App). Das ist nicht dasselbe wie `purchase.blocker: no_subscription` in `get_credit_balance`, das den Nachkauf von Credits betrifft. Nach seinem Ja `start_people_email_search` mit den `start_arguments` und einer neuen `request_id`. Stand wieder über `get_people_search`: `searched` zählt die gesuchten Personen, `people.created` die gefundenen Adressen, `credits.charged` das Berechnete.
-- **Im Server-Lauf der Kampagne:** Mit eingeschaltetem E-Mail-Power-up sucht die Recherche die Adresse zuerst. `quote_lead_run` nennt dafür `people_without_address_count`. Weiter mit `outreach-pipeline`.
+- **E-Mail-Suche hier:** `quote_people_email_search(search_id, count?)` liefert das Angebot. Nur eine bestätigte persönliche Adresse kostet (`credits.per_address`; hat die weitere Suche sie gefunden, `credits.per_second_stage_address`, falls das Feld da ist: Sind die Preise verschieden, beide nennen, `credits.max` deckt beide); keine Adresse, eine nicht prüfbare Sammeladresse und eine Adresse, die schon ein anderer Lead hat, kosten nichts. Dem Nutzer `offer`, `people.open` (übernommen, ohne Adresse) und `credits.max` zeigen. Steht ab MCP 4.44.0 `subscription_required: true` im Angebot, hat das Konto kein aktives Abo, und der Start würde mit `limit_reached` ablehnen: das zusammen mit dem Angebot sagen, nicht um Zustimmung bitten und nicht starten, sondern zuerst einen Plan wählen lassen (in der App). Das ist nicht dasselbe wie `purchase.blocker: no_subscription` in `get_credit_balance`, das den Nachkauf von Credits betrifft. Nach seinem Ja `start_people_email_search` mit den `start_arguments` und einer neuen `request_id`. Stand wieder über `get_people_search`: `searched` zählt die gesuchten Personen, `people.created` die berechneten Adressen, `people.free` kostenlose Treffer, `credits.charged` das Berechnete.
+- **Im Server-Lauf der Kampagne:** Mit eingeschaltetem E-Mail-Power-up sucht die Recherche die Adresse zuerst, auch dort gegen Credits je Treffer. `quote_lead_run` nennt dafür `people_without_address_count`. Weiter mit `outreach-pipeline`.
 
-Je Konto läuft eine E-Mail-Suche zur Zeit, über alle Suchen hinweg.
+Je Workspace läuft eine E-Mail-Suche und eine Übernahme zur Zeit, über alle Suchen hinweg.
 
 ### 8. In die Kampagne
 
@@ -167,7 +168,7 @@ Sind die Personen nicht schon mit der Übernahme in eine Kampagne gegangen, die 
 
 ### 9. Stoppen
 
-`cancel_people_step(search_id, step_id)` stoppt eine Übernahme oder E-Mail-Suche, nur auf Wunsch des Nutzers. `step_id` ist die `import_id` bzw. `step_id` aus dem Start oder aus `steps[]`. Was bis dahin übernommen oder gefunden wurde, bleibt und bleibt berechnet, der Rest der Reservierung wird frei. Ab MCP 4.28.0 wird eine Adresse, die beim Stoppen noch gesucht wird, verworfen: Sie landet nicht am Lead und kostet nichts, die Person bleibt für eine spätere E-Mail-Suche offen.
+`cancel_people_step(search_id, step_id)` stoppt eine Übernahme oder E-Mail-Suche, nur auf Wunsch des Nutzers. `step_id` ist die `import_id` bzw. `step_id` aus dem Start oder aus `steps[]`. Was bis dahin übernommen oder gefunden wurde, bleibt und bleibt berechnet, der Rest der Reservierung wird frei. Hat die Übernahme eine Zielkampagne, bekommt sie die schon übernommenen Leads trotzdem. Ab MCP 4.28.0 wird eine Adresse, die beim Stoppen noch gesucht wird, verworfen: Sie landet nicht am Lead und kostet nichts, die Person bleibt für eine spätere E-Mail-Suche offen.
 
 ## Fehler
 
@@ -176,19 +177,19 @@ Der Server antwortet mit `<code>: <Meldung>`.
 | Code | Bedeutung | Was tun |
 |---|---|---|
 | `feature_disabled` | Die Personensuche ist für dieses Konto nicht freigeschaltet | dem Nutzer freundlich sagen, dass die Funktion für sein Konto noch nicht verfügbar ist; nicht erneut versuchen |
-| `byok_account` | Das Konto zahlt die KI mit eigenem Schlüssel | die Personensuche geht dort nicht |
+| `byok_account` | Das Konto rechnet nicht in Credits ab (`billing_mode: byok`) | die Personensuche geht dort nicht |
 | `invalid_filter` | Ein Filter ist falsch oder unbekannt (die Meldung nennt den Pfad) | Wert aus dem Katalog holen, Listenfelder unter `lists` mit `include` und `exclude` |
 | `validation_failed` | Eingabe ungültig, etwa `filters` ohne `revision` | korrigieren |
 | `revision_conflict` | Die Filter wurden inzwischen geändert | neu lesen, zusammenführen, erneut senden |
 | `search_not_draft` | Die Suche ist kein Entwurf mehr | für andere Filter eine neue Suche anlegen |
 | `kind_mismatch` | Die `search_id` gehört zu einer Suche über Google Maps | dort gilt `outreach-leads-finden` |
 | `rate_limited`, `daily_limit` | Zu viele Abfragen; die Meldung nennt `retry_after` in Sekunden. Ab MCP 4.25.0 gibt es in der Personensuche kein Tageslimit mehr, `daily_limit` kommt nur noch von älteren Servern | so lange warten, bei `daily_limit` bis morgen; keine Schleife |
-| `source_unavailable` | Die Suche oder die E-Mail-Suche ist gerade nicht verfügbar | später erneut |
-| `quote_changed` | Das Angebot gilt nicht mehr | das neue Angebot aus der Meldung zeigen, neu zustimmen lassen |
+| `source_unavailable` | Die Suche oder die E-Mail-Suche ist gerade nicht verfügbar; berechnet wird nichts. Die Meldung nennt `retry_after` (ab MCP 4.60.0) oder `reason` (ab MCP 4.89.0) | `reason: busy`: nach `retry_after` einmal erneut. `quota`, `blocked` oder `retry_after` ohne `reason` (Störung): dem Nutzer sagen und in dieser Antwort kein Werkzeug der Personensuche mehr aufrufen. Sonst später erneut |
+| `quote_changed` | Das Angebot gilt nicht mehr | das neue Angebot aus der Meldung zeigen, neu zustimmen lassen; fehlt es darin (ab MCP 4.62.0 möglich), das Angebot neu holen |
 | `nothing_to_import` | Niemand würde ein neuer Lead | Auswahl ändern |
 | `nothing_to_search` | Keine übernommene Person ohne Adresse offen | nichts zu tun |
 | `import_already_running`, `email_search_already_running` | In dieser Suche läuft der Schritt schon | Stand mit `get_people_search` zeigen |
-| `import_already_running_elsewhere`, `email_search_already_running_elsewhere` | In einer anderen Suche des Kontos läuft der Schritt (die Meldung nennt `search_id` und Schritt) | warten oder auf Wunsch dort stoppen |
+| `import_already_running_elsewhere`, `email_search_already_running_elsewhere` | In einer anderen Suche des Workspace läuft der Schritt (die Meldung nennt `search_id` und Schritt) | warten oder auf Wunsch dort stoppen |
 | `request_id_conflict` | Die `request_id` gehört zu einem anderen Schritt | neue UUID nehmen |
 | `limit_reached` | Lead-Limit voll, Kampagnen-Limit oder kein aktives Abo | Plan wählen bzw. wechseln oder kleinere Anzahl |
 | `insufficient_credits` | Das Guthaben reicht nicht. Bei `list_people_results` und `quote_people_import` (ab MCP 4.25.0): Neue Suchen kosten gerade Credits und das Guthaben ist aufgebraucht | kleinere Anzahl; Nachkauf nur bei `get_credit_balance.purchase.allowed`. Schon gelesene Treffer bleiben lesbar |

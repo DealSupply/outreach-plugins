@@ -27,14 +27,14 @@ Für die Auswahl Zielgruppe und Ausschlüsse aus „Kundengespräch v1“ und �
 
 | Aufgabe | Tool | Hinweise |
 |---|---|---|
-| „Was habe ich schon (gescrapt)?" | `list_lists` | Zähler je Liste: total, in Kampagnen, kontaktiert; Herkunft (`source`) zeigt, was der Nutzer dort hinterlegt hat (z. B. Tool/Actor/Query/Datum/Kosten) |
+| „Was habe ich schon (gescrapt)?" | `list_lists` | Zähler je Liste: total, in Kampagnen, kontaktiert (`leads_contacted` zählt jeden Status außer `not_contacted`, also auch gesperrte und an Instantly übergebene); Herkunft (`source`) zeigt, was der Nutzer dort hinterlegt hat (z. B. Tool/Actor/Query/Datum/Kosten) |
 | Liste durchsehen | `get_list(list_id, limit, offset)` | Neutraler Browse (`limit` 1–200, Standard 25) mit Kampagnen-Mitgliedschaften — OHNE die Pipeline-Filterlogik von `list_leads` |
 | Liste anlegen | `create_list(name, description, source)` | `source` IMMER füllen (frei, z. B. {tool, actor, query, runAt, costUsd}) — sie ersetzt jedes manuelle Scrape-Log |
 | Leads hineinbekommen | `import_leads(leads, list_id, attribute_mappings)` | Dedupliziert selbst: Bestands-Leads werden nur verlinkt; läuft async (`job_id`, per `get_job_status` abwarten), das Job-Result nennt `linked_to_list` + `do_not_contact_hits` |
 | Bestand prüfen (Bulk) | `check_leads_exist(emails, domains)` | Bis 1.000 kombiniert je Call; E-Mail-Match inkl. Zweitadressen; Domain-Treffer nach ganzen Labels mit `match_kind`: `website_identity` = für eine Zeile ohne E-Mail derselbe Lead, `company_known` = „Firma bekannt" (Warnung, kein Ausschluss); ohne `match_kind` (älterer Server) derselbe Lead nur bei gleichem Host der `website`; Zeilen ohne E-Mail nur über `domains` prüfbar; Treffer gekappt (`summary.truncated`): alle Eingaben teilen sich einen Deckel von 10 mal Anzahl der Eingaben je Trefferliste, und bei `truncated` zählt die Zusammenfassung zu wenig (meist eine zu breite Domain wie „e.de“: Eingabe enger fassen); ab MCP 4.11.0 trifft eine E-Mail auch Person 2 einer Firma (`matched_via: second_person`); ab MCP 4.16.0 nennt ein Domain-Treffer `person_key`, wenn der Lead eine Person aus der Personensuche ist: ein solcher Treffer ist immer `company_known`, nie derselbe Lead, weitere Personen der Firma sind eigene Leads |
 | Bestand exportieren (Leads einer Kampagne als Datei: `outreach-export`) | `export_leads(format, list_id, contact_status, limit, offset, filter, view_id)` | `json`/`csv` für Menschen und Tools (Seiten bis 10.000 Zeilen, `limit`/`offset`; `email` kann null sein); **`index`** ist der kompakte Abgleichsindex ({e, d, s} je Lead, `e` leer bei Leads ohne E-Mail, dann nur über `d` bekannt) für den Vorab-Dedup vor externen Scrape-Läufen. Ab MCP 4.16.0 tragen `json` und `csv` je Lead `googlePlaceId` und `googleCid` (im CSV die letzten Spalten). Ab MCP 4.32.0 engen `filter` und `view_id` (Ort `global`) den Export zusätzlich ein |
 | Liste → Kampagne | `add_leads_to_campaign(campaign_id, list_id \| lead_ids \| filter/view_id)` | Überspringt `do_not_contact` IMMER und meldet es; verlinkte Leads starten als „processing", KI-Läufe startet erst `start_lead_run`. HARTES LIMIT 1000: Bei Listen > 1000 Leads wirft `list_id` `limit_reached`, dann IDs via `get_list` (limit max. 200, offset) paginiert holen oder per `export_leads(list_id=…, limit/offset)` und in Chunks bis 1000 über `lead_ids` verlinken. Ab MCP 4.32.0 auch die Leads eines Filters oder einer Ansicht der Lead-Datenbank (`filter`, `view_id`, genau eines von `list_id`, `lead_ids` oder Filter): mehr als 1000 Treffer lehnt der Server mit `limit_reached` ab, er schneidet nie ab |
-| Batch taggen | `bulk_set_lead_attributes(lead_ids \| filter/view_id, attributes, create_missing)` | Gleiche Attributwerte auf bis zu 1.000 Leads in EINEM Call; für je-Lead-verschiedene Werte `write_lead_details`. Ab MCP 4.32.0 statt `lead_ids` auch `filter`/`view_id` (dann `workspace` nach der Workspace-Regel, der Filter hat keine Objekt-ID) |
+| Batch taggen | `bulk_set_lead_attributes(lead_ids \| filter/view_id, attributes, create_missing)` | Gleiche Attributwerte auf bis zu 1.000 Leads in EINEM Call, überschreibt vorhandene Werte; für je-Lead-verschiedene Werte `write_lead_details`. Ab MCP 4.32.0 statt `lead_ids` auch `filter`/`view_id` (dann `workspace` nach der Workspace-Regel, der Filter hat keine Objekt-ID) |
 | Global suchen/filtern | `search_leads(query, attribute_key/attribute_value, in_campaign, filter, view_id)` | Strukturfilter erlauben leere Text-Query; `in_campaign="none"` = noch unverplantes Rohmaterial. Ab MCP 4.32.0 engen `filter` und `view_id` zusätzlich ein, `query` darf dann leer sein |
 | Wonach lässt sich filtern? | `describe_lead_filters(place, campaign_id)` | Ab MCP 4.32.0, nur lesend: Kategorien, Felder, Operatoren und feste Werte des Filters der App, dazu die Ansichten des Orts. Vor jedem Filter-Ausdruck lesen, Feldnamen nie raten |
 | Wie viele Leads trifft ein Filter? Welche Städte, Kategorien, Tags gibt es? | `count_leads(place, campaign_id, filter, view_id, facets, value_search)` | Ab MCP 4.32.0, nur lesend: zählt, ohne Leads zu laden. Mit `facets` (bis 20 Auswahlfelder) die Zahl je Wert, wie die Filterspalte der App |
@@ -75,11 +75,13 @@ immer mit demselben `place` und derselben `campaign_id` lesen wie die Zählung d
    Feldnamen, Operatoren und Werte kommen aus dieser Antwort, nie aus dem Gedächtnis.
 2. Ausdruck bauen: `{"v":1,"where":[…],"search":"Text"}`. Eine Bedingung ist
    `{"field","op","values"}` für `in` und `not_in`, `{"field","op","value"}` für `eq`, `contains`,
-   `starts_with`, `gte`, `lte`, `before`, `after`, `last_days`, dazu `"to"` bei `between`, und nur
+   `starts_with`, `gte`, `lte`, `before`, `after`, `last_days` und ab MCP 4.61.0 `older_than_months` (1 bis 120), dazu `"to"` bei `between`, und nur
    `{"field","op"}` für `is_set` und `is_empty`. Alle Bedingungen in `where` gelten zusammen;
    `{"any":[…]}` gilt, wenn eine davon gilt. Der Wert `"__none__"` heißt „nicht gesetzt“. Mehrere
-   positive Bedingungen auf Kampagnenfeldern gelten für dieselbe Kampagne; `not_in` und `is_empty`
-   auf ihnen schließen einen Lead aus, sobald irgendeine Kampagne im Bereich passt.
+   positive Bedingungen auf Kampagnenfeldern gelten für dieselbe Kampagne; `not_in` auf ihnen
+   schließt einen Lead aus, sobald irgendeine Kampagne im Bereich passt. `is_empty` trifft dagegen
+   schon, wenn das Feld in einer Kampagne im Bereich leer ist: am Ort `global` deshalb mit
+   `campaign.id` auf genau eine Kampagne eingrenzen.
 3. Werte dynamischer Felder (im Katalog `dynamic: true`: Städte, Kategorien, Tags, Attribute) stehen
    nicht im Katalog, sondern an den Leads: `count_leads(…, facets=["location.city"])` listet sie mit
    Zahlen. Die Zahl je Wert zählt die Leads, die mit diesem Wert unter allen ANDEREN Bedingungen
@@ -172,8 +174,10 @@ trotzdem will: Der Server legt sie ohne Hinweis an. Die Antwort trägt nur `id`,
 erwarteten Filter und der erwarteten Zahl dasteht, und dem Nutzer die `id` nennen. Sichtbarkeit: `visibility` `personal` (Standard, nur der Nutzer) oder `workspace` (alle im
 Workspace sehen sie; nur auf ausdrücklichen Wunsch). `sort_by` und `sort_direction` sind optional;
 eine Kampagnen-Ansicht wird in jeder Kampagne angeboten. Mit `view_id` ersetzt `save_lead_view`
-eine gespeicherte Ansicht statt eine neue anzulegen: vorher zeigen, was ersetzt wird. Ändern und
-löschen darf nur, wer sie angelegt hat, oder ein Admin des Workspaces (`forbidden`).
+eine gespeicherte Ansicht statt eine neue anzulegen, und zwar ganz: Ohne `filter` zeigt sie danach alle
+Leads, ohne `visibility` wird eine geteilte persönlich. Vorher lesen, zeigen, was ersetzt wird, und alle
+Werte mitgeben. Ändern und löschen darf nur, wer sie angelegt hat, eine geteilte auch ein Admin des
+Workspaces (`forbidden`).
 `delete_lead_view(view_id)` nur nach Bestätigung; die Leads bleiben unberührt, die Ansicht ist weg,
 auch für alle anderen, wenn sie für den Workspace galt.
 
@@ -183,11 +187,14 @@ schneidet dabei nie ab: Mehr als 1000 Treffer lehnt er mit `limit_reached` ab, e
 Bedingung mit `validation_failed`, null Treffer mit `no_leads_matched`. Bei mehr als 1000 den
 Filter enger fassen (etwa nach `list.id` oder `lead.created_at`) und in mehreren Aufrufen arbeiten.
 `mark_leads_contacted` schreibt sofort, ohne Vorschau. `source` immer mitgeben, sonst überschreibt der Server die
-Herkunft mit „mcp“. `status="not_contacted"` macht Leads wieder anschreibbar und braucht ein eigenes Ja. Kein Status
-stoppt eine laufende Sequenz in Instantly (`outreach-launch`, Phase 6).
+Herkunft mit „mcp“. `status="not_contacted"` macht Leads wieder anschreibbar und braucht ein eigenes Ja
+und `confirm_reset=true`. Kein Status stoppt eine laufende Sequenz in Instantly (`outreach-launch`, Phase 6). Nennt
+die Antwort `removal_jobs` (ab MCP 4.112.0), jeden Job mit `get_job_status` prüfen: Scheitert er oder
+nennt `execution.progress_message` Leads, die geblieben sind, muss der Nutzer sie in Instantly von Hand entfernen.
 
 **Wann der alte Weg bleibt:** Eine ganze Liste in eine Kampagne schieben geht weiter mit `list_id`.
-Ein Lead nach Name, Adresse oder Domain finden: `search_leads` mit `query`. Dubletten vor einem
+Ein Lead nach Name, Adresse oder Domain finden: `search_leads` mit `query`; eine Adresse,
+die erst die Recherche gefunden hat, nur mit `filter={"v":1,"search":"<Adresse>"}`. Dubletten vor einem
 Import prüfen: `check_leads_exist`. Der Abgleichsindex vor einem Scrape: `export_leads(format="index")`.
 
 **Fehler:** `validation_failed: <Grund> at filter.<Pfad>` (bei einer Ansicht `at view_id.<Pfad>`)
@@ -206,10 +213,18 @@ gelten die Wege aus der Tabelle oben: `search_leads` mit seinen eigenen Filtern,
 
 - Ohne `delete_leads`: nur die Klammer verschwindet, jeder Lead bleibt.
 - Mit `delete_leads=true` (verlangt `confirm_delete=true`): gelöscht werden NUR Leads, die nie
-  kontaktiert wurden, in keiner Kampagne und in keiner anderen Liste sind — alles andere wird
-  entkoppelt. Der Report nennt beide Zahlen. Das ist das Undo für Test-Importe und gibt die Plätze
+  kontaktiert oder exportiert wurden, in keiner Kampagne und in keiner anderen Liste sind und keinen
+  laufenden Job und keine offene E-Mail-Suche haben. Alles andere wird entkoppelt. Der Report nennt
+  beide Zahlen, eine Vorschau gibt es nicht. Auch Leads, die schon vor dem Import im Bestand waren,
+  gehen mit, wenn nichts davon sie schützt: das vorher sagen. Das ist das Undo für Test-Importe und gibt die Plätze
   im Lead-Limit des Accounts sofort frei (`get_credit_balance.account.free_slots`); schon gebuchte
   Credits für gelöschte Leads werden nicht erstattet.
+- Einzelne Leads löschen geht mit `delete_leads(lead_ids)` (bis 1.000), wenn `ping.features` `lead_delete`
+  nennt (ab MCP 4.74.0): erst ohne `confirm_delete` aufrufen, die Vorschau zeigen, nach ausdrücklichem Ja mit
+  `confirm_delete=true`. Anders als `delete_list` nimmt es auch angeschriebene Leads und Leads in Kampagnen
+  mit, samt Recherche und Kontaktstatus: Wieder importiert gelten sie als neu und können erneut
+  angeschrieben werden. Wer nie mehr Post bekommen soll, wird gesperrt statt gelöscht (`do_not_contact`
+  bleibt beim Löschen stehen). In Instantly bleiben die Leads und bekommen dort weiter Mails.
 - Löschen ist endgültig — immer erst `get_list` zeigen, dann die ausdrückliche Bestätigung des
   Nutzers einholen, dann löschen.
 - Fehler `lead_mutation_busy` (bei `delete_list` ab MCP 4.16.0, bei `add_leads_to_campaign` schon
@@ -223,8 +238,10 @@ Herkunft, Datum).
 
 **„Sind die schon im Bestand?" (vor einem Import)** → E-Mails sammeln, für Zeilen ohne E-Mail die
 Domains → `check_leads_exist` → Zusammenfassung: X neu, Y bekannt (E-Mail-Treffer und
-für Zeilen ohne E-Mail die Domain-Treffer mit `match_kind: website_identity`, der Import verlinkt sie nur), Z do_not_contact (namentlich: die werden NIE
-importiert oder angeschrieben), W „Firma bekannt“ (Warnung).
+für Zeilen ohne E-Mail die Domain-Treffer mit `match_kind: website_identity`, der Import verlinkt sie nur; bei
+`matched_via` `secondary` oder `second_person` legt er trotzdem einen neuen Lead an), Z do_not_contact (namentlich, und diese Zeilen vor dem
+Import herausnehmen: Bei einem Treffer über eine weitere Adresse oder Person 2 legt der Import sonst einen
+neuen, anschreibbaren Lead an), W „Firma bekannt“ (Warnung).
 
 **„Gib mir den Abgleichsindex"** → `export_leads(format="index")` → als Datei speichern —
 damit gleicht der Nutzer die extern gescrapten Ergebnisse lokal ab, bevor Anreicherung oder Verifizierung Geld kostet.
@@ -257,8 +274,11 @@ Bei Teilfehlern erledigte Pakete und offene IDs trennen, unklare Mitgliedschafte
 
 ## Grenzen (ehrlich benennen)
 
-Kein Bulk-Löschen einzelner Leads außerhalb von Listen, kein Listen-Merge. Eine Liste ist eine
+Kein Listen-Merge. Eine Liste ist eine
 feste Klammer; eine Auswahl nach Regeln, die sich mit dem Bestand ändert, ist ab MCP 4.32.0 eine
 gespeicherte Ansicht (`save_lead_view`), auf älteren Servern gibt es sie nicht. Wer eine feste
 Liste aus einer Auswahl braucht: neu zusammenstellen (`search_leads` + `import_leads` mit `list_id`
-verlinkt Bestands-Leads ohne Duplikate).
+verlinkt Bestands-Leads ohne Duplikate). Das gilt nur für Leads mit E-Mail und für Firmen mit eigener
+Website. Leads aus der Personensuche ohne E-Mail (`personKey` gesetzt) nie so übernehmen: Es entstünden
+neue Firmen-Leads, die Plätze belegen. Für sie eine Ansicht speichern. Betriebe ohne E-Mail und Website nur
+mit ihrer Place ID (`place_id`).

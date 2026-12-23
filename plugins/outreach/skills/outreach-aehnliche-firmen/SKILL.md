@@ -13,7 +13,7 @@ DealSupply sucht zu guten Leads Firmen, die ihnen ähneln, in Deutschland, Öste
 
 | Quelle | Werkzeug | Woher die Firmen kommen |
 |---|---|---|
-| Ein Lead oder eine Kampagne | `list_similar_companies` | DealSupply sammelt sie im Hintergrund zu jedem Lead, der in einer Kampagne die Qualifizierung bestanden hat und fertig recherchiert ist, bis zu 25 Firmen je Lead |
+| Ein Lead oder eine Kampagne | `list_similar_companies` | nur Firmen, die jemand angefordert hat (Knopf „Ähnliche Firmen suchen“ am Lead in der App), bis zu 25 je Lead, dazu ältere gespeicherte Vorschläge. Von selbst kommt seit MCP 4.64.0 nichts dazu |
 | Beispiel-Websites | `find_similar_companies` | bis zu 25 Firmen, die einer bis fünf Websites ähneln, die der Nutzer nennt |
 
 Übernommen wird eine Firma als **Firmen-Lead**: Website und Name, dazu Branche und Stichworte als Attribute. Er hat noch keinen Ansprechpartner und keine E-Mail-Adresse; beides sucht die Recherche im Lauf der Kampagne.
@@ -37,7 +37,7 @@ DealSupply sucht zu guten Leads Firmen, die ihnen ähneln, in Deutschland, Öste
 
 1. `ping`: Die Werkzeuge gibt es ab MCP 4.16.0. Meldet `ping` eine ältere Version oder fehlen die vier Werkzeuge in der Tool-Liste, dem Nutzer sagen, dass sein Server die ähnlichen Firmen noch nicht kennt.
 2. Workspace klären (Skill `outreach`).
-3. `get_credit_balance`: Bei `billing_mode: byok` gibt es die ähnlichen Firmen nicht. Bei `account.subscription_required` zuerst einen Plan wählen lassen, ohne aktives Abo lehnt die Übernahme ab. `available` und `account.free_slots` merken: Jeder neue Lead belegt einen Platz im Lead-Limit.
+3. `get_credit_balance`: Bei `billing_mode: byok` gibt es die ähnlichen Firmen nicht. Bei `account.subscription_required` zuerst einen Plan wählen lassen, ohne aktives Abo lehnt die Übernahme ab. Nennt `purchase.blocker` dabei `payment_pending`, `wallet_blocked` oder `not_payer`, geht es um eine Zahlung oder darum, wer zahlt: dann keinen neuen Plan vorschlagen, sondern nach dem Skill `outreach` vorgehen. `available` und `account.free_slots` merken: Jeder neue Lead belegt einen Platz im Lead-Limit.
 4. **Ist die Funktion im Konto freigeschaltet?** Die vier Werkzeuge stehen in der Tool-Liste auch dann, wenn DealSupply die ähnlichen Firmen für das Konto noch nicht freigegeben hat; vorher fragen lässt sich das nicht. Es zeigt erst der erste Aufruf: Antwortet er mit `feature_disabled`, sind die ähnlichen Firmen (oder Leads finden, zu dem sie gehören) im Konto nicht verfügbar. Die Meldung des Servers sagt, welches von beiden. Dann hier aufhören: dem Nutzer freundlich sagen, dass die Funktion für sein Konto noch nicht zur Verfügung steht, kein weiteres Werkzeug dieses Skills versuchen und nichts zusagen, wann sie kommt. Als Weg für mehr Leads `outreach-import` (eigene Liste) oder, wo installiert, das Plugin `datenbeschaffung` nennen. Als ersten Aufruf deshalb den nehmen, der ohnehin kommt und nichts kostet: `list_similar_companies` bei Kampagne oder Lead; bei Beispiel-Websites `find_similar_companies` erst, wenn die Beispiele mit dem Nutzer abgestimmt sind.
 
 ## Ablauf
@@ -57,11 +57,11 @@ Je Aufruf genau eine Quelle.
 **Kampagne oder Lead:** `list_similar_companies(campaign_id | lead_id, replied_only?, status?, start?, limit?)`.
 
 - Je Firma kommen `domain`, `name`, `website`, `industry`, `keywords`, eine gekürzte `description` und `status`. Name, Branche, Stichworte und Beschreibung liefert der Server auf Englisch.
-- `status`: `new` würde ein neuer Lead, `known` ist schon Lead (`known_lead_id`), `blocked` steht auf der Sperrliste. Nur `new` wird übernommen und berechnet.
+- `status`: `new` würde ein neuer Lead, `known` ist schon Lead (`known_lead_id`; es zählen nur Firmen-Leads, eine Firma mit Leads aus der Personensuche kann trotzdem `new` sein und kostet dann), `blocked` steht auf der Sperrliste. Nur `new` wird übernommen und berechnet.
 - Mit `campaign_id` gibt es eine Zeile je Firma, sortiert: zuerst Firmen von Leads mit Antwort, dann die, die von vielen Leads vorgeschlagen werden. `example_count` nennt, wie viele Leads der Kampagne die Firma vorschlagen, `from_responder`, ob ein Lead mit Antwort darunter ist. `summary` trägt die Zähler (`open`, `known`, `blocked`, `examples`, dazu dieselben für Leads mit Antwort: `open_from_replied`, `known_from_replied`, `blocked_from_replied`, `replied_examples`).
 - `count` ist die Zahl aller Firmen nach dem Filter `status`; geblättert wird mit `start` und `limit` (bis 100).
 
-Hat eine Kampagne noch keine oder wenige Firmen: Die Sammlung läuft im Hintergrund und braucht Leads mit bestandener Qualifizierung und fertiger Recherche. Direkt nach einem Lauf treffen die Firmen nach und nach ein. Das dem Nutzer so sagen, statt „es gibt keine“.
+Hat eine Kampagne oder ein Lead keine oder wenige Firmen, hat meist noch niemand danach gefragt. Warten hilft nicht, auch nicht nach einem Lauf. Anbieten: `find_similar_companies` mit den Websites von ein bis fünf guten Leads. Diese Firmen erscheinen nicht unter `lead_id` oder `campaign_id`, Angebot und Übernahme laufen dann über `example_domains`. Nur Server vor MCP 4.64.0 sammeln sie nach einem Lauf noch selbst.
 
 **Beispiel-Websites:** `find_similar_companies(example_domains)` mit einer bis fünf Domains oder Adressen (etwa `elektro-ehret.de`). Die Antwort trägt `companies` und `counts` (`new`, `known`, `blocked`).
 
@@ -87,7 +87,7 @@ Hat eine Kampagne noch keine oder wenige Firmen: Die Sammlung läuft im Hintergr
 
 Ohne Ziel gehen die Firmen einer Kampagne zurück in dieselbe Kampagne, die eines Leads oder der Beispiele in eine neue Liste „Ähnliche Firmen: …“. Das dem Nutzer vor dem Angebot sagen.
 
-**Neue Kampagne aus ähnlichen Firmen: welche Regeln sie mitbringt (ab MCP 4.42.0).** Eine Kampagne, die bei der Übernahme über `target_campaign_name` entsteht, startet mit den Qualifizierungs-Regeln der Kampagne, aus der die Firmen stammen: Wunschkunde, Angebots-Relevanz, Passt-Kriterien, Ausschlüsse, Zusatzhinweise, Kategorien-Anweisung und Agent. Recherche-Einstellungen, Mails und Schwerpunkte kommen nicht mit. Das gilt nur, wenn die Quelle eine Kampagne eindeutig nennt:
+**Neue Kampagne aus ähnlichen Firmen: welche Regeln sie mitbringt (ab MCP 4.42.0).** Eine Kampagne, die bei der Übernahme über `target_campaign_name` entsteht, startet mit den Qualifizierungs-Regeln der Kampagne, aus der die Firmen stammen: Wunschkunde, Angebots-Relevanz, Passt-Kriterien, Ausschlüsse, Zusatzhinweise, Kategorien-Anweisung und Agent. Recherche-Einstellungen, Mails und Schwerpunkte kommen nicht mit. Power-ups startet sie mit den Standards des Workspace, bezahlte können also schon an sein: nach dem Anlegen `list_power_ups(campaign_id)` lesen und dem Nutzer nennen, was an ist und kostet. Die Regeln kommen nur mit, wenn die Quelle eine Kampagne eindeutig nennt:
 
 | Quelle | Regeln der neuen Kampagne |
 |---|---|
@@ -115,7 +115,8 @@ Dem Nutzer zeigen:
 
 - den Satz aus `offer`, sinngemäß auf Deutsch und mit unveränderten Zahlen (der Server liefert ihn auf Englisch);
 - `companies.units` (so viele Firmen werden neue Leads), `companies.known` und `companies.blocked` (bleiben außen vor und kosten nichts);
-- `credits.per_company`, den Höchstbetrag `credits.max` (mehr wird nie abgebucht) und das Guthaben `credits.available`.
+- `credits.per_company`, den Höchstbetrag `credits.max` (mehr wird nie abgebucht) und das Guthaben `credits.available`;
+- dass sich eine gestartete Übernahme nicht mehr stoppen lässt.
 
 Vor der Frage nach der Zustimmung prüfen:
 
@@ -147,12 +148,11 @@ Dann berichten:
 
 **Das Angebot hat sich geändert (`quote_changed`).** Die Meldung trägt das neue Angebot. Zeigen, neu zustimmen lassen, mit dem neuen `quote_hash` und einer neuen `request_id` starten.
 
-Ab MCP 4.42.0 kommt `quote_changed` nur noch, wenn sich ändert, was das Angebot zusagt: mehr oder weniger neue Firmen, ein anderer Preis, ein anderes Ziel oder andere freie Plätze bei `fit_to_free_slots`. Dass nur die Zahl bekannter oder gesperrter Firmen wandert, lehnt keinen Start mehr ab. Bei einer Kampagne als Quelle bleibt es dabei, solange im Hintergrund weitere neue Firmen zu ihren Leads eintreffen, typisch in der Zeit nach einem Lauf: Das Angebot umfasst immer alle neuen Firmen der Kampagne. Eine Übernahme direkt nach einem Lauf kann deshalb mehr als einmal scheitern (auf älteren Servern auch dann, wenn nur bekannte Firmen dazukommen). So damit umgehen:
+Ab MCP 4.42.0 kommt `quote_changed` nur noch, wenn sich ändert, was das Angebot zusagt: mehr oder weniger neue Firmen, ein anderer Preis, ein anderes Ziel oder andere freie Plätze bei `fit_to_free_slots`. Dass nur die Zahl bekannter oder gesperrter Firmen wandert, lehnt keinen Start mehr ab. Bei einer Kampagne als Quelle umfasst das Angebot immer alle neuen Firmen. Es ändert sich, wenn inzwischen jemand zu einem ihrer Leads neue Firmen angefordert hat oder angebotene Firmen schon Lead geworden sind (vor MCP 4.64.0 auch, weil nach einem Lauf von selbst weitere eintreffen). So damit umgehen:
 
-- Dem Nutzer ehrlich sagen, was passiert ist: Es sind inzwischen weitere Vorschläge eingetroffen, es wurde nichts übernommen und nichts abgebucht. Die neuen Zahlen nennen („jetzt N Firmen für höchstens M Credits“).
+- Dem Nutzer ehrlich sagen, was passiert ist: Die Zahl der neuen Firmen oder der Preis hat sich geändert, es wurde nichts übernommen und nichts abgebucht. Die neuen Zahlen nennen („jetzt N Firmen für höchstens M Credits“).
 - **Einmal** neu zustimmen lassen. Scheitert auch dieser Start mit `quote_changed`, nicht weiter wiederholen.
-- Dann zwei Auswege anbieten: später übernehmen, wenn nichts mehr eintrifft, oder jetzt die Firmen einzelner Leads übernehmen (`lead_id`); die Firmen eines Leads liegen in einem Stück vor und ändern sich kaum noch.
-- Ob noch etwas eintrifft, zeigt `list_similar_companies(campaign_id)` nur im Vergleich zweier Abfragen: Bleibt die Summe aus `summary.open`, `summary.known` und `summary.blocked` gleich (mit `replied_only` die drei Zähler `…_from_replied`), ist gerade Ruhe. Das kann länger als ein paar Minuten dauern; nichts versprechen.
+- Dann anbieten, die Firmen einzelner Leads zu übernehmen (`lead_id`): Sie liegen in einem Stück vor und ändern sich kaum noch.
 - Nie in einer Schleife neu anbieten und starten, und nie ohne neues Ja mit dem neuen `quote_hash` starten.
 
 Endet die Übernahme mit `status: failed`: Was bis dahin übernommen wurde, bleibt Lead und bleibt berechnet, der Rest der Reservierung ist frei. Die Zahlen nennen und für den Rest ein neues Angebot holen, nicht denselben Aufruf wiederholen.
@@ -177,7 +177,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 | `byok_account` | Das Konto rechnet nicht in Credits ab (`billing_mode: byok`) | die ähnlichen Firmen gibt es dort nicht. Ein Credit-Konto mit der Option „Eigener KI-Schlüssel“ ist nicht betroffen |
 | `rate_limited` | Die ähnlichen Firmen sind gerade stark gefragt; die Meldung nennt meist `retry_after` in Sekunden (ab MCP 4.34.0 bei Überlast 60 Sekunden), sonst eine Minute. Ab MCP 4.45.1 kommt der Code auch, wenn die Datenquelle einen Abruf ablehnt, ohne etwas zu berechnen; danach ist nichts gesperrt | so lange warten, dann einmal erneut; keine Schleife. Auch ein Abruf, der so endet, zählt gegen das Tageslimit |
 | `daily_limit` | Die Abrufe der Person für 24 Stunden sind aufgebraucht; die Meldung nennt `retry_after` in Sekunden | so lange warten; schon geholte Beispiele bleiben lesbar und lassen sich übernehmen |
-| `source_unavailable` | Zu den Beispielen kommt gerade nichts. Ab MCP 4.45.1 gilt eine solche Sperre nach einem Abruf, der etwas gekostet hat, höchstens eine Stunde | später erneut, spätestens nach einer Stunde, oder andere Beispiele; keine Schleife |
+| `source_unavailable` | Zu den Beispielen kommt gerade nichts. Ab MCP 4.45.1 gilt eine solche Sperre nach einem Abruf, der etwas gekostet hat, höchstens eine Stunde | nach einer Stunde einmal erneut; kommt der Code wieder, andere Beispiele nehmen (zu diesen gibt es dann vielleicht nur einen Satz, den dieser Workspace nicht lesen darf); keine Schleife |
 | `invalid_domain` | Ein Beispiel ist keine Firmen-Website (die Meldung nennt den Wert) | den Nutzer nach der Website der Firma fragen |
 | `examples_not_stored` | Zu diesen Beispielen hält der Workspace keinen Satz | erst `find_similar_companies` mit denselben Beispielen; lehnt auch das ab, aufhören und nicht auf anderem Weg nachholen |
 | `order_required` | Der Server liest für dieses Konto nur noch Sätze, die schon bestellt sind, und startet über MCP keinen neuen Abruf (die Beschreibung von `find_similar_companies` sagt dann „Never starts a new search“) | aufhören. Dem Nutzer sagen, dass er die Beispiele in der App unter Kampagne → Leads mit „Ähnliche Leads finden“ auswählt und dort den Preis bestätigt; danach liest `find_similar_companies` den Satz. Nicht wiederholen, nicht von Hand importieren und kein anderes Werkzeug nehmen, um die Bestätigung zu umgehen |
@@ -191,9 +191,9 @@ Der Server antwortet mit `<code>: <Meldung>`.
 | `lead_not_found`, `campaign_not_found`, `list_not_found` | Quelle oder Ziel unbekannt oder nicht zugänglich; `campaign_not_found` auch, wenn die Zielkampagne in einem anderen Workspace liegt | IDs mit `list_leads`, `list_campaigns`, `list_lists` prüfen, Workspace prüfen |
 | `workspace_mismatch` | Quelle und Zielliste (oder ein mitgegebener `workspace`) liegen in verschiedenen Workspaces | Ziel im Workspace der Quelle wählen (Skill `outreach`) |
 | `workspace_not_found` | Die `workspace`-uuid ist unbekannt | `list_workspaces` |
-| `insufficient_scope` | Die Verbindung darf Leads nicht schreiben | nur ansehen; der Nutzer verbindet mit Schreibrecht für Leads neu |
+| `insufficient_scope` | Die Verbindung darf Leads nicht schreiben (das braucht auch `find_similar_companies`) | nur ansehen; der Nutzer verbindet mit Schreibrecht für Leads neu |
 | `workspace_read_only` | Betrachter im Workspace | nur ansehen; übernehmen kann ein Mitglied oder Admin |
-| `validation_failed` | Eingabe ungültig: keine oder mehrere Quellen, mehr als ein Ziel, `replied_only` ohne `campaign_id`, `domains` ohne `lead_id`, mehr als fünf Beispiele, ein Kampagnenname unter 3 Zeichen, eine `request_id`, die keine UUID ist | Eingabe nach der Meldung korrigieren |
+| `validation_failed`, oder „Invalid parameters“ ohne Code | Eingabe ungültig: keine oder mehrere Quellen, mehr als ein Ziel, `replied_only` ohne `campaign_id`, `domains` ohne `lead_id`, mehr als fünf Beispiele, ein Kampagnenname unter 3 Zeichen, eine `request_id`, die keine UUID ist | Eingabe nach der Meldung korrigieren |
 
 ## Verwandt
 
