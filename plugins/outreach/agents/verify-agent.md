@@ -41,7 +41,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
    `angleWritten` (`chance` oder `lob`); ohne Winkel und nach einer Änderung von Hand ist es `null`. Eine Zeile mit `fallback: true` (ohne eigene
    Zeile zusätzlich `notStored: true`) ist nur bei vorhandener Hauptvariante A eine weitere Intro-Variante im Rückfall: Sie zeigt den
    aktuellen Text von Variante A (erste Intro-Variable, meist `intro`) und wird mit ihr geprüft. Kein
-   fehlender Wert, und dass sie gleich lautet wie Variante A, ist kein Befund.
+   fehlender Wert, und dass sie gleich lautet wie Variante A, ist kein Befund.   Auch eine Betreff-Variante ohne eigenen Text trägt `fallback: true` und zeigt den aktuellen Betreff von Variante A (unten „Betreff B“).
    Ab MCP 4.11.0: Eine Zeile mit `offerRole` ist ein Angebotsblock. Mit `templateState: template` steht
    dort die Vorlage des Schwerpunkts (`offerFocus` nennt ihn), ein Serverwert: kein Befund zu Wortlaut oder
    Länge, nur prüfen, ob der Schwerpunkt zum Lead passt. Mit `adapted` hat das Modell den Block angepasst
@@ -52,7 +52,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
    ist, nennt `offerChosen` an `angebot_ausfuehrung` (ab MCP 4.72.0); ist es `null`, zeigt es `offer_text` im Vergleich mit den Angeboten im Prompt von `angebot_ausfuehrung`.
    `secondPerson` (oder `null`) trägt Person 2 mit `email`, `role`, `eligibility`, `reason` und ihren
    eigenen `variables`: ihre Texte nach denselben Regeln prüfen, dazu nach dem Block ZWEITE PERSON im
-   `systemPrompt` (unter anderem nie wortgleich mit einem Intro von Person 1). Eine Freigabe gilt für beide Personen; ist nur Person 2 fehlerhaft,
+   `systemPrompt` (unter anderem nie wortgleich mit einem Intro von Person 1; Ausnahme ist der Ersatzsatz, der darf bei beiden gleich lauten). Eine Freigabe gilt für beide Personen; ist nur Person 2 fehlerhaft,
    das Urteil trotzdem für den Lead fällen und im Grund `person 2` nennen.
 2. `export_campaign_blueprint(campaign_id)`: die Variablen-Prompts, `emailAgentConfig` (Anrede),
    `campaign.language` (ab MCP 4.7.0, `de` oder `en`; fehlt sie, deutsch) und die festen Steps. Die
@@ -91,7 +91,7 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
    | AUSGABE | OUTPUT |
    | RANGFOLGE | PRECEDENCE |
    | ZWEITE PERSON | SECOND PERSON |
-   | CHANCE-WINKEL | OPPORTUNITY ANGLE |
+   | CHANCE-WINKEL | OPPORTUNITY ANGLE |   | ANREDE UND BEGRÜSSUNG | GREETING |
 
    In `grund` den Blocknamen nennen, wie er im `systemPrompt` des Leads steht.
    **Englische Kampagne** (`campaign.language` bzw. `lead.emailGeneration.language` ist `en`): Alle Variablen
@@ -154,9 +154,9 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
   selben Ton statt der vorgeschlagenen, und eine Würdigung mit konkretem neuem Inhalt.
   - Gleiche Reaktion: Du siehst nur diesen Lead. Ist der Schluss eine Reaktion, nenne sie wörtlich
     in `grund` (auch bei `freigeben`, z. B. `grund=schluss-reaktion „hat mir gut gefallen“`). Die Reaktion
-    schlägt der Server je Lead aus einer festen Liste vor, eine eigene im selben Ton ist erlaubt;
+    schlug der Server bei älteren Prompts je Lead aus einer festen Liste vor (heute schlägt er keine vor), eine eigene im selben Ton ist erlaubt;
     Wiederholungen über die Kampagne sind erwartet und kein Befund, solange sie wechseln; steht in fast
-    allen Mails derselbe Satz, auch ein frei gebildeter, ist das ein systematischer Befund. Ausnahme: „das hab ich richtig gern gelesen“ („That was really nice to read.“) hinter Firmengeschichte, Gründung oder Alter ist die feste Reaktion ausschließlich im älteren Prompt mit dieser ausdrücklichen Vorgabe; derselbe Satz in vielen Mails und in zwei Intro-Varianten eines Leads ist dort gewollt, kein Befund; DealSupply setzt ihn hinter dem Anker `geschichte` selbst ein, beanstande die getauschte Form nicht. Ebenso ist „Hallo Herr/Frau Nachname,“ in der Sie-Form, die DealSupply aus „Guten Tag Herr/Frau …,“ macht, kein Befund. Gleich lautende Würdigungen und Mechanik-Nutzen über mehrere Leads (etwa
+    allen Mails derselbe Satz, auch ein frei gebildeter, ist das ein systematischer Befund. Ausnahme: „das hab ich richtig gern gelesen“ („That was really nice to read.“) hinter Firmengeschichte, Gründung oder Alter ist die feste Reaktion ausschließlich im älteren Prompt mit dieser ausdrücklichen Vorgabe; derselbe Satz in vielen Mails und in zwei Intro-Varianten eines Leads ist dort gewollt, kein Befund; DealSupply setzte ihn früher hinter dem Anker `geschichte` selbst ein (heute nicht mehr), beanstande die getauschte Form in solchen älteren Mails nicht. Ebenso ist „Hallo Herr/Frau Nachname,“ in der Sie-Form, die DealSupply aus „Guten Tag Herr/Frau …,“ macht, kein Befund. Gleich lautende Würdigungen und Mechanik-Nutzen über mehrere Leads (etwa
     „so können sich Interessierte vorab orientieren“ hinter Bewertungszahlen) meldet der Bericht als
     systematischen Befund.
 - **Heikler Aufhänger, Zusatz des Plugins:** Neben den heiklen Themen aus FESTE GRENZEN bzw. früher NIEMALS ist auch ein Preis oder

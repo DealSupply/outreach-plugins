@@ -30,10 +30,10 @@ schon an wenigen Leads; eine Vollprüfung kostet etwa so viel wie das Generieren
 nur wenige Einzelfälle. Darum:
 
 - **Stichprobe von 10 Leads** bei einer neuen Kampagne, nach einer Änderung an Prompts oder Plugin und vor
-  dem ersten Export. Die 10 über die Liste streuen (verschiedene Scores, persönliche und Sammeladressen).
+  dem ersten Export. Die 10 über die Liste streuen (verschiedene Scores, persönliche und Sammeladressen).  `list_leads` liefert hier den höchsten Score zuerst. Für die Stichprobe deshalb mehr Leads laden (`limit` bis 200, danach `offset`) und daraus auswählen, sonst prüfst du nur die besten.
 - Findet die Stichprobe einen wiederkehrenden Fehler: Ursache benennen und eine gezielte Korrektur vorschlagen (Variablen-Prompt über `/outreach-kampagne-aendern`, sonst im Generator). Nicht im Prüfmodus korrigieren oder neu generieren. Jede dieser Aktionen braucht eine eigene Entscheidung.
 - **Vollprüfung nur auf ausdrücklichen Wunsch** des Nutzers (z. B. für eine besonders wertvolle Liste).
-- Export und Push nehmen nur freigegebene Leads (`approved`). Nach bestandener Stichprobe den Rest nur
+- Versand-Export und Push nehmen nur freigegebene Leads (`approved`), und davon keine, die diese Kampagne als nicht passend eingestuft hat (`not_qualified`). Nach bestandener Stichprobe den Rest nur
   auf ausdrückliche Bestätigung freigeben: gesammelt in der App oder mit `approve_lead_variables` je Lead
   aus der Hauptsitzung, ohne Prüf-Agenten (mit Auto-Push geht jede Freigabe nach Instantly: vorher fragen
   wie in Schritt 3 unten). Leads mit offenem Hinweis (`fit`, `recht` oder nach dem
@@ -173,6 +173,7 @@ Merke dir aus der Response:
 - Die `leads[]` mit IDs und Basisdaten
 
 Wenn `leads` leer ist: „Keine offenen Mails in dieser Auswahl.“ Nicht auf eine erfolgte Freigabe schließen. Leads, deren Versandadresse laut Recherche einer anderen Firma gehört, zeigt dieser Aufruf nie, `leadCounts.pending_review` zählt sie mit.
+Auch Leads, die aus der Kampagne entfernt wurden, zählt `leadCounts.pending_review` weiter mit, und dieser Aufruf zeigt sie nicht.
 
 ### Phase 3: Sub-Agents spawnen (parallel)
 
@@ -203,11 +204,11 @@ MODUS: {nur Urteil | entscheiden}   (Standard: nur Urteil)
    Dazu einmal export_campaign_blueprint(campaign_id={campaign.id}) für die Variablen-Prompts, die Anrede
    (emailAgentConfig) und die festen Steps, und einmal get_lead_data(campaign_id={campaign.id},
    lead_id={lead.id}, stage="email"): Nur dort stehen lead.contactStatus, lead.emailVerdicts,
-   lead.companyFacts und lead.websiteFacts. Die Antwort ist groß, gezielt diese Schlüssel lesen.
+   lead.websiteFacts und lead.adSignals (lead.companyFacts ab MCP 4.110.0 auch in get_lead_variables). Die Antwort ist groß, gezielt diese Schlüssel lesen.
    Lehnt get_lead_data mit contact_gate ab, ist der Lead schon übertragen, kontaktiert oder gesperrt: hinweis,
    art=recht, grund=Kontaktstatus <Status aus dem Fehlertext>. Bei foreign_sending_address: hinweis, art=recht,
    fremde Versandadresse. In beiden Fällen nie freigeben und nicht als fehlende Copy-Regeln melden.
-2. Lies JEDE Variable in variables[] sorgfältig (name + value); nur mit belegter Hauptvariante A gilt: Eine Zeile mit fallback: true ist eine Intro-Variante im Rückfall: Sie zeigt den aktuellen Text von Variante A, ist kein fehlender Wert und kein Befund, weil sie gleich lautet
+2. Lies JEDE Variable in variables[] sorgfältig (name + value); Eine Zeile mit fallback: true hat keinen eigenen Text. Eine weitere Intro-Variante (nur mit belegter Hauptvariante A) zeigt dann den aktuellen Text von Variante A, eine Betreff-Variante (meist betreff_b) den aktuellen Betreff von Variante A. Das ist kein fehlender Wert und kein Befund, weil es gleich lautet
 3. Prüfe Research-Daten und Lead-Stammdaten für Kontext
 4. REVIEW — Prüfe JEDE Variable gegen die Verification-Checkliste (siehe unten)
 5. URTEIL bilden, genau eines:
@@ -239,7 +240,7 @@ Nur die tatsächlich gelieferten Regeln prüfen. Planfelder `__kandidaten`, `__a
 - [ ] Ein fehlender Schluss im Intro (`closingWritten: kein_abschluss`) ist nie ein Befund; nur ein vorhandener Schluss wird nach den Regeln geprüft.
 - [ ] Keine Leerzeilen am Anfang oder Ende? Keine sichtbaren Platzhalter ([…], {{…}}) in `hallo`/`intro`?
 - [ ] Schließt der feste Folgesatz der Entry-Mail flüssig an das `intro` an?
-- [ ] Nur bei „Angebot je Lead“ (Mail 1 mit `offer_text`, `angebot_ausfuehrung` und `offer_cta` ohne `offerRole`): `offer_text` und `offer_cta` sind Werte des Servers (Absatz 1 und 3 des gewählten Angebots), kein Befund zum Wortlaut. `angebot_ausfuehrung` (Absatz 2) folgt der Anweisung im Prompt: genau ein Satz, höchstens 25 Wörter, nach der Regel der Karte (C beginnt wörtlich mit „Ich bin gerade noch an den letzten Feinheiten dran, vor allem“ und nennt genau ein Detail, ohne „morgen“; A im Konjunktiv, nie als erledigte Arbeit), nichts über die Lieferzusage hinaus, keine Zahl, die sie nicht nennt, auch keine aus der Recherche (Bewertung, Punkte, Jahre, Kundenzahl), nichts, was das Intro dieses Leads schon nennt (Projekt, Kunde, Produkt, Auszeichnung, Ort, Zahl), keine Frist, kein Gespräch oder Termin, keine Frage, kein Lob, keine Wiederholung von Absatz 1, keine Bedingung im Text, nichts, das nach einem Mangel des Leads klingt, und es passt zum Angebot in `offer_text`. Die Wahl folgt „WAHL DES ANGEBOTS“: ein weiteres Angebot nur, wenn die Recherche seine Bedingung für diesen Lead belegt (Merkmale der Website im `WEBSITE-BEFUND`; „unklar“ oder nicht erwähnt zählt nicht), sonst das Haupt-Angebot (ab MCP 4.15.0 Nummer 1), bei mehreren das mit der kleinsten Nummer. Eine andere Wahl ist ein Ablehnungsgrund. Welches gewählt ist, nennt `offerChosen` an der Zeile von `angebot_ausfuehrung` (ab MCP 4.72.0; `null` bei älteren Werten, dann `offer_text` vergleichen).
+- [ ] Nur bei „Angebot je Lead“ (Mail 1 mit `offer_text`, `angebot_ausfuehrung` und `offer_cta` ohne `offerRole`): `offer_text` und `offer_cta` sind Werte des Servers (Absatz 1 und 3 des gewählten Angebots), kein Befund zum Wortlaut. `angebot_ausfuehrung` (Absatz 2) folgt der Anweisung im Prompt: genau ein Satz, höchstens 25 Wörter, nach der Regel der Karte (C beginnt wörtlich mit „Ich bin gerade noch an den letzten Feinheiten dran, vor allem“ und nennt genau ein Detail, ohne „morgen“; A im Konjunktiv, nie als erledigte Arbeit), nichts über die Lieferzusage hinaus, keine Zahl, die sie nicht nennt, auch keine aus der Recherche (Bewertung, Punkte, Jahre, Kundenzahl), nichts, was das Intro dieses Leads schon nennt (Projekt, Kunde, Produkt, Auszeichnung, Ort, Zahl), keine Frist, kein Gespräch oder Termin, keine Frage, kein Lob, keine Wiederholung von Absatz 1, keine Bedingung im Text, nichts, das nach einem Mangel des Leads klingt, und es passt zum Angebot in `offer_text`. Die Wahl folgt „WAHL DES ANGEBOTS“: ein weiteres Angebot nur, wenn die Recherche seine Bedingung für diesen Lead belegt (Merkmale der Website im `WEBSITE-BEFUND`; „unklar“ oder nicht erwähnt zählt nicht), sonst das Haupt-Angebot (ab MCP 4.15.0 Nummer 1), bei mehreren das mit der kleinsten Nummer. Eine andere Wahl ist ein Ablehnungsgrund. Welches gewählt ist, nennt `offerChosen` an der Zeile von `angebot_ausfuehrung` (ab MCP 4.72.0; `null` bei älteren Werten, dann `offer_text` vergleichen).      Steht im Prompt eine eigene Regel des Kunden für diesen Satz, gilt sie anstelle der Vorgabe zu C und A: Dann muss er nicht mit den „letzten Feinheiten“ beginnen. In einer englischen Kampagne gilt der englische Satzanfang aus dem Prompt.
 - [ ] Trägt `angebot_ausfuehrung` die Marke `markWritten: satz_zu_lang` (mehr als 25 Wörter, unverändert gespeichert)? Dann ablehnen; neu geschrieben wird erst nach Zustimmung des Nutzers (Schritt 4 unter „Mit dem verify-agent“).
 - [ ] Nennt `routing` bei zwei angeschriebenen Personen (Person 2 mit eigener Mail) die andere Person als Alternative statt offen zu sagen, dass sie auch geschrieben bekam (Fall D)? Dann ablehnen.
 - [ ] Nutzt eine Variable Tracking oder Pixel der Website als Aufhänger (`lead.websiteFacts.tracking`, `tagManager`, ab MCP 4.17.0), oder nennt sie eine Website-Tatsache im Defizit-Ton? Dann ablehnen. `checked: false` heißt nicht gelesen, nie „nichts gefunden“.
@@ -318,6 +319,7 @@ Je Lead mit ablehnen oder hinweis eine Zeile:
 ### Phase 5: Nächster Batch oder Abschluss
 
 Wenn `remaining > 0`: Zurück zu Phase 2. Im Modus „entscheiden“ der nächste `list_leads`-Aufruf (entschiedene Leads fallen aus der Auswahl). Im Modus „nur Urteil“ ändert sich kein Status: die Leads einmal laden, die IDs behalten und mit `offset` weitergehen, sonst kommt derselbe Batch wieder.
+Leads mit `hinweis` und Leads, deren Entscheidung ein Fehler verhindert hat, bleiben auch im Modus „entscheiden“ in Prüfung und kommen beim nächsten Aufruf wieder. Ihre IDs merken und nicht noch einmal prüfen, mit `offset` an ihnen vorbeigehen. Sind nur noch sie übrig, ist der Auftrag fertig, auch wenn `remaining` nicht 0 wird.
 
 Wenn `remaining == 0` oder keine Leads mehr: Zeige Abschluss-Report:
 ```
@@ -335,12 +337,13 @@ Status: Nichts geschrieben, kein Lead ist freigegeben oder abgelehnt. Die Urteil
 
 Im Modus „entscheiden“:
 Status: {total_approved} Leads auf "approved" gesetzt (ready für CSV-Export; mit Auto-Push auf dem Weg nach Instantly)
-        {total_rejected} Leads auf "rejected" gesetzt (nicht im Export; siehe Hinweis)
+        {total_rejected} Leads auf "rejected" gesetzt (nicht im Versand-Export; siehe Hinweis)
         {total_hinweis} Leads mit Hinweis unverändert: Die Entscheidung liegt beim Nutzer.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
 **WICHTIG — "rejected" ist NICHT final:** Ein rejected-Lead zählt als generierungsbedürftig — der nächste E-Mail-Run bzw. Re-Generate erzeugt neue Variablen und setzt ihn zurück auf pending_review. Der `reason` landet nur im Audit-Log; die Neu-Generierung des Servers sieht ihn nicht. Soll die Begründung künftige Mails beeinflussen, zusätzlich `set_lead_email_feedback(campaign_id, lead_id, liked=false, comment="<Grund>")` setzen: Die jeweils drei jüngsten Urteile je Richtung fließen als Beispiele in den E-Mail-Prompt der Kampagne (Übersicht mit `list_lead_email_feedback`, Rücknahme mit `delete_lead_email_feedback`). Das Urteil ist unabhängig von approve/reject und verlangt erzeugte Variablenwerte sowie einen E-Mail-Schritt. Soll ein Lead DAUERHAFT raus: aus der Kampagne entfernen oder `mark_leads_contacted(lead_ids=[<lead_id>], status="do_not_contact")` setzen — dann ist er in allen Kampagnen seines Workspaces von AI-Jobs, Übertragung und Versand-Exporten ausgeschlossen. Vorher fragen: Dieses Werkzeug kann die Sperre nicht wieder aufheben. **Eine laufende Sequenz in Instantly stoppt weder das eine noch das andere:** Wer dort schon eine Mail bekam, bekommt weitere, bis der Nutzer ihn in Instantly stoppt oder entfernt. Nennt die Antwort `removal_jobs` (ab MCP 4.112.0), jeden Job mit `get_job_status` prüfen und ein `failed` dem Nutzer melden: Dann ist der Lead in Instantly von Hand zu entfernen.
+**Drei Folgen dazu.** Nur aus der Kampagne entfernt (`remove_leads_from_campaign`), bleibt ein schon übertragener Lead in Instantly und bekommt dort auch die erste Mail noch: Der Nutzer muss ihn in Instantly entfernen. Schreibt ein Server-Lauf eine abgelehnte Mail neu, kostet das erneut Credits. Ein Daumen runter zur aktuellen Fassung lenkt auch die nächste Neufassung genau dieses Leads: vor dem Neuschreiben setzen.
 
 ## MCP Tool Reference
 
@@ -381,8 +384,8 @@ Gibt zurück:
   - `status` — "success" oder "error"; ein leerer Text kann "success" tragen
   - `errorMessage` — bei status=error
   - `generatedAt` — ISO-Timestamp
-  - `anchorWritten`, `closingWritten` — Tags einer Intro-Variable (ab MCP 4.10.0; Anker wie `kundenstimme`, `besonderheit`, `ersatzsatz`, `rueckfall`, ab MCP 4.108.0 `schwaches_detail`; Schluss `reaktion`, `kein_abschluss`, `wuerdigung`), sonst `null`. Nach einer Änderung von Hand bleiben sie stehen und können falsch sein
-  - `fallback: true` (nur mit vorhandener Hauptvariante A): weitere Intro-Variante (`intro_b` …) ohne eigenen Text (keine Zeile, leer, fehlgeschlagen oder wörtlich wie Variante A): `value` ist der aktuelle Text von Variante A, `anchorWritten` ist `rueckfall`. Kein fehlender Wert, kein Ablehnungsgrund
+  - `anchorWritten`, `closingWritten` — Tags einer Intro-Variable (ab MCP 4.10.0; Anker wie `kundenstimme`, `besonderheit`, `ersatzsatz`, `rueckfall`, ab MCP 4.108.0 `schwaches_detail`; Schluss `reaktion`, `kein_abschluss`, `wuerdigung`), sonst `null`. Nach einer Änderung von Hand bleiben sie stehen und können falsch sein  - `angleWritten`: `chance` oder `lob` bei einer Variable mit Winkel, sonst `null`. Nach einer Änderung von Hand immer `null`
+  - `fallback: true` (nur mit vorhandener Hauptvariante A): weitere Intro-Variante (`intro_b` …) ohne eigenen Text (keine Zeile, leer, fehlgeschlagen oder wörtlich wie Variante A): `value` ist der aktuelle Text von Variante A, `anchorWritten` ist `rueckfall`. Kein fehlender Wert, kein Ablehnungsgrund  - `fallback: true` steht auch an einer Betreff-Variante ohne eigenen Text (meist `betreff_b`), ebenso bei Person 2: `value` ist der aktuelle Betreff von Variante A, `markWritten` ist `betreff_rueckfall`. Auch das ist kein fehlender Wert
   - `notStored: true` — zusätzlich bei einem Rückfall ohne eigene Zeile
   - `markWritten` — was der Server beim Speichern bemerkt hat, nie eine Ablehnung: `betreff_rueckfall`, `rueckfall_trotz_anker`, `gleicher_gegenstand`, `satz_zu_lang` (der zweite Angebotssatz `angebot_ausfuehrung` hat mehr als 25 Wörter und ist unverändert gespeichert: ein Befund für `ablehnen`, `art=text`); sonst `null`
   - `editedByHandAt` — gesetzt, wenn jemand den Text nach dem Schreiben von Hand geändert hat
@@ -400,7 +403,7 @@ Gibt zurück:
 | `lead_id` | int | fehlt | Lead-ID. Genau eines von `lead_id` und `lead_ids` ist Pflicht |
 | `lead_ids` | int[] | fehlt | ab MCP 4.74.0: 1 bis 1000 Leads auf einmal (Sammelaktionen oben). Nicht genutzt: weglassen, nie `null` senden |
 
-Setzt `LeadCampaignStatus.status = approved`, mit `lead_id` auch bei einem abgelehnten Lead; mit `lead_ids` zählen nur Leads in Prüfung. Voraussetzung: mindestens eine `LeadAIVariableValue` muss existieren — sonst `variables_not_found`. **Leere Texte, Fehlerzeilen und fehlende Variablen hält die Freigabe nicht auf.** Eine CSV hat dort eine Lücke; die Übertragung nach Instantly hält den Lead zurück, wenn seine Mail den Wert braucht (`instantly.missing_values` in `get_instantly_status`). Gesperrt ist nur der einzelne Lead: `email_generation_active`, solange sein E-Mail-Job wartet oder läuft, `lead_run_active`, solange ein aktiver Lauf seine Mail noch schreibt. Die anderen Leads der Kampagne bleiben freigebbar.
+Setzt `LeadCampaignStatus.status = approved`, mit `lead_id` auch bei einem abgelehnten Lead; mit `lead_ids` zählen nur Leads in Prüfung. Voraussetzung: mindestens eine `LeadAIVariableValue` muss existieren — sonst `variables_not_found`. **Leere Texte, Fehlerzeilen und fehlende Variablen hält die Freigabe nicht auf.** In der CSV steht bei einem fehlenden oder gescheiterten Wert wörtlich `[NOT GENERATED]` in der fertigen Mail, bei einem leer gespeicherten eine Lücke. Die Übertragung nach Instantly hält den Lead nur zurück, wenn die Platzhalter geprüft sind (`instantly.mapping_checked` ist `true` in `get_instantly_status`) und seine Mail den Wert braucht (`instantly.missing_values`). Bei `mapping_checked: false` geht die Mail mit einer Lücke hinaus: vor der Freigabe die Platzhalter prüfen lassen (`outreach-launch`). Gesperrt ist nur der einzelne Lead: `email_generation_active`, solange sein E-Mail-Job wartet oder läuft, `lead_run_active`, solange ein aktiver Lauf seine Mail noch schreibt. Die anderen Leads der Kampagne bleiben freigebbar.
 
 Success-Response:
 ```json
@@ -422,6 +425,7 @@ Ist die Kampagne mit Instantly verknüpft und die automatische Übertragung an, 
 - `unchecked_addresses`: so viele freigegebene Leads warten auf die Übertragung und haben eine Versandadresse ohne gültiges Prüfergebnis (nie geprüft oder die Prüfung ist zu alt), der gerade freigegebene mitgezählt. Die Freigabe wird deswegen nie abgelehnt.
 - `only_deliverable`: die Einstellung „Nur zustellbare Adressen“ der Kampagne. Mit `instantly_transfer` und `set_instantly_auto_push` nur nach ausdrücklichem Auftrag ändern, sonst im Reiter Versand. Die Änderung des Filters wird sofort gespeichert. Ausschalten bei laufender Automatik gibt alle zurückgehaltenen Adressen frei, auch ungeprüfte: Die nächste Freigabe überträgt sie mit, ohne Rückfrage des Werkzeugs. Vorher die Zahl nennen und ein eigenes Ja holen.
 - Ohne Verknüpfung oder ohne automatische Übertragung fehlt der Schlüssel: Dann übergibt die Freigabe nichts an Instantly, und die App fragt beim Übertragen von Hand selbst nach.
+- Die Antwort sagt nicht, ob die Übertragung klappt. Sie bleibt aus, solange die Kampagne noch eingerichtet wird, die Verbindung zu Instantly fehlt, ein Platzhalter nicht zugeordnet ist oder beim letzten Mal das Lead-Limit in Instantly erreicht war. Leads, die diese Kampagne als nicht passend eingestuft hat (`not_qualified`), gehen trotz Freigabe nie hinaus. Danach mit `get_instantly_status` nachsehen (`instantly.last_push_outcome`).
 
 **Ungeprüfte Adressen vor weiteren Freigaben ansprechen.** Ist `unchecked_addresses` über 0, nach dieser Freigabe anhalten und dem Nutzer sagen, was gilt, bevor weitere Leads freigegeben werden:
 
