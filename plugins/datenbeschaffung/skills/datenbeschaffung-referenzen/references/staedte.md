@@ -34,6 +34,7 @@ Zürich, Bern, Basel, Luzern, Genf
    noch einmal durch `build_csv.py` schicken. Beim Volumen-Schätzen einrechnen.
 3. **Google Maps braucht keine Stadt-Schleife:** `locationQuery` kann ein ganzes Bundesland oder
    Land sein — der Actor teilt intern in Subregionen. Die Städteliste gilt vor allem für
-   SERP-Queries („<begriff> <stadt>").   Große Flächen werden schnell teuer: erst Pilot, dann in Abschnitten mit `maxCrawledPlacesPerSearch`, eigenem Deckel und
+   SERP-Queries („<begriff> <stadt>").
+   Große Flächen werden schnell teuer: erst Pilot, dann in Abschnitten mit `maxCrawledPlacesPerSearch`, eigenem Deckel und
    ausdrücklichem Ja je Lauf.
 4. Bei Maps gilt: **ein Land pro Lauf** (DE/AT/CH getrennt) — das hält Dedupe und CSV-Split sauber.

@@ -7,7 +7,8 @@
 --index: Antwort von export_leads(format="index") — {"index": [{"e","d","s","se"?}, ...]}
          (auch als reines Array akzeptiert). Älter als 24 h → Warnung.
          `e` ist die E-Mail des Leads (ab MCP 4.0.0 leer bei Leads ohne E-Mail, auch null
-         möglich), `se` seine Zweitadressen, `d` die Website-Domain.         Nicht im Index stehen eine abweichende Versandadresse und die Adresse der zweiten Person
+         möglich), `se` seine Zweitadressen, `d` die Website-Domain.
+         Nicht im Index stehen eine abweichende Versandadresse und die Adresse der zweiten Person
          einer Firma. Adressen vor dem Import deshalb zusätzlich mit check_leads_exist prüfen.
 Entfernt: exakte E-Mail-Treffer (E-Mail und Zweitadressen), do_not_contact-Treffer
 (hart: jede Adresse einer Zelle, dazu Website und Adress-Domain gegen die gesperrten Firmen, auch
