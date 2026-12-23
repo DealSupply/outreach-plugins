@@ -1,13 +1,13 @@
 # Für Erfahrene: Tests in Mail 1 und „Angebot je Lead“
 
 > Referenz zu `outreach-copy` und `outreach-campaign`. Beides ist optional und standardmäßig aus,
-> wie in der App (Weg A, seit outreach 0.7.0). Eine neue Kampagne startet ohne Tests, mit einem
+> wie in der App. Eine neue Kampagne startet ohne Tests, mit einem
 > Angebot für alle Leads und dem festen zweiten Satz ihrer Karte. Dieses Dokument beschreibt, was
 > das Plugin auf ausdrücklichen Wunsch zusätzlich anlegt, mit denselben Feldern, Vorlagen und
 > Namen wie die App.
 
 Die Texte in „…“, die der Kunde zu sehen bekommt, sind die Texte der App bzw. die beim Bau
-abgenommenen Ergänzungen (Kundentexte Weg A, „Ergänzt beim Bau“, W18, W20). Wortgetreu übernehmen,
+abgenommenen Ergänzungen. Wortgetreu übernehmen,
 nicht umformulieren. Englische Kampagnen nehmen die englische Spalte.
 
 Bei der optionalen Kampagneneinrichtung gilt stattdessen [der Einrichtungsweg](../../outreach-campaign/references/einrichtung.md). Tests nicht ungefragt anbieten, Angebotskarten bei Verfügbarkeit und ausdrücklichem Wunsch als bestätigte Antworten übergeben, keinen parallelen Blueprint erstellen.
@@ -99,33 +99,45 @@ Im Blueprint (ab MCP 4.11.0) stehen sie unter `sequence.steps[0].variants`, je
 
 Regeln für einen sauberen Test bleiben: genau ein Hebel je Variante, gleiches Angebot, gleiche
 Follow-ups. Die Launch-Checkliste (`outreach-launch`) nennt den Test nur, wenn er gewählt ist.
+Alle Varianten sind sofort an, und Instantly verteilt sie auf die Leads. Einen Gewinner setzt DealSupply
+nie von selbst: Der Nutzer hält ihn fest, sobald die App die Zahlen für ausreichend hält. Auch danach
+verschickt Instantly weiter alle aktiven Varianten, bis der Nutzer den Test beendet. Sind die Mails schon in
+Instantly, wirken Beenden und Abschalten dort sofort und brauchen vorher sein Ja. Geänderte Texte gelten dort
+erst nach einer neuen Übertragung.
 
 ## Teil 2: „Angebot je Lead“
 
 Eine KI-Variable mit Vorlage statt eines Systems: Die KI wählt je Lead eines der Angebote des
 Kunden und schreibt den zweiten Absatz; den ersten und dritten Absatz des gewählten Angebots setzt
-DealSupply selbst ein. Ohne die Option bleibt Mail 1 beim festen Angebotssatz, dem festen zweiten Satz
-und der Schlussfrage.
+DealSupply selbst ein. Ohne die Option hat Mail 1 für alle Leads dasselbe Angebot, denselben zweiten
+Satz und dieselbe Schlussfrage. Nur der Anfang des Angebotssatzes kann je Lead wechseln (`uebergang`).
 
 ### Wann
 
-- Nur Karte A und C (W1). Bei B, D und E gibt es die Option nicht.
+- Nur Karte A und C. Bei B, D und E gibt es die Option nicht.
 - Beim Anlegen einer neuen Kampagne (`create_campaign`) oder beim Füllen einer genannten leeren
   Kampagne. Eine bestehende Kampagne nur auf ausdrücklichen Wunsch, und dann gezielt, so wie das
   Angebots-Blatt der App (dort trägt DealSupply die bisherigen Absätze als Werte ein): Nennt
   `ping.features` `offer_per_lead_edit` (ab MCP 4.71.0), schaltet `update_campaign_offer` die Option an
   oder aus und `change_offer_card` ändert die Karten (Skill `outreach-kampagne-aendern`, Abschnitt
-  „Angebot je Lead“), mit Vorschau und Ja, auch wenn Leads schon Mails haben. Der Vollersatz ist nur der
-  Rückfall ohne diese Fähigkeit: per `edit_campaign` (Vollersatz aus dem Export) genauso gebaut wie beim
-  Anlegen, und nur, solange noch kein Lead Mails hat (`list_leads` mit `campaign_status`
-  `"pending_review"`, `"approved"` und `"rejected"` leer; auch ein abgelehnter Lead hat Werte). Haben
-  Leads schon Mails, ginge das über den Blueprint nicht (diese Leads zeigten „[NOT GENERATED]“): dann
-  in der App (Angebots-Blatt, Schalter „Angebot je Lead“). Alle Wege gibt es nur, wenn die Kampagne
-  eine Station trägt (sonst ist `offer_per_lead` in `get_campaign_part(part="offer")` leer und im
-  Export fehlt `campaign.station`). Standard-Kampagnen aus dem Plugin haben keine; das dem Nutzer so
-  sagen.
+  „Angebot je Lead“), mit Vorschau und Ja, auch wenn Leads schon Mails haben. Vorher sagen: Ausschalten
+  löscht die je Lead geschriebenen Angebotstexte, wieder Anschalten holt sie nicht zurück. Mails, die schon
+  in Instantly sind, behalten dort den alten Text, bis sie neu übertragen werden.
+  Der Vollersatz ist nur der Rückfall ohne diese Fähigkeit: per `edit_campaign` (Vollersatz aus dem Export)
+  genauso gebaut wie beim Anlegen, und nur, solange noch kein Lead Mails hat. Das zeigt `list_leads` mit
+  `contact_status="all"`, `sort_by="email"` und nacheinander `campaign_status` `"pending_review"`,
+  `"approved"` und `"rejected"`: `total` muss jedes Mal 0 sein (auch ein abgelehnter Lead hat Werte). Ohne
+  `contact_status="all"` fehlen schon übertragene und angeschriebene Leads, ohne `sort_by` auch nicht
+  passende und nicht recherchierte. Haben Leads schon Mails, geht es über den Blueprint nicht (diese Leads
+  zeigten „[NOT GENERATED]“): dann in der App (Angebots-Blatt, Schalter „Angebot je Lead“).
+  Gezielt und in der App geht es nur, wenn die Kampagne eine Station trägt (sonst ist `offer_per_lead` in
+  `get_campaign_part(part="offer")` leer und im Export fehlt `campaign.station`). Standard-Kampagnen aus dem
+  Plugin haben keine. Hat dort noch kein Lead Mails, legt `edit_campaign` die Station mit an, wenn
+  `campaign.station` vollständig mitkommt (siehe „Was im Blueprint steht“). Haben Leads schon Mails, geht es
+  in dieser Kampagne nicht; das dem Nutzer so sagen.
 - Nie zusammen mit Schwerpunkten (`campaign.offerFocuses`) oder Angebotsblöcken (Variablen mit
-  `offerRole`). Eine Kampagne mit beidem nimmt DealSupply nicht in „Angebot je Lead“.
+  `offerRole`). Schon eines von beiden reicht: Mit aktiven Schwerpunkten
+  oder mit Angebotsblöcken gibt es „Angebot je Lead“ nicht.
 - Nur ab MCP 4.15.0 (`ping`). Ältere Server kennen die Option nicht oder zählen das
   Haupt-Angebot noch als letzte Nummer (4.14.x): dann ein Angebot für alle.
 
@@ -169,7 +181,7 @@ Hat der Kunde nur das Haupt-Angebot: „Du hast nur das Haupt-Angebot. Es gilt f
 Bedingung braucht es nicht.“ („You only have the main offer. It applies to every lead; no condition
 needed.“) Auch das ist eine gültige Einrichtung: Dann schreibt die KI den zweiten Absatz je Lead.
 
-### Vorschläge (W12)
+### Vorschläge
 
 Wie in der App schlägt das Plugin weitere Angebote vor, bevor der Kunde sie eintippt: aus dem
 Briefing und der Website des Kunden (seine Leistungen, was er nach einer Antwort liefern kann)
@@ -344,8 +356,8 @@ dem Briefing, ohne Angabe nichts):
 Absatz 3 des Haupt-Angebots trägt sein Wort aus der Karte, ohne eigenes Wort das Wort für die Sache
 der Kampagne (`ctaNoun`).
 
-Bei Karte A setzt DealSupply die Region nach „in“ mit Artikel („in der Schweiz“, „im Raum München“) und
-stellt einen Nebensatz der Sache ans Satzende; die gezeigte Fassung kann dort leicht abweichen. Wer
+Bei Karte A setzt DealSupply die Region nach „in“ mit Artikel („in der Schweiz“, „im Raum München“). Bei
+Karte A und C stellt DealSupply einen Nebensatz der Sache ans Satzende („… einen Entwurf erstellt, damit …“). Die gezeigte Fassung kann dort leicht abweichen. Wer
 es genau zeigen will, zeigt nach dem Anlegen den Prompt von `angebot_ausfuehrung` aus
 `export_campaign_blueprint`: Das ist die Anweisung, mit der die Leads geschrieben werden.
 
@@ -391,14 +403,14 @@ Fünf Teile gehören zusammen. Fehlt einer, ist „Angebot je Lead“ nicht eing
    Absatz 1 und 3 auch in einer Sie-Kampagne in der Du-Form ein. Englische Kampagnen setzen `"du"`.
    `subjectTest` und `introTest` stehen so, wie der Nutzer die Tests gewählt hat (`false` auch
    ausdrücklich mitschicken).
-   `elaborationPerLead: false` und `ctaNoun` sorgen dafür, dass Mail 1 und Mail 3 beim Ausschalten in
-   der App den festen zweiten Satz und die Schlussfrage mit dem Wort bekommen. `offerPrompt` (eigene
+   Nach dem Ausschalten bekommt Mail 1 durch `elaborationPerLead: false` wieder den festen zweiten Satz und
+   Mail 3 durch `ctaNoun` die Schlussfrage mit dem Wort. In Mail 1 steht die Schlussfrage dann ohne das Wort. `offerPrompt` (eigene
    Anweisung) schickt das Plugin nie. Längen: Sache höchstens 200 Zeichen, Wort 120, Detail 1000,
    Zusatz 500, ohne eckige Klammern und ohne `{{`. Eine ungültige Karte lässt DealSupply alle
    Karten fallen und meldet das mit dem Grund je Karte unter `warnings` (die gespeicherten Karten
    bleiben, siehe „Antworten des Servers“).
 
-2. **Mail 1** mit den drei Platzhaltern in eigenen Absätzen (W17), an der Stelle von Angebotssatz,
+2. **Mail 1** mit den drei Platzhaltern in eigenen Absätzen, an der Stelle von Angebotssatz,
    zweitem Satz und Schlussfrage:
 
    ```
@@ -414,7 +426,7 @@ Fünf Teile gehören zusammen. Fehlt einer, ist „Angebot je Lead“ nicht eing
    | `angebot_ausfuehrung` | die Anweisung oben, wie sie dem Kunden gezeigt wurde (DealSupply ersetzt sie beim Import durch die eigene) |
    | `offer_cta` | „Vom Server gesetzt: Absatz 3 des Angebots, das die KI für den Lead gewählt hat (Angebot je Lead). Schreibt nie die KI.“ (englisch “Set by the server: paragraph 3 of the offer the AI picked for the lead (offer per lead). Never written by the AI.”) |
 
-4. **Mail 3 endet neutral** (W5) statt mit der Schlussfrage aus Mail 1, damit sie keinem Angebot
+4. **Mail 3 endet neutral** statt mit der Schlussfrage aus Mail 1, damit sie keinem Angebot
    widerspricht: „Melde dich gerne, wenn das Thema für dich relevant ist.“ · Sie „Melden Sie sich
    gerne, wenn das Thema für Sie relevant ist.“ · englisch “Feel free to get in touch if this is
    relevant for you.” Mail 2 bis 4 nennen kein einzelnes Angebot.
@@ -434,6 +446,8 @@ Tests lassen sich dazu wählen: Die Varianten übernehmen Mail 1 mit den drei Pl
   mit `offer_per_lead_edit` in `ping.features` über `update_campaign_offer` (zieht Mail 1 und die
   Variablen mit, `outreach-kampagne-aendern`), sonst den Nutzer in der App umschalten lassen
   (Angebots-Blatt, Schalter „Angebot je Lead“).
+  Beim Einschalten prüft DealSupply nur Variante A. Fehlen die Platzhalter in einer anderen Variante, kommt
+  kein Fehler, und diese Variante zeigt das Angebot je Lead nicht: jede Variante vorher selbst prüfen.
 - `create_campaign` lehnt nicht ab, sondern nennt dieselbe Lücke unter `warnings` („offer_per_lead: …
   is on, but mail 1 lacks …“) und legt die Kampagne halb eingerichtet an. Dann vor den Leads mit
   `edit_campaign` (Vollersatz aus dem Export) Mail 1 und die Variablen nachreichen.
@@ -524,7 +538,8 @@ Falls das gerade kein Thema für dich ist, gib mir kurz Bescheid.
 
 - `campaign.station.answers` trägt `offerPerLead: true`, die `salutation` der Kampagne und
   `offerCards` mit allen Angeboten (nur das Haupt-Angebot ohne Wort und Detail kommt ohne
-  `offerCards` aus). Fehlt der Block, war eine Pflichtantwort leer; fehlen Karten, war eine Karte
+  `offerCards` aus). Fehlt der Block, war eine Pflichtantwort leer oder ungültig (zu lang oder mit
+  eckigen Klammern, dann steht sie unter `warnings`); fehlen Karten, war eine Karte
   ungültig: mit `edit_campaign` (Vollersatz aus dem Export) nachreichen.
 - Step 1 hat `{{ai.offer_text}}`, `{{ai.angebot_ausfuehrung}}` und `{{ai.offer_cta}}` je in einem
   eigenen Absatz; Step 3 endet mit dem neutralen Satz.

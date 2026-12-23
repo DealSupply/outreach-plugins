@@ -244,7 +244,7 @@ Der Unterschied: Bei einer Analyse bekommt der Empfänger ein Gespräch. Bei ein
 
 ## Wenn das Offer nicht trägt
 
-Reply Rate unter 1 %? Dann ist in der Regel nicht die Copy schuld, sondern das Offer. Der erste Test ist immer ein komplett anderes Angebot, nicht eine andere Betreffzeile.
+Kommen trotz passender Zielgruppe und sauberer Zustellung kaum Antworten? Dann liegt es oft nicht an der Copy, sondern am Offer. Der erste Test ist immer ein komplett anderes Angebot, nicht eine andere Betreffzeile.
 
 Wechsel dabei die Karte, nicht die Formulierung: von A (kostenlose Teildienstleistung) auf C (Reziprozität) ist ein echter Test. Von „kostenloses Setup" auf „gratis Setup" ist keiner.
 

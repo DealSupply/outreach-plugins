@@ -455,7 +455,7 @@ Nur mit `offer_per_lead_edit`, verfügbarem Werkzeug und ausdrücklichem Wunsch.
 
 - **Nicht verfügbar:** `unavailable_reason` `offer_focuses` (die Kampagne nutzt Schwerpunkte), `form` (die Form
   des Einstiegs kennt kein Angebot je Lead). Ist `offer_per_lead` leer, ist die Kampagne nicht mit dem
-  Assistenten eingerichtet (ohne Station, etwa Standard-Kampagnen aus dem Plugin) oder dort fehlt noch der Türöffner (dann im Assistenten der App ergänzen). Das dem Nutzer so sagen; einen anderen Weg gibt es nicht.
+  Assistenten eingerichtet (ohne Station, etwa Standard-Kampagnen aus dem Plugin) oder dort fehlt noch der Türöffner (dann im Assistenten der App ergänzen). Das dem Nutzer so sagen. Ohne Station geht es sonst nur über den Vollersatz mit vollständigen Antworten der Station, solange noch kein Lead Mails hat (`../outreach-copy/references/fuer-erfahrene.md`).
 - **An oder aus:** `update_campaign_offer(campaign_id, offer_per_lead, preview=true)`. Die Vorschau nennt nur
   einen Teil (`effects`, `stale_leads`). Mit gehen Mail 1, Mail 3 und ihre Varianten, soweit dort noch die Sätze der App
   stehen, die Variablen `offer_text`, `angebot_ausfuehrung`, `offer_cta` und die Werte der Leads. **Ausschalten
