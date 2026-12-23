@@ -151,7 +151,7 @@ DS-270. Eine bestehende Kampagne ändert jetzt ein eigener Skill, Stück für St
 
 ## 2026-11-27 – datenbeschaffung 0.6.1 (DealSupply ist der Standardweg, externe Quellen die Ausnahme)
 
-DS-398, Ergänzung von Giuliano vom 26.11.2026: Die Skills lasen sich, als bräuchten Kunden standardmäßig einen Apify-Zugang.
+DS-398, Ergänzung vom 26.11.2026: Die Skills lasen sich, als bräuchten Kunden standardmäßig einen Apify-Zugang.
 
 **datenbeschaffung**
 - `datenbeschaffung` beginnt mit einer Weiche (Phase 0): Mit verbundenem DealSupply, das in Credits rechnet, führt er zuerst zu `outreach-leads-finden` (lokale Betriebe in DACH über Maps), `outreach-personensuche` (Entscheider nach Rolle, auch in Software-Firmen) und `outreach-aehnliche-firmen`. Extern nur für Zielgruppen, die DealSupply nicht abdeckt (Onlineshops ohne Maps-Eintrag, B2C-Coaches auf Instagram, Händler auf Amazon, Etsy, eBay, Ziele außerhalb DACH, Vollerhebung aller SaaS einer Region, sehr große Mengen), wenn der Pilot in DealSupply schlecht liefert, bei Konten mit eigenem KI-Schlüssel (`byok`) oder Servern unter MCP 4.16.0. Ohne DealSupply-Konto bleibt der externe Weg bis zur Datei für Instantly.
@@ -188,7 +188,7 @@ Passt zu DealSupply mit MCP 4.46.0 auf Prod (DS-349, dazu DS-265, DS-283, DS-271
 - `outreach-personensuche` → begonnene Personensuchen, auch Entwürfe aus der App, über `list_prospect_searches(kind="people")` (ab MCP 4.44.0); bei einer weiteren Übernahme die `list_id` des letzten Schritts mitgeben, sonst entsteht eine zweite gleichnamige Liste; `subscription_required` im Angebot der E-Mail-Suche vor der Zustimmung nennen und nicht starten.
 - `outreach-generate` → leere Warteschlange: `campaign_leads_total` und `hint` erklären, dass Qualifizierung oder Recherche fehlen (ab MCP 4.44.0).
 - `outreach-export` → Spalten `phone_number_e164`, `phone_type` und `profile_phone_types` (ab MCP 4.46.0, DS-113); ein Download-Link mit 404 trotz `ready` war ein Fehler vor MCP 4.42.1 (DS-348), dann der Export in der App.
-- `outreach-launch` → Kennzahlen nach Giulianos Richtwerten vom 17.11.2026 statt der alten Zielwerte (Zielband 4 bis 6 % Antwortrate, 1 bis 2 % positive Antworten): Antwortrate ab 5 % gut, Ziel 10 bis 20 %, hängt stark vom Angebot ab; positive Antworten mindestens 10 % der Antworten, Ziel 20 bis 30 %; Öffnungsrate keine gute Kennzahl mehr, wenn gemessen über 50 %, Ziel 80 bis 90 %. Bounce- und Beschwerdequote, Sofort-Stopp-Schwellen und die Grenzen zum Handeln bleiben unverändert. Phase 4 nennt die Richtwerte.
+- `outreach-launch` → Kennzahlen nach den Richtwerten vom 17.11.2026 statt der alten Zielwerte (Zielband 4 bis 6 % Antwortrate, 1 bis 2 % positive Antworten): Antwortrate ab 5 % gut, Ziel 10 bis 20 %, hängt stark vom Angebot ab; positive Antworten mindestens 10 % der Antworten, Ziel 20 bis 30 %; Öffnungsrate keine gute Kennzahl mehr, wenn gemessen über 50 %, Ziel 80 bis 90 %. Bounce- und Beschwerdequote, Sofort-Stopp-Schwellen und die Grenzen zum Handeln bleiben unverändert. Phase 4 nennt die Richtwerte.
 - `outreach-import` → Leads ohne E-Mail kosten im Server-Lauf Credits nach dem Angebot von `quote_lead_run` statt „etwa 2 bis 3 Cent“.
 - `outreach` → Angebotsregel nennt die Übernahme ähnlicher Firmen, die Workspace-Regel `find_similar_companies`, die Übernahme zu Beispiel-Websites, `list_prospect_searches(kind="people")` und `list_prospect_area_postal_codes`; Wegweiser nennt `get_copy_rules` und dass nicht jedes Konto die ähnlichen Firmen hat.
 - `outreach-setup`, README → abgestimmt auf MCP 4.46.0 mit 82 Werkzeugen (statt „4.22.0“ im Setup); die Stände 4.42.0 bis 4.46.0. README, Abschnitt Pflege: Ein neuer oder umbenannter Skill zieht den Skill-Katalog der App mit (DS-394).
@@ -373,7 +373,7 @@ Neue Kampagnen starten wie in der App einfach: ein Angebot für alle Leads mit d
 **fulfillment**
 - `fulfillment`, `fulfillment-referenzen` (`lead-kontext.md`, `demo-link.md`, `qualitaet.md`), `demo-webseite` → Bei „Angebot je Lead“ ist das versprochene Angebot der Wert von `offer_text` des Leads, nicht das Haupt-Angebot. Ein On-Top-Detail gibt es nur, wo der zweite Satz eins nennt; der feste Feinheiten-Satz nennt keins, dann entfällt „Ich habe vor allem … umgesetzt.“ und nichts wird erfunden.
 
-## 2026-11-07 – outreach 0.6.0, datenbeschaffung 0.5.0, fulfillment 0.1.4
+## 2026-11-07 – outreach 0.6.0, datenbeschaffung 0.5.0
 
 Sammelstand auf ListM8 MCP 4.12.0 (Stand develop, nächster Release nach v4.18.4). Er bringt alles, was der Server seit 4.0.0 kann und die Skills bisher nur auf Zweigen kannten, dazu die Copy-Nacharbeit von 0.4.8 bis 0.5.9 (Einträge darunter). Neues nutzen die Skills nur, wenn `ping` die passende Version meldet; ältere Server ab 3.0.0 laufen weiter wie bisher.
 
@@ -414,7 +414,7 @@ Passt zu ListM8 MCP 4.8.0 (Close-Spiegel). Ältere Server kennen `get_close_stat
 ### Bisher nur auf Zweigen: Power-ups (MCP 4.6.0, aus PR #16 ohne „Leads finden“)
 
 *outreach* (Power-ups, ListM8-MCP 4.6.0, LISTM8-75). Alles Neue gilt erst ab Server-Version 4.6.0 (`ping`); ältere Server kennen die Tools nicht.
-- `lead-agent`, `outreach-research` → Eingeschaltete Power-ups aus `get_lead_data.researchGeneration.powerUps` über `run_power_up`: `verify_email` prüft nach dem Lesen der Seiten alle belegten Kandidaten in einem Aufruf (Anbietergebühr ohne Marge, nur Adressen mit Herkunft), `find_person_email` sucht erst nach Impressum, Team- und Kontaktseite und nur für einen Entscheider, dessen persönliche Adresse auf keiner gelesenen Seite steht (Treffer zum Stückpreis, ohne Treffer die Anbietergebühr; höchstens drei Personen). Ein Treffer von `find_person_email` mit Urteil `valid` ist belegt und wird `bestEmail`, auch statt einer allgemeinen Importadresse. Eine nur auf einer Seite gelesene Adresse kennt der Server erst nach dem Speichern: erst `bestEmail` schreiben, dann prüfen. `invalid` und `catch_all_unconfirmed` werden nie `bestEmail`; bei `failed`, `unavailable`, `limit_reached` kein zweiter Aufruf mit derselben Eingabe. Im Server-Lauf prüft der Server am Ende jeder Recherche eine noch ungeprüfte Versandadresse selbst (kostenlos) und wählt bei unzustellbarem Postfach neu.
+- `lead-agent`, `outreach-research` → Eingeschaltete Power-ups aus `get_lead_data.researchGeneration.powerUps` über `run_power_up`: `verify_email` prüft nach dem Lesen der Seiten alle belegten Kandidaten in einem Aufruf (Anbietergebühr, nur Adressen mit Herkunft), `find_person_email` sucht erst nach Impressum, Team- und Kontaktseite und nur für einen Entscheider, dessen persönliche Adresse auf keiner gelesenen Seite steht (Treffer zum Stückpreis, ohne Treffer die Anbietergebühr; höchstens drei Personen). Ein Treffer von `find_person_email` mit Urteil `valid` ist belegt und wird `bestEmail`, auch statt einer allgemeinen Importadresse. Eine nur auf einer Seite gelesene Adresse kennt der Server erst nach dem Speichern: erst `bestEmail` schreiben, dann prüfen. `invalid` und `catch_all_unconfirmed` werden nie `bestEmail`; bei `failed`, `unavailable`, `limit_reached` kein zweiter Aufruf mit derselben Eingabe. Im Server-Lauf prüft der Server am Ende jeder Recherche eine noch ungeprüfte Versandadresse selbst (kostenlos) und wählt bei unzustellbarem Postfach neu.
 - `outreach-generate`, `outreach-verify`, `verify-agent` → `undeliverable_address` beim Speichern oder Freigeben: Das Postfach der Versandadresse existiert laut Prüfung nicht. Nicht wiederholen; eine andere Adresse desselben Betriebs mit `switch_primary_email` wählen (nur auf Wunsch des Nutzers) oder den Lead überspringen. Eine Versandadresse mit Urteil `invalid` in `emailVerdicts` ist ein Befund (`art=adresse`, ohne gültige Alternative `art=recht`).
 - `outreach-abo-lauf`, `outreach-pipeline` → `list_power_ups` vor dem Lauf, Einschalten mit `set_power_up` nur mit Zustimmung; der Power-up-Block von `quote_lead_run` gehört in die Preisnennung, Treffer und Credits aus `get_lead_run_status.powerUps` in den Bericht. Neuer Grund `invalid_address` in `skipReasons` und `quote_lead_run.without_work`.
 - `outreach-campaign` → Power-ups stehen nicht im Blueprint, sie werden nach dem Anlegen mit `set_power_up` geschaltet.
@@ -451,7 +451,7 @@ Befunde aus dem Nachtest des Endstands (DS-172).
 **outreach**
 - `outreach-generate` → Den Anker `geschichte` ehrlich melden: ListM8 setzt dahinter die feste Reaktion „das hab ich richtig gern gelesen“ selbst ein, wenn das Intro mit einer anderen bekannten Reaktion endet (nicht bei Kampagnen, deren Intro-Prompt den Schluss selbst regelt), und nennt den Tausch in `server_adjusted`. Ein Intro von Person 2 ist mit keinem Intro von Person 1 wortgleich, gleich welche Variante.
 - `verify-agent` → Die getauschte Geschichts-Reaktion und die vom Server gesetzte Sie-Begrüßung sind kein Befund.
-- `outreach-copy`, `outreach-generate`, `verify-agent` → Der Betreff von B wird über `emailGeneration.subjectVariables` (Rolle `subject_variant`) erkannt, nicht über den Namen `betreff_b`; der Rückfall-Schlüssel ist `<name>__rueckfall`. Der Rückfall auf den Betreff von A ist in ListM8 keine gespeicherte Kopie: Er bleibt ohne Text und wird beim Versand eingesetzt, auch für Person 2; `get_lead_variables` zeigt ihn mit `fallback: true` (Stand develop, Xeno bccd25e0c).
+- `outreach-copy`, `outreach-generate`, `verify-agent` → Der Betreff von B wird über `emailGeneration.subjectVariables` (Rolle `subject_variant`) erkannt, nicht über den Namen `betreff_b`; der Rückfall-Schlüssel ist `<name>__rueckfall`. Der Rückfall auf den Betreff von A ist in ListM8 keine gespeicherte Kopie: Er bleibt ohne Text und wird beim Versand eingesetzt, auch für Person 2; `get_lead_variables` zeigt ihn mit `fallback: true`.
 - `outreach-copy`, `outreach-generate`, `outreach-verify` → Sie-Form: nie „Guten Tag Herr/Frau Nachname,“; mit belegter Anrede „Hallo Herr/Frau Nachname,“ ohne Titel und Vornamen, ohne belegte Anrede „Guten Tag Vorname Nachname,“ (G18). Beide Personen einer Firma grüßen in derselben Form.
 
 ## 2026-11-06 – outreach 0.5.8
@@ -459,7 +459,7 @@ Befunde aus dem Nachtest des Endstands (DS-172).
 Entscheidungen vom 06.11.2026 aus dem Credits-Test (DS-170): Betreff B beginnt mit dem Detail, Reaktion nach einem Geschichts-Anker.
 
 **outreach**
-- `outreach-copy`, `outreach-generate`, `verify-agent` → Ein echter Betreff B beginnt direkt mit dem Detail („Dachsanierung am Hansmeyerhof“, „Traufblechmontage bei Nitz“), nie mit „Frage zu/zum/zur …“ oder „question about …“; diese Form hat allein der Rückfall „Frage zu <Kurzname>“. ListM8 zählt einen Betreff in dieser Form immer als Rückfall (E53). Beispiele „Frage zu den Samstagskursen“ und „kurze Frage zum Neubau Freising“ ersetzt.
+- `outreach-copy`, `outreach-generate`, `verify-agent` → Ein echter Betreff B beginnt direkt mit dem Detail („Dachsanierung am Bauernhof“, „Traufblechmontage am Wohnhaus“), nie mit „Frage zu/zum/zur …“ oder „question about …“; diese Form hat allein der Rückfall „Frage zu <Kurzname>“. ListM8 zählt einen Betreff in dieser Form immer als Rückfall (E53). Beispiele „Frage zu den Samstagskursen“ und „kurze Frage zum Neubau Freising“ ersetzt.
 - `check_copy.py` → Hinweis, wenn Betreff B wie der Rückfall beginnt.
 - `outreach-copy`, `lead-agent`, `verify-agent` → Hinter Firmengeschichte, Gründung oder Alter heißt die Reaktion immer „das hab ich richtig gern gelesen“ („That was really nice to read.“), nicht „das fand ich richtig sympathisch“ (E54).
 - Nach dem Review: Die Form „Frage zu …“ zählt in ListM8 nur in Kampagnen mit dem neuen Betreff-Prompt (Regel ANFANG/START) als Rückfall, ältere Kampagnen behalten ihren Prompt; ein nackter Standard-Betreff zählt immer als Rückfall. `check_copy.py` erkennt dieselben Formen wie ListM8 („Fragen zu“, „eine/kleine/kurze Frage zu“, „Frage wegen/an“, „questions about“, „a quick question about“, nie „Fragebogen“, „Rückfrage“, „questionnaire“).
@@ -490,7 +490,7 @@ Nacharbeit aus dem Gesamttest, Lauf 5 (DS-166): Schwerpunkte in den Folgemails, 
 Nacharbeit aus Testlauf 4 (DS-165): Betreff B, Kleinschreibung nach der Anrede, Beleg wörtlich.
 
 **outreach**
-- `outreach-copy` → Betreff B: auch kein wertendes Wort zum Detail („Pragmatische Lösungen von Artd“), nur der Gegenstand des Intros ohne Zusatz; Rückfall „Frage zu {{Firma}}“ mit dem Kurznamen aus `firma`, „kurze Frage“ nur ohne sicheren Kurznamen. `save_lead_variables` ersetzt einen gebrochenen oder nackten Standard-Betreff entsprechend.
+- `outreach-copy` → Betreff B: auch kein wertendes Wort zum Detail („Pragmatische Lösungen von <Firma>“), nur der Gegenstand des Intros ohne Zusatz; Rückfall „Frage zu {{Firma}}“ mit dem Kurznamen aus `firma`, „kurze Frage“ nur ohne sicheren Kurznamen. `save_lead_variables` ersetzt einen gebrochenen oder nackten Standard-Betreff entsprechend.
 - `outreach-copy` → Mail 2 bis 4: nach „Hallo …,“ klein weiter, auch in der Sie-Form („da ich bisher nichts gehört habe“); ListM8 setzt das erste Funktionswort selbst klein.
 - `outreach-copy` → Mail 3: Beleg wörtlich wie angegeben, kein „bis zu“, das nicht in der Angabe steht (Förderquoten der Karte D bleiben „bis zu“).
 - `verify-agent` → Die Marke `gleicher_gegenstand` gilt vorerst nicht als Befund (wie in der Review von ListM8 ausgeblendet, bis die Regel geschärft ist).
@@ -669,7 +669,7 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 ## 2026-10-23 – outreach 0.3.41
 
 **outreach** (gleichauf mit dem ListM8-Server)
-- `outreach-research`, `lead-agent` → Quelle im Bericht ist die Seite oder Plattform (URL, Impressum, Google-Profil, Import), nie ein Arbeitsschritt wie „Vorqualifizierung“ oder „Recherche“. Grund: Im Gegencheck vom 23.10. nannte ein Modell in 10 von 15 Berichten „Vorqualifizierung“ als Quelle.
+- `outreach-research`, `lead-agent` → Quelle im Bericht ist die Seite oder Plattform (URL, Impressum, Google-Profil, Import), nie ein Arbeitsschritt wie „Vorqualifizierung“ oder „Recherche“. Grund: „Vorqualifizierung“ stand zu oft als Quelle im Bericht.
 
 ## 2026-10-23 – outreach 0.3.40
 
@@ -680,13 +680,13 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 ## 2026-10-23 – outreach 0.3.39
 
 **outreach** (gleichauf mit dem ListM8-Server: Reaktionsliste nach Antwortdaten)
-- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent` → Die Reaktion im Intro-Schluss nutzt die fünf Formen mit den besten Antwortquoten im Prod-Dump vom 23.10.2026 (725 kontaktierte Intros): „das fand ich richtig schön“ (13,0 %), „das ist mir direkt hängen geblieben“ (9,6 %), „das hat mir gut gefallen“ (8,9 %), „das fand ich richtig sympathisch“ (8,2 %), „das hat mich angesprochen“ (6,1 %). „schöne Idee“ und „schöner Ansatz“ sind raus, ebenso die ungetesteten Formen. „richtig“ in einer Reaktion ist erlaubt, Übertreibung und Floskeln nicht.
+- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent` → Die Reaktion im Intro-Schluss nutzt fünf bewährte Formen: „das fand ich richtig schön“, „das ist mir direkt hängen geblieben“, „das hat mir gut gefallen“, „das fand ich richtig sympathisch“, „das hat mich angesprochen“. „schöne Idee“ und „schöner Ansatz“ sind raus, ebenso die ungetesteten Formen. „richtig“ in einer Reaktion ist erlaubt, Übertreibung und Floskeln nicht.
 - `verify-agent` → Hinweis bei übertriebener Reaktion oder „sympathisch“/„schön“ hinter einer Bewertungszahl, nicht mehr bei „richtig“.
 
 ## 2026-10-23 – outreach 0.3.38
 
 **outreach** (gleichauf mit dem ListM8-Server: Reaktion vor Würdigung)
-- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-generate`, `outreach-verify` → Neue Rangfolge im Intro-Schluss: 1) kein Schluss, wenn das Detail selbst ein Lob ist (Kundenstimme, Auszeichnung, Bewertungslob) oder der feste Folgesatz lobt; 2) sonst eine kurze, schlichte Reaktion in der Vergangenheit am Detail („das ist mir direkt aufgefallen“, „das fand ich direkt spannend“), je Lead wechselnd; 3) eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem, nie im Gutachten-Ton und nie als „das zeigt, wie …“. Grund: In den Blindtests vom 23.10. geriet die Würdigung in 18 von 77 Mails zum Gutachten oder wiederholte das Detail, Reaktionen wurden kaum bemängelt.
+- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-generate`, `outreach-verify` → Neue Rangfolge im Intro-Schluss: 1) kein Schluss, wenn das Detail selbst ein Lob ist (Kundenstimme, Auszeichnung, Bewertungslob) oder der feste Folgesatz lobt; 2) sonst eine kurze, schlichte Reaktion in der Vergangenheit am Detail („das ist mir direkt aufgefallen“, „das fand ich direkt spannend“), je Lead wechselnd; 3) eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem, nie im Gutachten-Ton und nie als „das zeigt, wie …“. Grund: Die Würdigung klang zu oft wie ein Gutachten oder wiederholte das Detail.
 - `verify-agent` → Ein fehlender Schluss ist kein Befund mehr; Folgerung im Gutachten-Ton ist einer, eine gesteigerte Reaktion ein Hinweis. Derselbe Reaktionssatz in fast allen Mails einer Kampagne ist ein systematischer Befund.
 - `copy-lehre` → Beispiele ohne Schluss oder mit Reaktion, Würdigung und Superlativ nur als Ausnahme, Gegenbeispiel mit dem Herrenstudio.
 
@@ -694,12 +694,12 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 
 **outreach** (gleichauf mit dem ListM8-Server: Kern-Passung vor dem offenen Vorfilter)
 - `lead-agent` → Ein Kerngeschäft außerhalb des Zielkunden ist `not_qualified`, auch ohne Disqualifier der Liste; eine einzelne Zusatzleistung oder thematische Nähe ist keine Überschneidung.
-- `outreach-campaign` (Referenz Qualifizierung) → Der „Passt, wenn …"-Satz nennt ein Merkmal der Zielbranche, nie eines, das jede Nachbarbranche erfüllt; „Ablehnung nur mit konkret benanntem Disqualifier" schützt nur Grenzfälle der Zielbranche. Grund: Im Blindtest vom 23.10. gingen 18 von 77 Mails an unpassende Leads (Massagepraxen, Hotels, Tantra-Massage, proktologische Praxis).
+- `outreach-campaign` (Referenz Qualifizierung) → Der „Passt, wenn …"-Satz nennt ein Merkmal der Zielbranche, nie eines, das jede Nachbarbranche erfüllt; „Ablehnung nur mit konkret benanntem Disqualifier" schützt nur Grenzfälle der Zielbranche. Grund: Sonst bekommen unpassende Betriebe Mails.
 
 ## 2026-10-23 – outreach 0.3.36
 
 **outreach** (gleichauf mit dem ListM8-Server: Recherche-Bericht in Kundensprache)
-- `outreach-research`, `lead-agent` → Der Bericht enthält nur Ergebnisse über die Firma in Alltagssprache. Regeln aus `anchorRules`, `campaignFrame` und `researchTier` stehen weder mit Namen noch mit Inhalt darin: keine Schwellen, keine Abwägung, ob ein Anker trägt, keine Abhakliste der Ausschlussgründe (stattdessen die Tatsache über den Betrieb), kein Seitenbudget, keine Recherche-Stufe, keine Herkunft „aus der Vorqualifizierung“, kein Prüfstatus von Adressen, keine Suchvorlagen. Grund: Im Blindtest mit fünf Modellen stand Arbeitssprache in 49 von 80 Berichten.
+- `outreach-research`, `lead-agent` → Der Bericht enthält nur Ergebnisse über die Firma in Alltagssprache. Regeln aus `anchorRules`, `campaignFrame` und `researchTier` stehen weder mit Namen noch mit Inhalt darin: keine Schwellen, keine Abwägung, ob ein Anker trägt, keine Abhakliste der Ausschlussgründe (stattdessen die Tatsache über den Betrieb), kein Seitenbudget, keine Recherche-Stufe, keine Herkunft „aus der Vorqualifizierung“, kein Prüfstatus von Adressen, keine Suchvorlagen. Grund: In den Berichten stand zu oft Arbeitssprache.
 
 ## 2026-10-23 – outreach 0.3.35
 
@@ -725,13 +725,13 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 ## 2026-10-17 – outreach 0.3.32
 
 **outreach** (gleichauf mit dem ListM8-Server: der Schluss im Intro ist keine Pflicht mehr)
-- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-verify`, `outreach-generate` → Ein Lob aus Bewertungstexten trägt das Intro allein; ein Schluss, der das Lob nur wiederholt, fällt weg, und neben einem lobenden festen Folgesatz wird nie zweimal gelobt. Ein neutrales Faktum und eine Bewertungszahl bekommen weiter einen kurzen Schluss. Grund: Bei der einzigen Kampagne mit Antwortdaten kamen alle Interessenten aus Intros ohne Schluss.
+- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-verify`, `outreach-generate` → Ein Lob aus Bewertungstexten trägt das Intro allein; ein Schluss, der das Lob nur wiederholt, fällt weg, und neben einem lobenden festen Folgesatz wird nie zweimal gelobt. Ein neutrales Faktum und eine Bewertungszahl bekommen weiter einen kurzen Schluss.
 - Die Reaktion aus dem Block `SCHLUSS DES OPENERS` ist ein Vorschlag, keine Vorgabe. `verify-agent`: fehlender Schluss hinter Kundenlob ist kein Befund, doppeltes Lob ein Hinweis.
 - `copy-lehre` → Beispiel zur Bewertungszahl schließt mit einer Reaktion statt mit einem Nutzen (Widerspruch zur Server-Regel behoben).
 
-## 2026-10-15 – outreach 0.3.32
+### Vom 2026-10-15, mit 0.3.32 ausgeliefert
 
-**outreach** (Kundenfall 15.10.2026: Claude lehnte eine Prompt-Änderung über den MCP ab)
+**outreach** (Claude lehnte eine Prompt-Änderung über den MCP ab)
 - `outreach-campaign` → Einen Variablen-Prompt ändert `update_ai_variable` (ListM8-MCP 2.4.0) ohne Export und Voll-Blueprint. Die Warnung, `edit_campaign` lösche alle erzeugten Werte, ist ersetzt: Der Server gleicht Variablen seit August 2026 per Name ab, Werte bleiben. Rückfrage bleibt Pflicht, bevor schon erzeugte Leads neu generiert werden.
 - `outreach-launch`, `outreach-generate`, `outreach-verify`, `outreach-copy` (Copy-Lehre) → nennen `update_ai_variable` für Prompt-Änderungen und korrigieren dieselbe Löschwarnung.
 
@@ -740,7 +740,7 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` eine ältere Version, kennt der Server noch keine Credits; dafür steht in `outreach-pipeline` genau ein Satz.
 
 **outreach** (Credits zum festen Preis, Angebot vor dem Lauf, Account-Limit)
-- `outreach-pipeline` → Server-Lauf mit Credits zum festen Preis je Lead statt OpenRouter-Guthaben: einmal je Lauf `get_credit_balance` (`billing_mode`, `available`, `purchase`), dann Pflicht-Angebot `quote_lead_run` (Preis je Lead, aussortierter Lead, `max_credits`, Leads ohne Arbeit, Kappung) und Start mit `quote_hash` nach Zustimmung. Lauf-Budget nur noch `budget_percent` (Anteil am verfügbaren Guthaben); `budget_usd` ist veraltet und wird vom Server ignoriert. BYOK-Konten (eigener OpenRouter-Key): keine Preise, kein Lauf-Budget, kein Nachkauf. Preise nur als Beispiel im Standardmodell (Basis 0,75, Smart 1, Deep 2, aussortiert 0,25), verbindlich ist das Angebot.
+- `outreach-pipeline` → Server-Lauf mit Credits zum festen Preis je Lead statt OpenRouter-Guthaben: einmal je Lauf `get_credit_balance` (`billing_mode`, `available`, `purchase`), dann Pflicht-Angebot `quote_lead_run` (Preis je Lead, aussortierter Lead, `max_credits`, Leads ohne Arbeit, Kappung) und Start mit `quote_hash` nach Zustimmung. Lauf-Budget nur noch `budget_percent` (Anteil am verfügbaren Guthaben); `budget_usd` wurde in dieser Version vom Server ignoriert, heute begrenzt es Läufe mit eigenem KI-Schlüssel. BYOK-Konten (eigener OpenRouter-Key): keine Preise, kein Nachkauf. Preise nur als Beispiel im Standardmodell (Basis 0,75, Smart 1, Deep 2, aussortiert 0,25), verbindlich ist das Angebot.
 - `outreach-pipeline` → neue Startfehler als Tabelle: `price_changed`, `model_not_priced`, `effort_not_priced`, `model_missing`, `credits_exhausted`, `limit_reached` (auch ohne aktives Abo), `run_not_startable`. Neuer Endzustand `credits_exhausted`: Nachkauf nur bei `purchase.allowed` (Link `purchase.app_url`), danach `resume_lead_run` für denselben Lauf; `billing_mode_changed` heißt neuer Lauf. `budget_exhausted` meint nur noch das Lauf-Budget aus `budget_percent`. Abbruch: laufende Stufen buchen ihren eingefrorenen Festpreis. Bericht nennt gebuchte Credits und das Guthaben danach, bei BYOK das eigene OpenRouter-Konto, im Abo „keine Credits“.
 - `outreach` → Fragen zu Guthaben, Credits, Limits, freien Plätzen und Nachkauf beantwortet ein Aufruf von `get_credit_balance` (`account`, `by_origin`, `purchase`); kein Nachkauf, wenn `purchase.allowed` false ist; Jahresabo wechselt erst nach Laufzeitende auf monatlich.
 - `outreach-setup` → nach der Verbindung `ping` (Version) und `get_credit_balance` (Abrechnungsmodus, verfügbare Credits, Leads im Account, fehlendes Abo); ein eigener OpenRouter-Key nur bei BYOK.
@@ -873,7 +873,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 **outreach** (Gleichstand mit den Server-Regeln zu Anrede und Zuschreibung)
 - `outreach-copy`, `copy-lehre`, `outreach-verify`, `verify-agent`: Die Person wird nie mit ihr/euch angesprochen, Tatsachen über einen Betrieb mit mehreren Personen dürfen aber mit ihr/euer stehen („dass ihr nach ISO 9001 zertifiziert seid“). Firmenleistungen gehören dem Betrieb, „du hast …“ nur bei eigener Leistung, Ein-Personen-Betrieb oder Personenmarke; kein du/ihr-Wechsel im selben Satz. Verify wertet „dass ihr … habt“ nicht mehr als Fehler.
-- `outreach-copy`: Anrede bei Adressen nur mit Nachnamen (instagram.leitner@) und bei weiteren allgemeinen Adressen (hello@, partnership@, business@, kooperation@ u. a.); Personenmarken und Ein-Personen-Betriebe immer mit Vornamen, auch hinter einer allgemeinen Adresse.
+- `outreach-copy`: Anrede bei Adressen nur mit Nachnamen (instagram.nachname@) und bei weiteren allgemeinen Adressen (hello@, partnership@, business@, kooperation@ u. a.); Personenmarken und Ein-Personen-Betriebe immer mit Vornamen, auch hinter einer allgemeinen Adresse.
 
 ## 2026-10-08 – outreach Arbeitsstand 0.3.23 (unveröffentlicht, ausgeliefert mit 0.3.28)
 
@@ -908,7 +908,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-05 – outreach 0.3.19
 
-**outreach** (freigegebener Staging-Lead mit „die Preise sind fair“ im Opener)
+**outreach** („die Preise sind fair“ im Opener)
 - `outreach-copy` → Heikles ist nie Aufhänger, auch nicht als Teil eines Bewertungslobs: Preis, „günstig“, persönliche Merkmale oder Familie von Rezensierenden, Gesundheitsdetails, negative Zitatwörter. Die Regel stand schon im Server, fehlte aber im Plugin.
 - `outreach-copy` → Ein Bewertungsanker beginnt mit einem Einstieg, der die Quelle nennt („ich hab mir deine Bewertungen angeschaut, und …“), nicht mit einem nackten „jemand schreibt …“.
 - `verify-agent` → prüft beides und lehnt mit `art=text` ab.
@@ -923,20 +923,20 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-05 – outreach 0.3.17
 
-**outreach** (Gegenprüfung nach dem Nachbessern auf drei Staging-Kampagnen)
+**outreach** (Gegenprüfung nach dem Nachbessern)
 - `outreach-copy`, `verify-agent` → Zuschreibung einheitlich mit den Server-Regeln: Lob für eine andere Person ist erlaubt, wenn das Intro sie beim Namen nennt. Ein Fehler ist es, wenn es der angeschriebenen Person gilt oder eine Bewertung jemanden ohne Namen meint („die Zahnärztin“), obwohl der Betrieb mehrere hat; dann gilt das Lob dem Betrieb („in deiner Praxis“). Der `verify-agent` hatte vorher auch namentlich genanntes Lob abgelehnt.
 - `lead-agent` → Nachbessern bei schwacher Recherche: Meldet die Recherche „kein starker Anker“, liest er erst die Bewertungsquellen selbst und sucht ein konkretes Lob (zwei Bewertungen oder eine aktuelle), bevor er den Fallback nimmt. Im Lauf hatten drei nachgebesserte Intros einen schwachen Fund zum Lob gemacht und die Gegenprüfung nicht bestanden; die Nachrecherche in den Bewertungen fand dann wärmere, belegte Anker.
 
 ## 2026-10-05 – outreach 0.3.16
 
-**outreach** (Verify über 26 Leads auf drei Staging-Kampagnen: 18 frei, 7 Hinweise, 1 Ablehnung; sechs der acht Befunde waren ohne Nutzer behebbar)
+**outreach** (nach einem Prüftest)
 - `outreach-verify` → neue Phase „Nachbessern“: Ablehnungen und Hinweise der Art `text`, `recherche` oder `adresse` gehen nicht mehr an den Nutzer, sondern an je einen `lead-agent` im Abo. Er schreibt eine neue Version, recherchiert die offene Frage gezielt nach oder stellt die Versandadresse auf die belegte um. Danach prüft ein neuer `verify-agent` gegen; wer schreibt, gibt nie selbst frei. Eine Runde je Lead, systematische Befunde (ab drei Leads) werden weiter an der Ursache behoben. An den Nutzer gehen nur `fit` und `recht` und was nach einer Runde offen bleibt.
 - `verify-agent` → jedes Urteil nennt die Art des Befunds (`art=text|recherche|adresse|fit|recht`), bei `recherche` die offene Frage, bei `adresse` die belegte bessere Adresse.
 - `lead-agent` → Auftrag „Nachbessern: art=…, Befund: …“ ändert nur die betroffenen Variablen, ergänzt die Recherche um einen Abschnitt „Nachrecherche“, ohne etwas zu streichen, und stellt die Versandadresse per `switch_primary_email` um. Neue Antwortzeilen `NACHGEBESSERT` und `UNVERÄNDERT`.
 
 ## 2026-10-04 – outreach 0.3.15
 
-**outreach** (Verify-Lauf über 49 Leads auf 1081)
+**outreach** (nach einem größeren Prüflauf)
 - `outreach-verify` → Standard ist eine Stichprobe von 10 Leads (neue Kampagne, nach Änderungen, vor dem ersten Export) statt einer Vollprüfung. Systematische Funde werden an der Ursache behoben und die betroffenen Leads neu generiert; Vollprüfung nur auf ausdrücklichen Wunsch. Der Rest wird nach bestandener Stichprobe nur auf Bestätigung freigegeben (App oder `approve_lead_variables` ohne Prüf-Agenten). Im Lauf kamen rund 80 % der Funde aus zwei systematischen Ursachen.
 - `outreach-pipeline`, `outreach-generate`: empfehlen nach dem Generieren die Stichprobe statt einer Vollprüfung.
 - `verify-agent`: Routing-Abwägungen (Fall B oder C, eine Alternative weniger) sind kein Hinweis mehr, solange der Text zum gewählten Fall passt.
@@ -955,7 +955,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-04 – outreach 0.3.12
 
-**outreach** (Verify-Test auf Kampagne 1081, 19 Urteile)
+**outreach** (nach einem Prüftest)
 - `lead-agent` → Anrede: Der `hallo`-Prompt der Kampagne entscheidet auch, wer bei einer Sammeladresse angesprochen wird. Verlangt er dort eine Team-Anrede, gilt sie, selbst wenn der Entscheider bekannt ist; die eingebaute Regel „bei info@ der Entscheider“ greift nur, wenn der Prompt nichts dazu sagt. Im Test hatten sechs Mails einen Vornamen an einer Sammeladresse, obwohl die Kampagne Team-Anrede vorgibt.
 - `verify-agent`: hält die gespeicherte `bestEmail` gegen die Adress-Hinweise der Recherche (ungültig markierte Adresse → `hinweis`); bei einer offenen Abwägung nie `freigeben`, sondern `hinweis`, gleiche Fälle bekommen das gleiche Urteil.
 
@@ -968,7 +968,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 ## 2026-10-04 – outreach 0.3.10
 
 **outreach**
-- `lead-agent` → Datenprüfung: Nach `get_lead_data` prüft der Agent, dass `lead.id` und `campaign.id` seinem Auftrag entsprechen. Claude Code legt große Antworten als Datei mit Millisekunden-Zeitstempel im gemeinsamen Sitzungsordner ab; zwei parallele Agents können sich diese Datei überschreiben (im 50er-Lauf auf 1081 einmal passiert, der Agent hat es bemerkt und nichts geschrieben). Bei falscher ID ruft er erneut ab und schreibt im Zweifel nichts.
+- `lead-agent` → Datenprüfung: Nach `get_lead_data` prüft der Agent, dass `lead.id` und `campaign.id` seinem Auftrag entsprechen. Claude Code legt große Antworten als Datei mit Millisekunden-Zeitstempel im gemeinsamen Sitzungsordner ab; zwei parallele Agents können sich diese Datei überschreiben (in einem Testlauf einmal passiert, der Agent hat es bemerkt und nichts geschrieben). Bei falscher ID ruft er erneut ab und schreibt im Zweifel nichts.
 - `lead-agent` → Stufen: Ohne ausdrückliche Stufennennung laufen immer alle Stufen. Ein Hinweis zur Anrede („speichere alle drei Variablen“) hatte drei Agents dazu gebracht, die Qualifizierung zu überspringen.
 
 ## 2026-10-04 – outreach 0.3.9
@@ -980,7 +980,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 **outreach**
 - `outreach-pipeline`, `outreach-qualify`, `outreach-research`, `outreach-generate` → Abo-Lauf: Nach dem Bericht werden die angemeldeten Phasen immer mit `outreach_progress(action="end")` geschlossen. Leads ohne Schreibaufruf (Recherche schon vorhanden und Mail wegen Fremdadresse übersprungen) hielten das Band sonst als laufend.
-- `lead-agent` → Recherche: Vor Schritt 3 prüft der Agent `research.text` in `get_lead_data` (auch wenn die Antwort als Datei kommt). Steht dort schon ein Text, schreibt er weder Recherche noch `bestEmail`, `decisionMaker` oder `contactRecommendation`. Im 50er-Lauf auf Kampagne 2274 hatten zwei Agents eine vorhandene Recherche übersehen und überschrieben.
+- `lead-agent` → Recherche: Vor Schritt 3 prüft der Agent `research.text` in `get_lead_data` (auch wenn die Antwort als Datei kommt). Steht dort schon ein Text, schreibt er weder Recherche noch `bestEmail`, `decisionMaker` oder `contactRecommendation`. In einem Testlauf hatten zwei Agents eine vorhandene Recherche übersehen und überschrieben.
 
 ## 2026-10-04 – outreach 0.3.7
 
