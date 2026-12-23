@@ -169,8 +169,12 @@ als Abo-Lauf. Dort kostet die KI keine Credits, eingeschaltete bezahlte Power-up
 Ein misslungener Test-Import ist kein Dauerschaden:
 
 ```
-delete_list(list_id=<id>, delete_leads=true, confirm_delete=true)
+delete_list(list_id=<id>, delete_leads=true)                        # ab MCP 4.122.0 eine Vorschau, löscht keine Leads
+delete_list(list_id=<id>, delete_leads=true, confirm_delete=true)   # erst nach dem Ja des Nutzers
 ```
+
+Nach dem ersten Aufruf die Zahlen zeigen (`leads`, `deletable`, `kept`) und fragen. Ältere Server antworten dort mit
+`confirmation_required`: dann die Zahl der Leads aus `get_list` nennen. Eine leere Liste ist nach dem ersten Aufruf schon weg.
 
 Gelöscht werden nur nie kontaktierte Leads ohne Kampagne und ohne andere Liste — alles andere wird
 entkoppelt und gemeldet. Das gibt auch die Plätze im Lead-Limit sofort wieder frei; schon gebuchte

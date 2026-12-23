@@ -425,8 +425,10 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
 ## Aufräumen
 
 `delete_list(list_id, delete_leads=false, confirm_delete=false)` entfernt standardmäßig nur die
-Gruppierung, alle Leads bleiben. Mit `delete_leads=true` (verlangt `confirm_delete=true`, sonst
-`confirmation_required`) werden zusätzlich nur Leads gelöscht, die nie kontaktiert wurden, in keiner
+Gruppierung, alle Leads bleiben. Mit `delete_leads=true` erst ohne `confirm_delete`
+aufrufen: Ab MCP 4.122.0 kommt eine Vorschau (`status: preview`, `leads`, `deletable`, `kept`), und gelöscht wird nichts.
+Nur eine leere Liste ist dann sofort weg. Ältere Server antworten mit `confirmation_required` ohne Zahlen: dann `total`
+aus `get_list` nennen. Erst nach einem ausdrücklichen Ja mit `confirm_delete=true` wiederholen. Zusätzlich werden dann nur Leads gelöscht, die nie kontaktiert wurden, in keiner
 Kampagne und in keiner anderen Liste sind, ab MCP 4.16.0 (laut `ping`) außerdem ohne laufenden Job und
 ohne offene E-Mail-Suche; alle übrigen werden nur gelöst. Ab 4.16.0 bricht der Aufruf mit
 `lead_mutation_busy` ab, wenn gerade eine andere Änderung an den Leads läuft (etwa ein Import): kurz
