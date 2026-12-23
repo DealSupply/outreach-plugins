@@ -51,7 +51,7 @@ class Skill(unittest.TestCase):
         stellen = [text.index(f'## Schritt {n}:') for n in range(9)]
         self.assertEqual(stellen, sorted(stellen))
         for regel in ('Kein bezahlter Schritt ohne Ja', 'Erst proben, dann die Menge', 'Gefunden ist nicht bestätigt',
-                      'Kein passendes Rezept?', 'Trägt kein Weg'):
+                      'Keine Quelle, keine Liste'):
             self.assertIn(regel, text)
 
     def test_erste_seite_ist_ohne_vorwissen_lesbar(self):
@@ -179,7 +179,13 @@ class Skill(unittest.TestCase):
             self.assertNotRegex(text, r'im Abo-Lauf keine Credits|kostet keine Stufe Credits|der Lauf keine Credits kostet')
             self.assertIn('können Credits kosten', text)
 
+    def test_ohne_tabelle_bleiben_gesperrte_draussen_und_nichts_wird_geloescht(self):
+        uebergabe = skill('outreach-data').split('## Schritt 8:')[1]
+        self.assertIn('nie `delete_leads`', uebergabe)
+        self.assertIn('`export_leads` ohne Leads mit `do_not_contact`', uebergabe)
+
     def test_personensuche_nennt_kosten_vor_dem_zaehlen(self):
+        self.assertIn('auch `quote_people_import`', skill('outreach-data'))
         for feld in ('get_people_search', 'search_cost.per_call', 'max_per_search', 'account.free_slots'):
             self.assertIn(feld, skill('outreach-data'))
         for name in ('outreach', 'outreach-personensuche'):
@@ -272,7 +278,7 @@ class Anrufliste(unittest.TestCase):
         text = skill('outreach-data')
         self.assertIn('**Erst prüfen, dann empfehlen.**', text.split('## Schritt 0')[0])
         kosten = text.split('## Schritt 4:')[1].split('## Schritt 5:')[0]
-        for wort in ('**Ein Ja für alles:**', 'auch den Auftrag fürs Lesen', 'ohne noch einmal zu fragen', 'nur, wenn etwas dazukommt oder teurer wird'):
+        for wort in ('**Ein Ja für alles:**', 'auch den Auftrag fürs Lesen', 'ohne noch einmal zu fragen', 'nur, wenn etwas dazukommt oder teurer wird', 'nennst du mit einem Höchstbetrag dazu'):
             self.assertIn(wort, kosten)
 
     def test_pausierte_suche_heisst_nicht_fertig(self):

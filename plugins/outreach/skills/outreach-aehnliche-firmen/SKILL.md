@@ -28,6 +28,8 @@ DealSupply sucht zu guten Leads Firmen, die ihnen ähneln, in Deutschland, Öste
 
 **Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig ist nur `import_similar_companies`. Alles andere in diesem Skill kostet nichts.
 
+**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
+
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Ein Ja von früher im Gespräch gilt nicht für ein neues Angebot.
 - Ändert sich etwas (Quelle, Auswahl der Firmen, Ziel, Kürzung auf freie Plätze), gibt es ein neues Angebot und eine neue Zustimmung.
 - Preise nie aus dem Gedächtnis nennen. Die Zahlen kommen aus dem Angebot.

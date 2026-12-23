@@ -1,6 +1,6 @@
 ---
 name: outreach-leads-finden
-description: Use when user says "Leads finden", "neue Leads suchen", "lokale Betriebe finden", "Betriebe auf Google Maps suchen", "Maps-Suche", "Branche und Gebiet", "Friseure in Freiburg finden", "Handwerker im Umkreis", "Suche fortsetzen", "weitersuchen", "weitere Gebiete suchen", "Stand der Suche", "Suche abbrechen", "Leads der Suche in eine Kampagne", "Betriebe ohne Website", "Signal-Suche", "Firmen, die gerade einstellen", "Firmen, die gerade werben", or wants to run one local search. Will der Nutzer anrufen oder eine geprüfte Liste: zuerst outreach-data. Findet neue Leads über Google Maps direkt in DealSupply (quote_prospect_search, start_prospect_search): Branche und Gebiet aus dem Katalog, Angebot zeigen, Ja abwarten, starten, Stand abfragen, an eine Kampagne übergeben. Dazu Betriebe ohne eigene Website (only_without_website) und Signal-Suchen nach Firmen mit aktuellem Anlass (quote_signal_search, start_signal_search), wo der Server sie anbietet.
+description: Use when user says "Leads finden", "neue Leads suchen", "Betriebe auf Google Maps suchen", "Maps-Suche", "Branche und Gebiet", "Suche fortsetzen", "weitersuchen", "weitere Gebiete suchen", "Stand der Suche", "Suche abbrechen", "Leads der Suche in eine Kampagne", "Betriebe ohne Website", "Signal-Suche", "Firmen, die gerade einstellen", "Firmen, die gerade werben", or wants to run one local search. Sucht der Nutzer passende Betriebe („Friseure in Freiburg“, „Handwerker im Umkreis“) oder will er anrufen: zuerst outreach-data. Findet neue Leads über Google Maps direkt in DealSupply (quote_prospect_search, start_prospect_search): Branche und Gebiet aus dem Katalog, Angebot zeigen, Ja abwarten, starten, Stand abfragen, an eine Kampagne übergeben. Dazu Betriebe ohne eigene Website (only_without_website) und Signal-Suchen nach Firmen mit aktuellem Anlass (quote_signal_search, start_signal_search), wo der Server sie anbietet.
 ---
 
 # Leads finden: neue Betriebe über Google Maps
@@ -20,6 +20,8 @@ DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutsc
 ## Die eine Regel
 
 **Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind `start_prospect_search`, der zweite Schritt von `resume_prospect_search` (mit `quote_hash`) und `start_signal_search`. Alles andere in diesem Skill kostet nichts.
+
+**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
 
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Ein Ja von früher im Gespräch gilt nicht für ein neues Angebot.
 - Ändert sich etwas (Branche, Gebiet, Budget, Rezensionen, Filter), gibt es ein neues Angebot und eine neue Zustimmung.

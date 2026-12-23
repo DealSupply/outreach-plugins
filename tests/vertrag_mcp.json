@@ -149,6 +149,10 @@
    "eingaben": ["search_id", "count"],
    "pflicht": ["search_id"]
   },
+  "quote_people_import": {
+   "eingaben": ["search_id", "count", "deselected", "website_only", "list_id", "list_name", "campaign_id", "new_campaign_name"],
+   "pflicht": ["search_id"]
+  },
   "quote_phone_search": {
    "eingaben": ["campaign_id", "lead_ids"],
    "pflicht": ["campaign_id"]
