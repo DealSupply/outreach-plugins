@@ -132,7 +132,20 @@ class SperrlisteTest(unittest.TestCase):
                                            "--zusatz", "gmail.com")
         self.assertEqual(blocked, ["arzt@hin.ch", "x@proton.me"])
         self.assertEqual([r["email"] for r in kept], ["andere@hin.ch", "andere@gmail.com"])
-        self.assertIn("gmail.com ist ein Anbieter", result.stderr)
+        self.assertIn("gmail.com teilen sich viele", result.stderr)
+
+    def test_a_platform_link_never_blocks_the_platform(self) -> None:
+        blocked, kept, result = self.block("email,website\n,https://linktr.ee/kunde\n,https://kunde-c.jimdofree.com\n",
+                                           "email,website\na@neu.de,https://linktr.ee/neu\nb@neu.de,https://neu.jimdofree.com\n"
+                                           "c@neu.de,https://kunde-c.jimdofree.com\n")
+        self.assertEqual(blocked, ["kunde-c.jimdofree.com"])
+        self.assertEqual([r["email"] for r in kept], ["a@neu.de", "b@neu.de"])
+        self.assertIn("NICHT gesperrt", result.stderr)
+
+    def test_a_known_subdomain_blocks_the_company(self) -> None:
+        _, kept, _ = self.block("website\nhttps://shop.kunde-d.de\n",
+                                "email,website\ninfo@kunde-d.de,\n,https://kunde-d.de\nneu@neu.de,\n")
+        self.assertEqual([r["email"] for r in kept], ["neu@neu.de"])
 
     def test_left_out_entries_are_named(self) -> None:
         _, kept, result = self.block("name,email,linkedin_url\nA,info@kunde-a.de,\nB,,https://linkedin.com/company/b\n",

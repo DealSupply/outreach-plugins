@@ -156,9 +156,18 @@ class DedupTest(unittest.TestCase):
         self.assertIn("do_not_contact entfernt: 1", result.stdout)
 
     def test_profile_links_do_not_stand_for_the_company(self) -> None:
-        index = {"index": [{"e": "", "d": "instagram.com", "s": "do_not_contact"}]}
-        kept, _ = run_raw("email,instagram_url\nneu@neu.de,https://instagram.com/neu\n", index)
-        self.assertEqual(len(kept), 1)
+        index = {"index": [{"e": "", "d": "instagram.com", "s": "do_not_contact"},
+                           {"e": "x@x.de", "d": "linktr.ee", "s": "do_not_contact"}]}
+        for text in ("email,instagram_url\nneu@neu.de,https://instagram.com/neu\n",
+                     "email,website\nneu@neu.de,https://www.instagram.com/neu\nzwei@zwei.de,https://linktr.ee/zwei\n"):
+            kept, result = run_raw(text, index)
+            self.assertEqual(len(kept), text.count("\n") - 1)
+            self.assertIn("1 gesperrte Leads haben nur einen Profil-Link", result.stderr)
+
+    def test_every_address_column_counts(self) -> None:
+        kept, _ = run_raw("email,E-Mail 2,website,Homepage\nok@neu.de,info@gesperrt.de,,\n"
+                          "ok@neu.de,,https://neu.de,https://gesperrt.de\nneu@neu.de,,https://neu.de,\n")
+        self.assertEqual([r["email"] for r in kept], ["neu@neu.de"])
 
     def test_incomplete_index_is_named(self) -> None:
         _, result = run_raw("email\nneu@neu.de\n", {**INDEX, "total": 10250, "remaining": 250})
@@ -170,7 +179,7 @@ class DedupTest(unittest.TestCase):
         kept, result = run_raw("email,website,company\n,,Ohne alles\n", {"index": []})
         self.assertEqual(len(kept), 1)
         self.assertIn("nichts abgeglichen", result.stderr)
-        self.assertIn("1 Zeilen ohne Adresse und ohne Website", result.stderr)
+        self.assertIn("1 Zeilen ohne Adresse und ohne eigene Website", result.stderr)
 
 
 if __name__ == "__main__":

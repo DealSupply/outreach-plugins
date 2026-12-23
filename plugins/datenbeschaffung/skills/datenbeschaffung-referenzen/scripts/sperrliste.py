@@ -12,19 +12,21 @@ CRM-Exporte (CSV mit beliebigen Spalten) und baut daraus:
                Firma), private Postfächer (gmail.com, gmx.de, …) bleiben als einzelne Adresse.
   --in/--out   die eigene Lead-Liste ohne gesperrte Zeilen: gesperrt ist eine Zeile, deren Adresse
                gesperrt ist oder deren Website- bzw. Adress-Domain eine gesperrte Domain ist
-               (auch als Subdomain: filiale.kunde.de trifft kunde.de).
+               (auch als Subdomain: filiale.kunde.de trifft kunde.de, und umgekehrt).
 
 Spalten erkennt das Skript in beiden Dateien am Namen (E-Mail: email, e-mail, mail; Website: web,
 url, domain, homepage, internet), Komma, Semikolon und Tabulator als Trennzeichen von selbst.
 --email-spalten/--domain-spalten überschreiben die Namen für die CRM-Exporte. Mehrere Adressen oder
 Websites in einer Zelle werden getrennt, ein Treffer sperrt die ganze Zeile. Was sich nicht prüfen
-oder sperren lässt, nennt das Skript als WARNUNG. Fehlen Adresse und Website ganz, bricht es ab.
+oder sperren lässt, nennt das Skript als WARNUNG. Profil-Links (Instagram, Linktree, Portale aus
+plattform-hosts.md) stehen nie für eine Firma. Fehlen Adresse und Website ganz, bricht es ab.
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import io
+import pathlib
 import re
 import sys
 from urllib.parse import urlparse
@@ -44,14 +46,35 @@ FREEMAIL = {"gmail.com", "googlemail.com", "gmx.de", "gmx.net", "gmx.at", "gmx.c
             "kabsi.at", "liwest.at", "utanet.at", "mail.ru", "inbox.ru", "list.ru", "bk.ru",
             "rambler.ru", "yandex.ru", "yandex.com", "ya.ru", "ukr.net", "seznam.cz", "wp.pl",
             "o2.pl", "onet.pl", "interia.pl", "hin.ch"}
-# Profil- und CRM-Links in einer URL-Spalte sind keine Firmen-Domain.
-NOT_A_COMPANY = {"linkedin.com", "xing.com", "instagram.com", "facebook.com", "twitter.com", "x.com",
-                 "youtube.com", "tiktok.com", "google.com", "close.com", "hubspot.com", "pipedrive.com"}
+# Links ins eigene CRM sind keine Firmen-Domain.
+CRM_HOSTS = {"close.com", "hubspot.com", "pipedrive.com"}
 EMAIL_HEADERS = ("email", "e-mail", "e_mail", "mail")
 DOMAIN_HEADERS = ("web", "homepage", "url", "domain", "internet")
 ADDRESS = re.compile(r"[^\s,;:|<>()\"']+@[^\s,;:|<>()\"']+\.[^\W\d_][\w-]+", re.I)
 HOST = re.compile(r"^[\w.-]+\.[^\W\d_][\w-]+$")
 
+
+def load_shared() -> tuple[set[str], set[str], set[str]]:
+    """Plattformen, Marken und Baukästen aus references/plattform-hosts.md: ein Link dorthin ist keine Firma."""
+    path = pathlib.Path(__file__).resolve().parent.parent / "references/plattform-hosts.md"
+    hosts, brands, builders, target = set(), set(), set(), None
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if line.startswith("## "):
+            head = line.lower()
+            target = hosts if "profil" in head else brands if "marken" in head else builders if "baukäst" in head else None
+        elif line.startswith("- ") and target is not None:
+            target.add(line[2:].strip().lower())
+    return hosts, brands, builders
+
+
+SHARED_HOSTS, SHARED_BRANDS, SHARED_BUILDERS = load_shared()
+
+
+def is_shared(host: str) -> bool:
+    """Viele Firmen teilen sich diesen Host: Er darf nie eine davon sperren."""
+    labels = host.split(".")
+    return host in FREEMAIL or host in SHARED_BUILDERS or (len(labels) > 1 and labels[-2] in SHARED_BRANDS) \
+        or any(".".join(labels[i:]) in SHARED_HOSTS for i in range(len(labels) - 1))
 
 def host_key(value: str | None) -> str:
     """Domain ohne Protokoll, Pfad und `www.`; Umlaut-Domains als Punycode."""
@@ -147,7 +170,7 @@ def main() -> int:
                 domains.add(dom)
 
     def web_domain(host: str) -> str:
-        return "" if host in FREEMAIL or blocked(host, NOT_A_COMPANY) else host
+        return "" if is_shared(host) or blocked(host, CRM_HOSTS) else host
 
     for path in args.crm:
         fields, rows = read_table(path)
@@ -178,8 +201,8 @@ def main() -> int:
         if "@" in entry and addresses(entry):
             for a in addresses(entry):
                 take(a)
-        elif host_key(entry) in FREEMAIL:
-            print(f"WARNUNG: {entry} ist ein Anbieter für private Postfächer und wird nicht als Firma gesperrt. "
+        elif is_shared(host_key(entry)):
+            print(f"WARNUNG: {entry} teilen sich viele (private Postfächer oder Profile), NICHT als Firma gesperrt. "
                   f"Einzelne Adressen angeben.", file=sys.stderr)
         elif host_key(entry):
             domains.add(host_key(entry))
@@ -206,6 +229,9 @@ def main() -> int:
             print(f"FEHLER: {args.infile} hat keine Spalte für Adresse oder Website ({', '.join(fields)}). "
                   f"Nichts geprüft, keine Datei geschrieben.", file=sys.stderr)
             return 2
+        # Ist nur shop.kunde.de bekannt, ist auch kunde.de derselbe Kunde.
+        parents = {".".join(d.split(".")[i:]) for d in domains for i in range(1, d.count("."))}
+        parents = {d for d in parents if not is_shared(d)}
         kept, hits, unchecked = [], [], []
         for number, row in enumerate(rows, 1):
             mails = [a for col in mail_cols + web_cols for a in addresses(row.get(col))]
@@ -213,7 +239,7 @@ def main() -> int:
             mail_domains = [host_key(a.split("@", 1)[1]) for a in mails if not is_freemail(a)]
             # Ein Treffer genügt: Im Zweifel bleibt die ganze Zeile draußen.
             hit = next((a for a in mails if a in emails), "") \
-                or next((d for d in [*mail_domains, *webs] if blocked(d, domains)), "")
+                or next((d for d in [*mail_domains, *webs] if blocked(d, domains) or d in parents), "")
             if hit:
                 hits.append(hit)
                 continue

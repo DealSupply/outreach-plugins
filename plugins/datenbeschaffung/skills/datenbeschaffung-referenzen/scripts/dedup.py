@@ -10,7 +10,7 @@
          möglich), `se` seine Zweitadressen, `d` die Website-Domain.
 Entfernt: exakte E-Mail-Treffer (E-Mail und Zweitadressen), do_not_contact-Treffer
 (hart: jede Adresse einer Zelle, dazu Website und Adress-Domain gegen die gesperrten Firmen, auch
-als Subdomain; private Postfächer wie gmail.com zählen nie als Firma), und Zeilen ohne E-Mail, deren
+als Subdomain; private Postfächer und Plattformen wie Instagram zählen nie als Firma), und Zeilen ohne E-Mail, deren
 Website-Host schon ein Lead ohne E-Mail im Bestand trägt (der Import würde sie nur verknüpfen).
 Domains wie check_leads_exist nach ganzen Labels (ohne `www.`, Umlaut-Domains in Punycode):
 Derselbe Lead nur bei exakt gleichem Host; eine Zeile `praxis.de` gegen einen Bestands-Lead auf
@@ -29,6 +29,7 @@ import argparse
 import csv
 import io
 import json
+import pathlib
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -49,13 +50,32 @@ FREEMAIL = {"gmail.com", "googlemail.com", "gmx.de", "gmx.net", "gmx.at", "gmx.c
             "kabsi.at", "liwest.at", "utanet.at", "mail.ru", "inbox.ru", "list.ru", "bk.ru",
             "rambler.ru", "yandex.ru", "yandex.com", "ya.ru", "ukr.net", "seznam.cz", "wp.pl",
             "o2.pl", "onet.pl", "interia.pl", "hin.ch"}
-# Profil-Links sagen nichts über die eigene Domain einer Firma.
-PROFILES = {"linkedin.com", "xing.com", "instagram.com", "facebook.com", "twitter.com", "x.com",
-            "youtube.com", "tiktok.com", "google.com"}
 EMAIL_HEADERS = ("email", "e-mail", "e_mail", "mail")
 DOMAIN_HEADERS = ("web", "homepage", "url", "domain", "internet")
 ADDRESS = re.compile(r"[^\s,;:|<>()\"']+@[^\s,;:|<>()\"']+\.[^\W\d_][\w-]+", re.I)
 
+
+def load_shared() -> tuple[set[str], set[str], set[str]]:
+    """Plattformen, Marken und Baukästen aus references/plattform-hosts.md: ein Link dorthin ist keine Firma."""
+    path = pathlib.Path(__file__).resolve().parent.parent / "references/plattform-hosts.md"
+    hosts, brands, builders, target = set(), set(), set(), None
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if line.startswith("## "):
+            head = line.lower()
+            target = hosts if "profil" in head else brands if "marken" in head else builders if "baukäst" in head else None
+        elif line.startswith("- ") and target is not None:
+            target.add(line[2:].strip().lower())
+    return hosts, brands, builders
+
+
+SHARED_HOSTS, SHARED_BRANDS, SHARED_BUILDERS = load_shared()
+
+
+def is_shared(host: str) -> bool:
+    """Viele Firmen teilen sich diesen Host: Er darf nie eine davon sperren."""
+    labels = host.split(".")
+    return host in FREEMAIL or host in SHARED_BUILDERS or (len(labels) > 1 and labels[-2] in SHARED_BRANDS) \
+        or any(".".join(labels[i:]) in SHARED_HOSTS for i in range(len(labels) - 1))
 
 def host_key(host: str | None) -> str | None:
     """Host ohne `www.`, Umlaut-Domains als Punycode — derselbe Host ist derselbe Schlüssel."""
@@ -101,9 +121,9 @@ def read_table(path: str) -> tuple[list[str], list[dict]]:
 
 
 def columns(fields: list[str], exact: str, hints: tuple[str, ...]) -> list[str]:
-    """Die Spalte mit dem Standardnamen, sonst alle, die nach dem Gesuchten heißen."""
-    named = [f for f in fields if f.strip().lower() == exact]
-    return named or [f for f in fields if any(h in f.strip().lower() for h in hints)]
+    """Alle Spalten, die nach dem Gesuchten heißen, die mit dem Standardnamen zuerst."""
+    return sorted((f for f in fields if any(h in f.strip().lower() for h in hints)),
+                  key=lambda f: f.strip().lower() != exact)
 
 
 def under(domain: str, domains: set[str]) -> bool:
@@ -153,6 +173,7 @@ def main() -> int:
 
     # Gesperrte Firmen: Website und Adress-Domains der do_not_contact-Leads.
     blocked_domains: set[str] = set()
+    profile_only = 0
     known_emails: dict[str, str] = {}
     known_domains: dict[str, str] = {}
     # Parent domains of known hosts: a row on `kette.de` meets a lead on `filiale.kette.de`.
@@ -169,7 +190,9 @@ def main() -> int:
                 if status == "do_not_contact" and mail_domain(a):
                     blocked_domains.add(mail_domain(a))
         d = host_key(r.get("d"))
-        if d in FREEMAIL:
+        if d and is_shared(d):
+            if status == "do_not_contact" and not any(addresses):
+                profile_only += 1
             d = None
         if d:
             if status == "do_not_contact":
@@ -193,13 +216,12 @@ def main() -> int:
         print(f"FEHLER: {args.infile} hat keine Spalte für Adresse oder Website ({', '.join(fields)}). "
               f"Nichts abgeglichen, keine Datei geschrieben.", file=sys.stderr)
         return 2
-    named = any(f.strip().lower() == "website" for f in web_cols)
     if "hinweis" not in fields:
         fields.append("hinweis")
     for row in table:
         mails = [a.lower().rstrip(".") for col in mail_cols for a in ADDRESS.findall(row.get(col) or "")]
         sites = [s for col in web_cols for part in re.split(r"[\s,;|]+", row.get(col) or "")
-                 if (s := root_domain(part)) and "." in s and (named or not under(s, PROFILES))]
+                 if (s := root_domain(part)) and "." in s and not is_shared(s)]
         email = mails[0] if mails else ""
         statuses = [known_emails[a] for a in mails if a in known_emails]
         domains = [d for d in [*sites, *map(mail_domain, mails)] if d]
@@ -242,8 +264,11 @@ def main() -> int:
         names = sorted(set(dropped_dnc))
         print("do_not_contact (NIE anschreiben): " + ", ".join(names[:20])
               + (f" und {len(names) - 20} weitere" if len(names) > 20 else ""))
+    if profile_only:
+        print(f"WARNUNG: {profile_only} gesperrte Leads haben nur einen Profil-Link (etwa Instagram) und keine Adresse. "
+              f"Ob sie in der Liste stehen, ließ sich nicht prüfen.", file=sys.stderr)
     if unchecked:
-        print(f"WARNUNG: {unchecked} Zeilen ohne Adresse und ohne Website ließen sich nicht abgleichen und "
+        print(f"WARNUNG: {unchecked} Zeilen ohne Adresse und ohne eigene Website ließen sich nicht abgleichen und "
               f"stehen noch in der Liste.", file=sys.stderr)
     return 0
 
