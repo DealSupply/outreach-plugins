@@ -262,7 +262,8 @@ def check(mail):
         soft.append("Abmeldezeile unter der Signatur fehlt (Step 1 und 3)")
     if mail["gap"] is not None and mail["gap"] != SIGN_OFF_GAP:
         soft.append(f"vor der Grußformel {mail['gap']} Leerzeile(n), erwartet {SIGN_OFF_GAP} (eine mehr als zwischen den Absätzen)")
-    hit = re.search(TRANSLIT, full.lower())
+    # Namen von Platzhaltern ({{ai.uebergang}}) sind kein Text der Mail.
+    hit = re.search(TRANSLIT, re.sub(r"\{\{.*?\}\}", " ", full.lower()))
     if hit:
         hard.append(f"Umlaut-Ersatz: „{hit.group(0)}“")
 

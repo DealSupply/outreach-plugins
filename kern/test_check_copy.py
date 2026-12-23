@@ -71,6 +71,12 @@ def main() -> None:
     ]:
         code, out = run(broken, "--dealsupply")
         assert code == 1 and expected in out, (expected, out)
+    # Ein Platzhaltername mit „ue“ ist kein Umlaut-Ersatz, der Text daneben schon.
+    code, out = run("## Step 1\nBetreff: kurze Frage\n\n" + BODY.replace("Genau deshalb bieten wir", "{{ai.uebergang}} wir bieten"))
+    assert "Umlaut-Ersatz" not in out, out
+    code, out = run("## Step 1\nBetreff: kurze Frage\n\n" + BODY.replace("Völlig unverbindlich", "Ganz fuer dich"))
+    assert "Umlaut-Ersatz" in out and code == 1, out
+
     print("OK")
 
 
