@@ -123,6 +123,7 @@ LEAD: {lead.company} (ID: {lead.id})
      "qualificationSummary": "<2-4 Sätze in der Sprache aus writeBack.summaryLanguage: warum diese Einstufung, welche Kriterien erfüllt/verletzt; in Alltagssprache, ohne Feldnamen und feste Werte wie not_qualified, der Text steht in der App beim Lead>",
      "qualificationSnapshotJson": { "businessFitLevel": "<fitLevel>", "contactNotices": [...], "criteria_matched": [...], "disqualifiers_hit": [...], "evidence": [{"claim": "...", "source": "<URL>"}] }
    })
+   "qualificationStatus": "completed" nie weglassen: Sonst gilt der Lead je nach Stand des Servers weiter als offen, und der nächste Server-Lauf berechnet das Urteil noch einmal.
    Nur beim Auftrag „neu urteilen“ (der Nutzer hat zugestimmt): denselben Aufruf mit replace_final_verdict=true und allen Feldern oben. Antwortet er verdict_needs_research, verdict_locked oder verdict_being_judged: nicht wiederholen, den Code melden.
 
 ## Regeln
