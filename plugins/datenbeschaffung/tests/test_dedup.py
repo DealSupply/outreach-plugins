@@ -44,6 +44,20 @@ def run(rows: list[dict], *extra: str) -> tuple[list[dict], str]:
             return list(csv.DictReader(fh)), result.stdout
 
 
+def run_raw(content: str | bytes, index: dict = INDEX) -> tuple[list[dict] | None, subprocess.CompletedProcess]:
+    """Eine Datei, wie der Nutzer sie mitbringt; None, wenn keine Ausgabe entstand."""
+    with tempfile.TemporaryDirectory() as tmp:
+        idx, src, out = Path(tmp) / "index.json", Path(tmp) / "in.csv", Path(tmp) / "out.csv"
+        idx.write_text(json.dumps(index), encoding="utf-8")
+        src.write_bytes(content if isinstance(content, bytes) else content.encode())
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), "--index", str(idx), "--in", str(src),
+                                 "--out", str(out)], capture_output=True, text=True)
+        if not out.exists():
+            return None, result
+        with out.open(encoding="utf-8", newline="") as fh:
+            return list(csv.DictReader(fh)), result
+
+
 class DedupTest(unittest.TestCase):
     def test_null_and_empty_index_address_do_not_crash(self) -> None:
         kept, report = run([{"email": "neu@neu.de", "company": "Neu", "website": "https://neu.de"}])
@@ -93,6 +107,64 @@ class DedupTest(unittest.TestCase):
     def test_umlaut_and_punycode_hosts_match(self) -> None:
         kept, _ = run([{"company": "Müller", "website": "https://www.xn--bckerei-mller-bfb28a.de/impressum"}])
         self.assertEqual(kept, [])
+
+    def test_german_headers_and_separators_are_understood(self) -> None:
+        for text in ("E-Mail,Webseite\ninfo@gesperrt.de,\nneu@neu.de,\n",
+                     "Firma;E-Mail;Webseite\nG;;https://gesperrt.de\nN;neu@neu.de;\n",
+                     "Firma\tE-Mail\nG\tinfo@gesperrt.de\nN\tneu@neu.de\n"):
+            kept, result = run_raw(text)
+            self.assertEqual([r["E-Mail"] for r in kept], ["neu@neu.de"], text)
+            self.assertIn("do_not_contact entfernt: 1", result.stdout)
+
+    def test_excel_encoding_is_read(self) -> None:
+        kept, _ = run_raw("Firma;E-Mail\nMüller;info@gesperrt.de\nGrün;neu@neu.de\n".encode("cp1252"))
+        self.assertEqual([r["Firma"] for r in kept], ["Grün"])
+
+    def test_missing_columns_stop_without_a_file(self) -> None:
+        kept, result = run_raw("Firma;Ort\nG;Ulm\n")
+        self.assertIsNone(kept)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Nichts abgeglichen", result.stderr)
+
+    def test_every_address_of_a_cell_counts(self) -> None:
+        kept, _ = run([{"email": "ok@neu.de; info@gesperrt.de"}, {"email": "ok@neu.de, info@praxis-a.de"}])
+        self.assertEqual(kept, [])
+
+    def test_blocked_company_is_found_by_address_and_subdomain(self) -> None:
+        kept, report = run([{"email": "chef@gesperrt.de", "website": "https://andere-seite.de"},
+                            {"email": "chef@filiale.gesperrt.de"},
+                            {"website": "https://filiale.gesperrt.de"},
+                            {"email": "chef@nichtgesperrt.de"}])
+        self.assertEqual([r["email"] for r in kept], ["chef@nichtgesperrt.de"])
+        self.assertIn("do_not_contact entfernt: 3", report)
+
+    def test_blocked_lead_without_website_blocks_its_company(self) -> None:
+        index = {"index": [{"e": "chef@ohne-seite.de", "d": None, "s": "do_not_contact"}]}
+        kept, _ = run_raw("email,website\ninfo@ohne-seite.de,\n,https://ohne-seite.de\nneu@neu.de,\n", index)
+        self.assertEqual([r["email"] for r in kept], ["neu@neu.de"])
+
+    def test_mailbox_providers_are_never_a_company(self) -> None:
+        index = {"index": [{"e": "weg@gmail.com", "d": "gmail.com", "s": "do_not_contact"},
+                           {"e": "weg@hin.ch", "d": None, "s": "do_not_contact"}]}
+        kept, _ = run_raw("email,website\nweg@gmail.com,\nandere@gmail.com,\nandere@hin.ch,\n", index)
+        self.assertEqual([r["email"] for r in kept], ["andere@gmail.com", "andere@hin.ch"])
+
+    def test_a_blocked_entry_wins_over_a_second_one(self) -> None:
+        index = {"index": [{"e": "weg@gmail.com", "d": None, "s": "do_not_contact"},
+                           {"e": "x@neu.de", "d": None, "s": "contacted", "se": ["weg@gmail.com"]}]}
+        _, result = run_raw("email\nweg@gmail.com\n", index)
+        self.assertIn("do_not_contact entfernt: 1", result.stdout)
+
+    def test_profile_links_do_not_stand_for_the_company(self) -> None:
+        index = {"index": [{"e": "", "d": "instagram.com", "s": "do_not_contact"}]}
+        kept, _ = run_raw("email,instagram_url\nneu@neu.de,https://instagram.com/neu\n", index)
+        self.assertEqual(len(kept), 1)
+
+    def test_empty_index_and_unchecked_rows_are_named(self) -> None:
+        kept, result = run_raw("email,website,company\n,,Ohne alles\n", {"index": []})
+        self.assertEqual(len(kept), 1)
+        self.assertIn("nichts abgeglichen", result.stderr)
+        self.assertIn("1 Zeilen ohne Adresse und ohne Website", result.stderr)
 
 
 if __name__ == "__main__":

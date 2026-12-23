@@ -88,6 +88,65 @@ class SperrlisteTest(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("--email-spalten", result.stderr)
 
+    def block(self, crm: str, leads: str = "", *extra: str) -> tuple[list[str], list[dict] | None, subprocess.CompletedProcess]:
+        """Dateien, wie der Nutzer sie mitbringt: Blocklist, übrige Leads (None ohne Ausgabe), Ergebnis."""
+        for old in ("b.csv", "o.csv"):
+            (self.dir / old).unlink(missing_ok=True)
+        (self.dir / "k.csv").write_text(crm, encoding="utf-8")
+        args = ["--crm", str(self.dir / "k.csv"), "--blocklist", str(self.dir / "b.csv"), *extra]
+        if leads:
+            (self.dir / "l.csv").write_text(leads, encoding="utf-8")
+            args += ["--in", str(self.dir / "l.csv"), "--out", str(self.dir / "o.csv")]
+        result = subprocess.run([sys.executable, "-I", str(SCRIPTS / "sperrliste.py"), *args],
+                                capture_output=True, text=True)
+        blocked = (self.dir / "b.csv").read_text(encoding="utf-8").split()[1:] if (self.dir / "b.csv").exists() else []
+        return blocked, read(self.dir / "o.csv") if (self.dir / "o.csv").exists() else None, result
+
+    def test_semicolon_export_keeps_customers_with_only_a_website(self) -> None:
+        blocked, _, _ = self.block("Firma;E-Mail;Website\nA;info@kunde-a.de;\nB;;https://www.nur-web.de/kontakt\n")
+        self.assertEqual(blocked, ["kunde-a.de", "nur-web.de"])
+
+    def test_lead_list_with_german_headers_and_semicolon_is_checked(self) -> None:
+        for leads in ("E-Mail,Webseite\ninfo@kunde-a.de,\nneu@neu.de,\n",
+                      "Firma;E-Mail;Webseite\nA;;https://filiale.kunde-a.de\nN;neu@neu.de;\n"):
+            _, kept, result = self.block("email\ninfo@kunde-a.de\n", leads)
+            self.assertEqual([r["E-Mail"] for r in kept], ["neu@neu.de"], leads)
+            self.assertIn("gesperrt entfernt: 1", result.stdout)
+
+    def test_lead_list_without_known_columns_stops_without_a_file(self) -> None:
+        _, kept, result = self.block("email\ninfo@kunde-a.de\n", "Firma;Ort\nA;Ulm\n")
+        self.assertIsNone(kept)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Nichts geprüft", result.stderr)
+
+    def test_every_address_and_website_of_a_cell_counts(self) -> None:
+        blocked, kept, _ = self.block("email,website\n,kunde-a.de; kunde-b.de\nprivat@gmx.de,\n",
+                                      'email,website\n"ok@neu.de, info@kunde-b.de",\n'
+                                      '"ok@neu.de; Privat@GMX.de",\nok@neu.de,"neu.de, kunde-a.de"\nok@neu.de,neu.de\n')
+        self.assertEqual(blocked, ["kunde-a.de", "kunde-b.de", "privat@gmx.de"])
+        self.assertEqual([(r["email"], r["website"]) for r in kept], [("ok@neu.de", "neu.de")])
+
+    def test_mailbox_providers_are_never_blocked_as_a_company(self) -> None:
+        blocked, kept, result = self.block("email,website\narzt@hin.ch,\nx@proton.me,https://www.gmx.de\n",
+                                           "email\narzt@hin.ch\nandere@hin.ch\nandere@gmail.com\n",
+                                           "--zusatz", "gmail.com")
+        self.assertEqual(blocked, ["arzt@hin.ch", "x@proton.me"])
+        self.assertEqual([r["email"] for r in kept], ["andere@hin.ch", "andere@gmail.com"])
+        self.assertIn("gmail.com ist ein Anbieter", result.stderr)
+
+    def test_left_out_entries_are_named(self) -> None:
+        _, kept, result = self.block("name,email,linkedin_url\nA,info@kunde-a.de,\nB,,https://linkedin.com/company/b\n",
+                                     "email,website\n,\nneu@neu.de,\n", "--zusatz", "Muster GmbH")
+        self.assertEqual(len(kept), 2)
+        self.assertIn("1 Einträge ohne Adresse und ohne eigene Website, sie sind NICHT gesperrt", result.stderr)
+        self.assertIn("Einträge 2", result.stderr)
+        self.assertIn("Muster GmbH ist weder Domain noch Adresse", result.stderr)
+        self.assertIn("1 Leads ohne Adresse und ohne Website ließen sich nicht prüfen", result.stderr)
+
+    def test_unknown_column_option_is_named(self) -> None:
+        _, _, result = self.block("email,website\ninfo@kunde-a.de,\n", "", "--domain-spalten", "Webseite")
+        self.assertIn("keine Spalte Webseite", result.stderr)
+
 
 class InstantlyCsvTest(unittest.TestCase):
     def convert(self, rows: list[dict], *extra: str) -> tuple[list[dict], list[str], str]:
