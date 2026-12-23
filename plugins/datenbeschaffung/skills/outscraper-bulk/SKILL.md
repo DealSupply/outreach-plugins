@@ -117,8 +117,10 @@ Spalten-Zuordnung: `name` → `company`, `email` → `email`, `site` → `websit
 `phoneNumber`, `city` → `city`, `category` → `kategorie`. `rating`, `reviews` (bei Outscraper die
 Anzahl) und `place_id` übernimmt `build_csv.py` selbst als Google-Spalten. Rezensionstexte liefert
 der Maps-Job nicht; Outscraper lädt sie nur getrennt über die `place_id` nach (eigene Kosten). Bei
-Massenläufen deshalb ohne Texte importieren und im Bericht sagen, dass die Recherche Bewertungen
-selbst suchen muss (`../datenbeschaffung-referenzen/references/datenumfang.md`). Danach in das
+Massenläufen deshalb ohne Texte importieren. Mit DealSupply die Texte nicht extra kaufen: Ein
+Server-Lauf mit Recherche liest die Google-Bewertungen selbst. Das ist im Preis enthalten, solange
+das Power-up Google-Bewertungen in der Kampagne an ist. Im Abo-Lauf und ohne DealSupply passiert das
+nicht. Das im Bericht sagen. Danach in das
 eine Format bringen:
 
 ```
@@ -129,6 +131,8 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in outscraper.json
 
 Deduplizierung über Läufe hinweg macht `../datenbeschaffung-referenzen/scripts/dedup.py` gegen den Bestandsindex — nicht von
 Hand, und nicht über eine eigene Konsolidierungs-Datei.
+Der Index bringt höchstens 10.000 Leads je Abruf. Steht `remaining` über 0, mit `offset` weiterladen
+und alle Seiten in eine Indexdatei zusammenführen. Sonst fehlen im Abgleich bekannte Leads und Sperren.
 
 **Personalisierungs-Hebel** wie bei Weg C: Bewertung, Rezension, Region (`../datenbeschaffung-referenzen/references/personalisierung.md`).
 

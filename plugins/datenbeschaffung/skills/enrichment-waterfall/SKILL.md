@@ -33,7 +33,8 @@ und reichert auch Leads an, die die Qualifizierung danach aussortiert.
 **Ohne DealSupply** (`../datenbeschaffung-referenzen/references/ohne-dealsupply.md`)
 
 1. Leads sammeln (Weg-Skill) →
-2. `impressum-enrichment` auf die ganze Liste: Geschäftsführer, Geschäfts-E-Mail, Telefon →
+2. `impressum-enrichment` für alle Domains ohne Adresse: Geschäftsführer, Geschäfts-E-Mail, Telefon.
+   Für Leads mit Adresse nur auf Wunsch, wenn der Name fehlt, und mit genannten Kosten →
 3. 20er-Stichprobe in `listen-qualitaet` bestanden →
 4. dieser Skill, **optional**, nur für die wertvollsten Leads, bei denen das Impressum einen Namen
    geliefert hat, die Adresse aber eine Rollen-Adresse (info@) ist oder fehlt. Bei kleinen Firmen
@@ -111,6 +112,12 @@ Mobilnummern kommen praktisch keine heraus. Nur bei kleinen Mengen und knappem B
    ohne DealSupply die Datei für Instantly). Auch dieser Baustein übergibt nichts selbst. Neue
    Adressen laufen durch die Verifizierung, sofern das Tool keinen eigenen Zustellbarkeits-Status
    mitliefert. Nur mit DealSupply: Bereits importierte Leads nicht neu importieren (ein Re-Import überschreibt keine Kernfelder), sondern die gefundene Adresse nur nach Prüfung von Sperren und Kontaktstatus sowie ausdrücklichem Änderungsauftrag am richtigen Lead ergänzen: nur bei bestätigter Kampagnenzuordnung per `write_lead_details(campaign_id, lead_id, fields={"bestEmail": "<belegte Adresse>"}, mode="patch")` oder in der App. Ohne Kampagnenzuordnung die App verwenden, nicht zum Schreiben eine Kampagne erfinden. Bei einem Lead ohne E-Mail wird sie dabei auch seine Identität, und die Sperre `no_contact_email` fällt weg; meldet die Antwort `address_conflict`, gehört die Adresse schon einem anderen Lead. Vorher `check_leads_exist` mit den neuen Adressen.
+   **Vor dem Schreiben warnen:** `bestEmail` gilt sofort als Versandadresse, auch für freigegebene Mails,
+   die noch nicht in Instantly sind. Hat der Lead schon eine Adresse, etwa info@, prüft
+   `write_lead_details` nicht, ob ein anderer Lead bereits an die neue Adresse sendet. Auch
+   `check_leads_exist` erkennt das nicht immer. Dann bekäme dieselbe Person zwei Mails. Bei solchen Leads
+   die neue Adresse deshalb in der App als Versandadresse eintragen, dort wird das geprüft. Leads, die
+   schon an Instantly übergeben oder kontaktiert sind, lehnt `write_lead_details` mit `contact_gate` ab.
 
 ## Bekannte Fallen
 

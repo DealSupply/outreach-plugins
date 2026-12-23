@@ -11,8 +11,9 @@ installierte Apps, eingesetzte Technologien, geschätzter Umsatz und Traffic, Pl
 Historie, Social-Profile, Kontaktdaten.
 
 **Dieser Skill scrapt nicht.** Er berät zur Filterstrategie, der Nutzer exportiert selbst, und
-danach übernimmt der Skill den Export und bringt ihn in das Listenformat. Es entstehen keine
-Apify-Kosten.
+danach übernimmt der Skill den Export und bringt ihn in das Listenformat. Für die
+Shop-Liste selbst entstehen keine Apify-Kosten, der Export braucht aber einen bezahlten Tarif bei
+StoreLeads. Fehlende Adressen suchen (Schritt 6) und Adressen prüfen (`listen-qualitaet`) kostet extra.
 
 ## Schritt 0: Was liefert der Shop-Export zusätzlich?
 

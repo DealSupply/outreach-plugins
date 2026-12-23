@@ -27,6 +27,9 @@ Domain-CSV aus `process_serp.py`). Vorher gegen den Bestand abgleichen (`check_l
 `domains`, oder `dedup.py` gegen `export_leads(format="index")`; ohne DealSupply `sperrliste.py`
 gegen den CRM-Export) — Domains bekannter Leads kosten sonst unnötig Geld; `do_not_contact` und
 gesperrte Firmen nie anreichern.
+`dedup.py` hier mit `--drop-known-domains-ohne-email` starten. Ohne diese Option markiert das Skript
+viele bekannte Firmen nur, und du bezahlst ihre Anreicherung noch einmal. Steht im Index `remaining`
+über 0, erst mit `offset` alle Seiten laden, sonst fehlen bekannte Leads und Sperren.
 
 Kosten fallen beim Anbieter an; Betrag und Deckel vorab nennen, Lauf nur nach ausdrücklicher
 Freigabe genau dieses Umfangs.
@@ -42,13 +45,15 @@ Die Regeln sind NICHT optional:
    einer actor-internen Google-Suche.
 2. **`domainBlacklist` IMMER setzen** — die Portal-Domains aus `../datenbeschaffung-referenzen/references/noise-domains.md`
    (kommagetrennt). Portale werden sonst voll berechnet: bares Geld.
-3. **Batches fahren.** Jeder Lauf kostet die Actor-Startgebühr (`kosten.md`) — nie tröpfeln, minimal ~50 Domains je Lauf.
+3. **Batches fahren.** Beim Primär-Actor kostet jeder Lauf eine Startgebühr (`kosten.md`) — nie tröpfeln, minimal ~50 Domains je Lauf.
    Über 200 Domains in Batches von 200 teilen (Kurshandbuch Kap. 10): nicht wegen des Actors,
    sondern um nach jedem Batch die Trefferquote zu prüfen und bei Problemen nicht die ganze Liste
    zu verlieren.
 4. **Actor nach Zweck wählen.** Für die reine Adresse genügt der günstigste Actor, der sie
    liefert: Fallback A kostet rund ein Viertel des Primär-Actors, die Verifizierung folgt in
    `listen-qualitaet`. Vor dem ersten Einsatz mit fünf Domains prüfen, ob er die Adressen liefert.
+   Diese Verifizierung kostet extra, im kostenlosen Apify-Plan 0,10 $ je Adresse. Dort deshalb die
+   Gesamtkosten vergleichen: Der Primär-Actor prüft die Adressen im selben Lauf.
    Den Primär-Actor nehmen, wenn Fallback A leer bleibt oder die Validierung im selben Lauf
    gewünscht ist. Fallback B ist der Ausweg, wenn beide ausfallen (Ein-Entwickler-Risiko).
    **Ohne DealSupply** den Primär-Actor nehmen: Nur er liefert die Entscheider mit Rolle
@@ -62,7 +67,8 @@ Die Regeln sind NICHT optional:
   "inputMode": "urls",
   "targetUrls": [{"url": "https://<domain-1>/"}, {"url": "https://<domain-2>/"}],
   "languageCode": "de",
-  "validateEmail": true
+  "validateEmail": true,
+  "domainBlacklist": "<Portal-Domains aus noise-domains.md, kommagetrennt>"
 }
 ```
 
@@ -114,9 +120,11 @@ Ohne DealSupply stellt sich die Frage nicht: Jede Domain ohne Adresse läuft hie
 Entscheidungstabelle: `../datenbeschaffung-referenzen/references/datenumfang.md`, Abschnitt „Die
 Kontaktlücke“. Kurz: Quelle ohne Kontaktdaten (Google-Suche, LinkedIn-Firmen,
 Instagram-Websites) **und** ab etwa 50 Domains; `max_leads` knapp; großer Abo-Lauf mit knappem
-Kontingent; oder der Nutzer will verifizierte Adressen vor dem Import. Rund 0,2 Cent je Domain
-gegen 2 bis 3 Cent für Qualifizierung und Recherche eines Leads, der danach mangels Adresse
-ausscheiden kann.
+Kontingent; oder der Nutzer will verifizierte Adressen vor dem Import. Der günstigste
+Actor kostet rund 0,2 Cent je Domain, die Prüfung der Adresse extra. Qualifizierung und Recherche
+kosten im Server-Lauf mit dem Standardmodell zusammen 0,65 Credits je Lead (`basis`), 0,9 (`smart`)
+oder 1,9 (`deep`), auch wenn sich keine Adresse findet und der Lead ausscheidet. Eingeschaltete
+bezahlte Power-ups kommen dazu. Verbindlich ist der Preis aus `quote_lead_run`.
 
 ## Wann NICHT anreichern
 
