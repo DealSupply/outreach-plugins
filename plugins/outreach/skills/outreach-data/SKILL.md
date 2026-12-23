@@ -11,7 +11,7 @@ description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem
 
 1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie?
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle die Gesuchten findet.
-3. **Probe mit fünf:** wenige Firmen ansehen. Kostet schon das, erst Preis und Ja.
+3. **Probe mit fünf:** wenige Firmen ansehen. Kostet das, erst Preis und Ja.
 4. **Preis nennen:** Suchen, Prüfen und Ergänzen in einem Angebot, je mit Höchstbetrag.
 5. **Ein Ja im Chat,** dann läuft alles Genannte ohne neue Frage.
 6. **Prüfen:** jede Firma an ihrer Website, Unpassende heraus.
@@ -62,7 +62,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
-| örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), ein Gebiet je Ort | verwandte Branchen, sonst Websuche mit Ort |
+| örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen | Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche |
 | Software, Agenturen, Industrie | `find_companies` mit Land, Größe und Leistung im Satz | Firmensuche des Katalogs |
 | eine Rolle in bestimmten Firmen | erst die Firmen finden und prüfen, dann die Rolle (Schritt 7) | Personensuche |
@@ -77,15 +77,15 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 - **Schritte je Zielgruppe:** `references/rezepte.md`. Bekannte Lücken: `references/grenzen.md`.
 - **Heutiger Stand:** `get_data_catalog_guide`. Im Zweifel gilt die App.
-- **Bewährt:** drei bis fünf verwandte Branchen in der Kartensuche, bei `find_companies` den Satz ändern statt blättern.
+- Bei `find_companies` den Satz ändern statt blättern.
 
 ## Schritt 3: Proben und vergleichen
 
 - Mit fünf Zeilen anfangen. Ist der Weg offen, zwei klein vergleichen.
 - **Je Firma an der Website entscheiden:** passt, passt nicht, nicht prüfbar. „Websites prüfen“ der Tabelle ist kostenlos, findet aber nur tote Websites. Tätigkeit, Ort, Schließung und bei Shops Warenkorb und Betreiber zeigen Startseite und Impressum: mit dem Katalog lesen (`search_data_tools`: „read a web page“), bis zu 25 Seiten in einem Aufruf.
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Nachbarort, wenn kein Umkreis gilt. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
-- **Nie mit Unpassenden auffüllen.** Fehlen welche zur Zahl, such im genannten Rahmen weiter oder liefere weniger und sag es.
-- **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma drin, der Wert heißt „unbekannt“.
+- **Nie mit Unpassenden auffüllen.** Lieber weitersuchen oder weniger liefern und es sagen.
+- **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma in der Liste, auch wenn genug andere passen. Der Wert heißt „unbekannt“.
 - `find_companies` und das Angebot der Kartensuche sind kostenlos. Eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.per_call` und `max_per_search` aus `get_people_search` nennen und das Ja abwarten.
 - Passt weniger als die Hälfte: Suchmerkmal oder Weg ändern.
 
@@ -97,8 +97,10 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, das schon geht, auch den Auftrag fürs Lesen von Startseite und Impressum (Prüfen, Telefon, Inhaber). Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail), nennst du mit einem Höchstbetrag dazu. Nenne jeden Betrag und die Summe. Nach dem Ja startest du alle, ohne noch einmal zu fragen. Neu fragen nur, wenn etwas dazukommt oder teurer wird.
-- Zahlen kommen aus dem Angebot.
+- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, das schon geht, auch den Auftrag fürs Lesen von Startseite und Impressum (Prüfen, Telefon, Inhaber). Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du mit einem Höchstbetrag dazu. Nenne jeden Betrag und die Summe. Nach dem Ja startest du alle, ohne noch einmal zu fragen. Neu fragen nur, wenn etwas dazukommt oder teurer wird.
+- **Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter, bis die Zahl erreicht oder das Gebiet durch ist.
+- **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck. Eine Personensuche dazu ist ein neuer Schritt.
+- Zahlen nur aus dem Angebot.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Sag das vor dem Ja.
 
@@ -112,7 +114,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Kartensuche, Signale | landen von selbst dort |
 | Personensuche, ähnliche Firmen | `import_people`, `import_similar_companies` |
 | `find_companies`, selbst Recherchiertes | `add_table_rows` mit Website, Firma und `source`, ohne Tabelle `import_leads` mit `list_id` |
-| Websuche des Katalogs | `add_table_rows` mit `hits`: nur die Nummern der passenden Treffer. Ohne Tabelle `import_leads` mit `list_id` |
+| Websuche des Katalogs | `add_table_rows` mit `hits`: nur die Nummern der passenden Treffer |
 | Firmen- und Personenzeilen des Katalogs | `import_data_rows`, erst Vorschau, dann übernehmen |
 
 - **Eine Firma braucht ihre eigene Website.** Marktplatz, Buchungsportal, Verzeichnis und Netzwerkprofil sind keine.
@@ -122,7 +124,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 ## Schritt 6: Lücken füllen
 
-Nur für passende Firmen, Vorhandenes bleibt. Einzelheiten: `references/tabellen.md`.
+Nur für passende Firmen, Vorhandenes bleibt. Mehr: `references/tabellen.md`.
 
 - **Nicht doppelt zahlen:** Telefon und Inhaber stehen meist im Impressum, das du fürs Prüfen ohnehin liest. Erst daraus eintragen, dann nur für den Rest `quote_table_fill`.
 - **Andere Angabe:** mit `search_data_tools` suchen, als Spalte anbieten. Follower liefert die Profilsuche oft schon mit.
@@ -131,14 +133,13 @@ Nur für passende Firmen, Vorhandenes bleibt. Einzelheiten: `references/tabellen
 
 ## Schritt 7: Ansprechpartner und Adresse
 
-Der teuerste Teil: eine Person je Firma, zuletzt und nur für Firmen, die passen.
+Eine Person je Firma, zuletzt und nur für passende Firmen.
 
 | Lage | Weg |
 |---|---|
 | Inhaber oder Geschäftsführung | Suche „Ansprechpartner“ der Tabelle, wenn das Angebot sie nennt. Sonst Impressum lesen und eintragen |
 | bestimmte Rolle, etwa Einkauf | `contact_role` im Angebot der Tabelle, wenn es das Feld gibt. Sonst Personensuche mit den Domains der Firmen |
 | E-Mail zu dieser Person | Suche „E-Mail des Ansprechpartners“, wenn das Angebot sie nennt. Personen aus der Personensuche: `quote_people_email_search` |
-| Liste geht ohnehin in eine Kampagne | Recherche und E-Mail-Power-up dort (`outreach-pipeline`) |
 
 - **Findet sich die Rolle nicht,** sag es und gib keine andere Person dafür aus.
 - **Nie Adressen raten.** Geprüft heißt: Das Postfach nimmt Mails an und gehört dieser Person bei dieser Firma. info@ bleibt eine Sammeladresse.
