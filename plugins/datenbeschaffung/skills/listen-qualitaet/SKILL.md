@@ -179,7 +179,7 @@ DealSupply den letzten Punkt:
   `do_not_contact_hits`. Abgelehnte Zeilen nicht wiederholen, sondern mit Grund nennen.
   Signaturen: `dealsupply-mcp.md`. In eine Kampagne (`add_leads_to_campaign`) nur auf ausdrücklichen Wunsch.
 - Mit DealSupply-Konto, aber OHNE MCP: finale CSV liefern + Import-Anleitung für die App, mit dem
-  ehrlichen Hinweis: Den Abgleich mit dem Bestand macht erst der App-Import, und er erkennt einen gesperrten Lead je nach Stand des Servers nur an dessen eigener Adresse, Versandadresse oder genau derselben Website. Steht eine andere Adresse der gesperrten Firma ohne Website oder mit einer Subdomain in der Liste, lässt er sie durch. Gesperrte Firmen deshalb vorher von Hand aus der Liste nehmen.
+  ehrlichen Hinweis: Den Abgleich mit dem Bestand macht erst der App-Import, und er erkennt einen gesperrten Lead je nach Stand des Servers nur an dessen eigener Adresse, Versandadresse oder genau derselben Website. Steht eine andere Adresse der gesperrten Firma ohne Website oder mit einer Subdomain in der Liste, kann er sie durchlassen. Gesperrte Firmen deshalb vorher von Hand aus der Liste nehmen.
 - **OHNE DealSupply:** aus der geprüften Übergabe-CSV der Schritte 2 und 3 (hier
   `leads-final.csv`) die Datei für Instantly bauen und mit der Blocklist übergeben:
 
