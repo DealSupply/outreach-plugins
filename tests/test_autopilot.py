@@ -55,6 +55,16 @@ class Autopilot(unittest.TestCase):
         for satz in ('ungeprüfte und unsichere E-Mail-Adressen', 'only_deliverable=true', 'minimum_daily_credits', 'daily_budget_below_minimum'):
             self.assertIn(satz, speichern)
 
+    def test_mehr_ausgeben_braucht_ein_ja_auch_bei_laufendem_autopiloten(self):
+        regeln = abschnitt('## Die drei Regeln')
+        for satz in ('höheres Tagesbudget', 'größeres Gebiet', '`direct`', 'nie abschalten'):
+            self.assertIn(satz, regeln)
+
+    def test_lead_limit_und_guthaben_sind_unterscheidbar(self):
+        testlauf = abschnitt('### 4. Testlauf')
+        for satz in ('`max_leads`', 'It needs … credits', '`credit_wallet_blocked`', '`trial.failure_code`'):
+            self.assertIn(satz, testlauf)
+
 
 if __name__ == '__main__':
     unittest.main()

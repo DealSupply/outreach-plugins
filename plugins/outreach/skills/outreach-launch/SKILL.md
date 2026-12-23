@@ -151,7 +151,8 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
      Verknüpfung und 3d versucht es erneut. Fehlt `instantly_create`, legt der Nutzer sie im Reiter „Versand“ an.
    - Schon verknüpft (`already_linked`): nichts anlegen. Lösen nur auf ausdrücklichen Wunsch mit
      `unlink_instantly_campaign` (Vorschau, Ja, `confirm=true`): Die Instantly-Kampagne sendet weiter, aber
-     nichts wird mehr abgeglichen; `transfer_busy`, solange Leads übertragen werden.
+     nichts wird mehr abgeglichen, und ein Autopilot der Kampagne schaltet sich dabei ab (`outreach-autopilot`:
+     nie während seiner Einrichtung lösen); `transfer_busy`, solange Leads übertragen werden.
    - `setup_open`: Die Einrichtung der Kampagne ist noch offen; erst freigeben (`outreach-campaign`).
 
    **3c. Variablen zuordnen (`instantly_link`).** `get_instantly_variables(campaign_id)` liest die Platzhalter
