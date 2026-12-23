@@ -226,7 +226,15 @@ class Marktplaetze(unittest.TestCase):
         self.assertIn('absagen und fragen', zeile)
 
 
-class Anrufliste(unittest.TestCase):
+class Telefonieren(unittest.TestCase):
+    def test_der_nutzer_hoert_export_zum_telefonieren(self):
+        # The export for calls is one choice among the exports, not a kind of list. "Anrufliste" stays what a person may say.
+        kopf, seite = skill('outreach-data').split('---', 2)[1:]
+        self.assertIn('„Anrufliste“', kopf)
+        self.assertIn('„Export zum Telefonieren“', seite)
+        for text in (seite, ref('tabellen.md'), ref('grenzen.md'), ref('listenqualitaet.md'), skill('outreach-export'), skill('outreach')):
+            self.assertNotRegex(text, 'Anruflisten?(?!“)')
+
     def test_wer_anrufen_will_landet_bei_outreach_data(self):
         self.assertIn('ich will sie anrufen', skill('outreach-data').split('---', 2)[1])
         self.assertIn('zuerst outreach-data', skill('outreach-leads-finden').split('---', 2)[1])
@@ -247,8 +255,8 @@ class Anrufliste(unittest.TestCase):
 
     def test_jede_firma_wird_vorher_an_ihrer_website_geprueft(self):
         text = skill('outreach-data').split('## Schritt 8:')[1]
-        for wort in ('**Vor jeder Übergabe prüfen**', 'bei Anruflisten und bis 50 Firmen jede', '`remove_table_rows`',
-                     'Ein Verdacht steht nie unter den Passenden', 'nach dem Prüfen die Datei (`export_table` mit `purpose: calling`'):
+        for wort in ('**Vor jeder Übergabe prüfen**', 'zum Telefonieren und bis 50 Firmen jede', '`remove_table_rows`',
+                     'Ein Verdacht steht nie unter den Passenden', 'nach dem Prüfen den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`'):
             self.assertIn(wort, text)
         weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]
         self.assertLess(weg.index('Kostenlos zuerst'), weg.index('Startseite lesen'))

@@ -16,9 +16,9 @@ description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem
 5. **Ein Ja im Chat,** dann läuft alles Genannte ohne neue Frage.
 6. **Prüfen:** jede Firma an ihrer Website, Unpassende heraus.
 7. **Ergänzen,** was bei den Passenden fehlt: Telefon, Ansprechpartner, weitere Angaben.
-8. **Übergeben:** Datei, Anrufliste oder Kampagne.
+8. **Übergeben:** Datei oder Kampagne.
 
-Gibt es die Liste schon, prüfst du sie (Schritt 3) und füllst Lücken (Schritt 6). Eine Datei des Nutzers holst du mit `outreach-import` herein, ihre Werte bleiben. Will er nur einen Preis wissen, starte nichts. Eine Anrufliste braucht weder E-Mail noch Kampagne.
+Gibt es die Liste schon, prüfst du sie (Schritt 3) und füllst Lücken (Schritt 6). Eine Datei des Nutzers holst du mit `outreach-import` herein, ihre Werte bleiben. Will er nur einen Preis, starte nichts. Telefonieren braucht keine E-Mail.
 
 **Fünf Regeln gelten immer:**
 
@@ -63,7 +63,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
 | örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), ein Gebiet je Ort | verwandte Branchen, sonst Websuche mit Ort |
-| Hotels | Hotelsuche des Katalogs | Kartensuche, jede Website prüfen |
+| Hotels | Hotelsuche des Katalogs | Kartensuche |
 | Software, Agenturen, Industrie | `find_companies` mit Land, Größe und Leistung im Satz | Firmensuche des Katalogs |
 | eine Rolle in bestimmten Firmen | erst die Firmen finden und prüfen, dann die Rolle (Schritt 7) | Personensuche |
 | Berater und andere Einzelpersonen | Personensuche (`outreach-personensuche`) | Google-Suche und Impressum |
@@ -73,10 +73,10 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
 | Onlineshops nach Sortiment | Google-Suche mit kurzen Produktbegriffen | `find_companies` |
 | Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz | „Shop-System“ in `references/rezepte.md` |
-| Aussteller, Verbandsmitglieder | Verzeichnis suchen und auslesen | mitgebrachte Datei |
+| Aussteller, Verbandsmitglieder | Verzeichnis auslesen | mitgebrachte Datei |
 
 - **Schritte je Zielgruppe:** `references/rezepte.md`. Bekannte Lücken: `references/grenzen.md`.
-- **Den heutigen Stand** nennt `get_data_catalog_guide`: Im Zweifel gilt die App.
+- **Heutiger Stand:** `get_data_catalog_guide`. Im Zweifel gilt die App.
 - **Bewährt:** drei bis fünf verwandte Branchen in der Kartensuche, bei `find_companies` den Satz ändern statt blättern.
 
 ## Schritt 3: Proben und vergleichen
@@ -149,9 +149,9 @@ Der teuerste Teil: eine Person je Firma, zuletzt und nur für Firmen, die passen
 
 ## Schritt 8: Übergeben
 
-**Vor jeder Übergabe prüfen** (Schritt 3): bei Anruflisten und bis 50 Firmen jede, sonst 20 zufällige. Unpassende mit `remove_table_rows` herausnehmen (fehlt es: nur nennen, nie `delete_leads`), Einträge des Nutzers nur nach Frage. Ein Verdacht steht nie unter den Passenden. Zahlt der Nutzer das Prüfen nicht oder ist eine Website nicht lesbar, steht „nicht geprüft“ dabei. Unter 16 von 20 die Ursache beheben (`references/listenqualitaet.md`).
+**Vor jeder Übergabe prüfen** (Schritt 3): zum Telefonieren und bis 50 Firmen jede, sonst 20 zufällige. Unpassende mit `remove_table_rows` herausnehmen (fehlt es: nur nennen, nie `delete_leads`), Einträge des Nutzers nur nach Frage. Ein Verdacht steht nie unter den Passenden. Zahlt der Nutzer das Prüfen nicht oder ist eine Website nicht lesbar, steht „nicht geprüft“ dabei. Unter 16 von 20 die Ursache beheben (`references/listenqualitaet.md`).
 
-**Will der Nutzer anrufen,** gib ihm nach dem Prüfen die Datei (`export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`).
+**Will der Nutzer anrufen,** gib ihm nach dem Prüfen den „Export zum Telefonieren“ (sag nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
 
 **Bericht:** Liste mit Link und Weg. Wie viele passen, neu und bekannt getrennt. Was herausfiel und warum, auch Funde, die nie in die Liste kamen, etwa ohne Website. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf „Bitte prüfen“. Kosten insgesamt und je passender Firma.
 

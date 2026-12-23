@@ -28,7 +28,7 @@ Die Schwelle gilt für die fertige Liste. Im Vergleich zweier Wege zählt, welch
 
 ## Firmen an der Website prüfen
 
-Vor jeder Anrufliste alle Firmen, sonst die Stichprobe. Ein Eintrag bei Google sagt nicht, ob der Betrieb noch offen ist.
+Zum Telefonieren alle Firmen, sonst die Stichprobe. Ein Eintrag bei Google sagt nicht, ob der Betrieb noch offen ist.
 
 1. **Kostenlos zuerst:** „Websites prüfen“ im Angebot der Tabelle. Es zeigt, welche Website nicht erreichbar ist. Vom Text der Seite sagt es nichts.
 2. **Startseite lesen:** Quelle mit `search_data_tools` suchen („read a web page“), Preis je Seite lesen. Vor dem Ja das Angebot der Suche holen und mit `open_data_order` den Auftrag fürs Lesen vorschlagen, beides kostenlos. Dann beide Höchstbeträge zusammen nennen: „Die Suche kostet höchstens …, das Prüfen der Websites höchstens …“. Nach dem Ja genau diese beiden starten. Je Aufruf bis zu 25 Seiten.
