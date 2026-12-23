@@ -162,12 +162,12 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    - Schon verknüpft (`already_linked`): nichts anlegen. Lösen nur auf ausdrücklichen Wunsch mit
      `unlink_instantly_campaign` (Vorschau, Ja, `confirm=true`): Die Instantly-Kampagne sendet weiter. Hier
      gehen Zuordnungen, Automatik und der Stand der Mails verloren und kommen beim neuen Verknüpfen nicht zurück;
-     Trichter, Quoten und Tests bekommen nichts Neues. Schon übertragene Leads gehen in eine neue
+     Trichter, Quoten und Tests bekommen nichts Neues. Der Filter „Nur zustellbare Adressen“ bleibt dagegen, wie er war. Schon übertragene Leads gehen in eine neue
      Instantly-Kampagne nicht von selbst mit. `transfer_busy`, solange Leads übertragen werden.
    - `setup_open`: Die Einrichtung der Kampagne ist noch offen; erst freigeben (`outreach-campaign`).
 
    **3c. Variablen zuordnen (`instantly_link`).** `get_instantly_variables(campaign_id)` liest die Platzhalter
-   der Mails in Instantly mit Zuordnung und `suggestion`. Fehlt die Sequenz, zuerst nach 3d übertragen. Nach jeder Übertragung die Zuordnung erneut lesen. Fehlende einzeln mit
+   der Mails in Instantly mit Zuordnung und `suggestion`. Platzhalter mit `classification: standard` (etwa `companyName`) füllt die Übertragung auch ohne Zuordnung, sie zählen nicht als offen. Fehlt die Sequenz, zuerst nach 3d übertragen. Nach jeder Übertragung die Zuordnung erneut lesen. Fehlende einzeln mit
    `set_instantly_variable(campaign_id, key, source, …)` setzen, `source` `ai_variable` (mit `ai_variable`),
    `lead_field` (`company`, `website`, `phone`, `city`, `email`, `firstName`, `lastName`), `literal` (mit
    `literal`) oder `empty`. Vorschläge dem Nutzer zeigen und nach seinem Ja übernehmen, alle offenen direkt
@@ -186,23 +186,23 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    schon in der Instantly-Kampagne sind. **Ist eine Mail dazugekommen,** aktiviert Instantly laut seiner Doku auch Leads wieder,
    die mit der Sequenz schon fertig sind, auch lange nach der letzten Mail. Ausgenommen sind dort Leads, die geantwortet haben, als interessiert
    markiert sind oder wegen einer Antwort der Firma fertig sind. Ob Abgemeldete und Bounces ausgenommen sind, ist nicht belegt: dazusagen.
-   Die Zahl aus `leads_in_instantly` nennen und eigens fragen, ob diese Leads sie bekommen sollen. **Bringen die Mails neue Platzhalter mit,**
+   Die Zahl aus `leads_in_instantly` als Obergrenze nennen und eigens fragen, ob diese Leads sie bekommen sollen: Sie zählt alle je übertragenen Leads der Kampagne, auch wieder entfernte und die einer früher verknüpften Instantly-Kampagne. **Bringen die Mails neue Platzhalter mit,**
    gelten die Texte sofort, die Werte für Leads in Instantly folgen erst nach und nach, für fertige Leads gar nicht: Die Kampagne
    vorher vom Nutzer in Instantly pausieren lassen, sonst gehen Mails mit Lücken hinaus. Nach dem Ja mit `confirm=true`. Hält Instantly Mails, die diese
    Kampagne nicht geschrieben hat oder die dort geändert wurden, kommt eine zweite Vorschau mit `differences`
-   je Mail und Variante: eigens fragen, erst dann mit `confirm=true, confirm_overwrite=true`. Nach einer Übertragung die Zuordnungen der neuen Platzhalter erneut prüfen. Gestoppt wird ohne Betreff in
+   je Mail und Variante. Bei `reason: remote_has_sequence` (Mails, die nicht von hier stammen) kann `differences` leer sein, ersetzt werden sie trotzdem: eigens fragen, erst dann mit `confirm=true, confirm_overwrite=true`. Nach einer Übertragung die Zuordnungen der neuen Platzhalter erneut prüfen. Gestoppt wird ohne Betreff in
    Mail 1 (`first_step_subject_missing`), bei einem Platzhalter, den Instantly selbst belegt
    (`placeholder_collision`), bei einer Lücke in den Buchstaben der Varianten und ohne Mails (`no_sequence`):
    die Ursache in der Kampagne beheben (`outreach-kampagne-aendern`), dann erneut.
 
-   **3e. Vorschau eines Leads.** Mit `lead_mails` zeigt `get_lead_mails(campaign_id, lead_id)` die aktuelle Fassung wie im Export. Fehlende Werte und den Stand in Instantly beachten. Weder eine Freigabe zur Probe noch den Abruf als Nachweis einer versandten Fassung verwenden.
+   **3e. Vorschau eines Leads.** Mit `lead_mails` zeigt `get_lead_mails(campaign_id, lead_id)` die aktuelle Fassung wie im Export. Fehlende Werte und den Stand in Instantly beachten; einen leer gespeicherten Text nennt `missing` nicht, die Lücke steht nur im Text der Mail. Weder eine Freigabe zur Probe noch den Abruf als Nachweis einer versandten Fassung verwenden.
 
    **3f. Leads übertragen (`instantly_transfer`).** Vorher müssen in `get_instantly_status` drei Werte stimmen:
    `mapping_checked: true`, `unmapped_required_count: 0`, `sequence_outdated: false`. Ist `sequence_transferred_at` leer, hat DealSupply die Mails nie übertragen; `sequence_outdated` steht dann
    trotzdem auf `false`, und Instantly sendet, was dort steht. Sonst erst 3d und 3c. Bei null Leads, laufendem Job, fehlenden Pflichtwerten oder unbekanntem Ziel nicht erneut übertragen. Das löst Versand aus: Sobald die Instantly-Kampagne läuft,
    schreibt sie die Leads an, und zurücknehmen lässt sich das von hier nicht. `push_leads_to_instantly(campaign_id)`
    ohne `confirm` überträgt nichts und nennt `leads` (Obergrenze), `first_push`, `re_outreach`,
-   `unchecked_addresses`, `only_deliverable`, laufende Jobs und ein `token`. Dem Nutzer die Zahlen zeigen, nach
+   `unchecked_addresses`, `only_deliverable`, laufende Jobs und ein `token`. Bei `only_deliverable: true` steht `unchecked_addresses` auf 0, obwohl ungeprüfte Adressen in `leads` mitzählen; sie bleiben dann liegen (`unchecked` in `last_push_outcome`). Dem Nutzer die Zahlen zeigen, nach
    seinem Ja `push_leads_to_instantly(campaign_id, confirm=true, token=<aus der Vorschau>)`. Hat sich die Auswahl
    seitdem geändert, kommt `selection_changed` und keiner dieser Leads wird übertragen: neue Vorschau, neues Ja.
    **Bei zwei Personen je Firma** schickt jeder Aufruf mit `confirm=true` fällige zweite Personen mit, auch wenn er die
@@ -312,7 +312,7 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
 - **Bei einer Abmeldung zuerst Instantly:** Ist der Lead dort, den Kontakt vom Nutzer in Instantly stoppen oder entfernen
   lassen, unter der Versandadresse, der importierten Adresse und bei zwei Personen je Firma auch der zweiten Person.
   Die Sperre in DealSupply allein hält die laufende Sequenz nicht auf. Das dem Nutzer jedes Mal sagen.
-  **Übergeben, aber noch keine Mail bekommen (ab MCP 4.112.0):** Nach `do_not_contact` nennt `removal_jobs` Jobs, die den Lead aus
+  **Übergeben, aber laut letztem Abgleich noch keine Mail bekommen (ab MCP 4.112.0):** Nach `do_not_contact` nennt `removal_jobs` Jobs, die den Lead aus
   Instantly entfernen sollen. Das Löschen kann auf dem Server ausgeschaltet sein. Deshalb jeden Job mit `get_job_status` prüfen
   und erst dann etwas zusagen: Bei `failed` oder wenn die Meldung verbliebene Leads nennt, muss der Nutzer sie in Instantly von
   Hand entfernen. Leere `removal_jobs` heißen nicht, dass in Instantly nichts mehr läuft.
@@ -351,10 +351,10 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
   Kampagne ihm eine Mail geschickt hat; Instantly erlaubt dafür nur 20 Abfragen pro Minute, große
   Mengen dauern Minuten. Mit `get_job_status` abwarten (etwa jede Minute, nicht schneller) und das
   Ergebnis aus `execution.progress_message` dem Nutzer sagen. Die Recherche bleibt, der Lead darf
-  wieder in dieselbe Instantly-Kampagne. Gründe im Ergebnis: `exported` liegt noch in Instantly,
-  dort löschen und erneut aufrufen; `exported_sent` hat schon eine Mail bekommen, bleibt gesperrt,
-  nicht wiederholen; `exported_unverified` ließ sich nicht bestätigen (anderer Workspace verbunden,
-  Schlüssel ohne Leserecht für Mails), dem Nutzer sagen, nicht wiederholen; `instantly_unavailable`
+  wieder in dieselbe Instantly-Kampagne. Gründe stehen dort als Satz, nicht als Code: „liegt noch in Instantly“:
+  dort löschen und erneut aufrufen; „meldet Instantly eine Mail“: schon angeschrieben, bleibt gesperrt,
+  nicht wiederholen; „konnte Instantly nichts bestätigen“ (anderer Workspace verbunden,
+  Schlüssel ohne Leserecht für Mails): dem Nutzer sagen, nicht wiederholen; „gerade nicht prüfen“:
   Instantly hat nicht geantwortet, in ein paar Minuten erneut aufrufen. Ältere Server melden
   `reset_blocked.exported` und setzen nicht zurück.
   Ab MCP 4.36.0 gibt der Job Leads aus älteren Übertragungen nur gemeinsam frei: Führt deren

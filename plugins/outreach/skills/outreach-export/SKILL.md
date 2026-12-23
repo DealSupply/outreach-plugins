@@ -38,11 +38,12 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
    `all` (alle der Kampagne) oder `selection` mit `lead_ids`.
    - **Auswahl nach Filter oder Ansicht (ab MCP 4.32.0):** `export_campaign_leads` nimmt selbst keinen Filter.
      Will der Nutzer nur einen Teil („nur die aus Wien“, „die Ansicht Score über 70“), die Leads mit
-     `list_leads(campaign_id, filter=…, view_id=…)` holen (Ort `campaign`; Aufbau des Ausdrucks: `outreach-lists`,
+     `list_leads(campaign_id, filter=…, view_id=…)` holen (Ort `campaign`; Feldnamen aus `describe_lead_filters`, etwa `location.city`; Aufbau des Ausdrucks: `outreach-lists`,
      „Filter und Ansichten“) und deren `lead_ids` mit `scope="selection"` übergeben. Vorher mit
      `count_leads(place="campaign", campaign_id, filter=…, view_id=…)` zählen: `list_leads` gibt höchstens 2000 IDs
      zurück (`lead_ids_truncated`), bei mehr den Filter teilen und die IDs sammeln. Beim Zweck `sending`
-     gelten die Sperren des Exports weiter: Was nicht freigegeben oder gesperrt ist, nennt `dry_run` unter `excluded`. Bei
+     gelten die Sperren des Exports weiter: Was nicht freigegeben oder gesperrt ist, nennt `dry_run` unter `excluded`. IDs,
+     die nicht zur Kampagne gehören, fallen ohne Hinweis weg: `leads` und `excluded` mit der Zahl der übergebenen IDs vergleichen. Bei
      `overview` und `crm` bleiben diese Leads in der Datei. Auf älteren Servern die
      Auswahl über `list_leads` im Listen-Modus oder bekannte IDs.
    - **Doppelt anschreiben vermeiden:** `selection` lässt schon kontaktierte und an Instantly übergebene Leads in der
@@ -53,9 +54,9 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
    `leads` in der Datei, was mit welchem Grund fehlt (`excluded`: `not_approved`, `do_not_contact`, `contacted`,
    `no_address`, `foreign_address`, `not_qualified`, `invalid_address`) und was markiert ist (`flagged`).
    Nur mit `sendable_only` (Zweck `sending`) fehlen diese Leads. Sonst sind sie in der Datei; „nicht freigegeben“ und „schon kontaktiert“
-   stehen dann nicht unter `flagged`.
+   stehen dann nicht unter `flagged`. Einen leer gespeicherten KI-Text nennt keine der beiden Listen, die Mail in der Datei hat dort eine Lücke.
 5. **Markieren nur auf Wunsch:** `mark_exported=true` stempelt die Freigaben in der Datei beim ersten Download (auch durch eine automatische Link-Vorschau) als
-   exportiert, damit ein späterer `approved_new`-Export sie auslässt. Typisch beim Zweck `sending`, sonst nicht.
+   exportiert, damit ein späterer `approved_new`-Export sie auslässt. Wie viele das sind, nennt `will_mark`, im Probelauf nur mit `mark_exported=true`; schon an Instantly übergebene Leads bekommen den Vermerk nicht. Typisch beim Zweck `sending`, sonst nicht.
    Fragen, wenn unklar. Der Vermerk ist kein Kontaktstatus: Versendet der Nutzer die Datei selbst, gelten die Leads weiter
    als nicht angeschrieben, und eine spätere Übertragung nach Instantly nimmt sie mit. Nach dem Versand anbieten, sie mit
    `mark_leads_contacted(lead_ids=[…], status="contacted", source="<Werkzeug, Kampagne>")` zu markieren.
