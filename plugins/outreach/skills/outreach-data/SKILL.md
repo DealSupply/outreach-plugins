@@ -90,7 +90,7 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 - `find_companies` und Angebote der Kartensuche sind kostenlos. Eine Personensuche kann schon beim Zählen kosten: vorher `get_people_search` lesen und `search_cost.per_call` und `max_per_search` nennen.
 - Passt weniger als die Hälfte, Suchmerkmal oder Weg ändern, nicht mehr davon kaufen.
 
-Ab drei Wegen rechnet `scripts/vergleich.py` den Vergleich aus (`scripts/README.md`).
+Ab drei Wegen rechnet `scripts/vergleich.py` (`scripts/README.md`).
 
 Sag dem Nutzer: „12 von 15 passen, 2 sind Ketten, 1 Website ist tot. Der Rest kostet höchstens …“
 
