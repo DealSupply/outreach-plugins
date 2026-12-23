@@ -40,7 +40,7 @@ Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablös
 
 | Ausnahme | Begründung | Was der Skill anbietet |
 |---|---|---|
-| Alle Shops eines Systems | Keine Vollständigkeit belegt. Technik allein belegt weder Shopbetrieb, Betreiber noch Umsatz. Für Shopware fehlt eine Probe. | Für Shopify und WooCommerce über DealSupply: DataForSEO mit Länderfilter DE (je 1,26 Credits für 5 Domains), PredictLeads ohne Länderbeleg (je 20 Credits für 5 Domains). Messwerte, keine Festpreise. Vor jedem Kauf Preis und Freigabe prüfen. Eingaben und Grenzen in `outreach-data/references/rezepte.md`. |
+| Alle Shops eines Systems | Keine Vollständigkeit belegt. Technik allein belegt weder Shopbetrieb, Betreiber noch Umsatz. Für Shopware fehlt eine Probe. | Für Shopify und WooCommerce über DealSupply: DataForSEO mit Länderfilter DE, PredictLeads ohne Länderbeleg (deutlich teurer). Preise nennt `get_data_tool`. Vor jedem Kauf Preis und Freigabe prüfen. Eingaben und Grenzen in `outreach-data/references/rezepte.md`. |
 | Verkäufer auf eBay | Keine vollständige Verkäuferliste belegt | Kandidaten über Produkte ermitteln, eigene Website und Betreiber prüfen |
 | Verkäufer auf Etsy | Nur über einen Umweg: Die Produktsuche nennt Shops, die Verkaufszahl muss je Shop-Seite geprüft werden | kleine Auswahl einzeln prüfen, Kosten je Zeile vorher nennen |
 | Konten mit eigenem KI-Schlüssel | Nur `billing_mode: byok` hat keine Credits. `own_ai_key: true` bei `billing_mode: credits` behält Credits für Daten. „Leads finden“ und der Datenkatalog rechnen in Credits ab und lehnen ab | eigene Datei importieren; die Recherche der Kampagne sucht die Kontaktadresse auf der Website |
@@ -59,7 +59,7 @@ Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenq
 
 ## Nachzuziehen außerhalb dieses Repos
 
-**Zuerst den Paketdownload umstellen.** Mit `outreach` 0.23.0 sind beide Pakete verfügbar. Solange die App die ZIP-Datei noch aus dem alten Plugin erstellt, würde dessen Entfernung den Download unterbrechen. Erst nach dem Wechsel den Download, die Installation und die Einrichtung in beiden Sprachen prüfen. Wenn auch der Kursweg ohne Konto geklärt ist, `outreach` 0.24.0 und `fulfillment` 0.2.3 ausliefern. Für einen Rückwechsel auf den alten Download muss das alte Paket zuerst wieder verfügbar sein.
+**Ablösung gesperrt, solange ein Konto das bisherige Paket braucht.** Der Übergang mit `outreach` 0.23.1 enthält beide Pakete. Die getrennt vorbereitete Ablösung mit `outreach` 0.24.2 und `fulfillment` 0.2.4 ist kein Auftrag zum Umschalten. Die App-Auswahl über `skills_package.mode` (`off`, `staff`, `on`) je Person ersetzt keine Entscheidung über den Workspace. Auch `on` löst den bisherigen Paketbedarf reiner BYOK-Konten nicht. `billing_mode: credits` mit `own_ai_key: true` ist ein Credit-Konto. Vor Entfernung den Zugang je Workspace, den Kursweg ohne Konto und einen getesteten Rückweg mit einem festen, beide Pakete enthaltenden Stand über `SKILLS_REPO_REF` klären. Nach Entfernung stellt ein Schalter allein das alte Paket nicht wieder her. Kein Tarifwechsel aus der Installation ableiten.
 
 | Bereich | Was sich ändern muss |
 |---|---|
@@ -71,11 +71,11 @@ Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenq
 
 ## Für Nutzer mit installiertem altem Plugin
 
-Ein installiertes `datenbeschaffung` bekommt keine Updates mehr und bleibt auf seinem letzten Stand liegen. `outreach-setup` und `outreach-update` nennen es als alte Kopie und schlagen vor, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins` bzw. in der App unter Customize, Plugins). Entfernt wird nur nach Bestätigung.
+Nach einer tatsächlich erfolgten Ablösung gilt: Ein installiertes `datenbeschaffung` bekommt keine Updates mehr und bleibt auf seinem letzten Stand liegen. `outreach-setup` und `outreach-update` nennen es als alte Kopie und schlagen vor, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins` bzw. in der App unter Customize, Plugins). Entfernt wird nur nach Bestätigung.
 
 ## Was sich für einen Abo-Lauf und für Demos ändert
 
-Ein Abo bezahlt die Textarbeit, nicht automatisch neue Daten. Weder Bau- noch Prüfagenten laden Seiten oder kaufen Treffersätze, Bewertungen oder Adressprüfungen. Die Hauptsitzung vergleicht für die bestätigte Auswahl zuerst die vorhandenen Belege mit der offenen Aufgabe und der Recherche-Stufe. Frische Daten kommen nur über DealSupply nach eigener Kostenentscheidung. Ein Auftragsrest oder ein Richtpreis ersetzt diese nicht. Die Anleitung steht in `outreach-data/references/verarbeitung.md`.
+Im KI-Abo darf die Hauptsitzung für bestehende Kampagnenleads öffentliche Seiten nach Auftrag und Recherche-Stufe lesen. Keine neue Listenbeschaffung im Web. Für zusätzliche bezahlte Daten sind DealSupply, ein bestätigter Kostenrahmen und die passende Freigabe nötig. Unteraufträge kaufen nichts. Siehe `outreach-data/references/verarbeitung.md`.
 
 - Ein Lead mit belegten Leistungen und einem aktuellen Bericht kann ohne weiteren Datenkauf geprüft werden. Fehlt dagegen bei einer neuen Domain der Seiteninhalt, kann selbst die Qualifizierung offenbleiben. Ein Importhinweis allein belegt keinen Ausschluss. Ohne Beleg keine leere Recherche, kein erfundener Nichtfund und keine darauf aufbauende Mail.
 - Die Hauptsitzung kann einen unterstützten Server-Lauf für die offenen Leads empfehlen. Dafür sind ein eigener Auftrag, überprüfte Auswahl, Angebot und Ja nötig. Der Abo-Lauf ist kein gleichwertiger Ersatz für die automatische Webrecherche oder feste Schritte des Servers. Vorbereitungszeit und Kosten für Daten können steigen. Bisherige Aufträge mit dezentralen Power-up-Budgets nicht fortsetzen. Offene IDs, Stufen und Verbrauch prüfen und nur mit der aktuellen Vorlage weiterarbeiten.

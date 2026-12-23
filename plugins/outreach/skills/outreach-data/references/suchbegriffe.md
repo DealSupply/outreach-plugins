@@ -7,8 +7,9 @@ Erfahrungswerte dazu, wie eine Zielgruppe sich suchen lässt. Sie gelten für di
 - **Drei bis fünf verwandte Branchen** liefern bessere Listen als eine oder zwanzig. Betriebe derselben Art tragen sich unter verschiedenen Branchen ein.
 - **Der Übersetzung nicht trauen.** Eine englische Branche kann eine andere Gruppe treffen als das deutsche Wort. In einer Messung traf eine englische Dach-Branche zu 12 Prozent, das deutsche Suchwort zu 57 Prozent. Im Angebot prüfen, welche Branchen der Katalog wirklich führt, und an einer kleinen Suche messen.
 - **Unbekannte Branche?** Bei einem bekannten Betrieb der Zielgruppe nachsehen, unter welcher Branche er steht, statt zu raten.
+- **Der Kettenfilter fängt nicht alles.** Franchise-Standorte mit eigener Seite rutschen durch. Bei „keine Ketten“ jede Website ansehen.
 - **Zu breite Branchen** (Arzt, Restaurant, Berater) nur eng gefasst oder mit einem zweiten Merkmal.
-- **Keine passende Branche:** die Kartensuche des Datenkatalogs mit freiem Suchbegriff, zum Beispiel „Kfz Gutachter“ plus Ort.
+- **Keine passende Branche:** drei bis fünf verwandte nehmen und aussortieren, oder die Google-Suche des Datenkatalogs mit Begriff und Ort, zum Beispiel „Kfz-Gutachter Leipzig“.
 - **Industrie steht in den Karten.** Hersteller und Maschinenbauer sind dort gut vertreten, aber ohne Größe.
 
 ## Kartensuche: Orte

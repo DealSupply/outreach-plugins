@@ -181,6 +181,8 @@ Frühere Installationen per `npx skills add` liegen als Kopien z. B. in `~/.clau
 `~/.agents/skills/`, `~/.codex/skills/` oder im Projektordner unter `.claude/skills/`. Sie laden
 zusätzlich zum Plugin und sind oft veraltet.
 
+**Altzugang zuerst klären:** Bei reinem BYOK, ungeklärtem Workspace-Zugang, Kursweg ohne Konto oder fehlendem Rückweg benötigte Kopien und bisherige Pakete behalten. In diesen Fällen keine Entfernung empfehlen. Ein Update ist kein Tarifwechsel. Für das bisherige Beschaffungspaket erst bei bestätigtem Paketwechsel, geprüftem Workspace, gesichertem Rückweg und nachgewiesenem Ersatz nach ausdrücklichem Ja aufräumen.
+
 1. Suche Ordner mit den Namen `outreach-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
    `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall` sowie weitere nachweisliche Kopien des alten Pakets.
 2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
@@ -188,7 +190,7 @@ zusätzlich zum Plugin und sind oft veraltet.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
 4. Das frühere Plugin `datenbeschaffung` gibt es nicht mehr, seine Aufgaben trägt `outreach-data` im Plugin
    `outreach`. Ist es noch installiert (Claude Code: `/plugin` → „Installed“; Claude App: Customize →
-   Plugins), bekommt es keine Updates mehr. Dem Nutzer das sagen und vorschlagen, es zu entfernen
+   Plugins), den Altzugang wie oben prüfen. Nur bei geklärtem Ersatz vorschlagen, es zu entfernen
    (Claude Code: `/plugin uninstall datenbeschaffung@outreach-plugins`). Nur nach Bestätigung.
 
 In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schritt.
@@ -200,9 +202,8 @@ eigenes Konto bei einem Datenanbieter. Nur prüfen und in einem Satz sagen, was 
 
 - **Wege von „Leads finden“:** stehen `quote_prospect_search`, `create_people_search` und
   `find_companies` in der Tool-Liste? Bei `billing_mode: byok` gehen sie nicht (keine Credits).
-- **Datenkatalog:** steht `search_data_tools` in der Tool-Liste? Dann lassen sich auch Listen
-  anreichern und Zielgruppen finden, die „Leads finden“ nicht kennt. Fehlt es, ist der Katalog für das
-  Konto nicht freigeschaltet: nichts versprechen.
+- **Datenkatalog:** Steht `search_data_tools` in der Werkzeugliste, ist er für das Konto an. Bei `billing_mode: byok` gibt es keine Credit-Abrufe. `own_ai_key: true` im Credit-Konto ist keine solche Sperre.
+- **Gemeinsame Tabelle:** steht `get_table` in der Werkzeugliste? Dann bearbeiten Nutzer und KI dieselbe Tabelle und füllen Lücken mit einem Angebot (`quote_table_fill`). Fehlt es, ist sie für das Konto noch nicht an.
 - Weiter mit `outreach-data`, sobald der Nutzer eine Liste will. Eine eigene Datei importiert
   `outreach-import`.
 

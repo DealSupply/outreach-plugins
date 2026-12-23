@@ -5,6 +5,8 @@ description: 'Use when user says "outreach:campaign", "mcp:campaign", "erstelle 
 
 # MCP Campaign — Kampagnen erstellen & bearbeiten via Blueprint
 
+Will der Nutzer in einer bestehenden Kampagne nur Leads ansehen oder Lücken füllen (Telefon, Ansprechpartner, eigene Spalten), ist das keine Einrichtung: `../outreach-data/references/tabellen.md` mit `campaign:<id>`.
+
 > **Live-Ansicht (Claude Code mit Plugin `outreach`):** Ergebnisse von `list_leads`, `import_leads`/`get_job_status` und Lead-Runs erscheinen dort als Karte bzw. im Band über dem Prompt. Dann die Liste **nicht noch einmal als Tabelle** wiederholen – nur kurz zusammenfassen, was der Nutzer wissen oder entscheiden muss. In anderen Umgebungen (Claude-Chat, ChatGPT, Codex) wie gewohnt als kurze Liste ausgeben.
 
 > **Workspace:** Es gilt die Workspace-Regel aus dem Skill `outreach`: Workspace kennen, `workspace` nur bei Aufrufen ohne Objekt-ID mitgeben, vor jedem Schreiben oder Lauf den Workspace nennen.

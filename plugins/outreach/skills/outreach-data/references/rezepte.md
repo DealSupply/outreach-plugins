@@ -4,13 +4,13 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 
 **Die Gegenprüfung zählt.** Je Liste wurden acht Zeilen an öffentlichen Seiten geprüft, meist jede dritte ab der ersten, nicht zufällig. Die vier Zahlen bedeuten **ja / teilweise / nein / nicht prüfbar**. Von 168 geprüften Zeilen passten 111 klar (66 %), 26 teilweise, 14 nicht, 17 waren nicht prüfbar. Mit Teiltreffern sind es 82 %. Das gewichtet alle Gruppen gleich. Auch „ja“ belegt nicht jedes Pflichtmerkmal oder die Zustellbarkeit. Die erste Einschätzung bezog sich je nach Suchweg auf die Vorauswahl oder die Liste, nicht auf diese acht Zeilen.
 
-**Credits je 100 Listenzeilen**, hochgerechnet aus kleinen Versuchen. Je nach Versuch sind Zusatzspalten, verworfene Wege oder einzelne Kontaktproben enthalten. Das sind weder Preise für 100 bestätigte Kontakte noch einheitliche Paketpreise. Verbindlich sind das Angebot und die Preisangabe des Werkzeugs im aktuellen Auftrag. Die feste Grenze des Auftrags gibst du in der App frei.
+**Credits je 100 Listenzeilen**, hochgerechnet aus kleinen Versuchen vom Dezember 2026. **Die Zahlen vergleichen Wege, sie sind kein Preis:** Seither haben sich Preise geändert, Wege über den Katalog kosten heute deutlich mehr. Je nach Versuch sind Zusatzspalten, verworfene Wege oder einzelne Kontaktproben enthalten. Das sind weder Preise für 100 bestätigte Kontakte noch einheitliche Paketpreise. Verbindlich sind das Angebot und die Preisangabe des Werkzeugs im aktuellen Auftrag. Die feste Grenze nennst du vor dem Ja.
 
 | Zielgruppe | Gewählter Weg | Zeilen | Erste Einschätzung | Gegenprüfung (8) | Credits je 100 Zeilen | Was du prüfst |
 |---|---|---:|---|---|---:|---|
 | Elektroinstallateure, Region | Kartensuche („Leads finden“) | 50 | 34 belegt, 13 unklar | 6 / 1 / 0 / 1 | 23 | Gewerk auf der Leistungsseite prüfen, nicht aus „Haustechnik“ ableiten. |
-| Kfz-Gutachter, Stadt | Kartensuche („Leads finden“), Empfehlung: Kartensuche des Katalogs mit freiem Begriff | 28 | 22 | 5 / 1 / 2 / 0 | 25 | Bei zu breiter Kategorie freien Kartenbegriff mit Ort testen. |
-| Inhabergeführte Hotels, 20 bis 100 Zimmer | Kartensuche („Leads finden“) | 40 | 37, Zimmerzahl nicht belegbar | 3 / 1 / 3 / 1 | 22 | Inhaberführung und Zimmerzahl getrennt belegen. Mehrere Orte getrennt budgetieren. |
+| Kfz-Gutachter, Stadt | Kartensuche („Leads finden“) mit verwandten Branchen | 28 | 22 | 5 / 1 / 2 / 0 | 25 | Es gibt keine eigene Branche. Fehlen Betriebe, mit der Google-Suche des Katalogs („Kfz-Gutachter“ plus Ort) ergänzen. |
+| Inhabergeführte Hotels, 20 bis 100 Zimmer | Kartensuche („Leads finden“) | 40 | 37, Zimmerzahl nicht belegbar | 3 / 1 / 3 / 1 | 22 | Schwach. Zuerst den Weg „Hotels“ weiter unten proben. |
 | Fitnessstudios ohne Ketten, Stadt | Kartensuche („Leads finden“) | 31 | 23 | 5 / 1 / 1 / 1 | 28 | Franchise und mehrere Standorte trotz Kettenfilter abgleichen. |
 | Kosmetikstudios, Stadt | Kartensuche („Leads finden“) | 35 | 26 | 8 / 0 / 0 / 0 | 24 | Buchungsportal von eigener Website unterscheiden. |
 | Physio-Praxen ab fünf Mitarbeitern | Kartensuche („Leads finden“) | 31 | 24, Größe nicht belegbar | 5 / 1 / 1 / 1 | 25 | Teamseite prüfen. Bewertungen beweisen keine Teamgröße. |
@@ -23,7 +23,7 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 | IT-Dienstleister, Bundesland, 20 bis 200 Mitarbeiter | Firmen nach Beschreibung („Leads finden“) | 25 | 23, Größe bei 9 sicher | 8 / 0 / 0 / 0 | 18 | Mit Leistungswörtern suchen. Ort stimmte achtmal, Größe blieb offen. |
 | Selbstständige Business-Coaches, Region | Personensuche („Leads finden“) | 25 | 22 | 4 / 3 / 0 / 1 | 21 | Selbstständigkeit über den eigenen Auftritt prüfen. Ein Terminlink ist keine Firmenwebsite. |
 | Onlineshops einer Nische mit eigener Marke | Google-Suche des Katalogs | 25 | 19 | 5 / 1 / 0 / 2 | 14 | Kurze Produkt- und Zertifikatsbegriffe, dann eigene Marke und Warenkorb prüfen. |
-| Inhabergeführte Fahrradläden, zwei Städte | Kartensuche des Katalogs | 51 | 38 | 2 / 3 / 3 / 0 | 14 | Pro Stadt suchen, Filialen zusammenführen, Betreiber prüfen. Ketten und Dubletten drückten die Quote. |
+| Inhabergeführte Fahrradläden, zwei Städte | Kartensuche mit freiem Begriff (im Katalog nicht mehr offen, heute Kartensuche von „Leads finden“) | 51 | 38 | 2 / 3 / 3 / 0 | 14 | Pro Stadt suchen, Filialen zusammenführen, Betreiber prüfen. Ketten und Dubletten drückten die Quote. |
 | Veranstalter, Stadt | Kartensuche („Leads finden“) und Firmen nach Beschreibung | 37 | 28 | 3 / 1 / 1 / 3 | 19 | Veranstalter von Veranstaltungsort unterscheiden. Drei Websites waren nicht erreichbar. |
 | Ernährungs-Coaches mit Instagram, Followerband | Instagram-Suche des Katalogs | 8 | rund ein Viertel der geprüften Profile | 7 / 1 / 0 / 0 | 100 | Bio-Link zur Website verfolgen. Followerband war unabhängig nicht prüfbar. |
 | Firmen, die zu einem Thema bei Meta werben | Werbebibliothek über den Katalog | 30 | knapp die Hälfte | 5 / 0 / 2 / 1 | 26 | Werber statt Anzeigen zählen. Zielseite abgleichen, Portale ausschließen. Laufzeit nicht überall belegbar. |
@@ -34,9 +34,11 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 
 **Für Deutschland zuerst DataForSEO prüfen.** Vier Direktproben vom 19.12.2026 belegen eine begrenzte Kandidatensuche, keine vollständige Shop-Datenbank. Sie gehören nicht zur Gegenprüfung der 21 Listen und sind keine bezahlte Abnahme über die App. Für Shopware liegt keine Probe vor.
 
-Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_tool` Verfügbarkeit, Eingaben und aktuellen Preis prüfen. Preise sind variabel. Nenne Umfang, Einzeldeckel und Auftragsgrenze. Auch die Probe erst nach ausdrücklichem Ja und Freigabe des Auftrags starten. Kein automatischer Zweitkauf. Jedes Beispiel zeigt `params` für **einen** Abruf als einzelnes Objekt, ohne äußere Liste.
+Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_tool` Verfügbarkeit, Eingaben und heutigen Preis lesen und Umfang und Höchstbetrag nennen. Auch die Probe startet erst nach dem Ja. Jedes Beispiel zeigt `params` für **einen** Abruf als einzelnes Objekt, ohne äußere Liste.
 
-**DataForSEO mit Länderfilter:** `dataforseo.x.domain-analytics-technologies-domains-by-technology-live`
+Die Kennungen unten sind der Stand der Proben vom 19.12.2026. Vor dem Gebrauch mit `search_data_tools` (etwa „domains by technology“ oder „technology users“) die heutige Kennung bestätigen, nie aus diesem Text übernehmen.
+
+**DataForSEO mit Länderfilter:** `dataforseo.domain-analytics-technologies-domains-by-technology-live`
 
 ```json
 {"technologies":["Shopify"],"filters":[["country_iso_code","=","DE"]],"limit":5,"order_by":["last_visited,desc"]}
@@ -46,7 +48,7 @@ Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_t
 {"technologies":["WooCommerce"],"filters":[["country_iso_code","=","DE"]],"limit":5,"order_by":["last_visited,desc"]}
 ```
 
-Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Länderangabe DE. Tatsächliche Kosten je Probe: 1,26 Credits (0,0126 USD). Die 3,84 Credits bei `limit: 10` waren eine separate Schätzung, kein abgerechneter Preis.
+Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Länderangabe DE. Die Probe kostete wenige Credits. Den heutigen Preis nennt `get_data_tool`, die Schätzung für ein anderes `limit` ist eine separate Schätzung, kein abgerechneter Preis.
 
 **Domainzeilen importieren:** In `import_data_rows` zuerst mit `order_id` und `call` ohne `mapping` die Vorschau lesen. Verwende ihren `pfad` erst nach Prüfung der Zeilen. Wenn eine Aufgabe statt der fünf Domains erscheint, prüfe den gespeicherten Aufbau mit `get_data_order`. `path: tasks.0.result.0.items` ist ein Beispiel für die erste Aufgabe und den ersten Ergebnisblock. Bei mehreren Aufgaben oder Blöcken die tatsächlichen Indizes verwenden und die Vorschau mit diesem Pfad prüfen. Bei der Fünferprobe `zeilen: 5`, Domainwerte, `uebernehmbar` und die Zuordnung zur Firmenwebsite prüfen. Eine Aufgabenzeile ist kein Shop. Bei Abweichungen stoppen und die gespeicherte Antwort prüfen, kein neuer Kauf. Erst nach dem Ja zur Übernahme denselben `path` für denselben Abruf mit bestätigtem `mapping` und `list_id` oder `list_name` verwenden. Nicht auf PredictLeads übertragen.
 
@@ -60,7 +62,7 @@ Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Lä
 {"technology_id_or_fuzzy_name":"woocommerce","limit":5}
 ```
 
-Je Probe 5 eindeutige Domains für 20 Credits. Die Technik über die verknüpften Einträge in `included` je Treffer zuordnen, nicht nach Reihenfolge. In beiden Proben passte sie jeweils bei allen 5 Domains. Kein DE-Filter und kein Länderbeleg: 7 von 10 Domains endeten auf `.de`. Das belegt keinen Firmensitz.
+Je Probe 5 eindeutige Domains, deutlich teurer als die DataForSEO-Probe; den heutigen Preis nennt `get_data_tool`. Die Technik über die verknüpften Einträge in `included` je Treffer zuordnen, nicht nach Reihenfolge. In beiden Proben passte sie jeweils bei allen 5 Domains. Kein DE-Filter und kein Länderbeleg: 7 von 10 Domains endeten auf `.de`. Das belegt keinen Firmensitz.
 
 **Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Prüfe mit zugeordneten DealSupply-Belegen Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
 
@@ -68,20 +70,70 @@ Je Probe 5 eindeutige Domains für 20 Credits. Die Technik über die verknüpfte
 
 Das sind Vorschläge für schwierige Zielgruppen, keine geprüften Trefferquoten. Nimm zuerst den passenden eingebauten Weg, sofern er die Pflichtmerkmale abdeckt. Prüfe zusätzliche Kennungen mit `search_data_tools` und `get_data_tool` auf der aktuellen Verbindung. Jeder bezahlte Schritt braucht ein Ja zum Zweck und Preis. Beginne mit wenigen Kandidaten und folge nur eindeutigen Verweisen. Ist ein erwartetes Feld leer, ist der Sachverhalt unbekannt.
 
-- **Amazon:** Die Produktsuche `ds.amazon.search.products` liefert keine Käuferliste. Rezension, Rang und Suchvolumen belegen keinen Kauf durch eine bestimmte Firma. Für Händler die Produktkennung (ASIN) getrennt von der Marke festhalten. Prüfe `dataforseo.x.merchant-amazon-sellers-live-advanced` für das passende Land und Produkt. Bei vorhandener Shop-URL kann `brightdata.amazon-sellers-info` einen Betreiberhinweis liefern. Verkäufer und Markeninhaber können verschiedene Firmen sein.
+- **Amazon:** Weg und Grenzen stehen unten unter „Amazon-Händler“. Käufer findet keine Quelle: Rezension, Rang und Suchvolumen belegen keinen Kauf durch eine bestimmte Firma.
 - **eBay und Etsy:** Bei eBay mit `serpapi.ebay-search` nach Angeboten suchen, dann mit `serpapi.ebay-product` prüfen, ob ein Verkäufer genannt wird. Bei Etsy sind Produkt, Shop und dessen Verkaufszahl getrennte Belege. Keine vollständige Händlerliste oder Mindestverkaufszahl aus Produkttreffern ableiten.
-- **Fachmessen und Mitgliederverzeichnisse:** Mit `ds.web.search` die richtige Ausgabe und Ausstellerseite finden, mit `ds.web.extract.structured` Firmennamen, Rolle, Stand und eigene Website ermitteln. Ein Gemeinschaftsstand kann mehrere Betreiber haben. Ein Verbandslink ist keine eigene Domain.
-- **Werbung und Stellen:** Regional zuerst die verfügbaren Signale prüfen. Für größere Regionen `ds.meta-ads.library.search` und `ds.meta-ads.library.advertiser` oder `hirebase.jobs.search` und `hirebase.jobs.get` prüfen. Agentur und Auftraggeber, Personalvermittlung und Arbeitgeber trennen. Datum, Zielseite und aktive Stelle kontrollieren. Kein Werbebudget oder Wachstum aus einer Anzeige ableiten.
+- **Fachmessen und Mitgliederverzeichnisse:** Weg unten unter „Aussteller einer Messe“. Ein Verbandslink ist keine eigene Domain.
+- **Werbung und Stellen:** Regional zuerst die verfügbaren Signale prüfen. Für größere Regionen `ds.meta-ads.library.search` und `ds.meta-ads.library.advertiser` oder `hirebase.jobs.search` und `hirebase.jobs.get` prüfen. Ein Werbehinweis mit altem Datum belegt keine heutige Aktivität. Für Firmen, die schon in der Liste stehen, nimm die Suche „Wirbt gerade“ der Tabelle. Aus Tracking-Daten nicht auf Werbung schließen. Agentur und Auftraggeber, Personalvermittlung und Arbeitgeber trennen. Datum, Zielseite und aktive Stelle kontrollieren. Kein Werbebudget oder Wachstum aus einer Anzeige ableiten.
 - **Neue Standorte und Softwareprojekte:** `predictleads.news.discover` und `predictleads.news.detail` mit einer aktuellen Meldung auf der Firmenwebsite abgleichen. Ankündigung ist keine Eröffnung. Bei `crawl4ai.github.repo.profile` und `predictleads.companies.github_repositories` Verbindungen zur Firma auf beiden Seiten prüfen. Eine Projektkopie ist kein Nachweis produktiver Nutzung.
 - **Öffentliche Geschäftsprofile:** Profil, Beschreibung und verlinkte Betreiberseite abgleichen. Ein Profilname oder ein Bio-Link allein identifiziert die Firma nicht. Followerzahlen und Reichweite getrennt von der geschäftlichen Rolle prüfen.
 
 **Übergabe:** Erst die Betreiberseite und das passende Impressum prüfen. In `import_data_rows` nur die eigene Website zuordnen, nicht die Adresse des Portals. Produktname und Stellenbezeichnung sind keine Personen- oder Firmennamen. Quelllink, Datumsbeleg und Rolle als separate Spalten aufheben. Liegen Betreiber und Quelle in verschiedenen Antworten, nicht per Listenposition verbinden: über die belegte Kennung zuordnen und nur bestätigte Firmen über `import_leads` übernehmen. Ohne eigene Website ist bei einem echten Kartenbetrieb eine Place-ID möglich. Dafür beim Abgleich `googlePlaceId` aus dem JSON-Export verwenden. Ohne eindeutige Identität Kandidaten getrennt ausweisen, nicht als neue Leads zählen. Nach der ersten Übernahme erkannte und tatsächlich neu angelegte Firmen, Kosten und weitere belegte Felder getrennt nennen.
 
+## Wege mit einer Messung vom 22.12.2026
+
+Je Weg wurde eine Liste mit 21 bis 26 Zeilen gebaut, das ist ein Hinweis und keine feste Quote. Beginne trotzdem mit fünf Zeilen und rechne dann hoch. Nennt `search_data_tools` eine Quelle nicht, ist sie für das Konto nicht offen: dann den Ersatzweg nehmen.
+
+### Firmen mit offener Stelle, über Bewerberportale
+
+Für den Anlass „stellt gerade ein“ zuerst diesen Weg nehmen, wenn die Zielgruppe ihre Stellen über ein Bewerberportal veröffentlicht. Bei Softwarefirmen war das oft so.
+
+1. Google-Suche des Katalogs, Land und Sprache auf Deutschland, je Portal und Titel eine Eingabe: `site:jobs.personio.de Sales Manager Software`, `site:join.com/companies Sales Manager Software`, `site:softgarden.io Vertriebsmitarbeiter Software`, `site:recruitee.com Account Executive Software`. Mehrere Titel fragen, deutsch und englisch.
+2. Jede Anzeige öffnen. Sie muss noch erreichbar sein und ein Datum tragen. Alte Anzeigen bleiben oft lange online: Setz mit dem Nutzer eine Grenze, etwa 90 Tage.
+3. Arbeitgeber und eigene Website aus der Anzeige nehmen, nie die Adresse des Portals. Personalvermittler und Übersichtsseiten weglassen.
+4. Stelle, Datum und Link zur Anzeige in eigene Spalten.
+
+**Messung:** 7 Suchen für 0,67 Credits brachten 20 passende Softwarefirmen. In der Gegenprüfung passten 6 von 8 klar und 2 teilweise, alle 8 Anzeigen waren offen. Die Stellensuche des Katalogs kostete für 31 Zeilen rund 25 Credits und brachte viele Vermittler und doppelte Firmen. Sie lohnt sich als Ergänzung, wenn die Portale zu wenig bringen.
+
+### Hotels
+
+1. Hotelsuche von Google über `search_data_tools` finden („google hotels search“). Sie liefert je Ort Name, Sterne, Bewertung und Preisniveau. Ferienwohnungen weglassen.
+2. Für passende Hotels die Einzelheiten abrufen („google hotel info“): eigene Website, Telefon, Anschrift.
+3. **Zimmerzahl und Inhaberführung** stehen in keiner dieser Quellen. Seite „Über uns“, „Zimmer“ und Impressum lesen und in eigene Spalten schreiben, mit Seite als Beleg. Steht nichts da, bleibt die Zelle leer.
+4. Ketten und Kooperationen trennen: Der Name der Kette auf der Website ist der Beleg, nicht die Sternezahl.
+
+**Messung:** Fünf Orte im Allgäu brachten 93 verschiedene Hotels. Von 27 abgerufenen hatten alle Website, Telefon und Anschrift, 8 von 8 passten zur Region. Die Zimmerzahl stand nur bei 10 von 26 auf der Website.
+
+**Ersatz:** Kartensuche von „Leads finden“ je Ort, danach Schritt 3. In der Messung passten dort nur 3 von 8 klar.
+
+### Amazon-Händler
+
+Marke und Händler sind zweierlei. Klär zuerst, wen der Nutzer sucht.
+
+1. Produkte einer Nische suchen („amazon products by keyword“), Land Deutschland. Je Produkt die Kennung (ASIN) und die verkaufte Menge im letzten Monat behalten.
+2. Händler je Produkt abrufen („amazon sellers of a product“): Händlername, Adresse des Händlerprofils, Sterne und Zahl der Bewertungen. Amazon selbst und doppelte Händler aussortieren.
+3. Händlerprofil lesen („amazon seller profile“) oder, wenn diese Quelle fehlt, die Profilseite selbst abrufen: Firmenname und Anschrift, Telefon nur, wenn es dort steht.
+4. Mit Firmenname und Ort die eigene Website suchen und am Impressum bestätigen: gleicher Name, gleiche Anschrift.
+5. Erst jetzt als Lead eintragen. Händlername, Profiladresse, Bewertungen und Beispielprodukt in eigene Spalten.
+
+**Grenzen:** Wer nur bei Amazon auftritt und keine eigene Website hat, lässt sich ohne E-Mail nicht als Lead anlegen: getrennt nennen, nicht als neue Firma zählen. Umsatz nennt keine Quelle. In der Messung mit Marken ließ sich rund ein Drittel einer Firma zuordnen. **Über die Händler ging es deutlich besser:** 21 von 28 gelesenen Profilen wurden zu Leads, jeder über Name und Postleitzahl im Impressum bestätigt. Händler ohne deutschen Sitz und ohne lesbare Website fielen weg.
+
+### Aussteller einer Messe
+
+1. Ausstellerverzeichnis der richtigen Ausgabe suchen: Name der Messe, Jahr, „Ausstellerverzeichnis“.
+2. Eine Seite abrufen und ansehen, ob die Firmen darin stehen. Viele Verzeichnisse laden sie erst nach oder zeigen sie nur nach Anmeldung. Dann nach einer gedruckten Liste (PDF), Hallenplan oder Pressemitteilung suchen.
+3. Firmenname, Halle, Stand und, wenn vorhanden, Website auslesen.
+4. Fehlt die Website, mit Firmenname und Ort suchen und am Impressum bestätigen.
+
+**Messung:** Eine Ausstellerliste als PDF ließ sich für unter 0,1 Credits lesen. Bei 30 von 34 Ausstellern bestätigte das Impressum die Website, 8 von 8 passten. Mit „Medizintechnik“ statt „Impressum“ in der Suche fanden sich auch Firmen mit häufigem Namen.
+
+**Grenzen:** Ein Gemeinschaftsstand hat mehrere Firmen. Nenn die Spalte „Messestand“, denn „Stand“ ist schon vergeben. Ohne lesbares Verzeichnis geht dieser Weg nicht: Dann eine Datei des Veranstalters importieren (`outreach-import`).
+
 ## Was du mit diesen Ergebnissen machst
 
-- **Lokale Betriebe:** Die Kartensuche in „Leads finden“ kennt Gebiete, Bestand und Ketten. Eine freie Kartenabfrage im Katalog lohnt sich bei fehlender Kategorie. In der Probe lieferte sie bis zu 100 Betriebe ohne Blättern. Google-Note und Bewertungszahl aus der Kartensuche übernehmen. Die Note wurde in sechs Zielgruppen für zusammen rund 20 Credits unnötig ein zweites Mal gekauft.
+- **Lokale Betriebe:** Die Kartensuche in „Leads finden“ kennt Gebiete, Bestand und Ketten. Fehlt eine eigene Branche, drei bis fünf verwandte nehmen und danach aussortieren. Google-Note und Bewertungszahl aus der Kartensuche übernehmen. Die Note wurde in sechs Zielgruppen unnötig ein zweites Mal gekauft.
 - **Firmen und Personen:** Land, Größe und zwei bis drei Leistungsbegriffe kombinieren. Die Firmensuche traf bei Nischenshops in einer Probe keine von 55 Zeilen. Bei IT-Dienstleistern war sie dagegen der bessere Einstieg. Eine Geschäftsführung nur als Alternative zur verlangten Fachrolle anbieten. Bei 32 Angaben zu Personen und Rollen waren 30 belegt, eine Rolle falsch und eine Zuordnung offen. Das sagt nichts über die E-Mail-Adresse.
-- **Impressum:** In einer eigenen Probe waren 33 von 40 Impressen lesbar, 25 nannten die Vertretung. Eine dort genannte Sammeladresse ist keine persönliche Adresse. Bei 40 Softwarefirmen fanden sich in einem anderen Versuch 20 Personen und 13 gültige Adressen für rund 1,2 Credits je gültigem Kontakt. Nicht auf andere Zielgruppen übertragen.
-- **Instagram:** Ohne Followergrenze passten in einer früheren Probe 8 von 8 Profilen. Bei Hashtags waren es 7 von 10, mit zusätzlichen Schritten für Profil und Website. Erst auf Hashtags wechseln, wenn die Profilsuche die Zielgruppe verfehlt. Die Suche nach Beraterprofilen über LinkedIn traf nur 1 von 14, über Google und Impressum passten 7 von 8.
+- **Impressum:** In einer eigenen Probe waren 33 von 40 Impressen lesbar, 25 nannten die Vertretung. Eine dort genannte Sammeladresse ist keine persönliche Adresse. Bei 40 Softwarefirmen fanden sich in einem anderen Versuch 20 Personen und 13 gültige Adressen für rund 1,2 Credits je gültigem Kontakt (historische Messung, kein aktuelles Angebot). Nicht auf andere Zielgruppen übertragen.
+- **Instagram:** Die Profilsuche liefert Follower, Beschreibung und verlinkte Website oft schon mit. Prüf das zuerst, dann brauchst du keinen Abruf je Profil. Zwölf Suchen für rund 7 Credits brachten 426 Profile. Ohne Followergrenze passten in einer früheren Probe 8 von 8 Profilen. Bei Hashtags waren es 7 von 10, mit zusätzlichen Schritten für Profil und Website. Erst auf Hashtags wechseln, wenn die Profilsuche die Zielgruppe verfehlt. Die Suche nach Beraterprofilen über LinkedIn traf nur 1 von 14, über Google und Impressum passten 7 von 8.
 - **Signale:** Eine lokale Anzeige oder offene Stelle ist ein Anlass, kein Bedarfsnachweis. Bei bundesweiten Stellen über den Katalog mehrere Titel suchen, nicht jede Stellenbeschreibung im Volltext kaufen. Für Werber kann eine Quelle mit Feldauswahl günstiger sein. Datum, Status und Zuordnung prüfen.
+- **Fachrolle in kleinen Firmen, etwa Einkaufsleitung:** Zuerst die Seiten „Ansprechpartner“ und „Team“ der Firma lesen. Bei Maschinenbauern standen dort 5 von 8 gefundenen Einkaufsleitungen. Die Personensuche kannte 3 bei 47 Firmen, die Google-Suche nach LinkedIn-Profilen traf bei 2 von 25, sonst zeigte sie Personen anderer Firmen. Sag vorher, dass die Rolle bei vielen Firmen offen bleibt.
 - **Neue Zielgruppe:** Erst das entscheidende Merkmal bestimmen. Beispiel: Bei einem eigenen Kühlraum ist die Branche nur eine Vorauswahl. Ein eigener Betrieb mit dokumentierter Kühllagerung zählt, ein Büro mit derselben Branchenbezeichnung nicht. Fehlt der Beleg, bleibt das Merkmal offen. Vergleiche nur Wege, die diesen Unterschied überhaupt prüfen können.

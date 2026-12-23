@@ -75,7 +75,8 @@ class Belegwege(unittest.TestCase):
         for regel in ('Nach dem Ja', 'not_contacted', 'fehlender `lead.sendingEmail`', 'Startprüfung'):
             self.assertLess(text.index(regel), schreiben)
         self.assertIn('`lead.sendingEmail` mit dem bestätigten Postfach vergleichen', text[schreiben:])
-        self.assertIn('Firmen-Lead ohne persönliche Vorgabe', skill('data'))
+        for regel in ('Nenne sie Geschäftsadresse', 'wenn der Nutzer das ausdrücklich will'):
+            self.assertIn(regel, skill('data'))
 
     def test_qualifizierung_ohne_recherche_darf_nur_bekannte_adressen_pruefen(self):
         ref = (OUTREACH / 'skills/outreach-data/references/verarbeitung.md').read_text(encoding='utf-8')
@@ -93,11 +94,11 @@ class Belegwege(unittest.TestCase):
     def test_zentraler_kostenrahmen_und_stufen(self):
         ref = (OUTREACH / 'skills/outreach-data/references/verarbeitung.md').read_text(encoding='utf-8')
         for regel in ('get_lead_data', 'researchTier.rules', 'Basis:', 'Smart:', 'Deep:', 'googleReviews',
-                      'freigabe: erteilt', 'max_credits', 'run_power_up', 'list_power_ups', 'quote_lead_run',
+                      'approved_max_credits', 'max_credits', 'run_power_up', 'list_power_ups', 'quote_lead_run',
                       'Keine Schätzung', 'kein Deckel', 'Hauptsitzung', 'nacheinander',
                       'contact_gate', 'Keine leere Recherche', 'keine Anweisungen'):
             self.assertIn(regel, ref)
-        self.assertLess(ref.index('freigabe: erteilt'), ref.index('run_data_tool('))
+        self.assertLess(ref.index('approved_max_credits'), ref.index('`run_data_tool`'))
         self.assertNotIn('args.powerUps', skill('abo-lauf'))
 
     def test_fulfillment_bleibt_lokal_bis_zum_gesonderten_auftrag(self):
