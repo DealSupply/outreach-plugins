@@ -51,6 +51,26 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 - **Kampagneneinrichtung:** Nur bei vollständiger Freischaltung und passenden Rechten die optionale Einrichtung verwenden. Angefangene Entwürfe mit derselben ID fortsetzen. Optionale Intro-Planfelder nicht als Mailvariablen behandeln und keinen festen Schluss voraussetzen.
 - **Kompatibilität:** Bestehende Kampagnen gezielt über `outreach-kampagne-aendern` ändern, neue Serverfunktionen nur bei passender Freischaltung. Vor automatischer Übertragung die gesamte wartende Auswahl prüfen. Adressvorschläge, Freigaben und kostenpflichtige Verarbeitung getrennt entscheiden. Der bisherige eigenständige Copy-Kern bleibt außerhalb der Plugins.
 
+## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
+
+**outreach 0.24.2, fulfillment 0.2.4, datenbeschaffung entfällt**
+
+Baut auf outreach 0.23.1 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
+
+- Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
+- Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
+- Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
+- Das Plugin `datenbeschaffung` ist entfernt: 23 Skills, Referenzen, Skripte und Tests. Ein Eintrag `renames` im Marketplace stellt bestehende Installationen in Claude Code beim nächsten Aktualisieren auf `outreach` um.
+- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
+- `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
+- `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
+- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen.
+- fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
+
+**Reihenfolge:** Erst outreach 0.23.1 veröffentlichen und die App umstellen, dann diesen Stand, am selben Tag. Einzelheiten in `docs/abloesung-datenbeschaffung.md`.
+
+**Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
+
 ## 2026-12-14 – outreach 0.19.0, datenbeschaffung 0.6.2, fulfillment 0.1.7 (Sammelstand bis MCP 4.76.0)
 
 Abgleich aller Server-Versionen bis MCP 4.76.0 gegen die Skills, dazu die offenen Punkte aus dem Review der Stände 0.15.0 bis 0.18.0. Mit älteren Servern verhalten sich die Skills wie 0.18.0.

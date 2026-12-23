@@ -89,6 +89,8 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 - `find_companies` und das Angebot der Kartensuche sind kostenlos. Eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.per_call` und `max_per_search` aus `get_people_search` nennen und das Ja abwarten.
 - Passt weniger als die Hälfte: Suchmerkmal oder Weg ändern.
 
+Ab drei Wegen hilft `scripts/vergleich.py` (`scripts/README.md`).
+
 ## Schritt 4: Kosten nennen und Ja abwarten
 
 | Weg | Angebot | Start nach dem Ja |

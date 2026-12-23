@@ -168,10 +168,10 @@ class Nachbarskills(unittest.TestCase):
             self.assertIn('Weblesen', skill(name), name)
         self.assertIn('keine Käufe oder Power-ups', skill('outreach-abo-lauf'))
 
-    def test_kein_automatischer_paketwechsel(self):
+    def test_altes_plugin_wird_nicht_mehr_behalten(self):
         for name in ('outreach-setup', 'outreach-update'):
-            for marker in ('BYOK', 'Kursweg', 'Rückweg', 'behalten'):
-                self.assertIn(marker, skill(name), name)
+            self.assertIn('datenbeschaffung` gibt es nicht mehr' if name == 'outreach-setup' else 'datenbeschaffung gibt es nicht mehr', skill(name))
+            self.assertNotIn('behalten', skill(name).split('datenbeschaffung')[-1][:400], name)
         self.assertIn('Nach letzter Abwahl nichts übernehmen', skill('outreach-lists'))
 
     def test_geschenk_legt_keine_leads_an(self):

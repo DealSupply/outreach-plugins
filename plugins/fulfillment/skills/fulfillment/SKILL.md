@@ -21,6 +21,10 @@ Kampagnenbezogene Vorlagen erst, wenn die Kampagne in DealSupply **startklar** i
 
 Bei ausdrücklichem Bauwunsch für eine startklare Kampagne `fulfillment-skill-builder` nutzen. Erst die erste Fassung zeigen und auf Feedback warten. Video und Skill sind unabhängig wählbar. Kein zusätzliches Video empfehlen, wenn Geschäftsmodell oder Leistung nicht dazu passen. Die Prüfung einer tatsächlich gesendeten Zusage bleibt davon unberührt.
 
+## Grenzen der Beschaffung
+
+Für die Vorschau ausschließlich vorhandene, freigegebene Belege verwenden. Neue Daten und Nachprüfungen nur über DealSupply und nur als eigener, bestätigter Auftrag der Hauptsitzung nach `../fulfillment-referenzen/references/lead-kontext.md`. Diese Grenze gilt auch für persönliche Vorlagen. Ein Kundenwunsch nach einem Ergebnis erlaubt keine Abrufe oder Kosten. Ohne Nachweis die Lücke zeigen. Bestehende lokale Dateien, die Darstellung einer eigenen Vorschau und das getrennt beauftragte Teilen eines fertigen Ergebnisses sind keine Datenbeschaffung.
+
 ## Nach einer Antwort: zuerst die Inbox, dann ein Fall
 
 1. Bei „Wer hat geantwortet?“, „Was ist offen?“ oder einem ungeklärten Antwortfall **zuerst `outreach-inbox`** für die Übersicht nutzen. Auf Auswahl durch den Nutzer warten, keine Sammelproduktion. Eine bereits erfolgte eindeutige Auswahl aus der Übersicht übernehmen. Ohne Zusatzplugin bei eindeutigem Kampagnenauftrag und erlaubtem Lesezugriff die Statusübersicht aus `../fulfillment-referenzen/references/lead-kontext.md` verwenden. Als Statusliste kennzeichnen, nicht als neue Nachrichten. Andernfalls eine knappe Übersicht aus den Angaben des Nutzers bilden und den Fall wählen lassen. Keine Antworterliste aus `list_leads` oder Statuswerten als Ersatz für den Verlauf verwenden.

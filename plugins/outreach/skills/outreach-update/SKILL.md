@@ -1,6 +1,6 @@
 ---
 name: outreach-update
-description: Aktualisiert die Outreach-Plugins (outreach, datenbeschaffung, fulfillment). Verwenden bei „outreach aktualisieren“, „Plugin updaten“, „gibt es eine neue Version“, „Skills sind veraltet“ oder wenn ein Skill ein Tool aufruft, das es nicht gibt.
+description: Aktualisiert die Outreach-Plugins (outreach, fulfillment). Verwenden bei „outreach aktualisieren“, „Plugin updaten“, „gibt es eine neue Version“, „Skills sind veraltet“ oder wenn ein Skill ein Tool aufruft, das es nicht gibt.
 ---
 
 # Outreach-Plugins aktualisieren
@@ -28,14 +28,14 @@ Claude Code holt neue Versionen fremder Marketplaces nicht von selbst: Auto-Upda
 Marketplaces von Drittanbietern standardmäßig aus. Wer eine ältere Version hat, aktualisiert einmal
 von Hand:
 
-**Altpaket:** Die Installation ersetzt keinen Zugriff im Workspace. Bei reinem BYOK, ungeklärtem Kursweg oder fehlendem Rückweg ein benötigtes Paket behalten. Keine Deinstallation oder Tarifumstellung aus einem Updateauftrag ableiten. Vor einer Entfernung den bestätigten Paketwechsel, Workspace-Zugang, Ersatz und gesicherten Rückweg prüfen.
-
 1. **Marketplace aktualisieren:** `/plugin marketplace update outreach-plugins` (im Terminal:
    `claude plugin marketplace update outreach-plugins`). Immer mit dem Namen `outreach-plugins`.
 2. **Plugin aktualisieren, falls nötig:** Zeigt `/plugin` → Reiter „Installed“ bei `outreach` noch die
    alte Version, dort „Update now“ wählen, oder im Terminal
-   `claude plugin update outreach@outreach-plugins`. Ebenso `datenbeschaffung@outreach-plugins` und
-   `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Liegt ein Plugin nur in einem Projekt
+   `claude plugin update outreach@outreach-plugins`. Ebenso `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Das frühere Plugin
+   datenbeschaffung gibt es nicht mehr: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`. Nach Schritt 1 stellt
+   Claude Code eine alte Installation selbst um. Seine alten Skills sind dann weg, das vor dem Update sagen.
+   Liegt ein Plugin nur in einem Projekt
    (Projekt-Scope), den Befehl in diesem Projekt mit `--scope project` ausführen.
 3. **Laden:** `/reload-plugins` oder eine neue Sitzung starten.
 4. **Auto-Update auf Wunsch einschalten:** `/plugin` → Reiter „Marketplaces“ → `outreach-plugins` → Auto-Update

@@ -21,7 +21,7 @@ Nach der Veröffentlichung Adresse öffnen, Inhalt, Bilder, Links und `noindex` 
 
 ## B. Einen SEO-Bericht als Link veröffentlichen
 
-`share_quick_check` ist eine **eigene Veröffentlichung**, kein Teil von `quick_check` oder der SEO-Vorschau. Nur nach eigenem Auftrag und bestätigter Vorschau des konkreten Berichts einschließlich Kontaktdaten, Empfehlungen, Anbieter und Sichtbarkeit nutzen. Ist die Empfängerversion nicht prüfbar oder fehlen zugesagte Bestandteile, stoppen.
+`share_quick_check` ist eine **eigene Veröffentlichung** ausschließlich für einen bereits vorliegenden, geprüften Altbericht. Keine neue Messung oder Beschaffung dafür starten. Neue lokale Berichte nur nach Abschnitt A und eigenem Veröffentlichungsauftrag teilen. Nur nach eigenem Auftrag und bestätigter Vorschau des konkreten Berichts einschließlich Kontaktdaten, Empfehlungen, Anbieter und Sichtbarkeit nutzen. Ist die Empfängerversion nicht prüfbar oder fehlen zugesagte Bestandteile, stoppen.
 
 `share_quick_check(quick_check_id, agency_name="<absender-firma>", contact_line="<kontakt des absenders>", recommendations=[<geprüfte Empfehlungen>])` erzeugt die Adresse. Diese kann nur einmal angezeigt werden. Dem Nutzer die Adresse mit Prüfstand und angegebener Gültigkeit zurückgeben. Nicht zusätzlich bei Netlify veröffentlichen oder am Lead speichern. Ein Widerruf mit `revoke_quick_check_share(share_id)` ist wieder ein eigener Auftrag.
 

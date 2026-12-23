@@ -23,14 +23,14 @@ def beispiele(name):
     return [json.loads(block) for block in re.findall(r'```json\n(.+?)```', text, re.S)]
 
 
-PILOT = programm('datenbeschaffung-pilot', 'vergleich.py')['auswerten']
+PILOT = programm('outreach-data', 'vergleich.py')['auswerten']
 BAU = programm('fulfillment-skill-builder', 'erstellen.py')
 FILM = programm('demo-video', 'render.py')['schnitt']
 
 
 class Pilot(unittest.TestCase):
     def setUp(self):
-        self.plan, = beispiele('datenbeschaffung-pilot')
+        self.plan, = beispiele('outreach-data')
         self.a, self.b = self.plan['wege']
 
     def test_dokumentiertes_beispiel(self):
@@ -65,6 +65,41 @@ class Pilot(unittest.TestCase):
         self.b['neue_person_bei_bestand'] = ['stopp']
         with self.assertRaises(ValueError):
             PILOT(self.plan)
+
+    def test_widerspruch_zur_passung_bleibt_in_beiden_reihenfolgen_offen(self):
+        self.a['probe'] = [[' A ', 'ja', 'ja', 'ja']]
+        self.b['probe'] = [['a', 'nein', '?', '?']]
+        for wege in ([self.a, self.b], [self.b, self.a]):
+            daten = PILOT(dict(self.plan, wege=wege))
+            self.assertEqual(daten['insgesamt_nutzbar'], 0)
+            self.assertEqual(daten['widersprueche_passung'], 1)
+            self.assertEqual(daten['kosten'], {'Credits': '9'})
+            self.assertIsNone(daten['je_firma'])
+            for weg in daten['wege'].values():
+                self.assertEqual((weg['geprueft'], weg['offen']), (1, 1))
+                for feld in ('passend', 'rolle_belegt', 'neu_nutzbar', 'zusaetzlich', 'exklusiv'):
+                    self.assertEqual(weg[feld], 0)
+                self.assertIsNone(weg['je_nutzbar'])
+                self.assertIsNone(weg['je_zusaetzlich'])
+
+    def test_spaeter_widerspruch_aendert_preise_aber_keine_unabhaengigen_treffer(self):
+        self.a['probe'] = [['a', 'ja', 'ja', 'ja'], ['b', 'ja', 'ja', 'ja']]
+        self.b['probe'] = [['a', 'ja', 'ja', 'ja'], ['b', '?', '?', '?']]
+        self.plan['wege'].append(dict(name='Kontrolle', einheit='Credits', deckel=0, ist=0,
+                                      probe=[['a', 'nein', '?', '?']]))
+        daten = PILOT(self.plan)
+        self.assertEqual((daten['insgesamt_nutzbar'], daten['je_firma']), (1, '9.00'))
+        self.assertEqual(daten['wege']['Datenbank']['je_nutzbar'], '3.00')
+        self.assertEqual(daten['wege']['Datenbank']['exklusiv'], 1)
+        self.assertEqual(daten['wege']['Maps']['offen'], 2)
+
+    def test_widerspruch_zur_bestandsfirma_zaehlt_keine_neue_person(self):
+        self.a['neue_person_bei_bestand'] = ['alt']
+        self.b['probe'].append(['ALT', 'nein', '?', '?'])
+        daten = PILOT(self.plan)
+        self.assertEqual(daten['bestand_mit_neuer_person'], 0)
+        self.assertEqual(daten['wege']['Datenbank']['bestand_mit_neuer_person'], 0)
+        self.assertEqual(daten['insgesamt_nutzbar'], 2)
 
     def test_proben_mit_dreifacher_ueberschneidung(self):
         wege = []
@@ -181,8 +216,7 @@ class Uebergaben(unittest.TestCase):
             self.assertIn(name,SKILLS)
         for name in ['demo-creative','demo-video','fulfillment-skill-builder']:
             self.assertIn(name,skill('fulfillment'))
-        self.assertIn('datenbeschaffung-individuell',skill('datenbeschaffung'))
-        self.assertIn('datenbeschaffung-pilot',skill('datenbeschaffung-quellenstrategie'))
+        self.assertIn('`scripts/vergleich.py`', skill('outreach-data'))
         self.assertNotIn('outreach-fulfillment',skill('outreach-inbox'))
         self.assertLess(skill('outreach-inbox').index('Hier anhalten'),skill('outreach-inbox').index('## 2.'))
         self.assertIn('gesendete Variante',skill('fulfillment'))

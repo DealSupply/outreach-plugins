@@ -209,16 +209,7 @@ class Skill(unittest.TestCase):
                 self.assertNotIn(zeichen, text, datei.name)
 
 
-class Uebergang(unittest.TestCase):
-    """Both packages side by side: the old entry hands over only where the new way works."""
-
-    def test_alter_einstieg_nennt_den_neuen_weg_und_seine_bedingungen(self):
-        text = (ROOT / 'plugins/datenbeschaffung/skills/datenbeschaffung/SKILL.md').read_text(encoding='utf-8')
-        hinweis = text.split('## Zuerst: Gibt es den neuen Weg schon?')[1].split('\n## ')[0]
-        for begriff in ('`outreach-data`', '`billing_mode: credits`', 'kein DealSupply-Konto', 'Nichts deinstallieren'):
-            self.assertIn(begriff, hinweis)
-        self.assertLess(text.index('## Zuerst: Gibt es'), text.index('## Phase 0'))
-
+class Marktplaetze(unittest.TestCase):
     def test_marktplaetze_nur_mit_freigegebener_quelle(self):
         zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Händler und Marken auf Marktplätzen'))
         self.assertIn('nur wenn `search_data_tools`', zeile)
@@ -325,6 +316,61 @@ class Einbindung(unittest.TestCase):
                 text = text.split('## 3.')[0] + text.split('## 4.')[1]
             for name in alt:
                 self.assertNotIn(name, text, (datei.parent.name, name))
+
+
+class Abloesung(unittest.TestCase):
+    """The plugin datenbeschaffung is gone; no remaining skill names an account at a data provider."""
+
+    def test_altes_plugin_ist_weg_und_leitet_um(self):
+        # Without renames Claude Code refuses to load an installed copy and says nothing about the new way.
+        self.assertFalse((ROOT / 'plugins' / 'datenbeschaffung').exists())
+        claude, codex = (json.loads((ROOT / rel).read_text(encoding='utf-8'))
+                         for rel in ('.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'))
+        for verzeichnis in (claude, codex):
+            self.assertEqual([p['name'] for p in verzeichnis['plugins']], ['outreach', 'fulfillment'])
+        self.assertEqual(claude['renames'], {'datenbeschaffung': 'outreach'})
+
+    def test_vergleichsrechner_ist_umgezogen(self):
+        self.assertTrue((DATA / 'scripts' / 'vergleich.py').is_file())
+
+    def test_kein_verbleibender_skill_nennt_ein_fremdes_konto(self):
+        for datei in (ROOT / 'plugins').rglob('*'):
+            if datei.suffix not in ('.md', '.py', '.json', '.html') or not datei.is_file():
+                continue
+            text = datei.read_text(encoding='utf-8').lower()
+            for name in FREMDE_KONTEN:
+                self.assertNotIn(name, text, (str(datei.relative_to(ROOT)), name))
+
+    def test_alter_name_nur_zum_aufraeumen(self):
+        # Lower case is the name of the old plugin; the German noun is capitalised.
+        for datei in (ROOT / 'plugins').rglob('*.md'):
+            if 'datenbeschaffung' in datei.read_text(encoding='utf-8'):
+                self.assertIn(datei.parent.name, ('outreach-setup', 'outreach-update'), str(datei.relative_to(ROOT)))
+
+    def test_shop_ausnahme_betrifft_vollstaendigkeit_nicht_die_kandidatensuche(self):
+        doku = (ROOT / 'docs/abloesung-datenbeschaffung.md').read_text(encoding='utf-8')
+        zeile = next(z for z in doku.splitlines() if z.startswith('| `weg-b-storeleads`'))
+        self.assertEqual(zeile.split('|')[4].strip(), 'Ausnahme')
+        self.assertIn('vollständige Shop-Datenbank', zeile)
+        reise = (ROOT / 'tests/kundenreisen.md').read_text(encoding='utf-8').split('## 9.')[1].split('## 10.')[0]
+        for text in (zeile, reise):
+            for begriff in ('Shopify', 'WooCommerce', 'Kandidatensuche', 'DealSupply'):
+                self.assertIn(begriff, text)
+        self.assertIn('`last_visited` ist kein Wechseldatum', reise)
+        self.assertIn('bleibt der Wechsel offen', reise)
+
+    def test_tabelle_nennt_alle_23_skills(self):
+        text = (ROOT / 'docs' / 'abloesung-datenbeschaffung.md').read_text(encoding='utf-8')
+        tabelle = text.split('## Alter Weg, neuer Weg')[1].split('## Ausnahmen')[0]
+        zeilen = [z for z in tabelle.splitlines() if z.startswith('| `')]
+        self.assertEqual(len(zeilen), 23)
+        stand = [z.split('|')[4].strip() for z in zeilen]
+        self.assertEqual(sum(s.startswith('abgelöst') for s in stand), 13)
+        self.assertEqual(sum(s.startswith('eingeschränkt') for s in stand), 7)
+        self.assertEqual(sum(s.startswith('Ausnahme') for s in stand), 3)
+        for abschnitt in ('## Ausnahmen', '## Was mit dem Plugin entfällt', '## Nachzuziehen außerhalb dieses Repos',
+                          '## Für Nutzer mit installiertem altem Plugin'):
+            self.assertIn(abschnitt, text)
 
 
 if __name__ == '__main__':

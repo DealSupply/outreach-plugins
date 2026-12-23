@@ -10,16 +10,11 @@
       "category": "productivity"
     },
     {
-      "name": "datenbeschaffung",
-      "source": "./plugins/datenbeschaffung",
-      "description": "Kleine Suchtests in DealSupply vergleichen, zusätzliche passende Firmen und Kosten pro Quelle auswerten. Externe Datenquellen gezielt ergänzen, Listen bereinigen und geprüft übergeben.",
-      "category": "productivity"
-    },
-    {
       "name": "fulfillment",
       "source": "./plugins/fulfillment",
       "description": "Persönliche Skills für wiederkehrende Angebote erstellen. Individuelle Websites, Anzeigen, Videos und weitere Entwürfe lokal vorbereiten. Veröffentlichung und Speicherung getrennt bestätigen.",
       "category": "productivity"
     }
-  ]
+  ],
+  "renames": { "datenbeschaffung": "outreach" }
 }
