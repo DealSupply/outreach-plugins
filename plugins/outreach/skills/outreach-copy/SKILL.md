@@ -96,7 +96,7 @@ So wird gelesen:
 | Ausgabe: Gedankenstriche, Anführungszeichen, Umlaute, keine internen Begriffe | `["output"]` |
 | Rangfolge bei Widerspruch (Wahrheit, Anrede, Prompt, Beispiele) | `["precedence"]` |
 | Intro: Anker und Reihenfolge, Schluss, Muss und Nie, Varianten, Beispiele | `["intro"]` (oder einzeln `intro_anchor`, `intro_close`, `intro_rules`, `intro_variants`, `intro_examples`) |
-| Intro mit Winkel `chance` | `["chance"]` |
+| Intro mit Winkel `chance` | `["intro"]`: Der Teil `chance` ist darin enthalten und gilt nie allein, nur zusammen mit den übrigen Intro-Regeln |
 | Routing-Absatz im Abschied | `["routing"]` |
 | eigene Anweisung „Angebot je Lead“ | `["mail_1"]` |
 
@@ -119,6 +119,7 @@ Wie gegrüßt und angesprochen wird, sagt der Teil `salutation`; was für die zw
 - `emailAgentConfig.salutation` immer ausdrücklich setzen: `du` (Standard, auch bei Praxen, Kanzleien
   und generischen Adressen) oder `sie` (nur, wenn der Nutzer es für die Kampagne wählt, nie je Lead). Den
   Wert `team`, den der Server noch annimmt, setzt dieser Skill nie. Englische Kampagnen kennen kein du/Sie.
+  Bei einer englischen Kampagne lässt du `salutation` ganz weg.
 - Der feste Text trägt dieselben Pronomen wie der gewählte Modus und nennt den Empfänger nur mit einer
   Bezeichnung, die auf jeden Lead der Liste passt. Mischt die Zielgruppe Firmen und Einzelpersonen
   (Agenturen und Freelancer, Praxen und Einzelbehandler), heißt es „dein Business“, „deine Kunden“ oder
@@ -242,7 +243,7 @@ festen Sätze, die du je Karte in den Blueprint schreibst; ohne andere bestätig
 ein zweiter Satz zum Angebot, als eigener Absatz zwischen Offer und CTA. Er ist KEIN zweites Offer
 und KEIN zweiter CTA. Standard ist der feste Satz der Karte, für alle Leads gleich, als Text im Body
 (keine Variable). Angebotssatz, zweiter Satz und Schlussfrage stehen immer in drei eigenen Absätzen,
-auch mit „Angebot je Lead“ und in jeder Variante (W17).
+auch mit „Angebot je Lead“ und in jeder Variante.
 
 | Karte | Fester zweiter Satz, du | Sie | Englisch |
 |---|---|---|---|
@@ -251,13 +252,13 @@ auch mit „Angebot je Lead“ und in jeder Variante (W17).
 | B: Tester/Pilotprojekt | „Im Pilot bekommt ihr das kostenlos, dafür bräuchten wir nur ehrliches Feedback.“ | „Im Pilot bekommen Sie das kostenlos, dafür bräuchten wir nur ehrliches Feedback.“ | “You'd get it free during the pilot, all we'd ask for is honest feedback.” |
 | D: Förder-Hook, E: Partner gesucht | kein zweiter Satz, die Überleitung hat schon zwei Sätze | | |
 
-Die Sätze sind die der App (P12, P15) und gelten wörtlich; „euch“ bei A und „ihr“ bei B meinen den
+Die Sätze sind die der App und gelten wörtlich; „euch“ bei A und „ihr“ bei B meinen den
 Betrieb, nicht die Person, und sind deshalb kein Anrede-Fehler. Der Pilot-Satz der App trägt im
 Englischen „free“; das ist die abgenommene Ausnahme von der Regel „kein „free“ im Text“.
 
 **Kein Satz je Lead von selbst:** Eine neue Kampagne legt `angebot_ausfuehrung` nicht mehr an. Einen
 zweiten Satz je Lead gibt es nur über „Angebot je Lead“ (Karte A und C, für Erfahrene, siehe unten);
-wer nur den Satz je Lead will, richtet es mit dem Haupt-Angebot allein ein (W2).
+wer nur den Satz je Lead will, richtet es mit dem Haupt-Angebot allein ein.
 
 **Bestehende Kampagnen** mit `{{ai.angebot_ausfuehrung}}` (angelegt bis outreach 0.6.0) behalten ihre
 Variable und ihren Prompt; beim Bearbeiten wird nichts umgestellt. Die Regeln für ihre Werte bringt der
@@ -287,7 +288,7 @@ programs could apply to you? No strings attached.”, E “Would that be worth e
 Hat die Kampagne Schwerpunkte mit einem Wort für die Sache (etwa „den Entwurf“, „das Setup“, „die
 Anzeigen“), steht es bei C an der Stelle von „es“, mit anderer Wortstellung: „Wäre es in Ordnung,
 wenn ich dir morgen den Entwurf zusende? Völlig unverbindlich natürlich.“, bei A an der Stelle von
-„das“. Jede Kampagne hat außerdem ein eigenes Wort für die Sache (in DealSupply auf der Angebots-Seite unter der Schlussfrage, vom Assistenten vorgeschlagen): Es steht nur in der Frage von Mail 3 und gilt dort, solange Mail 3 nicht das Wort des Schwerpunkts trägt (Variable `{{ai.offer_noun}}`); Mail 1 behält „es“ bzw. „das“; ohne Wort nimmt Mail 3 die Frage aus Mail 1 wörtlich (06.11.2026). In einem Blueprint schreibst du die Frage von Mail 3 selbst: Sie nennt das Geschenk konkret statt „es“ oder „das“ (Teil `mail_3`). „morgen“ und „zusenden“ nur bei C, und nur, wenn der Nutzer das Deliverable nach der
+„das“. Eine Kampagne, die mit dem Assistenten der App eingerichtet ist, hat außerdem ein eigenes Wort für die Sache (in DealSupply auf der Angebots-Seite unter der Schlussfrage, vom Assistenten vorgeschlagen; eine Kampagne aus einem Blueprint ohne Station hat es nicht): Es steht nur in der Frage von Mail 3 und gilt dort, solange Mail 3 nicht das Wort des Schwerpunkts trägt (Variable `{{ai.offer_noun}}`); Mail 1 behält „es“ bzw. „das“; ohne Wort nimmt Mail 3 die Frage aus Mail 1 wörtlich (06.11.2026). In einem Blueprint schreibst du die Frage von Mail 3 selbst: Sie nennt das Geschenk konkret statt „es“ oder „das“ (Teil `mail_3`). „morgen“ und „zusenden“ nur bei C, und nur, wenn der Nutzer das Deliverable nach der
 Antwort wirklich bis zum nächsten Tag liefern kann, sonst „… wenn ich es dir zusende?“. Eine Schlussfrage, die
 der Nutzer selbst bestätigt hat, gilt wörtlich. Mit „Angebot je Lead“ hat jedes Angebot seine
 eigene Schlussfrage mit seinem Wort für die Sache; DealSupply setzt die des gewählten Angebots ein
@@ -375,9 +376,10 @@ was der Server ohnehin mitgibt, wird nicht kopiert.
 
 Der `hallo`-Prompt MUSS enthalten:
 
-- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz. Grußwort, Komma am Ende und ss oder ß
-  schreibt der Prompt nicht vor: Das regelt die Form der Mail der Kampagne (Land der Empfänger oder eigene
-  Form, `update_campaign_setting`, ab MCP 4.100.0), die vor jedem Prompt gilt;
+- dass NUR die Begrüßungszeile ausgegeben wird, kein weiterer Satz. Er nennt die Zeile in der Standardform
+  der App („Hallo <Vorname>,“). Ein anderes Grußwort, kein Komma oder ss statt ß gehören nicht in den Prompt:
+  Das regelt die Form der Mail der Kampagne (Land der Empfänger oder eigene Form,
+  `update_campaign_setting`, ab MCP 4.100.0), die vor jedem Prompt gilt;
 - das Format passend zur `salutation` samt Fallback, wie es der Teil `salutation` der Regeln der App
   nennt (`get_copy_rules(campaign_id, parts=["salutation"])`);
 - die Namensquelle: die Person, der die Versandadresse gehört; bei generischen Adressen
@@ -444,10 +446,10 @@ Angebot einer dieser Sätze: "<Satz 1>" oder "<Satz 2>"`, sonst: `mit diesem Sat
 "<Angebotssatz>"`. Die Intro-Regeln der App gelten trotzdem: Wer Werte je Lead schreibt oder prüft, liest sie
 in `lead.emailGeneration.systemPrompt` (`outreach-generate`, Abo-Lauf, Prüf-Agents).
 
-Der `routing`-Prompt ist wörtlich der Prompt der App, nicht selbst formuliert oder gekürzt: deutsch
-je `salutation` die Du- oder die Sie-Fassung des ROUTING-PROMPTs aus dem MCP-Prompt
-`campaign_blueprint_guide`, englisch die englische Fassung aus `references/routing-baustein.md`
-(der Guide liefert nur die deutschen). Er schreibt je Lead den Routing-Absatz des Abschieds (höchstens 35 Wörter,
+Der `routing`-Prompt ist wörtlich der Prompt der App, nicht selbst formuliert oder gekürzt. Du holst ihn mit
+`get_copy_rules(parts=["routing"], language=…, salutation=…)`: Das Feld `text` des Teils ist der Prompt
+in der Fassung zu Sprache und Anrede, auch auf Englisch. Dieselben Fassungen stehen in
+`references/routing-baustein.md`. Er schreibt je Lead den Routing-Absatz des Abschieds (höchstens 35 Wörter,
 beginnt groß) in vier Fällen: A andere belegte Ansprechpartner mit Namen, B der feste Team-Satz,
 C bei Einzelbetrieb oder eindeutig zuständigem Empfänger eine weiche Nachfrage zum Angebot der
 ersten Mail, D bei einer zweiten angeschriebenen Person der Firma der Hinweis auf sie. Details:
@@ -497,6 +499,8 @@ Aufgelöst werden nur diese Platzhalter (abschließende Liste für Betreff und B
 - `{{lead.firstName}}`, `{{lead.lastName}}`, `{{lead.title}}`: leer ohne sicher bekannte Person, nie für
   die Anrede
 - `{{custom.<schlüssel>}}` (Custom-Attribute aus dem Import; leer, wenn der Lead keinen Wert hat)
+  Hat die Kampagne für ein leeres Feld einen Ersatztext (`set_field_fallback`), steht dieser in der Mail. Ein
+  Feldname mit `lead.` oder `custom.`, den es nicht gibt, bleibt leer und fällt deshalb nicht auf.
 - `{{accountSignature}}` nur im Body, in jeder Mail direkt unter der Grußformel
 
 Alles andere (`{{firstName}}`, `{{companyName}}`, `{{sender.*}}`, If-Blöcke, Default-Syntax)
@@ -523,11 +527,11 @@ Rollen, Wortlimits, Wartezeiten, Threads, Dringlichkeit und den Abschied regelt 
 
 ## Für Erfahrene: Tests in Mail 1 (A/B-Test)
 
-Ein A/B-Test ist eine Option für Erfahrene, kein Standard (X1, X2, X5, X6). Neue Kampagnen haben
+Ein A/B-Test ist eine Option für Erfahrene, kein Standard. Neue Kampagnen haben
 genau eine Fassung von Mail 1. Das Plugin fragt beim Anlegen einmal unter „Für Erfahrene: Tests in
 Mail 1“ nach dem Betreff-Test und dem Intro-Test, je mit dem Satz der App, und empfiehlt „ohne
 Tests“ (Wortlaut und Bau: `references/fuer-erfahrene.md`, Teil 1). Gewählt entstehen dieselben
-Varianten wie in der App: Betreff-Test als B mit „Frage zu {{Firma}}“ (`{{ai.betreff_b}}`),
+Varianten wie in der App: Betreff-Test als B mit „Frage zu <Kurzname>“ (`{{ai.betreff_b}}`),
 Intro-Test als nächste Variante mit dem zweiten Intro, beide zusammen A, B und C.
 
 Regeln für einen sauberen Test, wenn der Nutzer ihn will: gleiche Karte und gleiches Angebot in

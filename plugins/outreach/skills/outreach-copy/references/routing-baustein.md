@@ -28,11 +28,11 @@ Englisch:
 
 - Name `routing`, in jeder neuen Kampagne, nach den übrigen Variablen.
 - Prompt: wörtlich der Prompt der App, nicht selbst formulieren, nicht kürzen, keine angebotsbezogenen
-  Stellen einsetzen: Das Angebot der ersten Mail kennt der Prompt aus der Kampagne. Deutsche Kampagnen
-  nehmen die Fassung zur `salutation` (Du oder Sie): den ROUTING-PROMPT aus dem MCP-Prompt
-  `campaign_blueprint_guide`, der den Stand des verbundenen Servers trägt; ist er nicht greifbar, die
-  Fassung unten. Englische Kampagnen nehmen immer die englische Fassung unten: Der Guide liefert nur
-  die beiden deutschen, und der Server tauscht den Prompt beim Anlegen nicht aus. Ein deutscher Prompt
+  Stellen einsetzen: Das Angebot der ersten Mail kennt der Prompt aus der Kampagne. Du holst ihn mit
+  `get_copy_rules(parts=["routing"], language=…, salutation=…)`, bei einer bestehenden Kampagne mit
+  `campaign_id`: Das Feld `text` des Teils ist der Prompt im Stand des verbundenen Servers, deutsch in der
+  Du- oder Sie-Fassung, englisch in der englischen. Der MCP-Prompt `campaign_blueprint_guide` trägt nur die
+  beiden deutschen. Der Server tauscht den Prompt beim Anlegen nicht aus. Ein deutscher Prompt
   in einer englischen Kampagne schreibt deutsche Sätze.
 - Der Prompt schreibt höchstens 35 Wörter, beginnt groß, ohne Anrede, Abschiedssatz und Gruß, in vier
   Fällen:
@@ -51,7 +51,7 @@ Englisch:
 
 ## Die drei Fassungen des Prompts
 
-Wörtlich aus der App, Stand MCP 4.112.0, am 23.12.2026 zeichengleich mit dem Server geprüft (die Du-Fassung steht auch in `beispiel-blueprint.md`). Wer keine MCP-Prompts lesen kann, nimmt die Fassung von hier. Im Blueprint steht der Text
+Wörtlich aus der App, Stand MCP 4.112.0, am 23.12.2026 zeichengleich mit dem Server geprüft (die Du-Fassung steht auch in `beispiel-blueprint.md`). Weicht der Text aus `get_copy_rules(parts=["routing"])` ab, gilt der vom Server. Im Blueprint steht der Text
 als `prompt` der Variable `routing`, mit Zeilenumbrüchen als `\n` und `"` als `\"`.
 
 ### Deutsch, `salutation: "du"` (`prompts/shared/routing.md`)
@@ -160,11 +160,9 @@ Recherche-Ziel im `researchAgentConfig.additionalPrompt` ist dafür nicht nötig
 ## Bestehende Kampagnen
 
 Kampagnen, die noch einen festen Routing-Satz im Abschied tragen (angelegt bis outreach 0.8.0),
-behalten ihn beim Bearbeiten, außer der Nutzer will umstellen. Dann Step 4 wie oben, die Variable
-`routing` dazu, Vollersatz nach `outreach-campaign`, Phase 3.
-
-## Erfahrungswerte
-
-In einer Agentur-Kampagne mit über 400 generierten Leads verteilten sich die Werte auf etwa 20 % mit
-Namen (Fall A), 20 % Team-Satz (Fall B) und 60 % Einzelbetrieb oder eindeutig zuständig (Fall C). Die
-Quote von Fall A ist eine gute Kennzahl für die Recherche-Qualität.
+behalten ihn beim Bearbeiten, außer der Nutzer will umstellen. Dann nach
+`outreach-kampagne-aendern` zuerst die Variable `routing` anlegen (`create_ai_variable`), danach den Body der
+letzten Mail wie oben ändern (`update_campaign_mail`). Leads, die schon Mails haben, bekommen den neuen
+Absatz erst, wenn ihre Mails neu geschrieben sind, und das kostet erneut. Vorher nicht exportieren oder
+übertragen: Im Export steht sonst `[NOT GENERATED]` an der Stelle des Absatzes. Sind die Mails schon in Instantly, gilt
+dort der alte Text bis zur nächsten Übertragung. Ein Vollersatz ist dafür nicht nötig.

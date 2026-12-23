@@ -23,7 +23,7 @@ eindeutig, Prompt ≥ 10 Zeichen und nie nur ein Platzhalter `<…>` (der Server
 | Schlusssatz | „Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig unverbindlich natürlich.“ | Standard bei Karte C, ohne „Link“ |
 | Sprache | `language: "de"` | deutschsprachige Praxen; eine englische Kampagne hat eigene Regeln (`get_copy_rules` mit `language: "en"`) |
 | Land | kein `country` | die Praxen sitzen in Deutschland, Österreich und der Schweiz. Sitzen alle Empfänger in einem Land, gehört es als ISO-Code in `campaign.country` (ab MCP 4.100.0, `outreach-campaign`) |
-| Ansprache | `salutation: "du"`: „Hallo Vorname,“ (Person der Versandadresse, bei info@ o. Ä. der Inhaber aus der Recherche), Fallback „Hallo,“, durchgehend du/dir/dein | Du-Form, eine Person (Inhaberin/Inhaber). Komma nach der Anrede und ss oder ß schreibt der Prompt nicht vor: Das regelt die Form der Mail der Kampagne (Land der Empfänger, ab MCP 4.100.0) |
+| Ansprache | `salutation: "du"`: „Hallo Vorname,“ (Person der Versandadresse, bei info@ o. Ä. der Inhaber aus der Recherche), Fallback „Hallo,“, durchgehend du/dir/dein | Du-Form, eine Person (Inhaberin/Inhaber). Der `hallo`-Prompt nennt die Standardform mit Komma. Hat die Kampagne ein Land mit eigenen Regeln oder eine eigene Form, geht diese Form dem Prompt vor (ab MCP 4.100.0) |
 | Betreffs | Step 1 „kurze Frage“, Step 2, 3 und 4 leer | Entwurfs-Angebot (Karte C): Frage statt Ankündigung; Step 2 bis 4 antworten im Thread von Mail 1 |
 | Sequenz | 4 Steps, `delayDays` 0/3/5/7 | Standard; Step 3 ist der neue Winkel mit dem Beleg als Ich-Satz, Step 4 der Abschied der App mit `{{ai.routing}}`; ohne echten Zeit- oder Kapazitätsgrund des Nutzers keine Dringlichkeits-Mail |
 | Anfang der Überleitung | `{{ai.uebergang}}`, Prompt der Variable ist der ganze Angebotssatz mit „Damit das noch mehr Patienten mitbekommen, …“ | eine Startseite macht die Praxis für andere sichtbar; den Anfang wählt die KI je Lead passend zum Intro (ab MCP 4.96.0). Auf einem älteren Server steht der ganze Satz mit „Deswegen war ich so frei …“ im Body und die Variable entfällt |
@@ -163,7 +163,7 @@ eindeutig, Prompt ≥ 10 Zeichen und nie nur ein Platzhalter `<…>` (der Server
 Wählt der Nutzer Karte A (kostenlose Teildienstleistung) oder B (Pilotprojekt), gibt es keinen
 Feinheiten-Satz: Er behauptet Arbeit, die es vor der Antwort nicht gibt. Der zweite Satz ist der
 feste Satz der Karte, als eigener Absatz direkt nach dem Angebotssatz, ohne KI-Variable. Gegenüber
-dem Blueprint oben ändern sich vier Stellen gemeinsam:
+dem Blueprint oben ändern sich diese Stellen gemeinsam:
 
 1. Step 1 `body`: Angebotssatz der Karte, darunter der feste Satz der Karte, darunter der CTA der
    Karte, jeder als eigener Absatz.
@@ -174,6 +174,8 @@ dem Blueprint oben ändern sich vier Stellen gemeinsam:
 4. `offer_contract`: Titel und CTA der Karte; der Betreff von Step 1 bleibt „kurze Frage“. Step 3
    endet mit der Schlussfrage der Karte aus Step 1 (A mit dem Geschenk statt „das“: „Wäre es in Ordnung, wenn ich den Entwurf für eine neue Startseite auch für dich
    erstelle? Völlig unverbindlich natürlich.“, B: „Wärst du grundsätzlich offen dafür?“).
+Dazu den Türöffner in `qualificationSettings.offer_summary` anpassen: Dort steht oben „ein fertiger Entwurf“.
+Die App gibt diesen Text der KI beim Schreiben der Mails als Angebot mit.
 
 ### Karte A
 
@@ -223,6 +225,8 @@ wenn der Nutzer die Kampagne siezen will (Kampagnen an sehr große Unternehmen),
 Stellen gemeinsam: `emailAgentConfig.salutation`, die Format-Regeln im `hallo`-Prompt und die
 Pronomen im festen Sequenztext (inklusive `offer_contract.cta` und der Zeile „Ansprache“ im
 `intro`-Prompt), den Satz im Prompt von `uebergang` und die Fassung des `routing`-Prompts (Sie-Fassung, `routing-baustein.md`).
+Im `intro`-Prompt auch den Abschnitt „Ersatzsatz“ umstellen: Dort steht oben „als ganzen Satz in Du-Form“.
+In `emailTone` ebenso „in Du-Form“ ersetzen.
 
 | `salutation` | `hallo`-Regel im Prompt | fester Text, Beispiel Step 1 |
 |---|---|---|
@@ -234,6 +238,7 @@ Nie „Hallo Herr/Frau …“ zusammen mit Du-Text.
 
 Führt die Kampagne nach `outreach-campaign` den Kurznamen als AI-Variable `firma`, kommt sie
 dazu (Reihenfolge `hallo`, `firma`, `intro`, `uebergang`, `sortOrder` 1-4; mit „Angebot je Lead“ statt `uebergang` `offer_text`, `angebot_ausfuehrung`, `offer_cta`; `routing` zuletzt). Der Betreff
-von Step 1 bleibt bei jeder Karte „kurze Frage“; einen Firmennamen im Betreff gibt es nur über den
-Betreff-Test (Variante B mit `betreff_b`, `fuer-erfahrene.md`), nie als rohes `{{lead.company}}`. Im
+von Step 1 bleibt bei jeder Karte „kurze Frage“; einen Firmennamen im Betreff gibt es
+nur über den Betreff-Test (Variante B mit `betreff_b`, `fuer-erfahrene.md`) oder, wenn der Nutzer ihn dort will, über
+`{{ai.firma}}`, nie als rohes `{{lead.company}}`. Im
 Text steht `{{ai.firma}}` statt `{{lead.company}}`. Am Copy-Regelwerk ändert das nichts.

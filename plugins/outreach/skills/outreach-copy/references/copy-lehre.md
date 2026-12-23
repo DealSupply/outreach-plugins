@@ -60,6 +60,7 @@ Sie leitet direkt vom Lob zum Offer über, ohne einen Pitch-Block dazwischen. �
 ## Der Fehler, der jede Sequenz killt
 
 Das Offer steht NUR in der Entry Mail. Follow-Ups wiederholen es NICHT.
+Erlaubt ist ein kurzer Bezug: Die Schlussfrage von Mail 3 nennt das Geschenk aus Mail 1 konkret, und der Routing-Absatz im Abschied darf danach fragen.
 
 ```
 SCHLECHT (FUP1):
@@ -67,8 +68,8 @@ SCHLECHT (FUP1):
 kostenlosen Google Ads Setup wo wir dir 3 Kampagnen einrichten..."
 
 GUT (FUP1):
-"Hallo Max, wollte nur kurz nachhaken. Hast du meine Mail
-von neulich gesehen?"
+"Hallo Max, du hast sicher viel um die Ohren, ich wollte nur
+sichergehen, dass meine Mail angekommen ist."
 ```
 
 Warum: Wer das Offer wiederholt, sagt dem Empfänger „du hast meine Mail nicht verstanden". Wer nur nachhakt, sagt „ich weiß, dass dein Tag voll ist". Das Zweite bekommt Antworten.
