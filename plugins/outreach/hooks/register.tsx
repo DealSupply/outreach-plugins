@@ -511,7 +511,7 @@ const bandImports = (all: ImportView[]): ImportView[] => [
     .slice(0, ENDED_SHOWN),
 ]
 
-/** A run in the subscription has up to three phases; those of the last two runs stay in view once ended. */
+/** A run in the subscription has up to three phases, a check adds one (verify): the six that ended last stay in view. */
 const ENDED_PHASES_SHOWN = 6
 
 const bandPhases = (all: LocalRun[]): LocalRun[] => [
@@ -641,7 +641,7 @@ const tick = async ($: EngineInterface) => {
           status: 'stand_unbekannt',
           isTerminal: true,
           finishedAt: Date.now(),
-          reason: 'Server antwortet nicht rechtzeitig – /outreach-status lädt den Stand neu.',
+          reason: 'Server antwortet nicht rechtzeitig. Frag Claude nach dem Stand dieses Laufs.',
         }
         return { ...all, [run.id]: stale }
       })
@@ -946,7 +946,7 @@ const registerProgressTool = async ($: EngineInterface) => {
       'outreach-qualify, outreach-research, outreach-generate) als eine Zeile im Outreach-Band über dem Prompt. Zu Beginn jeder Phase ' +
       'einmal mit action=start, campaign_id, phase (qualification|research|email|verify) und total (Anzahl Leads der Phase) aufrufen. ' +
       'Gezählt wird danach automatisch: jeder erfolgreiche write_lead_details- bzw. save_lead_variables-Aufruf für einen ' +
-      'Lead dieser Kampagne zählt als erledigt, in der Phase verify jedes approve/reject. Ein Prüf-Agent meldet sein Urteil ' +
+      'Lead dieser Kampagne zählt als erledigt, in der Phase verify jedes approve/reject mit lead_id (Sammelaufrufe mit lead_ids zählen nicht). Ein Prüf-Agent meldet sein Urteil ' +
       'mit action=verdict, campaign_id, lead_id und outcome (freigeben|ablehnen|hinweis), auch wenn er nichts schreibt. ' +
       'action=end schließt die Phase vorzeitig ab. Nicht für Server-Läufe (start_lead_run).',
     inputSchema: {
@@ -964,7 +964,7 @@ const registerProgressTool = async ($: EngineInterface) => {
   })
 }
 
-/** /outreach-status (old name /outreach-runs): every run still going appears in the band; „zu“ folds it, „auf“ opens it. */
+/** /outreach-status (old name /outreach-runs): the runs still going in the standard workspace appear in the band; „zu“ folds it, „auf“ opens it. */
 const statusCommand = async ($: EngineInterface, e: { args?: string }) => {
   const arg = (e.args ?? '').trim().toLowerCase()
   if (arg === 'zu' || arg === 'ein' || arg === 'einklappen') {
@@ -988,7 +988,7 @@ const statusCommand = async ($: EngineInterface, e: { args?: string }) => {
     }
   }
   if (reached === 0) return { text: 'Der Outreach-MCP ist nicht erreichbar – ist er verbunden?' }
-  return { text: active === 0 ? 'Gerade läuft kein Lead-Run.' : `${active} laufende(r) Lead-Run(s) – Fortschritt über dem Prompt.` }
+  return { text: active === 0 ? 'Im Standard-Workspace läuft gerade kein Lead-Run. Nach anderen Workspaces Claude fragen.' : `${active} laufende(r) Lead-Run(s) – Fortschritt über dem Prompt.` }
 }
 
 export const register: Register = (on, options) => {
@@ -1051,7 +1051,7 @@ export const register: Register = (on, options) => {
     try {
       await $.command.register({
         name: 'outreach-status',
-        description: 'Was gerade läuft (Server-Läufe, Abo-Läufe, Imports) über dem Prompt anzeigen; „zu“ klappt das Band auf eine Zeile ein, „auf“ wieder auf',
+        description: 'Was gerade läuft (Server-Läufe im Standard-Workspace, Abo-Läufe, Imports) über dem Prompt anzeigen; „zu“ klappt das Band auf eine Zeile ein, „auf“ wieder auf',
       })
       // The former name keeps working for habits and older notes.
       await $.command.register({ name: 'outreach-runs', description: 'Alter Name von /outreach-status' })
@@ -1067,7 +1067,7 @@ export const register: Register = (on, options) => {
   })
 
 
-  // One command, no wording needed: every run still going appears in the band.
+  // One command, no wording needed: the runs still going in the standard workspace appear in the band.
   // „zu“ shrinks the band to one line, „auf“ (or the bare command) opens it again.
   on('command.run', { command: 'outreach-status' }, statusCommand)
   on('command.run', { command: 'outreach-runs' }, statusCommand)

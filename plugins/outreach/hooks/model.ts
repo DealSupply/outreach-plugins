@@ -52,8 +52,9 @@ export const TERMINAL_RUN = new Set([
   'completed',
   'completed_with_failures',
   'cancelled',
-  // Ends a run can come back from (get_lead_run_status.resumable): resume_lead_run picks the same run up
-  // again, after a top-up or, from MCP 4.16.0, with a new budget. A byok budget stop stays final.
+  // Budget and credit stops can come back (get_lead_run_status.resumable): resume_lead_run picks the same
+  // run up again, after a top-up or, from MCP 4.16.0, with a new budget. A byok budget stop stays final,
+  // and so do limit_exhausted, provider_exhausted and failed.
   'budget_exhausted',
   'credits_exhausted',
   'limit_exhausted',
@@ -68,9 +69,9 @@ export const RUN_STATUS_LABEL: Record<string, string> = {
   completed_with_failures: 'fertig, mit Fehlern',
   cancelled: 'abgebrochen',
   budget_exhausted: 'Lauf-Budget erreicht',
-  credits_exhausted: 'Credits aufgebraucht',
+  credits_exhausted: 'Guthaben reichte nicht',
   limit_exhausted: 'Planlimit erreicht',
-  provider_exhausted: 'KI-Anbieter nicht verfügbar',
+  provider_exhausted: 'beim KI-Anbieter gestoppt',
   failed: 'fehlgeschlagen',
   stand_unbekannt: 'Stand unbekannt',
 }
