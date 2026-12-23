@@ -191,5 +191,5 @@ Zeilen mit Grund im Ergebnis). Läuft die App noch mit einem älteren Server (un
 Übergabe-CSV mit `build_csv.py --uebergabe email` bauen.
 Der Vorab-Abgleich entfällt dann — im Bericht ausdrücklich sagen, dass Duplikate erst der
 App-Import abfängt und `do_not_contact` NICHT vorab geprüft werden konnte.
-Der App-Import erkennt gesperrte Leads nur an ihrer eigenen und ihrer Versandadresse und an genau derselben Website. Bekannte Abmeldungen
+Der App-Import erkennt gesperrte Leads je nach Stand des Servers nur an ihrer eigenen und ihrer Versandadresse und an genau derselben Website. Bekannte Abmeldungen
 deshalb vorher aus der Datei nehmen.

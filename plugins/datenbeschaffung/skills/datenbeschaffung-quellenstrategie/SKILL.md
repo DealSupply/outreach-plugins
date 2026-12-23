@@ -30,7 +30,7 @@ Die verfügbaren Funktionen im gewählten Arbeitsbereich und ihre aktuellen Bedi
 
 Auch bei Shops, Plattformhändlern, Coaches, Softwarefirmen oder Zielen außerhalb von DACH erst die konkrete Abdeckung prüfen. Ist der Händler über die Firmensuche auffindbar, fehlt vielleicht nur der Nachweis, dass er auf einer bestimmten Plattform verkauft. Nicht die ganze Liste ein zweites Mal einkaufen.
 
-**Gesperrte Firmen vor der Personensuche herausnehmen:** Die Domains zuerst mit `check_leads_exist` im gewählten Workspace prüfen. Domains mit einem Treffer `contact_status: do_not_contact` nicht in `lists.domains.include` geben. Die Personensuche erkennt nur dieselbe Person wieder, nicht die gesperrte Firma. Andere Personen dieser Firma würden neue Leads, die angeschrieben werden können. Auch das Feld `contacted` in der Trefferliste zeigt eine Sperre nicht an.
+**Gesperrte Firmen vor der Personensuche herausnehmen:** Die Domains zuerst mit `check_leads_exist` im gewählten Workspace prüfen. Domains mit einem Treffer `contact_status: do_not_contact` nicht in `lists.domains.include` geben. Die Personensuche erkennt je nach Stand des Servers nur dieselbe Person wieder, nicht die gesperrte Firma. Andere Personen dieser Firma würden neue Leads, die angeschrieben werden können. Auch das Feld `contacted` in der Trefferliste zeigt eine Sperre nicht an.
 
 ## Wenn Tätigkeiten statt Branchen zählen
 
