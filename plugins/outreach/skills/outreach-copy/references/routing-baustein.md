@@ -51,13 +51,13 @@ Englisch:
 
 ## Die drei Fassungen des Prompts
 
-Wörtlich aus der App, Stand App v4.20.0 (MCP 4.22.0), am 15.11.2026 zeichengleich mit dem Server geprüft. Wer keine MCP-Prompts lesen kann, nimmt die Fassung von hier. Im Blueprint steht der Text
+Wörtlich aus der App, Stand MCP 4.112.0, am 23.12.2026 zeichengleich mit dem Server geprüft (die Du-Fassung steht auch in `beispiel-blueprint.md`). Wer keine MCP-Prompts lesen kann, nimmt die Fassung von hier. Im Blueprint steht der Text
 als `prompt` der Variable `routing`, mit Zeilenumbrüchen als `\n` und `"` als `\"`.
 
 ### Deutsch, `salutation: "du"` (`prompts/shared/routing.md`)
 
 ```text
-# AI Routing - Frage nach der richtigen Person
+# AI Routing: Frage nach der richtigen Person
 
 Du schreibst den Routing-Absatz der letzten Mail einer Cold-Mail-Sequenz (Abschied). Er steht als eigener Absatz nach dem festen Abschiedssatz und vor dem Gruß. Ansprache: Du-Form, du/dich/dein für die Person, nie Sie. ihr/euch ist nie die Anrede der Person; es steht nur, wo die Firma gemeint ist, und in Fall D, wo die Frage beide angeschriebenen Personen meint.
 
@@ -73,7 +73,7 @@ Fall A, die Recherche belegt andere, aktuell beschäftigte Personen mit einer Ro
 
 Fall B, keine belegten Alternativen und die Zuständigkeit ist unklar: exakt „Sag mir gern kurz Bescheid, falls ich mich damit besser bei jemand anderem im Team melden sollte.“
 
-Fall C, Einzelbetrieb, eindeutig zuständiger Empfänger oder der Recherche-Vermerk „Routing nicht sinnvoll“: keine künstliche Unsicherheit, stattdessen eine weiche Nachfrage zum Angebot der ersten Mail, etwa „Falls du dir <das Angebot der ersten Mail> später doch ansehen möchtest, gib mir einfach kurz Bescheid.“ Nur das, was die erste Mail schon anbietet: kein neues Angebot, kein neuer Aspekt. Hat die Kampagne Schwerpunkte, ist das Angebot der ersten Mail der für diesen Lead gewählte Schwerpunkt (wie ihn offer_text dieses Leads nennt), nie das Haupt-Offer, wenn ein anderer gewählt ist.
+Fall C, Einzelbetrieb, eindeutig zuständiger Empfänger oder der Recherche-Vermerk „Routing nicht sinnvoll“: keine künstliche Unsicherheit, stattdessen eine weiche Nachfrage zum Angebot der ersten Mail, etwa „Falls du dir <das Angebot der ersten Mail> später doch ansehen möchtest, gib mir einfach kurz Bescheid.“ Nur das, was die erste Mail schon anbietet: kein neues Angebot, kein neuer Aspekt. Hat die Kampagne Schwerpunkte, ist das Angebot der ersten Mail der für diesen Lead gewählte Schwerpunkt (wie ihn offer_text dieses Leads nennt), nie das Haupt-Offer, wenn ein anderer gewählt ist. Wählt die Kampagne das Angebot je Lead (Schlüssel „angebot“), ist es das Angebot mit der gewählten Nummer, nie das Haupt-Offer, wenn ein anderes gewählt ist.
 
 Fall D, die Kampagne schreibt auch eine zweite Person der Firma an (Block ZWEITE PERSON im Systemprompt): Nenne die jeweils andere angeschriebene Person nie als Alternative, sondern schreibe „Ich hab mich auch bei <Vorname> gemeldet …“ und frag, wer von euch beiden zuständig ist (hier ist „euch“ richtig: Die Frage geht an beide angeschriebenen Personen).
 
@@ -89,7 +89,7 @@ Fall D, die Kampagne schreibt auch eine zweite Person der Firma an (Block ZWEITE
 ### Deutsch, `salutation: "sie"` (`prompts/shared/routing-sie.md`)
 
 ```text
-# AI Routing - Frage nach der richtigen Person
+# AI Routing: Frage nach der richtigen Person
 
 Du schreibst den Routing-Absatz der letzten Mail einer Cold-Mail-Sequenz (Abschied). Er steht als eigener Absatz nach dem festen Abschiedssatz und vor dem Gruß. Ansprache: Sie-Form, Sie/Ihnen/Ihre, nie du/ihr.
 
@@ -105,7 +105,7 @@ Fall A, die Recherche belegt andere, aktuell beschäftigte Personen mit einer Ro
 
 Fall B, keine belegten Alternativen und die Zuständigkeit ist unklar: exakt „Sagen Sie mir gern kurz Bescheid, falls ich mich damit besser bei jemand anderem im Team melden sollte.“
 
-Fall C, Einzelbetrieb, eindeutig zuständiger Empfänger oder der Recherche-Vermerk „Routing nicht sinnvoll“: keine künstliche Unsicherheit, stattdessen eine weiche Nachfrage zum Angebot der ersten Mail, etwa „Falls Sie sich <das Angebot der ersten Mail> später doch ansehen möchten, geben Sie mir einfach kurz Bescheid.“ Nur das, was die erste Mail schon anbietet: kein neues Angebot, kein neuer Aspekt. Hat die Kampagne Schwerpunkte, ist das Angebot der ersten Mail der für diesen Lead gewählte Schwerpunkt (wie ihn offer_text dieses Leads nennt), nie das Haupt-Offer, wenn ein anderer gewählt ist.
+Fall C, Einzelbetrieb, eindeutig zuständiger Empfänger oder der Recherche-Vermerk „Routing nicht sinnvoll“: keine künstliche Unsicherheit, stattdessen eine weiche Nachfrage zum Angebot der ersten Mail, etwa „Falls Sie sich <das Angebot der ersten Mail> später doch ansehen möchten, geben Sie mir einfach kurz Bescheid.“ Nur das, was die erste Mail schon anbietet: kein neues Angebot, kein neuer Aspekt. Hat die Kampagne Schwerpunkte, ist das Angebot der ersten Mail der für diesen Lead gewählte Schwerpunkt (wie ihn offer_text dieses Leads nennt), nie das Haupt-Offer, wenn ein anderer gewählt ist. Wählt die Kampagne das Angebot je Lead (Schlüssel „angebot“), ist es das Angebot mit der gewählten Nummer, nie das Haupt-Offer, wenn ein anderes gewählt ist.
 
 Fall D, die Kampagne schreibt auch eine zweite Person der Firma an (Block ZWEITE PERSON im Systemprompt): Nenne die jeweils andere angeschriebene Person nie als Alternative, sondern schreibe „Ich habe mich auch bei <Vorname Nachname> gemeldet …“ und frag, wer von Ihnen beiden zuständig ist. „Frau“ oder „Herr“ nur, wenn die Recherche die Person so nennt.
 
@@ -121,7 +121,7 @@ Fall D, die Kampagne schreibt auch eine zweite Person der Firma an (Block ZWEITE
 ### Englisch (`en/prompts/shared/routing.md`)
 
 ```text
-# AI Routing - Asking for the right person
+# AI Routing: Asking for the right person
 
 You write the routing paragraph of the last email of a cold email sequence (the goodbye). It stands as a paragraph of its own after the fixed goodbye sentence and before the sign-off.
 
@@ -137,7 +137,7 @@ Case A, the research shows other people currently working at the company in a ro
 
 Case B, no documented alternatives and it is unclear who handles this: exactly "If someone else on your team handles this, just let me know and I'll reach out to them instead."
 
-Case C, a one-person business, a recipient who clearly handles this, or the research note "Routing nicht sinnvoll": no artificial doubt; instead a soft question about the offer of the first email, such as "If you'd still like to see <the offer of the first email> later, just let me know." Only what the first email already offers: no new offer, no new angle. If the campaign has focuses, the offer of the first email is the focus chosen for this lead (as offer_text of this lead names it), never the main offer when another one is chosen.
+Case C, a one-person business, a recipient who clearly handles this, or the research note "Routing nicht sinnvoll": no artificial doubt; instead a soft question about the offer of the first email, such as "If you'd still like to see <the offer of the first email> later, just let me know." Only what the first email already offers: no new offer, no new angle. If the campaign has focuses, the offer of the first email is the focus chosen for this lead (as offer_text of this lead names it), never the main offer when another one is chosen. If the campaign picks the offer per lead (key "angebot"), it is the offer with the chosen number, never the main offer when another one is chosen.
 
 Case D, the campaign also writes to a second person of the company (block SECOND PERSON in the system prompt): never name the other person who is written to as an alternative; write "I also reached out to <first name> …" and ask which of the two handles this.
 

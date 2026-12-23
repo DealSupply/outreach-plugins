@@ -33,7 +33,7 @@ Für eine neue Kampagne gilt zuerst die Weiche in `outreach-campaign`. Auf dem o
 
 Geht es erst um das Werkstück, an `outreach-offer` abgeben. Mit `Offer-Briefing v1` nicht zurückverweisen. Die gewählte Zusage, Zielgruppe, Detail, Belege und Sprache direkt übernehmen. Für die Musterauswahl erst das Verzeichnis `get_copy_rules()` für den Kontext lesen, dann `parts=["intro"]` und `parts=["mails"]` vollständig und versionsgleich. Fehlt der Zugriff, beim fachlichen Briefing bleiben. Die App ist die einzige normative Copy-Quelle.
 
-Nach der Wahl standardmäßig drei **Textmuster für dieselbe Zusage** anbieten. Bei der gewünschten Vorarbeitsform im Deutschen jeweils zwei Absätze: „Deswegen … erstellt.“ und „Ich bin gerade noch an den letzten Feinheiten …“ mit genau einem konkreten Detail. Unterschiede in der Beschreibung des Werks oder der Perspektive zeigen, keine neuen Leistungen, Referenzen oder Zahlen erfinden. Favorit knapp begründen. Keine Produktionsabfrage, kein Warnblock. Bei festen Sätzen die gesperrten Teile unverändert lassen, Alternativen nur für offene Teile. Die Muster sind weder ein Prüfvermerk noch Aktivierung von A/B-Tests. Für übernommene Kampagnentexte gelten die tatsächliche Lieferzusage, Sprache, Anrede und festen Sätze nach den App-Regeln. Ein Muster ist kein Beleg für Arbeit an konkreten Empfängern. Nach Auswahl des Texts an `outreach-campaign`, nicht automatisch zur Produktion.
+Nach der Wahl standardmäßig drei **Textmuster für dieselbe Zusage** anbieten. Bei der gewünschten Vorarbeitsform im Deutschen jeweils zwei Absätze: „Deswegen … erstellt.“ und „Ich bin gerade noch an den letzten Feinheiten …“ mit genau einem konkreten Detail. Der Anfang „Deswegen“ gehört zum Muster, nicht zur Wahl: Wie der Satz in der Kampagne beginnt, steht unter „Anfang der Überleitung“. Unterschiede in der Beschreibung des Werks oder der Perspektive zeigen, keine neuen Leistungen, Referenzen oder Zahlen erfinden. Favorit knapp begründen. Keine Produktionsabfrage, kein Warnblock. Bei festen Sätzen die gesperrten Teile unverändert lassen, Alternativen nur für offene Teile. Die Muster sind weder ein Prüfvermerk noch Aktivierung von A/B-Tests. Für übernommene Kampagnentexte gelten die tatsächliche Lieferzusage, Sprache, Anrede und festen Sätze nach den App-Regeln. Ein Muster ist kein Beleg für Arbeit an konkreten Empfängern. Nach Auswahl des Texts an `outreach-campaign`, nicht automatisch zur Produktion.
 
 ## Die Regeln aus der App (`get_copy_rules`, ab MCP 4.45.0)
 
@@ -123,9 +123,10 @@ Wie gegrüßt und angesprochen wird, sagt der Teil `salutation`; was für die zw
   Bezeichnung, die auf jeden Lead der Liste passt. Mischt die Zielgruppe Firmen und Einzelpersonen
   (Agenturen und Freelancer, Praxen und Einzelbehandler), heißt es „dein Business“, „deine Kunden“ oder
   „für dich“ statt „deine Agentur“ bzw. „deine Praxis“.
-- Die Anrede kommt immer aus `{{ai.hallo}}`. Kein `{{firstName}}`, kein `{{companyName}}`, kein
-  `{{custom.vorname}}` direkt in Betreff oder Body: Es gibt kein Vornamen-Feld, und ein leeres
-  Attribut ergibt „Hallo ,“. Liegt der Vorname als Custom-Attribut aus dem Import vor (Schlüssel
+- Die Anrede kommt immer aus `{{ai.hallo}}`, nie aus `{{lead.firstName}}` oder `{{custom.vorname}}`:
+  `{{lead.firstName}}` gibt es, es ist aber leer, sobald die Person nicht sicher bekannt ist, und ein
+  leeres Feld ergibt „Hallo ,“. `{{firstName}}` und `{{companyName}}` ohne `lead.` bleiben als Rohtext
+  stehen. Liegt der Vorname als Custom-Attribut aus dem Import vor (Schlüssel
   zeigt `get_lead_data` unter `customAttributes`), nennt der `hallo`-Prompt ihn als Quelle.
 
 ## Schritt 1: Offer-Typ wählen
@@ -150,7 +151,8 @@ ohne Beleg passt nicht.
 | B: Tester/Pilotprojekt („Pilotprojekt“) | das Angebot neu ist, mit wenigen Referenzen und echt begrenzten Plätzen | das Angebot schon breit läuft oder die Plätze nicht wirklich begrenzt sind (künstliche Knappheit) |
 | D: Förder-Hook („Förderung“) | der Nutzer Programm und Quote nennt oder seine Website sie nennt | Programm oder Quote nicht belegt sind: eine Förderquote zu nennen wäre geraten |
 
-Ohne abweichende bestätigte Fassung steht die Überleitung für alle Leads wörtlich wie in der App:
+Ohne abweichende bestätigte Fassung gilt der Angebotssatz der App zur Karte (bei C und A wählt die KI
+seinen Anfang je Lead, siehe „Anfang der Überleitung“ darunter):
 
 | Karte | du | Sie |
 |---|---|---|
@@ -166,6 +168,23 @@ of [recipients] we're looking for right now. We're launching [pilot project] wit
 [region].”, D “Right now, businesses like yours can get up to [rate] of the cost of [service] covered
 through [funder].”, E “That's exactly the kind of [recipients] we're looking for as partners. We
 regularly get [inquiries] that would be a great fit for you.”
+
+**Anfang der Überleitung (Karte C und A, ab MCP 4.96.0):** „Deswegen“ und „Genau deshalb“ behaupten
+einen Grund, den das Intro selten liefert. Deshalb wählt die KI den Anfang je Lead passend zum Intro,
+der Rest des Satzes bleibt für alle Leads gleich:
+
+- Zuerst den ganzen Angebotssatz der Kampagne schreiben. Ob er mit „Damit das …“ oder mit „Deswegen“
+  bzw. „Genau deshalb“ beginnt, sagt der Teil `mail_1`.
+- Im Body steht `{{ai.uebergang}}` statt des Anfangs bis einschließlich „ich“ oder „wir“: bei C
+  `{{ai.uebergang}} so frei und habe dir [Deliverable] erstellt.`, bei A `{{ai.uebergang}} aktuell für
+  eine Handvoll [Empfänger] in [Region] [Deliverable] an.`, englisch (C) `{{ai.uebergang}} went ahead
+  and put together [deliverable] for you.`
+- Dazu die Variable `uebergang` direkt nach `intro`. Ihr Prompt ist genau der ganze Angebotssatz, sonst
+  nichts; die Regeln für die Auswahl setzt der Server ein.
+- Ohne die Variable, mit dem ganzen Satz im Body: bei B, D und E, mit „Angebot je Lead“ (den Satz setzt
+  DealSupply), bei einem Satz, den der Nutzer ausdrücklich wörtlich so will, und vor MCP 4.96.0. Ein
+  älterer Server kennt die Variable nicht, die KI schriebe den ganzen Satz hinein und er stünde doppelt
+  in der Mail. Bestehende Kampagnen mit festem Satz werden nicht umgestellt.
 
 Die Klammern füllst du beim Schreiben der Sequenz aus den Angaben des Nutzers; im fertigen Text
 steht keine Klammer mehr. [Empfänger] ist die Zielgruppe im Plural („Praxen“, ohne Angabe
@@ -210,8 +229,7 @@ Regeln:
   nicht als Absicht. Reziprozität wirkt erst, wenn das Geschenk schon existiert. Bei Karte A ist
   das Deliverable ein Angebot („bieten … an“), nie erledigte Arbeit.
 - Kein „Lass uns mal sprechen“ ohne vorbereiteten Mehrwert.
-- Die Überleitung verbindet das Lob mit dem Offer („Genau deshalb …“, „Deswegen war ich so
-  frei …“).
+- Die Überleitung verbindet das Lob mit dem Offer (Schritt 1, „Anfang der Überleitung“).
 - Das Offer steht NUR in Mail 1. Follow-ups wiederholen es nicht.
 
 ## Feste Sätze je Karte in Mail 1
@@ -263,19 +281,23 @@ dafür?“), C „Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig u
 („… es Ihnen morgen zusende? …“), D „Wäre es in Ordnung, wenn ich dir kurz aufschreibe, welches
 Programm für dich infrage kommt? Völlig unverbindlich natürlich.“ („… wenn ich Ihnen kurz aufschreibe,
 welches Programm für Sie infrage kommt? …“), E „Wäre das grundsätzlich interessant?“ (gleich für Sie).
+Englisch: A “Mind if I put that together for you too? No strings attached.”, B “Would you be open to that?”,
+C “Mind if I send it over tomorrow? No strings attached.”, D “Mind if I send you a quick rundown of which
+programs could apply to you? No strings attached.”, E “Would that be worth exploring?”
 Hat die Kampagne Schwerpunkte mit einem Wort für die Sache (etwa „den Entwurf“, „das Setup“, „die
 Anzeigen“), steht es bei C an der Stelle von „es“, mit anderer Wortstellung: „Wäre es in Ordnung,
 wenn ich dir morgen den Entwurf zusende? Völlig unverbindlich natürlich.“, bei A an der Stelle von
-„das“. Jede Kampagne hat außerdem ein eigenes Wort für die Sache (in DealSupply auf der Angebots-Seite unter der Schlussfrage, vom Assistenten vorgeschlagen): Es steht nur in der Frage von Mail 3 und gilt dort, solange Mail 3 nicht das Wort des Schwerpunkts trägt (Variable `{{ai.offer_noun}}`); Mail 1 behält „es“ bzw. „das“; ohne Wort nimmt Mail 3 die Frage aus Mail 1 wörtlich (06.11.2026). „morgen“ und „zusenden“ nur bei C, und nur, wenn der Nutzer das Deliverable nach der
+„das“. Jede Kampagne hat außerdem ein eigenes Wort für die Sache (in DealSupply auf der Angebots-Seite unter der Schlussfrage, vom Assistenten vorgeschlagen): Es steht nur in der Frage von Mail 3 und gilt dort, solange Mail 3 nicht das Wort des Schwerpunkts trägt (Variable `{{ai.offer_noun}}`); Mail 1 behält „es“ bzw. „das“; ohne Wort nimmt Mail 3 die Frage aus Mail 1 wörtlich (06.11.2026). In einem Blueprint schreibst du die Frage von Mail 3 selbst: Sie nennt das Geschenk konkret statt „es“ oder „das“ (Teil `mail_3`). „morgen“ und „zusenden“ nur bei C, und nur, wenn der Nutzer das Deliverable nach der
 Antwort wirklich bis zum nächsten Tag liefern kann, sonst „… wenn ich es dir zusende?“. Eine Schlussfrage, die
 der Nutzer selbst bestätigt hat, gilt wörtlich. Mit „Angebot je Lead“ hat jedes Angebot seine
 eigene Schlussfrage mit seinem Wort für die Sache; DealSupply setzt die des gewählten Angebots ein
 (`{{ai.offer_cta}}`).
 
-Muster je Karte, direkt nach dem Lob-Intro, jeder Baustein ein eigener Absatz. Karte C:
+Muster je Karte, direkt nach dem Lob-Intro, jeder Baustein ein eigener Absatz (C und A mit
+`{{ai.uebergang}}`, vor MCP 4.96.0 mit dem ganzen Angebotssatz). Karte C:
 
 ```
-Deswegen war ich so frei und habe dir einen kompletten Webseitenentwurf inklusive
+{{ai.uebergang}} so frei und habe dir einen kompletten Webseitenentwurf inklusive
 Buchungssystem erstellt.
 
 Ich bin gerade noch an den letzten Feinheiten dran.
@@ -286,7 +308,7 @@ Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig unverbindlich natü
 Karte A:
 
 ```
-Genau deshalb bieten wir aktuell für eine Handvoll Praxen in [Region] einen kostenlosen Entwurf
+{{ai.uebergang}} aktuell für eine Handvoll Praxen in [Region] einen kostenlosen Entwurf
 für eine neue Startseite mit Online-Terminbuchung an.
 
 Darin wäre alles genau auf euch zugeschnitten.
@@ -321,23 +343,24 @@ Karte C mit „Angebot je Lead“ (Body von Step 1, die drei Absätze setzen KI 
 
 ## Intro und Chance-Winkel
 
-Die Regeln für `{{ai.intro}}` (Abhebung und Austauschtest, Anker-Reihenfolge, Bezug zum Angebot,
-Bewertungszahlen, Schluss, Einstieg, Länge, Verbote) stehen im Teil `intro`, die für KI-Variablen mit
+Die Regeln für `{{ai.intro}}` (Aufhänger mit Austauschtest, Bezug zum Folgesatz, Ersatzsatz, Form und
+Länge, Maschinen-Muster, feste Grenzen, Bewertungszahlen) stehen im Teil `intro`, die für KI-Variablen mit
 Winkel `chance` (etwa `intro_chance`) im Teil `chance`. Wer Werte je Lead schreibt oder prüft, findet
 dieselben Regeln in `lead.emailGeneration.systemPrompt` (bei einer Chance-Variable mit dem Block
 „CHANCE-WINKEL“). Für den Blueprint gilt nur: Das Intro steht nur in Step 1, und eine Chance-Variable steht
 in ihrer Variante von Mail 1 anstelle von `{{ai.intro}}` (Bau: `references/fuer-erfahrene.md`, Teil 1).
 
-**Speichern:** `save_lead_variables` nimmt für jede Chance-Variable den geschriebenen Winkel in
-`angles` an (Pflicht), z. B. `angles: {"intro_chance": "chance"}`: `"chance"` nur für ein Intro
-mit Stärke und Beobachtung, jeden Rückfall als `"lob"`. Der Winkel ist keine Variable und steht
-nie im JSON der Variablen.
+**Speichern:** Den Parameter `angles` von `save_lead_variables` nie senden: Der Server nimmt dort kein
+Objekt an, der Aufruf scheitert und nichts wird gespeichert. Den Winkel meldet der Anker-Tag im JSON der
+Variablen: `"intro_chance__anker": "chance"` nur für ein Intro mit Stärke und Beobachtung, jeder andere
+Anker zählt als `lob`. Der Tag ist keine Variable und kommt nie in die Mail.
 
 ## Prompts der AI-Variablen `hallo`, `intro`, `routing` und `angebot_ausfuehrung`
 
-Jede neue Kampagne hat `hallo`, `intro` und `routing`, wie in der App. `angebot_ausfuehrung` gibt es
+Jede neue Kampagne hat `hallo`, `intro` und `routing`, wie in der App, bei Karte C und A dazu
+`uebergang` direkt nach `intro` (ab MCP 4.96.0, „Anfang der Überleitung“). `angebot_ausfuehrung` gibt es
 in neuen Kampagnen nur mit „Angebot je Lead“, dann zusammen mit `offer_text` und `offer_cta` direkt
-nach `intro`; mit Tests kommen `betreff_b` und das zweite Intro dazu (`references/fuer-erfahrene.md`);
+nach `intro` und ohne `uebergang`; mit Tests kommen `betreff_b` und das zweite Intro dazu (`references/fuer-erfahrene.md`);
 `routing` steht zuletzt.
 Weitere sind optional (z. B.
 `proof`, `research_hook`, oder `firma` als Kurzname, wie `outreach-campaign` ihn vorsieht).
@@ -363,24 +386,24 @@ Der `hallo`-Prompt MUSS enthalten:
 - das Verbot von Platzhaltern in Klammern, Gedankenstrichen und Emojis; echte Umlaute.
 
 Der `intro`-Prompt enthält nur Kampagnenspezifisches, wie der Prompt der App
-(`intro-station.md`) und der Blueprint-Guide es verlangen. Die allgemeinen Opener-Regeln (Abhebung,
-Austauschtest, Anker-Reihenfolge, Bezug zum Angebot, optionaler Schluss, Einstieg, Anrede, Verbote,
-Form) legt der Server zur Laufzeit dazu; sie werden NICHT in den Prompt kopiert, auch keine
-Floskel- oder Verbotslisten und keine Beispielsätze. Eine Kopie überstimmt den Server: Die
-Anker-Reihenfolge im Prompt gilt vor der des Servers, und alte Regelstände blieben in der Kampagne
+(`intro-station.md`) und der Blueprint-Guide es verlangen. Die allgemeinen Opener-Regeln (Ziel,
+Aufhänger, Ersatzsatz, Form, Maschinen-Muster, feste Grenzen, Anrede) legt der Server zur Laufzeit dazu; sie werden NICHT in den Prompt kopiert, auch keine
+Floskel- oder Verbotslisten und keine Beispielsätze. Eine Kopie stört den Server: Eine
+Reihenfolge im Prompt verschiebt die Wahl des Aufhängers, und alte Regelstände blieben in der Kampagne
 stehen. Aufbau:
 
 - **Kontext:** Absender (Firma), Angebot, Zielgruppe, Ansprache (du oder Sie), dazu der feste
-  Folgesatz der Mail 1, an den das Intro anschließt (z. B. „Deswegen war ich so frei …“), mit dem
+  Folgesatz der Mail 1, an den das Intro anschließt (mit `uebergang` der ganze Angebotssatz als Beispiel,
+  weil sein Anfang erst danach gewählt wird), mit dem
   Hinweis, dass Angebot, Überleitung und Stand der Arbeit im festen Text stehen und das Intro sie
   nicht nennt und nicht vorwegnimmt; „Dies ist Email 1 von 4 der Sequenz.“
 - **Sperrliste** der Kampagne (dieselbe wie in `researchAgentConfig.additionalPrompt`).
-- **Ersatzsatz** für den Fall ohne Anker, der den Austauschtest besteht: genau ein Satz, ohne
-  Einstieg und ohne Schluss, Branche und Region je Lead aus den Lead-Daten (nie als Klammer
-  stehen lassen). Er behauptet nichts Unbelegtes über den Lead („so gut bewertet“, „seit Jahren“,
-  „viele zufriedene Kunden“) und bezieht sich nur auf Branche oder Thema des Angebots. Standard der
-  App: „als [Branche] in [Ort oder Region] bist du genau die Art Unternehmen, die wir suchen.“
-- **Eigene Anker-Reihenfolge** nur, wenn die Kampagne bewusst von der des Servers abweichen soll.
+- **Ersatzsatz** nur für den Fall, dass die Recherche kein belegtes Detail über den Betrieb hergibt: ein
+  ganzer Satz, der schlicht sagt, was der Betrieb macht und wo, je Lead eingesetzt („ich hab gesehen,
+  dass ihr in Kassel Bäder plant und umbaut.“). Keine Eignung („genau die Art Unternehmen, die wir
+  suchen“), keine Wertung, keine Zahl, keine Klammer.
+- **Eigene Anker-Reihenfolge** nur, wenn der Nutzer sie ausdrücklich will. Sie ordnet nur Details, die
+  gleich gut zum Folgesatz passen.
 - Schluss: „Schreibe jetzt nur den Opener. Nichts danach.“
 
 Muster (die Vorlage der App, Platzhalter in `%…%` füllen):
@@ -388,7 +411,7 @@ Muster (die Vorlage der App, Platzhalter in `%…%` füllen):
 ```text
 # Opener
 
-Die allgemeinen Opener-Regeln (Abhebung, Austauschtest, Anker-Reihenfolge, optionaler Schluss, Einstieg, Anrede) bekommst du zur Laufzeit. Hier steht nur, was für diese Kampagne gilt.
+Die allgemeinen Opener-Regeln (Ziel, Aufhänger, Ersatzsatz, Form, Maschinen-Muster, feste Grenzen, Anrede) bekommst du zur Laufzeit. Hier steht nur, was für diese Kampagne gilt.
 
 ## Kontext
 
@@ -409,13 +432,16 @@ Dies ist Email 1 von 4 der Sequenz.
 
 ## Ersatzsatz
 
-Gibt die Recherche keinen Anker her, der den Austauschtest besteht, schreibe genau diesen Satz, ohne Einstieg und ohne Schluss (Branche und Region pro Lead aus den Lead-Daten einsetzen, nie als Klammer stehen lassen): "%ersatzsatz%"
+Nur wenn die Recherche auch nach erneuter Suche kein belegtes Detail über den Betrieb hergibt, sag schlicht, was der Betrieb laut Recherche oder Lead-Daten macht und wo, als ganzen Satz in der Anrede dieser Kampagne (etwa Bäder planen und umbauen in Kassel; Ort und Leistung sind je Betrieb andere). Keine Vermutung über den Betrieb, keine Wertung, kein Zusatz.
 
 **Schreibe jetzt nur den Opener. Nichts danach.**
 ```
 
-`%folgesatz%` ist der Rest eines Satzes, etwa „mit dem Satz „Deswegen war ich so frei …“
-fortgesetzt.“ Die Intro-Regeln der App gelten trotzdem: Wer Werte je Lead schreibt oder prüft, liest sie
+`%folgesatz%` ist der Rest eines Satzes. Mit `uebergang`: `mit dem Angebotssatz fortgesetzt, dessen Anfang
+danach passend zu deinem Intro gewählt wird, zum Beispiel: "<ganzer Angebotssatz>"`, mit
+„Angebot je Lead“: `mit einem Angebotssatz fortgesetzt, der je Lead verschieden sein kann, je nach gewähltem
+Angebot einer dieser Sätze: "<Satz 1>" oder "<Satz 2>"`, sonst: `mit diesem Satz fortgesetzt:
+"<Angebotssatz>"`. Die Intro-Regeln der App gelten trotzdem: Wer Werte je Lead schreibt oder prüft, liest sie
 in `lead.emailGeneration.systemPrompt` (`outreach-generate`, Abo-Lauf, Prüf-Agents).
 
 Der `routing`-Prompt ist wörtlich der Prompt der App, nicht selbst formuliert oder gekürzt: deutsch
@@ -467,7 +493,9 @@ Aufgelöst werden nur diese Platzhalter (abschließende Liste für Betreff und B
 
 - `{{ai.hallo}}`, `{{ai.intro}}`, `{{ai.<name>}}` (die Variablen der Kampagne)
 - `{{lead.company}}`, `{{lead.website}}`, `{{lead.city}}` (der Server löst zusätzlich
-  `lead.email` und `lead.phoneNumber` auf; in Copy nicht verwenden)
+  `lead.email`, `lead.phoneNumber` und einige interne Felder auf; in Copy nicht verwenden)
+- `{{lead.firstName}}`, `{{lead.lastName}}`, `{{lead.title}}`: leer ohne sicher bekannte Person, nie für
+  die Anrede
 - `{{custom.<schlüssel>}}` (Custom-Attribute aus dem Import; leer, wenn der Lead keinen Wert hat)
 - `{{accountSignature}}` nur im Body, in jeder Mail direkt unter der Grußformel
 
@@ -515,17 +543,18 @@ Die Copy jeder Mail und jedes Prompts prüfst du gegen die Regeln und die Prüfl
 jeder Korrektur von vorne beginnen: Kürzungen erzeugen neue Fehler.
 
 1. **Aufbau:** 4 Steps (5 nur mit Dringlichkeit), `delayDays` und `delayUnit` gesetzt, Betreff nur in
-   Step 1, jeder Step mit `{{ai.hallo}}`, `{{ai.intro}}` nur in Step 1, der Abschied mit `{{ai.routing}}`
+   Step 1, jeder Step mit `{{ai.hallo}}`, `{{ai.intro}}` und `{{ai.uebergang}}` nur in Step 1, der Abschied mit `{{ai.routing}}`
    als eigenem Absatz.
 2. **Variablen vorhanden:** Jede `{{ai.<name>}}` in Betreff und Body hat eine Variable mit diesem Namen
-   (`hallo`, `intro`, `routing`, mit „Angebot je Lead“ `offer_text`, `angebot_ausfuehrung`, `offer_cta`,
+   (`hallo`, `intro`, `routing`, bei Karte C und A `uebergang`, mit „Angebot je Lead“ stattdessen `offer_text`, `angebot_ausfuehrung`, `offer_cta`,
    mit Tests `betreff_b` und das zweite Intro), und keine Variable bleibt ungenutzt. Namen nur
    `a-zA-Z0-9_`, mit Buchstaben beginnend, eindeutig.
-3. **Platzhalter auflösbar:** nur die Platzhalter der Liste unten, kein `[Klammer-Feld]`, kein
+3. **Platzhalter auflösbar:** nur die Platzhalter der Liste oben, kein `[Klammer-Feld]`, kein
    `{{firstName}}`, `{{companyName}}` oder `{{sender.*}}`; im Betreff nie das rohe `{{lead.company}}`.
    Jede Mail endet mit der Grußformel und `{{accountSignature}}` darunter.
 4. **Karte und feste Sätze:** Überleitung, zweiter Satz und Schlussfrage wie bestätigt, sonst nach der Karte (Tabellen
-   oben), je ein eigener Absatz; mit „Angebot je Lead“ stattdessen die drei Platzhalter, die Anweisung nach
+   oben), je ein eigener Absatz; bei C und A `{{ai.uebergang}}` statt des Anfangs und als Prompt der
+   Variable der ganze Angebotssatz; mit „Angebot je Lead“ stattdessen die drei Platzhalter, die Anweisung nach
    der Vorlage und Mail 3 mit dem neutralen Schluss.
 5. **Anrede stimmig:** `salutation`, `hallo`-Prompt und die Pronomen des festen Texts passen zusammen.
 6. **Prompts:** Der `intro`-Prompt trägt nur Kontext (mit dem festen Folgesatz), Sperrliste und einen
@@ -544,7 +573,7 @@ Ein eigenes Prüfskript bringt der Skill nicht mehr mit: Maßstab sind allein di
 - `references/marketing-offer.md` — Karten A-E im Detail, Werttest, Offer-Killer,
   Reziprozität, was kein Offer ist.
 - `references/beispiel-blueprint.md` — vollständiger Blueprint (Karte C, Du-Form, 4 Steps,
-  `hallo`-, `intro`- und `routing`-Variable, fester zweiter Satz, `{{accountSignature}}`) zum Anlegen mit
+  `hallo`-, `intro`-, `uebergang`- und `routing`-Variable, fester zweiter Satz, `{{accountSignature}}`) zum Anlegen mit
   `create_campaign`, dazu die Variante für Karte A und B.
 - `references/fuer-erfahrene.md` — Tests in Mail 1 und „Angebot je Lead“: die Frage beim Anlegen,
   Felder, Vorlage DE und EN, Blueprint, Beispiel, Prüfung.

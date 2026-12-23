@@ -47,7 +47,7 @@ Aber der Opener ist kein Kompliment-Generator, sondern ein Beweis. Er beweist, d
 
 ## Sonderfall: Storytelling und Bier-Masche
 
-**Wann:** NUR bei regionaler Zielgruppe + Dialekt-Tonalität. Nicht als Standard-Angle verwenden. Funktioniert nur, wenn der Absender selbst aus der Region kommt und Dialekt authentisch rüberkommt. Die Dialekt-Anrede schreibt dann der `hallo`-Prompt, nicht ein Platzhalter.
+**Wann:** NUR bei regionaler Zielgruppe + Dialekt-Tonalität. Nicht als Standard-Angle verwenden. Funktioniert nur, wenn der Absender selbst aus der Region kommt und Dialekt authentisch rüberkommt. Das Grußwort („Servus“) ist dann eine Einstellung der Kampagne (`update_campaign_setting` mit `greeting_word`, ab MCP 4.100.0; vorher steht es im `hallo`-Prompt), nie ein Platzhalter.
 
 | Echtes Beispiel |
 |:----------------|
@@ -55,7 +55,7 @@ Aber der Opener ist kein Kompliment-Generator, sondern ein Beweis. Er beweist, d
 
 ## Warum die Überleitung funktioniert
 
-„Genau deshalb...", „Deswegen war ich so frei...", „Genau solche Praxen..." - diese Formulierungen schließen sich an JEDEN individuellen Bezug an, egal ob der über Bewertungen, die Website oder die Branche spricht. Sie leiten direkt zum Offer über, ohne einen Pitch-Block dazwischen.
+Sie leitet direkt vom Lob zum Offer über, ohne einen Pitch-Block dazwischen. „Damit das noch mehr Gäste mitbekommen, ...“ greift dabei das Detail aus dem Intro auf. „Deswegen“ und „Genau deshalb“ behaupten einen Grund, den das Detail selten liefert. Deshalb wählt die KI den Anfang ab MCP 4.96.0 je Lead passend zum Intro (`outreach-copy`, „Anfang der Überleitung“). „Genau solche Praxen ...“ (Pilot, Partner) passt hinter jeden Bezug und steht fest.
 
 ## Der Fehler, der jede Sequenz killt
 

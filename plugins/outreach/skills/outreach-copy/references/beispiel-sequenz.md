@@ -2,7 +2,10 @@
 
 So steht eine Sequenz in DealSupply: jede Mail beginnt mit `{{ai.hallo}}`, Step 1 trägt `{{ai.intro}}`,
 unter der Grußformel steht nur `{{accountSignature}}`, der Abschied trägt `{{ai.routing}}` als eigenen
-Absatz. Karte C mit dem festen zweiten Satz. Die Datei ist die
+Absatz. Karte C mit dem festen zweiten Satz. `{{ai.uebergang}}` ist der Anfang des Angebotssatzes, den die KI
+je Lead wählt (ab MCP 4.96.0; vorher steht der ganze Satz da); der Prompt der Variable ist hier „Damit das
+noch mehr Patienten mitbekommen, war ich so frei und habe dir einen kompletten Entwurf für eine neue
+Startseite erstellt, inklusive eingebauter Online-Terminbuchung.“ Die Datei ist die
 Vorlage für das Format einer Sequenz. Im Blueprint steht derselbe Text als `body` je Step, mit `\n`
 statt der Zeilenumbrüche (vollständiger Blueprint: `beispiel-blueprint.md`).
 
@@ -14,7 +17,7 @@ Betreff: kurze Frage
 
 {{ai.intro}}
 
-Deswegen war ich so frei und habe dir einen kompletten Entwurf für eine neue Startseite erstellt, inklusive eingebauter Online-Terminbuchung.
+{{ai.uebergang}} so frei und habe dir einen kompletten Entwurf für eine neue Startseite erstellt, inklusive eingebauter Online-Terminbuchung.
 
 Ich bin gerade noch an den letzten Feinheiten dran.
 
@@ -48,7 +51,7 @@ Betreff: (leer)
 
 ich habe die Website einer Zahnarztpraxis in Stuttgart neu aufgesetzt, danach haben sich ihre Online-Terminanfragen in vier Monaten verdreifacht.
 
-Wäre es in Ordnung, wenn ich dir morgen den Entwurf zusende? Völlig unverbindlich natürlich.
+Wäre es in Ordnung, wenn ich dir morgen den Entwurf für deine neue Startseite zusende? Völlig unverbindlich natürlich.
 
 
 Viele Grüße

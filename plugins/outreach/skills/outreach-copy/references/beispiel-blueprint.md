@@ -9,7 +9,7 @@
 Schema v1, wie `create_campaign(blueprint=…)` es erwartet (geprüft gegen den
 Blueprint-Validator von DealSupply: `schemaVersion` 1, `campaign.name` 3-255 Zeichen, `campaign.language` `de` oder `en` (optional, ab MCP 4.7.0, Standard `de`), Config-Blöcke
 als Objekte, `salutation` ∈ `du`/`sie` (der Server nimmt noch `team` an, der Skill setzt es nie), Variablennamen `^[a-zA-Z][a-zA-Z0-9_]*$` und
-eindeutig, Prompt ≥ 10 Zeichen, `subject` in Step 1 nicht leer und ab Step 2 leer erlaubt (Thread), `delayDays` ganze Zahl ≥ 0,
+eindeutig, Prompt ≥ 10 Zeichen und nie nur ein Platzhalter `<…>` (der Server lehnt ihn ab), `subject` in Step 1 nicht leer und ab Step 2 leer erlaubt (Thread), `delayDays` ganze Zahl ≥ 0,
 `delayUnit` `days` oder `hours`, max. 25 Variablen und 25 Steps).
 
 ## Die Entscheidungen in diesem Beispiel
@@ -26,10 +26,11 @@ eindeutig, Prompt ≥ 10 Zeichen, `subject` in Step 1 nicht leer und ab Step 2 l
 | Ansprache | `salutation: "du"`: „Hallo Vorname,“ (Person der Versandadresse, bei info@ o. Ä. der Inhaber aus der Recherche), Fallback „Hallo,“, durchgehend du/dir/dein | Du-Form, eine Person (Inhaberin/Inhaber). Komma nach der Anrede und ss oder ß schreibt der Prompt nicht vor: Das regelt die Form der Mail der Kampagne (Land der Empfänger, ab MCP 4.100.0) |
 | Betreffs | Step 1 „kurze Frage“, Step 2, 3 und 4 leer | Entwurfs-Angebot (Karte C): Frage statt Ankündigung; Step 2 bis 4 antworten im Thread von Mail 1 |
 | Sequenz | 4 Steps, `delayDays` 0/3/5/7 | Standard; Step 3 ist der neue Winkel mit dem Beleg als Ich-Satz, Step 4 der Abschied der App mit `{{ai.routing}}`; ohne echten Zeit- oder Kapazitätsgrund des Nutzers keine Dringlichkeits-Mail |
-| Variablen | `hallo`, `intro`, `routing` | wie die App; der `intro`-Prompt trägt nur Kontext, Sperrliste und Ersatzsatz (die Opener-Regeln gibt der Server), der `routing`-Prompt ist wörtlich die Du-Fassung der App (`routing-baustein.md`, „Die drei Fassungen“; hier als Platzhalter gezeigt, beim Anlegen den echten Text einsetzen) |
+| Anfang der Überleitung | `{{ai.uebergang}}`, Prompt der Variable ist der ganze Angebotssatz mit „Damit das noch mehr Patienten mitbekommen, …“ | eine Startseite macht die Praxis für andere sichtbar; den Anfang wählt die KI je Lead passend zum Intro (ab MCP 4.96.0). Auf einem älteren Server steht der ganze Satz mit „Deswegen war ich so frei …“ im Body und die Variable entfällt |
+| Variablen | `hallo`, `intro`, `uebergang`, `routing` | wie die App; der `intro`-Prompt trägt nur Kontext, Sperrliste und Ersatzsatz (die Opener-Regeln gibt der Server), der `routing`-Prompt ist wörtlich die Du-Fassung der App (`routing-baustein.md`, „Die drei Fassungen“) |
 | Signatur | „Viele Grüße“, darunter `{{accountSignature}}` | wie die App; keine Unterschrift mit Name, Rolle oder Firma im Mailtext. Hat die Kampagne ein Land mit Regeln oder eine eigene Grußformel, ersetzt die App diese Zeile beim Versand (ab MCP 4.100.0). Deshalb bleibt sie im Blueprint so stehen und wird nicht von Hand angepasst |
 | Sperrliste | Angstpatienten, Lachgas, Sedierung/Narkose, Kinderbehandlung, Notdienst, Prophylaxe/Dentalhygiene, digitaler Scan/Abdruck, Implantate allgemein; für Beauty und Dermatologie Botox/Hyaluron, Microneedling, Laser-Haarentfernung | branchenübliche Leistungen tragen keinen Opener (Austauschtest); steht gleichlautend in `researchAgentConfig.additionalPrompt` und im `intro`-Prompt |
-| Wörter (fester Text ohne Signatur) | 41 / 23 / 37 / 20 | Step 1 mit Anrede und Bezug (bis 2 Sätze, höchstens 30 Wörter) etwa 70, unter 120; Step 4 mit dem Routing-Absatz (höchstens 35) unter 60 |
+| Wörter (fester Text ohne Signatur) | 38 / 23 / 37 / 20 | Step 1 mit Anrede, Bezug (höchstens 32 Wörter) und Anfang des Angebotssatzes (höchstens 12) rund 85, unter 120; Step 4 mit dem Routing-Absatz (höchstens 35) unter 60 |
 
 ## Blueprint
 
@@ -90,9 +91,9 @@ eindeutig, Prompt ≥ 10 Zeichen, `subject` in Step 1 nicht leer und ab Step 2 l
       "additional_prompt": "Ziel ist ein Beleg, dass die Praxis inhabergeführt ist und die Website älter als vier Jahre wirkt."
     },
     "researchAgentConfig": {
-      "additionalPrompt": "Finde pro Praxis genau einen Anker für den Mail-Opener: etwas, das diese Praxis von anderen ihrer Branche abhebt und positiv verwendbar ist. Beginne immer mit den Bewertungen und prüfe in dieser Reihenfolge: 1) Bewertungstexte (Treffer von Bewertungsportalen und Verzeichnissen öffnen): was Patienten konkret über DIESE Praxis schreiben und wie viele Bewertungen dieses Lob tragen, 2) Website: EIN abhebendes Detail (eigenes Konzept oder eigener Name, ungewöhnliche Sprechzeiten, eigenes Verfahren, seltene Spezialisierung, Auszeichnung), auch Wachstum, ein neuer Behandler oder Standort aus einer Stellenanzeige (was die Anzeige über die Praxis verrät, nicht dass gesucht wird), 3) Anzahl und Schnitt der Bewertungen mit Quelle; Werte aus den Lead-Attributen des Imports (Google-Profil) gelten als Quelle, widersprechen sich Quellen, notiere den kleineren Wert. Austauschtest: Ein Fund, der auf zehn andere Praxen derselben Branche in der Stadt passt, ist kein Anker. Sperrliste (branchenübliche Leistungen, nie als Anker vormerken, außer als Lob aus Bewertungstexten): Angstpatienten, Lachgas, Sedierung oder Narkose, Kinderbehandlung, Notdienst, Prophylaxe und Dentalhygiene, digitaler Scan oder Abdruck, Implantate allgemein; bei Beauty-Studios und dermatologischen Praxen zusätzlich Faltenbehandlung mit Botox oder Hyaluron, Microneedling, Laser-Haarentfernung. Erfasse zusätzlich: Vorname der Inhaberin oder des Inhabers (bei einer generischen Praxisadresse wie info@ ist das die Person, an die die Mail gehen soll), ob eine Online-Terminbuchung eingebunden ist, wie alt die Website wirkt, Stadt. Notiere nur, was du wirklich auf der Website, in Bewertungsportalen, in Verzeichnissen oder in den Lead-Attributen siehst. Keine Vermutungen, keine erfundenen Zahlen.",
+      "additionalPrompt": "Finde pro Praxis belegte Details für den Mail-Opener: etwas, das diese Praxis von anderen ihrer Branche abhebt und positiv verwendbar ist. Beginne mit den Bewertungen: 1) Bewertungstexte (Treffer von Bewertungsportalen und Verzeichnissen öffnen): was ein Patient bei DIESER Praxis konkret erlebt hat, mit Datum, und wie viele Bewertungen dasselbe Lob tragen, 2) Website: abhebende Details (eigenes Konzept oder eigener Name, ungewöhnliche Sprechzeiten, eigenes Verfahren, seltene Spezialisierung, Auszeichnung), auch Wachstum, ein neuer Behandler oder Standort aus einer Stellenanzeige (was die Anzeige über die Praxis verrät, nicht dass gesucht wird), 3) Anzahl und Schnitt der Bewertungen mit Quelle, nur als Angabe, nicht als Aufhänger; Werte aus den Lead-Attributen des Imports (Google-Profil) gelten als Quelle, widersprechen sich Quellen, notiere den kleineren Wert. Austauschtest: Ein Fund, der auf zehn andere Praxen derselben Branche in der Stadt passt, ist kein Anker. Sperrliste (branchenübliche Leistungen, nie als Anker vormerken, außer als Lob aus Bewertungstexten): Angstpatienten, Lachgas, Sedierung oder Narkose, Kinderbehandlung, Notdienst, Prophylaxe und Dentalhygiene, digitaler Scan oder Abdruck, Implantate allgemein; bei Beauty-Studios und dermatologischen Praxen zusätzlich Faltenbehandlung mit Botox oder Hyaluron, Microneedling, Laser-Haarentfernung. Erfasse zusätzlich: Vorname der Inhaberin oder des Inhabers (bei einer generischen Praxisadresse wie info@ ist das die Person, an die die Mail gehen soll), ob eine Online-Terminbuchung eingebunden ist, wie alt die Website wirkt, Stadt. Notiere nur, was du wirklich auf der Website, in Bewertungsportalen, in Verzeichnissen oder in den Lead-Attributen siehst. Keine Vermutungen, keine erfundenen Zahlen.",
       "researchDepth": "quick",
-      "researchPriorities": "Anzahl und Schnitt mit belegtem Lob (ab 30 Bewertungen und 4,5) > Lob aus Bewertungstexten > abhebendes Website-Detail (auch Wachstum/Stellenanzeige) > Anzahl und Schnitt allein > Ersatzsatz"
+      "researchPriorities": "Konkretes Einzelerlebnis aus einer aktuellen Bewertung > Lob mit eigenem Gegenstand, das mindestens drei Bewertungen tragen > abhebendes Detail der Praxis (Auszeichnung, eigenes Verfahren, Geschichte mit Ereignis, auch Wachstum) > schwächeres greifbares Detail > Anzahl und Schnitt allein"
     },
     "emailAgentConfig": {
       "emailLanguage": "Deutsch (DACH)",
@@ -108,13 +109,18 @@ eindeutig, Prompt ≥ 10 Zeichen, `subject` in Step 1 nicht leer und ab Step 2 l
     },
     {
       "name": "intro",
-      "prompt": "# Opener\n\nDie allgemeinen Opener-Regeln (Abhebung, Austauschtest, Anker-Reihenfolge, optionaler Schluss, Einstieg, Anrede) bekommst du zur Laufzeit. Hier steht nur, was für diese Kampagne gilt.\n\n## Kontext\n\nDu schreibst den Opener einer Cold-E-Mail.\n\n- Absender: Weber Webdesign (Jonas Weber), Websites für inhabergeführte ästhetische Praxen\n- Angebot: ein fertiger Entwurf der neuen Startseite inklusive Online-Terminbuchung\n- Zielgruppe: inhabergeführte ästhetische Praxen im DACH-Raum (Zahnarztpraxen mit Ästhetik-Fokus, Beauty- und Ästhetik-Studios, dermatologische Privatpraxen)\n- Ansprache: du, die Person im Singular\n\nDein Text steht direkt unter der Anrede und wird im festen Mailtext mit dem Satz „Deswegen war ich so frei und habe dir einen kompletten Entwurf für eine neue Startseite erstellt, inklusive eingebautem Online-Terminbuchungs-Flow.“ fortgesetzt. Das Angebot, die Überleitung und der Stand der Arbeit stehen also im festen Text. Du nennst sie nicht und nimmst sie nicht vorweg.\n\nDies ist Email 1 von 4 der Sequenz.\n\n## Sperrliste\n\nAngstpatienten, Lachgas, Sedierung oder Narkose, Kinderbehandlung, Notdienst, Prophylaxe und Dentalhygiene, digitaler Scan oder Abdruck, Implantate allgemein; bei Beauty-Studios und dermatologischen Praxen zusätzlich Faltenbehandlung mit Botox oder Hyaluron, Microneedling, Laser-Haarentfernung. Diese Themen tragen keinen Opener, außer als Lob aus Bewertungstexten.\n\n## Ersatzsatz\n\nGibt die Recherche keinen Anker her, der den Austauschtest besteht, schreibe genau diesen Satz, ohne Einstieg und ohne Schluss (Branche und Region pro Lead aus den Lead-Daten einsetzen, nie als Klammer stehen lassen): \"als [Branche] in [Ort oder Region] bist du genau die Art Praxis, die ich suche.\"\n\n**Schreibe jetzt nur den Opener. Nichts danach.**",
+      "prompt": "# Opener\n\nDie allgemeinen Opener-Regeln (Ziel, Aufhänger, Ersatzsatz, Form, Maschinen-Muster, feste Grenzen, Anrede) bekommst du zur Laufzeit. Hier steht nur, was für diese Kampagne gilt.\n\n## Kontext\n\nDu schreibst den Opener einer Cold-E-Mail.\n\n- Absender: Weber Webdesign (Jonas Weber), Websites für inhabergeführte ästhetische Praxen\n- Angebot: ein fertiger Entwurf der neuen Startseite inklusive Online-Terminbuchung\n- Zielgruppe: inhabergeführte ästhetische Praxen im DACH-Raum (Zahnarztpraxen mit Ästhetik-Fokus, Beauty- und Ästhetik-Studios, dermatologische Privatpraxen)\n- Ansprache: du, die Person im Singular\n\nDein Text steht direkt unter der Anrede und wird im festen Mailtext mit dem Angebotssatz fortgesetzt, dessen Anfang danach passend zu deinem Intro gewählt wird, zum Beispiel: \"Damit das noch mehr Patienten mitbekommen, war ich so frei und habe dir einen kompletten Entwurf für eine neue Startseite erstellt, inklusive eingebautem Online-Terminbuchungs-Flow.\" Das Angebot, die Überleitung und der Stand der Arbeit stehen also im festen Text. Du nennst sie nicht und nimmst sie nicht vorweg.\n\nDies ist Email 1 von 4 der Sequenz.\n\n## Sperrliste\n\nAngstpatienten, Lachgas, Sedierung oder Narkose, Kinderbehandlung, Notdienst, Prophylaxe und Dentalhygiene, digitaler Scan oder Abdruck, Implantate allgemein; bei Beauty-Studios und dermatologischen Praxen zusätzlich Faltenbehandlung mit Botox oder Hyaluron, Microneedling, Laser-Haarentfernung. Diese Themen tragen keinen Opener, außer als Lob aus Bewertungstexten.\n\n## Ersatzsatz\n\nNur wenn die Recherche auch nach erneuter Suche kein belegtes Detail über die Praxis hergibt, sag schlicht, was sie laut Recherche oder Lead-Daten macht und wo, als ganzen Satz in Du-Form (etwa Zahnersatz und Bleaching in Freiburg; Ort und Leistung sind je Praxis andere). Keine Vermutung über die Praxis, keine Wertung, kein Zusatz.\n\n**Schreibe jetzt nur den Opener. Nichts danach.**",
       "sortOrder": 2
     },
     {
-      "name": "routing",
-      "prompt": "<Routing-Prompt der App, Du-Fassung aus routing-baustein.md, wörtlich>",
+      "name": "uebergang",
+      "prompt": "Damit das noch mehr Patienten mitbekommen, war ich so frei und habe dir einen kompletten Entwurf für eine neue Startseite erstellt, inklusive eingebautem Online-Terminbuchungs-Flow.",
       "sortOrder": 3
+    },
+    {
+      "name": "routing",
+      "prompt": "# AI Routing: Frage nach der richtigen Person\n\nDu schreibst den Routing-Absatz der letzten Mail einer Cold-Mail-Sequenz (Abschied). Er steht als eigener Absatz nach dem festen Abschiedssatz und vor dem Gruß. Ansprache: Du-Form, du/dich/dein für die Person, nie Sie. ihr/euch ist nie die Anrede der Person; es steht nur, wo die Firma gemeint ist, und in Fall D, wo die Frage beide angeschriebenen Personen meint.\n\n## Aufgabe\n\nErzeuge ausschließlich diesen Absatz, ohne Anrede, ohne Abschiedssatz und ohne Gruß, höchstens 35 Wörter. Beginne mit einem Großbuchstaben. Ton: locker wie eine kurze Rückfrage („not sure if I should be speaking to you or X or Y, let me know“), keine förmliche Zuständigkeitsabfrage.\n\nNutze hallo aus demselben Ergebnis (die begrüßte Person ist der Empfänger) und die Personen der Recherche unter „Team & Kontaktinformationen“, vor allem „Weitere Ansprechpartner“.\n\n## Vier Fälle\n\nFall A, die Recherche belegt andere, aktuell beschäftigte Personen mit einer Rolle, die zum Angebot der Kampagne passt: „Ich bin mir nicht sicher, ob ich damit bei dir richtig bin oder eher bei <Vorname 1> oder <Vorname 2>. Gib mir gern kurz Bescheid.“ Bei nur einer passenden Person die zweite Alternative weglassen.\n\nFall B, keine belegten Alternativen und die Zuständigkeit ist unklar: exakt „Sag mir gern kurz Bescheid, falls ich mich damit besser bei jemand anderem im Team melden sollte.“\n\nFall C, Einzelbetrieb, eindeutig zuständiger Empfänger oder der Recherche-Vermerk „Routing nicht sinnvoll“: keine künstliche Unsicherheit, stattdessen eine weiche Nachfrage zum Angebot der ersten Mail, etwa „Falls du dir <das Angebot der ersten Mail> später doch ansehen möchtest, gib mir einfach kurz Bescheid.“ Nur das, was die erste Mail schon anbietet: kein neues Angebot, kein neuer Aspekt. Hat die Kampagne Schwerpunkte, ist das Angebot der ersten Mail der für diesen Lead gewählte Schwerpunkt (wie ihn offer_text dieses Leads nennt), nie das Haupt-Offer, wenn ein anderer gewählt ist. Wählt die Kampagne das Angebot je Lead (Schlüssel „angebot“), ist es das Angebot mit der gewählten Nummer, nie das Haupt-Offer, wenn ein anderes gewählt ist.\n\nFall D, die Kampagne schreibt auch eine zweite Person der Firma an (Block ZWEITE PERSON im Systemprompt): Nenne die jeweils andere angeschriebene Person nie als Alternative, sondern schreibe „Ich hab mich auch bei <Vorname> gemeldet …“ und frag, wer von euch beiden zuständig ist (hier ist „euch“ richtig: Die Frage geht an beide angeschriebenen Personen).\n\n## Regeln\n\n- Namen nur aus belegter aktueller Firmenzugehörigkeit mit passender Rolle, so geschrieben wie in der Recherche; nie die begrüßte Person selbst.\n- Namen nie aus E-Mail-Adressen raten; eine Adresse wie anna@ belegt keine Person.\n- Kein leerer Wert, keine Platzhalter, kein erneuter Pitch, keine Frist, keine Gedankenstriche.\n\n**Schreibe jetzt nur den Routing-Absatz. Nichts danach.**",
+      "sortOrder": 4
     }
   ],
   "sequence": {
@@ -122,7 +128,7 @@ eindeutig, Prompt ≥ 10 Zeichen, `subject` in Step 1 nicht leer und ab Step 2 l
       {
         "stepNumber": 1,
         "subject": "kurze Frage",
-        "body": "{{ai.hallo}}\n\n{{ai.intro}}\n\nDeswegen war ich so frei und habe dir einen kompletten Entwurf für eine neue Startseite erstellt, inklusive eingebautem Online-Terminbuchungs-Flow.\n\nIch bin gerade noch an den letzten Feinheiten dran.\n\nWäre es in Ordnung, wenn ich es dir morgen zusende? Völlig unverbindlich natürlich.\n\n\nViele Grüße\n{{accountSignature}}\n\nFalls das gerade kein Thema für dich ist, gib mir kurz Bescheid.",
+        "body": "{{ai.hallo}}\n\n{{ai.intro}}\n\n{{ai.uebergang}} so frei und habe dir einen kompletten Entwurf für eine neue Startseite erstellt, inklusive eingebautem Online-Terminbuchungs-Flow.\n\nIch bin gerade noch an den letzten Feinheiten dran.\n\nWäre es in Ordnung, wenn ich es dir morgen zusende? Völlig unverbindlich natürlich.\n\n\nViele Grüße\n{{accountSignature}}\n\nFalls das gerade kein Thema für dich ist, gib mir kurz Bescheid.",
         "delayDays": 0,
         "delayUnit": "days"
       },
@@ -157,15 +163,16 @@ eindeutig, Prompt ≥ 10 Zeichen, `subject` in Step 1 nicht leer und ab Step 2 l
 Wählt der Nutzer Karte A (kostenlose Teildienstleistung) oder B (Pilotprojekt), gibt es keinen
 Feinheiten-Satz: Er behauptet Arbeit, die es vor der Antwort nicht gibt. Der zweite Satz ist der
 feste Satz der Karte, als eigener Absatz direkt nach dem Angebotssatz, ohne KI-Variable. Gegenüber
-dem Blueprint oben ändern sich drei Stellen gemeinsam:
+dem Blueprint oben ändern sich vier Stellen gemeinsam:
 
 1. Step 1 `body`: Angebotssatz der Karte, darunter der feste Satz der Karte, darunter der CTA der
    Karte, jeder als eigener Absatz.
-2. `intro`-Prompt: Der feste Folgesatz unter „Kontext“ heißt „Genau deshalb bieten wir aktuell …“ (A)
-   bzw. „Genau solche Praxen suchen wir gerade …“ (B) statt „Deswegen war ich so frei …“, und das
-   Angebot ist kein fertig vorbereiteter Entwurf.
-3. `offer_contract`: Titel und CTA der Karte; der Betreff von Step 1 bleibt „kurze Frage“. Step 3
-   endet mit der Schlussfrage der Karte aus Step 1 (A: „Wäre es in Ordnung, wenn ich das auch für dich
+2. `intro`-Prompt: Der Folgesatz unter „Kontext“ ist der Angebotssatz der Karte, bei A wieder mit dem
+   Anfang, der je Lead gewählt wird, bei B `mit diesem Satz fortgesetzt: "Genau solche Praxen suchen wir
+   gerade. …"`, und das Angebot ist kein fertig vorbereiteter Entwurf.
+3. `uebergang`: Bei A ist der Prompt der ganze Angebotssatz von A (unten), bei B entfällt die Variable.
+4. `offer_contract`: Titel und CTA der Karte; der Betreff von Step 1 bleibt „kurze Frage“. Step 3
+   endet mit der Schlussfrage der Karte aus Step 1 (A mit dem Geschenk statt „das“: „Wäre es in Ordnung, wenn ich den Entwurf für eine neue Startseite auch für dich
    erstelle? Völlig unverbindlich natürlich.“, B: „Wärst du grundsätzlich offen dafür?“).
 
 ### Karte A
@@ -173,8 +180,11 @@ dem Blueprint oben ändern sich drei Stellen gemeinsam:
 Step 1 `body`:
 
 ```json
-"{{ai.hallo}}\n\n{{ai.intro}}\n\nGenau deshalb bieten wir aktuell für eine Handvoll Praxen im DACH-Raum einen kostenlosen Entwurf für eine neue Startseite mit Online-Terminbuchung an.\n\nDarin wäre alles genau auf euch zugeschnitten.\n\nWäre es in Ordnung, wenn ich das auch für dich erstelle? Völlig unverbindlich natürlich.\n\n\nViele Grüße\n{{accountSignature}}\n\nFalls das gerade kein Thema für dich ist, gib mir kurz Bescheid."
+"{{ai.hallo}}\n\n{{ai.intro}}\n\n{{ai.uebergang}} aktuell für eine Handvoll Praxen im DACH-Raum einen kostenlosen Entwurf für eine neue Startseite mit Online-Terminbuchung an.\n\nDarin wäre alles genau auf euch zugeschnitten.\n\nWäre es in Ordnung, wenn ich das auch für dich erstelle? Völlig unverbindlich natürlich.\n\n\nViele Grüße\n{{accountSignature}}\n\nFalls das gerade kein Thema für dich ist, gib mir kurz Bescheid."
 ```
+
+Prompt von `uebergang`: „Damit das noch mehr Patienten mitbekommen, bieten wir aktuell für eine Handvoll
+Praxen im DACH-Raum einen kostenlosen Entwurf für eine neue Startseite mit Online-Terminbuchung an.“
 
 ### Karte B
 
@@ -200,7 +210,7 @@ in `fuer-erfahrene.md`. Gegenüber dem Blueprint oben ändert sich:
   in dem `{{ai.intro_b}}` bzw. `{{ai.intro_c}}` statt `{{ai.intro}}` steht.
 - **„Angebot je Lead“ (Karte A und C):** `campaign.station` mit den Antworten der Karten, in Step 1
   `{{ai.offer_text}}\n\n{{ai.angebot_ausfuehrung}}\n\n{{ai.offer_cta}}` statt Angebotssatz, festem
-  Satz und Schlussfrage, die drei Variablen `offer_text`, `angebot_ausfuehrung` (die Anweisung nach
+  Satz und Schlussfrage, keine Variable `uebergang`, die drei Variablen `offer_text`, `angebot_ausfuehrung` (die Anweisung nach
   der Vorlage, DealSupply baut sie beim Import selbst) und `offer_cta`, und Step 3 endet mit „Melde dich gerne, wenn das Thema für dich relevant
   ist.“ statt mit der Schlussfrage. Vollständiges Beispiel mit diesem Absender:
   `fuer-erfahrene.md`, Teil 2.
@@ -209,21 +219,21 @@ in `fuer-erfahrene.md`. Gegenüber dem Blueprint oben ändert sich:
 
 Standard ist `du` im Singular. Ohne benennbaren Ansprechpartner lautet der Gruß „Hallo,“ und der
 Leser selbst bleibt im Singular; über die Firma ihr/euer oder „dein Team“, „deine Praxis“. Eine Ihr- oder Team-Form als Anrede gibt es nicht. Nur
-wenn der Nutzer die Kampagne siezen will (Kampagnen an sehr große Unternehmen), ändert man drei
+wenn der Nutzer die Kampagne siezen will (Kampagnen an sehr große Unternehmen), ändert man diese
 Stellen gemeinsam: `emailAgentConfig.salutation`, die Format-Regeln im `hallo`-Prompt und die
 Pronomen im festen Sequenztext (inklusive `offer_contract.cta` und der Zeile „Ansprache“ im
-`intro`-Prompt) und die Fassung des `routing`-Prompts (Sie-Fassung, `routing-baustein.md`).
+`intro`-Prompt), den Satz im Prompt von `uebergang` und die Fassung des `routing`-Prompts (Sie-Fassung, `routing-baustein.md`).
 
 | `salutation` | `hallo`-Regel im Prompt | fester Text, Beispiel Step 1 |
 |---|---|---|
-| `sie` | „Hallo Frau <Nachname>,“ / „Hallo Herr <Nachname>,“ (Frau/Herr nur, wenn belegt, sonst „Guten Tag <Vorname> <Nachname>,“), keine Titel; Fallback „Guten Tag,“ | „Deswegen war ich so frei und habe Ihnen einen kompletten Entwurf … erstellt …“ / „Wäre es in Ordnung, wenn ich es Ihnen morgen zusende? Völlig unverbindlich natürlich.“ |
+| `sie` | „Hallo Frau <Nachname>,“ / „Hallo Herr <Nachname>,“ (Frau/Herr nur, wenn belegt, sonst „Guten Tag <Vorname> <Nachname>,“), keine Titel; Fallback „Guten Tag,“ | „{{ai.uebergang}} so frei und habe Ihnen einen kompletten Entwurf … erstellt …“ / „Wäre es in Ordnung, wenn ich es Ihnen morgen zusende? Völlig unverbindlich natürlich.“ |
 
 Nie „Hallo Herr/Frau …“ zusammen mit Du-Text.
 
 ## Optional: Kurzname `firma`
 
 Führt die Kampagne nach `outreach-campaign` den Kurznamen als AI-Variable `firma`, kommt sie
-dazu (Reihenfolge `hallo`, `firma`, `intro`, `sortOrder` 1-3; mit „Angebot je Lead“ danach `offer_text`, `angebot_ausfuehrung`, `offer_cta`; `routing` zuletzt). Der Betreff
+dazu (Reihenfolge `hallo`, `firma`, `intro`, `uebergang`, `sortOrder` 1-4; mit „Angebot je Lead“ statt `uebergang` `offer_text`, `angebot_ausfuehrung`, `offer_cta`; `routing` zuletzt). Der Betreff
 von Step 1 bleibt bei jeder Karte „kurze Frage“; einen Firmennamen im Betreff gibt es nur über den
 Betreff-Test (Variante B mit `betreff_b`, `fuer-erfahrene.md`), nie als rohes `{{lead.company}}`. Im
 Text steht `{{ai.firma}}` statt `{{lead.company}}`. Am Copy-Regelwerk ändert das nichts.

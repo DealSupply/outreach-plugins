@@ -21,7 +21,7 @@ In dieser Reihenfolge:
 
 1. Das Marketing-Offer, das der Nutzer im Gespräch selbst benennt: 1:1 übernehmen, nur sprachlich glätten.
 2. Sonst aus dem Angebot des Nutzers abgeleitet (seine Leistungen und Kanäle aus dem Gespräch).
-3. Sonst einen Vorschlag nach Karte A machen und vom Nutzer bestätigen lassen.
+3. Sonst einen Vorschlag nach der Empfehlungsregel (C, sonst A) machen und vom Nutzer bestätigen lassen.
 
 Ein Offer, das der Nutzer nicht liefern kann, wird nicht geschrieben. Auch was „Angebot je Lead“ je Angebot als „konkret drin“ nennt, kommt aus seinen Angaben. Was sich mit KI so liefern lässt, dass dem Nutzer nach der Antwort 5-10 Minuten eigene Arbeit bleiben, steht im Demo-Katalog des Plugins **fulfillment** (Einstieg `fulfillment`, Abschnitt „Vor der Kampagne: Machbarkeit“); dort liegen auch die Bau-Skills für die Lieferung nach der Antwort.
 
@@ -97,7 +97,7 @@ Beispiele:
 
 ## Die Karten im Detail
 
-Die Überleitung ist statisch und für alle Leads gleich; sie folgt direkt auf den individuellen Bezug (`{{ai.intro}}`). Die Klammern füllst du beim Schreiben aus den Angaben des Nutzers, im fertigen Text steht keine Klammer mehr.
+Das Angebot ist statisch und für alle Leads gleich; die Überleitung folgt direkt auf den individuellen Bezug (`{{ai.intro}}`). Bei C und A wählt die KI ihren Anfang ab MCP 4.96.0 je Lead (`{{ai.uebergang}}`, `SKILL.md`, „Anfang der Überleitung“); die Vorlagen unten zeigen den ganzen Satz. Die Klammern füllst du beim Schreiben aus den Angaben des Nutzers, im fertigen Text steht keine Klammer mehr.
 
 Nach dem Angebotssatz folgt ein zweiter Satz zum Angebot, als eigener Absatz und passend zur Karte (Stand 10.11.2026, wie die App): bei A, B und C der feste Satz der Karte, für alle Leads gleich, bei D und E keiner. Angebotssatz, zweiter Satz und CTA stehen je in einem eigenen Absatz. Für Erfahrene gibt es bei A und C „Angebot je Lead“: Die KI wählt je Lead eines von bis zu vier Angeboten und schreibt den zweiten Satz (`fuer-erfahrene.md`, Teil 2). Regeln: `SKILL.md`, Abschnitt „Feste Sätze je Karte in Mail 1“.
 
@@ -184,9 +184,9 @@ Quoten immer als Spanne nennen („bis zu 100 %"), nie als Zusage - die Förderh
 ## Bewährte Formulierungen je Leistung (Offer-Bibliothek)
 
 Quelle: Kurs Outbound 3.0, Lektion 2.5 „Die Offer-Bibliothek“. Alle folgen der Master-Formel (Lob →
-„Deswegen …“ → Offer → Feinheiten-Satz → „Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig
+Überleitung → Offer → Feinheiten-Satz → „Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig
 unverbindlich natürlich.“; der Kurs trägt das „morgen“ noch im Halbsatz „… und werde morgen mit [dem
-Deliverable] fertig.“). Nur das Offer wechselt. Die Formulierungen sind Vorlagen
+Deliverable] fertig.“, er entfällt). Nur das Offer wechselt. Die Formulierungen sind Vorlagen
 für die Überleitung in Mail 1, Pronomen an die `salutation` der Kampagne anpassen (Standard: du,
 Singular).
 

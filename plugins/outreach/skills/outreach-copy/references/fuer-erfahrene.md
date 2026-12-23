@@ -405,7 +405,8 @@ Fünf Teile gehören zusammen. Fehlt einer, ist „Angebot je Lead“ nicht eing
    {{ai.hallo}}\n\n{{ai.intro}}\n\n{{ai.offer_text}}\n\n{{ai.angebot_ausfuehrung}}\n\n{{ai.offer_cta}}\n\n\nViele Grüße\n{{accountSignature}}\n\nFalls das gerade kein Thema für dich ist, gib mir kurz Bescheid.
    ```
 
-3. **Drei Variablen** direkt nach `intro` (bzw. `firma`), ohne `offerRole`:
+3. **Drei Variablen** direkt nach `intro` (bzw. `firma`), ohne `offerRole`. Die Variable `uebergang` entfällt,
+   Absatz 1 setzt DealSupply mit seinem ganzen Satz ein:
 
    | Name | Prompt |
    |---|---|
