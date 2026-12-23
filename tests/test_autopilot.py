@@ -20,7 +20,7 @@ def abschnitt(titel):
 class Autopilot(unittest.TestCase):
     def test_ohne_werkzeuge_wird_nichts_aufgerufen_und_nichts_nachgebaut(self):
         ohne = abschnitt('### Ohne Autopilot-Werkzeuge')
-        for satz in ('kein Autopilot-Werkzeug aufrufen', '4.106.0', 'nicht freigeschaltet', 'nie nachbauen', '`outreach-leads-finden`', '`outreach-pipeline`'):
+        for satz in ('kein Autopilot-Werkzeug aufrufen', '4.112.0', 'nicht freigeschaltet', 'nie nachbauen', '`outreach-leads-finden`', '`outreach-pipeline`'):
             self.assertIn(satz, ohne)
         self.assertIn('Entscheidend ist die Tool-Liste, nicht die Version', SKILL)
         self.assertNotIn('4.48', SKILL)

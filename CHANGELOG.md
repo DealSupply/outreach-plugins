@@ -2,7 +2,7 @@
 
 ## In Vorbereitung: DS-367 (Autopilot einer Kampagne)
 
-**Erst nach dem Prod-Release des Autopiloten veröffentlichen.** Passt zu DealSupply mit MCP 4.106.0 bis 4.111.0 (DS-355, DS-367, DS-382 bis DS-384).
+**Erst nach dem Prod-Release des Autopiloten veröffentlichen.** Passt zu DealSupply mit MCP 4.112.0 bis 4.115.0 (DS-355, DS-367, DS-382 bis DS-384).
 
 - **outreach 0.26.0** (0.23.0 bis 0.25.0 tragen die offenen PRs #60 bis #62):** Neuer Skill `outreach-autopilot`: Der Autopilot einer Kampagne sorgt von allein für Nachschub an Leads, innerhalb eines Tagesbudgets. Der Skill liest Zustand, offene Punkte, Lagebild, Verbrauch, Testlauf und Eingang (`get_autopilot`), richtet Suchauftrag (Firmen über Google Maps oder Personen), maximales Gebiet, Tagesbudget und Art der Freigabe ein (`set_up_autopilot`), holt einen Vorschlag der App (`suggest_autopilot_search_order`), startet den Testlauf (`start_autopilot_trial`), schaltet (`switch_autopilot`) und beantwortet Vorschläge (`answer_autopilot_proposal`).
 - Einschalten, fortsetzen und Testlauf nur auf ausdrückliches Wort zu genau dem gezeigten Stand. Beim Testlauf nennt der Skill den Höchstbetrag, den üblichen Betrag und den Aufschlag je gefundener E-Mail-Adresse, bei „Direkt“ sagt er, dass auch ungeprüfte Adressen angeschrieben werden, und bietet „nur zustellbare Adressen“ an. Änderungen schickt er mit der gelesenen Revision, damit nichts überschrieben wird, was inzwischen in der App geändert wurde.

@@ -147,7 +147,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
     `low_yield`, weitersuchen möglich); ab 4.76.0 findet Leads finden auf Wunsch nur Betriebe ohne
     eigene Website (`only_without_website`), und der Import nimmt Zeilen ohne E-Mail und Website an,
     wenn sie eine Google-Place-ID tragen (alles in `outreach-leads-finden` bzw. `outreach-import`).
-  - ab 4.106.0 den Autopiloten einer Kampagne (`outreach-autopilot`): `get_autopilot`,
+  - ab 4.112.0 den Autopiloten einer Kampagne (`outreach-autopilot`): `get_autopilot`,
     `set_up_autopilot`, `suggest_autopilot_search_order`, `start_autopilot_trial`, `switch_autopilot`
     und `answer_autopilot_proposal`. Der Server bietet diese sechs Werkzeuge nur Konten an, für die der
     Autopilot freigeschaltet ist; fehlen sie in der Tool-Liste, sagt der Skill das dem Nutzer.
