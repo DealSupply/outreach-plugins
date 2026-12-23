@@ -1,6 +1,6 @@
 # Berichtsformat der Recherche (wie der Server)
 
-Wortlaut aus `LeadResearchPromptBuilder::reportFormat()` von DealSupply (MCP 4.16.0). Der Server-Lauf schreibt
+Wortlaut aus `LeadResearchPromptBuilder::reportFormat()` von DealSupply (Stand MCP 4.112.0). Der Server-Lauf schreibt
 jeden Recherchebericht genau so. Der Bericht gilt kampagnenübergreifend, also auch für spätere Server-Läufe und
 andere Kampagnen. Darum schreiben Abo-Lauf und Manuell-Modus dasselbe Format, mit allen Abschnitten in dieser
 Reihenfolge und den Überschriften wörtlich.
@@ -8,16 +8,17 @@ Reihenfolge und den Überschriften wörtlich.
 Diese Abschnitte liest der Server später maschinell, sie sind Pflicht:
 
 - `# Recherche-Bericht` (Titel) und die Zeile `**Bester Anker:**`: ohne beide gilt der Bericht als unvollständig.
-- `## WEBSITE-BEFUND` mit allen acht Zeilen und nur den vorgegebenen Werten (`ja (…)`, `nein (…)`,
+- `## WEBSITE-BEFUND` mit allen Zeilen der Vorlage und nur den vorgegebenen Werten (`ja (…)`, `nein (…)`,
   `nur Anfrageformular (…)`, `nur Telefon oder Mail (…)`, `nur Sammelseite (…)`, `unklar (…)`). Daraus wählen
   „Angebot je Lead“ und die Schwerpunkt-Prüfung das Angebot und der Chance-Winkel seine Beobachtung.
-- `## BEWERTUNGEN EXTERN`
+- `## BEWERTUNGEN EXTERN` mit „Wiederkehrendes Thema“ und „Konkretestes Kundenerlebnis“ (sonst `keins`): Beide
+  Zeilen liest auch die Mail. Ganz ohne Bewertungen steht dort nur die eine Zeile „keine gefunden (…)“.
 - `## Stärkste Anker für einen Opener` mit drei nummerierten Einträgen und `**Bester Anker:**`: Daraus nehmen
   Intro-Varianten ihren Anker (`rueckfall_trotz_anker` misst daran).
 - `### Weitere Ansprechpartner` (höchstens zwei Personen oder genau eine Zeile „Routing nicht sinnvoll“):
   Daraus schreibt die Variable `routing` ihre Fälle.
 
-„Anker-Regeln oben“ und „RANGFOLGE DER ANKER“ meinen `lead.researchGeneration.anchorRules` aus `get_lead_data`.
+„Anker-Regeln oben“, „Regeln oben“ und „Ankern oben“ meinen `lead.researchGeneration.anchorRules` aus `get_lead_data`.
 Die eckigen Klammern sind Platzhalter: durch belegte Inhalte ersetzen, nie stehen lassen. Fehlt ein Wert,
 steht dort, was die Vorlage dafür vorsieht („nicht festgestellt“, „keine Hinweise gefunden“, „unklar (Grund)“,
 „keine“).
@@ -29,7 +30,7 @@ steht dort, was die Vorlage dafür vorsieht („nicht festgestellt“, „keine 
 
 ## Unternehmen im Überblick
 
-**Geschäftsmodell:** [B2B/B2C/SaaS/Agentur/etc.] · **Unternehmensgröße:** [Einzelunternehmen/Klein/Mittel/Groß + Details] · **Positionierung:** [Budget/Standard/Premium]
+**Geschäftsmodell:** [B2B/B2C/SaaS/Agentur/etc.] · **Unternehmensgröße:** [Einzelunternehmen/Klein/Mittel/Groß + Details] · **Positionierung:** [Budget/Standard/Premium, nur wenn Preise oder die eigene Aussage der Firma es belegen; sonst lass "Positionierung" ganz weg]
 **Hauptleistungen:** [Liste] · **Zielgruppe:** [Wer sind deren Kunden?]
 **Besonderheiten:** [was sie laut Quelle besonders macht, als Tatsache, ohne Vergleich mit anderen Betrieben]
 
@@ -44,6 +45,7 @@ steht dort, was die Vorlage dafür vorsieht („nicht festgestellt“, „keine 
 
 - Gelesene Seiten: [URLs der gelesenen Seiten der eigenen Website]
 - Bewertungen oder Kundenstimmen auf der Website: [ja (Seite, wörtliches Zitat) | nein (geprüfte Seiten) | unklar (Grund)]
+- Auszeichnungen auf der Website: [ja (Seite, Name der Auszeichnung) | nein (geprüfte Seiten) | unklar (Grund)]
 - Online-Buchung oder Terminbuchung: [ja (Buchungsmaschine) (Anbieter oder Link) | nur Anfrageformular (Seite) | nur Telefon oder Mail (Seite) | unklar (Grund)]
 - Kontakt- oder Anfrageformular: [ja (Seite) | nein (geprüfte Seiten) | unklar (Grund)]
 - Eigene Seiten zu einzelnen Projekten oder Referenzen: [ja (URL einer Projektseite) | nur Sammelseite (URL) | nein (geprüfte Seiten) | unklar (Grund)]
@@ -54,15 +56,17 @@ steht dort, was die Vorlage dafür vorsieht („nicht festgestellt“, „keine 
 ## BEWERTUNGEN EXTERN
 
 - [Plattform]: [Anzahl] Bewertungen, Schnitt [Wert] [Quellentyp-Tag]; [bis zu 3 Inhalte: „Zitat oder Paraphrase“ (Monat/Jahr, URL)]
-- [oder genau eine Zeile: keine gefunden (gesucht: Plattformen bzw. Suchanfrage); ohne Websuche: keine gefunden (nicht gesucht)]
+- Wiederkehrendes Thema: [wofür mindestens 3 Rezensionen loben, wortnah (Anzahl Rezensionen, Monat/Jahr bis Monat/Jahr); höchstens zwei Themen | keins]
+- Konkretestes Kundenerlebnis: [was ein Kunde Gutes erlebt hat, „Zitat oder Paraphrase“ (1 Rezension, Monat/Jahr) [Quellentyp-Tag] | keins]
+- [oder genau eine Zeile: keine gefunden (gesucht: Plattformen bzw. Suchanfrage); ohne Websuche: keine gefunden (weitere Portale nicht durchsucht)]
 
 ## Stärkste Anker für einen Opener
 
-1. [Stärkster positiver Anker als schlichte Tatsache wie in den Anker-Regeln oben, mit Inhalt (was gelobt/ausgezeichnet wird), Quelle und Quellentyp-Tag; Zahlen nur als Stütze; bei Kundenlob je Thema die Zählung der Rezensionen; keine Abwägung, ob er trägt]
+1. [Stärkster positiver Anker als schlichte Tatsache wie in den Anker-Regeln oben: zuerst das eine Detail, das den Opener trägt, weitere Fakten zum selben Gegenstand nach einem Semikolon; mit Inhalt (was gelobt/ausgezeichnet wird), Quelle und Quellentyp-Tag; Zahlen nur als Stütze; bei Kundenlob je Thema die Zählung der Rezensionen; keine Abwägung, ob er trägt]
 2. [Zweiter Anker zu einem anderen Gegenstand als 1 (anderes Projekt, andere Behandlung, andere Kundenstimme), gleiche Regeln]
-3. [Dritter Anker zu einem dritten Gegenstand, gleiche Regeln; gibt es keinen: "Kein weiterer belegter Anker"]
+3. [Dritter Anker zu einem dritten Gegenstand, gleiche Regeln; nur wenn es keinen weiteren konkreten Eintrag gibt, auch keinen schwächeren Anker: "Kein weiterer belegter Anker"]
 
-**Bester Anker:** [Nummer] ([wenige Worte, was die Firma an dieser Stelle auszeichnet, z. B. "eigenes Kronen-Konzept mit Namen"; gewählt nach den Regeln oben, ohne sie zu nennen]) — oder "kein starker Anker gefunden" ohne Begründung
+**Bester Anker:** [Nummer] ([wenige Worte zu dem einen Detail, das die Firma an dieser Stelle auszeichnet, z. B. "eigenes Kronen-Konzept mit Namen"; nur Angaben aus diesem Eintrag, ohne neue Verknüpfung; gewählt nach den Regeln oben, ohne sie zu nennen]) — oder "kein starker Anker gefunden; schwächerer Anker: [Nummer] ([wenige Worte])" — oder nur, wenn es kein einziges konkretes Detail über den Betrieb gibt, "kein starker Anker gefunden" ohne Begründung
 
 ## Team & Kontaktinformationen
 
@@ -82,9 +86,9 @@ steht dort, was die Vorlage dafür vorsieht („nicht festgestellt“, „keine 
 
 ## Konkrete Funde
 
-Bis zu 5 Funde in dieser Form, nach dem Rang der RANGFOLGE DER ANKER geordnet (Fund 1 ist der stärkste):
+Bis zu 5 Funde in dieser Form, der stärkste zuerst (Reihenfolge wie bei den Ankern oben):
 ### Fund [N]: [Aussagekräftiger Titel]
-**Wo gefunden:** [URL oder Seitenname] · **Details:** [Was genau, mit konkretem Kontext]
+**Wo gefunden:** [URL oder Seitenname] · **Details:** [Was genau, mit konkretem Kontext; bei Geschichte, Über-uns oder Projekt dazu ein kurzes Stück im Wortlaut der gelesenen Seite in „…“, nur wenn es dort genau so steht]
 **Anker:** [Anker-Satz als schlichte Tatsache wie in den Anker-Regeln oben, mit Quellentyp-Tag bei Zahlen]
 
 ## Aktivitäts-Signale
