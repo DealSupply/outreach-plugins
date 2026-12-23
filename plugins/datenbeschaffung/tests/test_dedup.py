@@ -187,6 +187,18 @@ class DedupTest(unittest.TestCase):
         self.assertIn("nichts abgeglichen", result.stderr)
         self.assertIn("1 Zeilen ohne Adresse und ohne eigene Website", result.stderr)
 
+    def test_the_main_domain_of_a_blocked_subdomain_stays_out(self) -> None:
+        index = {"index": [
+            {"e": "kontakt@praxis.de", "d": "praxis.de", "s": "contacted"},
+            {"e": "", "d": "shop.praxis.de", "s": "do_not_contact"},
+            {"e": "x@sub.kunde.de", "d": None, "s": "do_not_contact"},
+            {"e": "", "d": "laden.myshopify.com", "s": "do_not_contact"},
+        ]}
+        rows, result = run_raw("email,website\nneu@praxis.de,praxis.de\nneu@kunde.de,\n"
+                               "neu@andere.de,https://anderer.myshopify.com\n", index)
+        self.assertEqual(["neu@andere.de"], [r["email"] for r in rows])
+        self.assertIn("do_not_contact entfernt: 2", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

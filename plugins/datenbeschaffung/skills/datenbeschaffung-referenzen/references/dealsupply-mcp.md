@@ -37,7 +37,7 @@ sobald eine Zeile ohne gültige E-Mail dabei ist. Welcher Kontrakt gilt, entsche
 - Argumente der Tools sind snake_case (`list_id`, `lead_ids`, `attribute_mappings`).
 - Fehler kommen als Tool-Ergebnis mit `isError: true` und dem Text `<code>: <Meldung>`. Die Codes
   stehen unten bei den Tools.
-- Scopes: `leads:read` zum Lesen, `leads:write` zum Schreiben (schließt Lesen ein). Fehlt der Scope,
+- Scopes: `leads:read` zum Lesen, `leads:write` zum Schreiben (schließt Lesen ein), `campaigns:read` für `list_workspaces`. Fehlt der Scope,
   Verbindung und Berechtigungen der MCP-Verbindung klären.
 - Antworten tragen teils ein Feld `appUrl` mit einem Link in die App; dem Nutzer gern weitergeben.
 
@@ -68,7 +68,7 @@ Workspace; ein Bestandsindex oder eine Prüfung aus einem anderen Workspace zäh
 
 | Tool | Zweck | Scope |
 |---|---|---|
-| `list_workspaces` | Workspaces mit Rolle, Plan und Standard (`default`) | read |
+| `list_workspaces` | Workspaces mit Rolle, Plan und Standard (`default`) | read (`campaigns:read`) |
 | `check_leads_exist` | E-Mails und Domains gegen den Bestand prüfen (Dedup vor Anreicherung und Import) | read |
 | `export_leads` | Bestand als `json`, `csv` oder kompakter Index (`index`) | read |
 | `list_lists` | Eigene Listen mit Zählern und Herkunft | read |
@@ -132,7 +132,7 @@ delete_list(list_id: integer, delete_leads?: boolean = false, confirm_delete?: b
 Bis zu 1000 Einträge je Aufruf (E-Mails und Domains zusammen).
 
 - **E-Mail-Treffer** berücksichtigen auch Zweitadressen (`matched_via`: `primary` oder
-  `secondary`).
+  `secondary`, ab MCP 4.11.0 auch `second_person` für die zweite Person der Firma).
 - **Domain-Treffer** (`firma.de`, ohne Protokoll und `www`) treffen Website-Host und E-Mail-Domain
   nach ganzen Labels: `mueller.de` trifft `mueller.de` und `shop.mueller.de`, nie
   `baeckerei-mueller.de`. Umlaut-Eingaben rechnet der Server in Punycode um.
@@ -169,7 +169,7 @@ Versandadresse findet umgekehrt nur der Import, nicht diese Prüfung.
   - `e`: die E-Mail des Leads. Bei Leads ohne E-Mail leer (`""`, ab MCP 4.0.0). Skripte müssen
     auch `null` vertragen (`dedup.py` tut das).
   - `se`: Zweitadressen (nur wenn vorhanden).
-  - `d`: Root-Domain der Website oder null; `s`: Kontaktstatus.
+  - `d`: Host der Website ohne `www.` (andere Subdomains bleiben stehen) oder null; `s`: Kontaktstatus.
   Einmal vor einem Scrape ziehen, lokal gegen die Scrape-Ergebnisse matchen (über `e`, `se` UND `d`:
   ein Lead ohne E-Mail ist nur über seine Domain bekannt) und bekannte Domains in die
   Query-Ausschlüsse geben.
@@ -270,8 +270,8 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
   eine, wird sie Versand- und Identitätsadresse. Findet sie keine, scheidet der Lead aus
   (`no_contact_email`) und bekommt nie eine Mail. Bis dahin kostet er Qualifizierung und Recherche
   und belegt einen Platz im Lead-Kontingent.
-  Ist in der Kampagne der E-Mail-Check an, kommen dessen Kosten dazu, zum Beispiel 1 Credit für eine
-  gefundene und bestätigte Adresse. `quote_lead_run` zeigt den Preis vorher.
+  Ist in der Kampagne das E-Mail-Power-up an, kommen dessen Kosten dazu: 1 Credit je gefundener und
+  bestätigter Adresse, für Prüfungen und Suchen ohne Treffer die Anbietergebühr in Credits. `quote_lead_run` zeigt den Preis vorher.
 - Eine ungültige E-Mail neben einer brauchbaren Website wird verworfen, der Lead kommt ohne E-Mail
   rein (Hinweis `invalid_email_ignored`).
 - Zeilen ohne E-Mail werden über die Website (Host) dedupliziert: Eine zweite Zeile mit derselben
@@ -291,7 +291,9 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
   Ältere Server kennen nur `place_id`/`placeId`/`google_place_id`. Kurzlinks (`maps.app.goo.gl`)
   ersetzen die Place ID nicht. Ohne Place ID sucht das Bewertungs-Power-up den Eintrag später
   über Name und Ort, bei Ketten und Praxen mit mehreren Ärzten trifft das öfter daneben.
-- **Alle anderen Schlüssel** (auch `firstName`, `lastName`, `inhaber`, `kategorie`,
+- **Die Person der Zeile** (`firstName`, `lastName`, `academicTitle`, `salutation` oder `fullName`, dazu `jobTitle`)
+  übernimmt der Import ab MCP 4.1.0 ohne Mapping.
+- **Alle anderen Schlüssel** (auch `inhaber`, `kategorie`,
   `companyClean`, `hinweis`, `quelle`) werden nur gespeichert, wenn sie in `attribute_mappings`
   deklariert sind; sonst gehen sie verloren. Empfohlene Namen: `outreach-uebergabe.md`, Schritt 3.
   Mapping je Spalte entweder
@@ -333,6 +335,7 @@ Fehler: `validation_failed` (leere Liste, **keine einzige importierbare Zeile** 
 Codes der ersten 20, ungültiges Mapping), `limit_reached` (mehr als 10000 Zeilen, Lead-Limit des
 Plans: die neuen Leads passen nicht in die freien Plätze, der Aufruf importiert dann nichts; oder kein
 aktives Abo), `import_failed`. Zu große Dateien in Blöcke von höchstens 10000 teilen.
+Eine Anfrage darf höchstens 4 MiB groß sein, sonst kommt HTTP 413. Mit Rezensionstexten kleinere Blöcke nehmen.
 
 ### get_job_status
 
@@ -351,7 +354,7 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
 | `consolidated` | Mit bestehenden Leads zusammengeführte Zeilen |
 | `email_filled` | Bestands-Leads ohne E-Mail, deren Website eine Zeile mit E-Mail trug |
 | `total` | Zeilen im Aufruf |
-| `duplicates` | Liste der Zeilen, die als Bestands-Lead nur verlinkt wurden (nie doppelt angelegt) – Anzahl = Länge. Je Eintrag `email` (kann null sein), `website`, `matchedVia` (`email` oder `domain`) |
+| `duplicates` | Liste der schon bekannten Leads, bei denen keine Kampagne zu verknüpfen war (nie doppelt angelegt). Bekannte, die neu in die Kampagne kamen, zählt `relinked`. Je Eintrag `email` (kann null sein), `website`, `matchedVia` (`email`, `domain` oder `place_id`) |
 | `internalDuplicates` | Liste der Dubletten innerhalb der Eingabe, mit `matchedVia` und `duplicateOfRowIndex` |
 | `do_not_contact_hits` | Liste der Treffer mit `do_not_contact` (`leadId`, `email`, kann null sein) |
 | `rejected` / `rejected_count` / `rejected_by_code` | Abgelehnte Zeilen (`rowIndex`, `code`, `field`, `value`; höchstens 500) mit Gesamtzahl und Zahl je Code |
@@ -371,8 +374,8 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
 - `add_leads_to_campaign`: genau eines von `list_id`, `lead_ids` (höchstens 1000) oder ab MCP 4.32.0
   `filter`/`view_id` (höchstens 1000 Treffer). Mit `list_id`
   darf die Liste höchstens 1000 Leads haben, sonst `limit_reached`; größere Listen in
-  `lead_ids`-Blöcken verlinken oder in der Oberfläche über „Zur Kampagne hinzufügen“ an der Liste
-  zuordnen. Bereits zugeordnete Leads werden übersprungen, `do_not_contact`-Leads **nie** verlinkt.
+  `lead_ids`-Blöcken verlinken oder in der App unter Leads, Reiter „Listen“, über „Gesamte Liste (N) zuordnen“
+  (bis 10.000 Leads). Bereits zugeordnete Leads werden übersprungen, `do_not_contact`-Leads **nie** verlinkt.
   Antwort: `added`, `already_in_campaign`, `skipped_do_not_contact`. Die Qualifizierung beginnt in
   der Zielkampagne von vorn (Urteile gelten pro Kampagne), vorhandene Recherche wird wiederverwendet.
   Die Verarbeitung ist ein eigener Schritt: erst das Angebot aus `quote_lead_run` zeigen, nach dem Ja

@@ -81,6 +81,8 @@ in Schritt 4 herausgefiltert und wandern in den Anti-ICP.
 Hinweis zum `website`-Filter: `withWebsite` ist für Cold Mail fast immer richtig (ohne Website kein
 Personalisierungs-Anker). Ausnahme nur, wenn der ICP gerade Betriebe OHNE Website sucht
 (z. B. Webdesign-Angebote) — dann `allPlaces` und die Lücke ist das Verkaufsargument.
+Mit DealSupply dafür zuerst `only_without_website` in `outreach-leads-finden` nehmen (ab MCP 4.76.0). Bei `allPlaces`
+sortiert `build_csv.py --uebergabe kontakt` Betriebe ohne Website und ohne Adresse wieder aus, bezahlt sind sie trotzdem.
 
 ## Schritt 3 — Skalierung
 
@@ -121,10 +123,11 @@ Im Test fanden Impressum- und Kontakt-Actors für 28 Domains ohne Adresse nur 1 
 und Recherche je Lead, der Lead scheidet ohne Fund aus) oder abspalten. Einen zusätzlichen
 `impressum-enrichment`-Lauf nur bei großem Volumen anbieten, nur für die Adresse und mit dem
 günstigsten passenden Actor (Entscheidungstabelle: `datenumfang.md`, „Die Kontaktlücke“).
-Ist in der Kampagne das E-Mail-Power-up an, kosten gefundene Adressen zusätzlich Credits. Den Preis
-vorher aus `quote_lead_run` nennen.
-Leads mit `keine-website` oder nur einem Profil-Link (Facebook, Instagram, Portal) kann niemand
-recherchieren: ohne Adresse fallen sie bei der Übergabe heraus. Auf älteren Servern braucht der
+Ist in der Kampagne das E-Mail-Power-up an, kostet jede gefundene Adresse zusätzlich 1 Credit, Prüfungen und Suchen
+ohne Treffer kosten die Anbietergebühr in Credits. Den Preis vorher aus `quote_lead_run` nennen.
+Leads mit `keine-website` oder nur einem Profil-Link (Facebook, Instagram, Portal) haben keine
+Website für die Recherche und fallen ohne Adresse bei der Übergabe heraus. Mit `place_id` nimmt der Server sie ab
+MCP 4.76.0 an (`datenumfang.md`, „Die Kontaktlücke“). Auf älteren Servern braucht der
 Import eine Adresse je Lead (info@ reicht). Keine Entscheider-, Register- oder
 Mobilnummern-Daten dazukaufen: Den Ansprechpartner und seine persönliche Adresse sucht mit
 DealSupply die Recherche der Plattform (ohne DealSupply: Inhaber aus dem Impressum,

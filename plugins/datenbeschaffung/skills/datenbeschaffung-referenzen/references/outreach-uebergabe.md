@@ -59,8 +59,10 @@ ausgenommen. Bei Subdomains auch die Hauptdomain prüfen, `shop.firma.de` trifft
 bekannt“ (Warnung, kein Ausschluss). Liefert der Server kein `match_kind` (älterer Server,
 Teilstring-Vergleich), selbst nachprüfen: derselbe Lead nur, wenn der Host der `website` des
 Treffers (ohne `www.`) gleich der geprüften Domain ist.
-**Treffer mit `do_not_contact` vor dem Import aus der Liste nehmen.** Der Import erkennt gesperrte Leads nur an
-ihrer eigenen und ihrer Versandadresse und an genau derselben Website. Fehlt die Website in der Zeile, ist es eine
+Bei `summary.truncated: true` fehlen Treffer, auch gesperrte: vor dem Import mit weniger Einträgen neu prüfen.
+
+**Treffer mit `do_not_contact` vor dem Import aus der Liste nehmen.** Woran der Import gesperrte Leads selbst erkennt,
+hängt vom Stand des Servers ab: sicher an ihrer eigenen und ihrer Versandadresse und an genau derselben Website. Fehlt die Website in der Zeile, ist es eine
 Subdomain oder ist es die zweite Person der Firma, kann sonst
 ein neuer Lead entstehen, der angeschrieben wird.
 Ergebnis dem Nutzer zeigen: „X neu, Y schon im Bestand (werden nur verlinkt), Z gesperrt (aus der Liste
@@ -88,11 +90,13 @@ die E-Mail, das Feld weglassen. Ältere Server verlangen die E-Mail in jeder Zei
 den ganzen Aufruf ab (`dealsupply-mcp.md`, Versionsprüfung).
 
 **WICHTIG — was ohne Mapping verloren geht:** `import_leads` kennt als Kernfelder nur
-`email`, `company`, `website`, `phoneNumber`, `city`, `status`. Die Google-Spalten aus
+`email`, `company`, `website`, `phoneNumber`, `city` und ab MCP 4.1.0 die Person der Zeile (`firstName`, `lastName`,
+`academicTitle`, `salutation`, `fullName`, `jobTitle`). Eine Spalte `status` weglassen: Sie setzt den Recherche-Status,
+und bei `researched` überspringt ein Lauf die Recherche. Die Google-Spalten aus
 `build_csv.py` (`rating`, `reviews_count`, `place_id`, `reviews_tags`,
 `google_rezensionstexte`) erkennt der Import von selbst und legt die passenden Attribute an.
-JEDE andere Spalte — auch `firstName`/`lastName`, `inhaber`, `companyClean`, `hinweis` und alle
-Plattform-Spalten — überlebt den Import NUR, wenn sie in `attribute_mappings` deklariert ist.
+JEDE andere Spalte, auch `inhaber`, `companyClean`, `hinweis` und alle
+Plattform-Spalten, überlebt den Import NUR, wenn sie in `attribute_mappings` deklariert ist.
 Nicht deklarierte Spalten werden stillschweigend verworfen. Deshalb: vor dem Import die
 CSV-Header auflisten und für jede weitere Spalte ein Mapping setzen.
 
@@ -101,8 +105,6 @@ Bewertung, Reichweite, Kategorie). Deshalb genau diese Namen verwenden:
 
 ```
 import_leads(leads=[...], list_id=<id>, attribute_mappings={
-  "firstName":     {"action":"create_new","name":"Vorname","fieldType":"text"},
-  "lastName":      {"action":"create_new","name":"Nachname","fieldType":"text"},
   "inhaber":       {"action":"create_new","name":"Inhaber","fieldType":"text"},
   "inhaber_rolle": {"action":"create_new","name":"Inhaber Rolle","fieldType":"text"},
   "kategorie":     {"action":"create_new","name":"Kategorie","fieldType":"text"},
@@ -121,6 +123,8 @@ import_leads(leads=[...], list_id=<id>, attribute_mappings={
 → get_job_status(job_id) pollen bis completed (höchstens 10.000 Zeilen je Call, größere Dateien in Blöcke teilen)
 ```
 
+Auf Servern vor MCP 4.1.0 auch `firstName` („Vorname“) und `lastName` („Nachname“) so deklarieren.
+
 Beim Umwandeln der CSV in `leads=[...]`: leere Zellen weglassen, Zahlen (`rating`,
 `reviews_count`, `follower`) als Zahl senden, `google_rezensionstexte` als Text mit
 Zeilenumbrüchen übernehmen. Eine Plattform-Bewertung heißt nie `rating`: Dieser Name ist der
@@ -128,6 +132,7 @@ Google-Bewertung vorbehalten.
 
 Existiert ein Attribut aus einem früheren Lauf bereits, statt `create_new` auf das
 vorhandene Attribut mappen: `{"action":"map_existing","fieldKey":"<bestehender_key>"}`.
+Den `fieldKey` genau übernehmen: Einen unbekannten übergeht der Server ohne Meldung, die Werte fehlen dann.
 
 Die Antwort von `import_leads` meldet sofort `accepted` und `rejected_total` mit den ersten
 `rejected_rows` (Zeile, Code, Grund): Abgelehnte Zeilen nennen, nicht wiederholen. Der Job-Report
@@ -153,8 +158,8 @@ add_leads_to_campaign(campaign_id=<id>, list_id=<id>)
 Kampagne und Liste müssen im selben Workspace liegen, sonst `workspace_mismatch`.
 `do_not_contact`-Leads werden vom Tool selbst übersprungen und gemeldet. Mit `list_id` nimmt das
 Tool höchstens 1000 Leads je Aufruf (sonst `limit_reached`); größere Listen in `lead_ids`-Chunks
-verlinken (siehe `outreach-lists`). Die Oberfläche kennt Listen noch nicht, eine Liste lässt sich
-dort nicht ganz einer Kampagne zuordnen. Danach startet
+verlinken (siehe `outreach-lists`). In der App geht es für bis zu 10.000 Leads auf einmal: Leads,
+Reiter „Listen“, „Gesamte Liste (N) zuordnen“. Danach startet
 `start_lead_run` die Qualifizierung nach einem Preis-Angebot (`quote_lead_run`), oder die Leads laufen
 als Abo-Lauf. Dort kostet die KI keine Credits, eingeschaltete bezahlte Power-ups aber schon
 (`run_power_up` bucht jeden Aufruf sofort). NICHT automatisch, der Nutzer entscheidet.

@@ -1,6 +1,6 @@
 # Plattform-Hosts: wann eine Website keine eigene Website ist
 
-> Stand: MCP 4.0.0, abgeglichen am 16.10.2026 mit der Server-Liste (`Model/Web/SharedHosts`).
+> Stand: MCP 4.112.0, abgeglichen am 23.12.2026 mit der Server-Liste (`Model/Web/SharedHosts`).
 > **Maßgeblich ist der Server.** Die aktuelle Liste liefert die App unter
 > `GET /api/leads/import-rules` (`platformHosts`, `platformBrands`, `builderHosts`). Weicht sie ab,
 > hält `build_csv.py` den Link für eine eigene Website. Eine bezahlte Anreicherung liefe dann auf das Portal, und ohne

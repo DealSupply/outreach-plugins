@@ -93,14 +93,18 @@ Beschaffungen in dieser Größe?“
   Fehlt er, auf das Outscraper-Konto des Nutzers verweisen; der Schlüssel bleibt bei ihm.
 - **Nein:** überspringen.
 
-## 5. Alte Skill-Kopien aufräumen (nur Claude Code, Codex, Cursor)
+## 5. Alte Skill-Kopien aufräumen (nur Claude Code, Codex)
 
 Frühere Installationen per `npx skills add` liegen als Kopien z. B. in `~/.claude/skills/`,
 `~/.agents/skills/`, `~/.codex/skills/` oder im Projektordner unter `.claude/skills/`.
 
+**Nur aufräumen, wo das Plugin installiert ist.** In Cursor und anderen Clients ohne Plugins sind diese Ordner die
+Installation selbst: dort nichts löschen, sondern mit `datenbeschaffung-update` aktualisieren.
+
 1. Ordner suchen mit den Namen `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
    `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, `outscraper-bulk`.
-2. Liste zeigen und fragen, ob sie gelöscht werden sollen.
+2. Nur nachweislich alte Kopien dieses Pakets vorschlagen, nie eigene Skills des Nutzers mit ähnlichem Namen. Die
+   genauen Pfade zeigen und fragen, ob sie gelöscht werden sollen.
 3. Erst nach Bestätigung löschen, danach in Claude Code `/reload-plugins`.
 
 ## 6. Updates

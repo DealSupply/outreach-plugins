@@ -35,7 +35,8 @@ Drei Regeln, die sonst Arbeit kosten:
 
 ## Schritt 1 — Kategorien statt Freitext
 
-Wie bei Weg C gilt: **englische Google-Maps-Kategorien, nie Freitext.** Freitext liefert
+Wie bei Weg C gilt: **eine geprüfte Google-Maps-Kategorie, nie Freitext.** Englische Kategorien treffen nicht immer,
+dann das deutsche Wort testen (`weg-c-local-maps`, Schritt 1). Freitext liefert
 erfahrungsgemäß rund 85 % Müll. `language: "de"` sorgt trotzdem für deutsche Ergebnisfelder.
 
 Erfahrungswerte aus echten Läufen (E-Mail-Rate = Anteil mit Adresse im Rohergebnis):
@@ -132,8 +133,8 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in outscraper.json
 Vorher `email.emails_validator.status` als `email_status` in die JSON übernehmen und nach Schritt 4 filtern. `RECEIVING` gilt als
 geprüft. Ohne die Spalte weiß `listen-qualitaet` nichts von der Prüfung und lässt dieselben Adressen noch einmal bezahlt prüfen.
 
-Deduplizierung über Läufe hinweg macht `../datenbeschaffung-referenzen/scripts/dedup.py` gegen den Bestandsindex — nicht von
-Hand, und nicht über eine eigene Konsolidierungs-Datei.
+Den Abgleich mit dem Bestand macht `../datenbeschaffung-referenzen/scripts/dedup.py`, nicht von Hand. Doppelte zwischen
+noch nicht importierten Läufen findet es nicht: Dateien zusammenführen und noch einmal durch `build_csv.py` schicken.
 Der Index bringt höchstens 10.000 Leads je Abruf. Steht `remaining` über 0, mit `offset` weiterladen
 und alle Seiten in eine Indexdatei zusammenführen. Sonst fehlen im Abgleich bekannte Leads und Sperren.
 

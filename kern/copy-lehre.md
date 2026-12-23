@@ -922,7 +922,7 @@ begründet werden muss.
 | Abmeldezeile | Step 1 und 3 mit der festen Abmeldezeile unter der Signatur | weich |
 | Schlussfrage in Step 3 | Step 3 enthält eine Frage oder den neutralen Schluss | hart |
 | Kein „Link“ in einer Frage | das Wort „Link“ steht in keiner Frage | hart |
-| Betreff B | 3 bis 6 Wörter, kein Spam-Wort (auch „Angebot“), kein Vorname, kein „Re:“/„AW:“/„Fwd:“, kein „!“ oder „%“, höchstens ein Fragezeichen am Ende | hart |
+| Betreff B | 3 bis 6 Wörter, kein Spam-Wort (auch „Angebot“), kein Vorname, kein „Re:“/„AW:“/„Fwd:“, kein „!“ oder „%“, keine Anführungszeichen, kein Gedankenstrich, keine Ankündigung („… ist fertig“), höchstens ein Fragezeichen am Ende | hart |
 
 ## Das Wichtigste
 

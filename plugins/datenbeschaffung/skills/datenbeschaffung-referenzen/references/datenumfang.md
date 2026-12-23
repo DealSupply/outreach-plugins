@@ -15,7 +15,7 @@
 | Stufe | Was sie liest und findet |
 |---|---|
 | Qualifizierung | Startseite, Kontakt- und Angebotsseite, Screenshots mobil und Desktop. Importierte Kategorie, Bewertung, Reichweite und Ort nutzt sie als Hilfsevidenz. |
-| Recherche | 3 bis 20 Seiten der Website, je nach Recherche-Tiefe der Kampagne (`quick` 3 bis 5, `standard` 8 bis 12, `deep` 10 bis 20); das Impressum ist Pflicht. Findet den Ansprechpartner mit Rolle und ersetzt eine Rollen-Adresse (info@) durch die persönliche Adresse, wenn sie eine findet. Dazu 2, 3 oder 5 Websuchen (Register, Bewertungen, Presse). |
+| Recherche | 3 bis 20 Seiten der Website, je nach Recherche-Tiefe der Kampagne (`quick` 3 bis 5, `standard` 8 bis 12, `deep` 10 bis 20); das Impressum ist Pflicht. Findet den Ansprechpartner mit Rolle und ersetzt eine Rollen-Adresse (info@) durch die persönliche Adresse, wenn sie eine findet. Websuchen je nach Recherche-Stufe: `basis` keine (außer die Website gibt gar nichts her), `smart` höchstens eine, `deep` 2, 3 oder 5 je nach Tiefe. |
 | Google-Bewertungen | Im Server-Lauf liest die Recherche die neuesten Google-Rezensionen selbst, im Preis enthalten und ab Werk an. Am sichersten mit `place_id`, sonst über Name und Ort. Im Abo-Lauf nicht. |
 | Nicht | LinkedIn, Instagram, Shop-Technologie, Daten von Verkaufsplattformen. Was davon in die Mail soll, muss mit dem Import kommen. |
 
@@ -87,7 +87,7 @@ Entscheidung, jeweils mit dem Nutzer:
 
 | Lage | Empfehlung |
 |---|---|
-| Quelle ohne Kontaktdaten (Google-Suche, LinkedIn-Firmen, Instagram-Websites, Händlerdomains) **und** ab etwa 50 Domains | Vorab `impressum-enrichment`: rund 10-mal billiger als die Recherche, und es läuft vor der Qualifizierung (29 von 40 LinkedIn-Firmen bekamen so eine Adresse). |
+| Quelle ohne Kontaktdaten (Google-Suche, LinkedIn-Firmen, Instagram-Websites, Händlerdomains) **und** ab etwa 50 Domains | Vorab `impressum-enrichment`: Wer keine Adresse hat, fällt dann weg, bevor er Qualifizierung und Recherche kostet (29 von 40 LinkedIn-Firmen bekamen so eine Adresse). Die übrigen Leads kosten im Server-Lauf trotzdem beides. |
 | Maps-Lauf (Kontaktanreicherung ist schon im Preis) | Kein Zusatzlauf: Im Test vom 11.10.2026 fanden drei Impressum- und Kontakt-Actors für 28 Domains ohne Adresse nur 1 bis 5 Adressen. Leads mit eigener Website importieren (die Recherche sucht) oder abspalten; die niedrige Erwartung nennen. |
 | Liste unter 50 Leads oder Pilot | Nicht anreichern, die Recherche erledigt es. |
 | `max_leads` knapp | Vorab anreichern oder Leads ohne Adresse weglassen: jeder importierte Lead belegt einen Platz, auch wenn er später ausscheidet. |
@@ -97,8 +97,10 @@ Entscheidung, jeweils mit dem Nutzer:
 
 Immer zuerst: die Adresse aus dem Impressum der Maps-Kontaktanreicherung nehmen (macht
 `build_csv.py` selbst, nur mit eigener Domain oder Freemail; fremde Firmen-Domains im Impressum sind
-meist die Webagentur). Leads ganz ohne eigene Website (nur Profil-Link oder gar nichts) kann
-niemand recherchieren: Sie fliegen bei der Übergabe raus und werden berichtet.
+meist die Webagentur). Leads ganz ohne eigene Website (nur Profil-Link oder gar nichts)
+sortiert `build_csv.py` bei der Übergabe aus: die Zahl berichten. Haben sie eine `place_id`, nimmt der Server sie ab
+MCP 4.76.0 trotzdem an. Ihre Adresse sucht dann die Qualifizierung im Server-Lauf, wenn das E-Mail-Power-up der Kampagne
+an ist (1 Credit je gesetzter Adresse). Das nur nach Rückfrage tun, jeder Lead belegt einen Platz.
 
 **Geratene Adressen** aus B2B-Datenbanken (`emailPatternGuess`, Hinweis `geratene-adresse`) nie
 ungeprüft importieren: Im Test waren 23 von 51 unzustellbar. Nur verifiziert „gut“ übernehmen.

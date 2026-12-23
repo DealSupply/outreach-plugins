@@ -4,8 +4,8 @@
 > Zusatzspalten je Quelle hineingehören und warum, steht in `datenumfang.md`.
 > `import_leads` (Outreach-MCP) übernimmt die Kernfelder `email`, `company`, `website`,
 > `phoneNumber`, `city` direkt und erkennt die Google-Spalten (`rating`, `reviews_count`,
-> `place_id`, `reviews_tags`, `google_rezensionstexte`) von selbst. ALLE anderen Spalten (auch
-> `firstName`/`lastName`!) brauchen beim Import eine Deklaration in `attribute_mappings`, sonst
+> `place_id`, `reviews_tags`, `google_rezensionstexte`) von selbst, ab MCP 4.1.0 auch die Person (`firstName`, `lastName`). ALLE anderen
+> Spalten brauchen beim Import eine Deklaration in `attribute_mappings`, sonst
 > werden sie stillschweigend verworfen (Details: `outreach-uebergabe.md`, Schritt 3). Der
 > App-Import bietet die Zusatzspalten interaktiv als Attribute an.
 

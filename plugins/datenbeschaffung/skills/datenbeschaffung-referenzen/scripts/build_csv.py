@@ -27,6 +27,8 @@ Input für die optionale Impressum-/Kontaktseiten-Stufe. Die finale Übergabe-CS
 --uebergabe (references/csv-spalten.md, references/plattform-hosts.md):
   kontakt  ab MCP 4.0.0: E-Mail ODER eigene Website. Zeilen nur mit Plattform-Link
            (Instagram, Linktree, Branchenportal …) oder ganz ohne Kontaktmerkmal fliegen raus.
+           Zeilen nur mit place_id nimmt der Server ab MCP 4.76.0 an, dieses Skript legt sie trotzdem
+           in --verworfen. Von dort bei Bedarf übernehmen.
   email    ältere Server: nur Zeilen mit E-Mail (gleich dem früheren --require-email).
 Verworfene Zeilen schreibt --verworfen mit Spalte `grund` in eine eigene CSV.
 """

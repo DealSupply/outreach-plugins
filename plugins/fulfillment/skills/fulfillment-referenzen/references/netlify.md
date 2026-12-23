@@ -20,11 +20,13 @@ gesammelt veröffentlichen statt nach jeder Kleinigkeit.
 ### 1. Netlify Drop (No-Code, jede Umgebung)
 
 1. Bei Netlify einloggen.
-2. Einen Ordner anlegen, z. B. `entwurf-mueller-dach`, darin `index.html` (optional `_headers`, siehe unten).
-3. Den Ordner auf **https://app.netlify.com/drop** ziehen.
+2. Einen Ordner anlegen, z. B. `entwurf-dach-koeln`, darin `index.html` (optional `_headers`, siehe unten).
+3. Inhalt, Entwurfshinweis und `noindex` prüfen und den Nutzer bestätigen lassen: Mit dem Ablegen ist die Seite sofort
+   öffentlich. Dann den Ordner auf **https://app.netlify.com/drop** ziehen.
 4. Netlify zeigt die Adresse (`zufallsname.netlify.app`). Unter Project configuration → Change
    project name einen schwer erratbaren Namen setzen (Schema unten).
-5. **Aktualisieren:** im Projekt unter „Deploys“ den geänderten Ordner erneut hineinziehen.
+5. **Aktualisieren:** im Projekt unter „Deploys“ den geänderten Ordner erneut hineinziehen, auch das nur nach
+   Prüfung und Ja.
 
 ### 2. Netlify-Connector (claude.ai, Claude App, Claude Code)
 
@@ -69,7 +71,7 @@ Legt der Nutzer `_headers` von Hand an: Die Datei heißt genau `_headers`, ohne 
 weglassen, das Meta-Tag reicht für eine HTML-Demo. Listen (CSV) nie über Netlify veröffentlichen.
 
 **Schwer erratbare Adresse:** `entwurf-<firma-kurz>-<6 zufällige Zeichen>`, z. B.
-`entwurf-mueller-dach-k7q2xm`. Nur Kleinbuchstaben, Ziffern, Bindestriche; Umlaute umschreiben
+`entwurf-dach-koeln-k7q2xm`. Trägt die Firma den Namen einer Person, nur Leistung und Ort nehmen. Nur Kleinbuchstaben, Ziffern, Bindestriche; Umlaute umschreiben
 (ü → ue), weil Adressen keine Umlaute tragen.
 
 **Kein Tracking**, keine Analyse-Skripte, keine Cookies in Demos.

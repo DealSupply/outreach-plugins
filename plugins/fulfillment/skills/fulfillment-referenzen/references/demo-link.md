@@ -10,7 +10,7 @@ schon eine Demo hat und wann sie entstand.
 ```
 bulk_set_lead_attributes(
   lead_ids=[<lead_id>],
-  attributes={"demo-url": "https://entwurf-mueller-dach-k7q2xm.netlify.app", "demo-datum": "2026-10-12"},
+  attributes={"demo-url": "https://entwurf-dach-koeln-k7q2xm.netlify.app", "demo-datum": "2026-10-12"},
   create_missing=true
 )
 ```
@@ -79,7 +79,7 @@ nie drei Fragen auf einmal. Das Gespräch über den Auftrag kommt nach seiner Re
 Herr, „Guten Tag [Vorname] [Nachname],“. Ist die Person nicht klar, „Guten Tag,“. Alle Pronomen umstellen
 (Ihnen, Ihr, Sie). Grußwort und Grußformel wie in den Mails der Kampagne: Mit Land Deutschland oder
 Österreich endet die Sie-Form mit „Freundliche Grüße“. Für die Schweiz und Liechtenstein gilt ss statt ß,
-und nach der Begrüßung steht kein Komma.
+und nach der Begrüßung steht kein Komma. Der Text darunter beginnt dann groß („Wie versprochen …“).
 
 Die Klammern füllt der Skill aus; im fertigen Text steht keine Klammer mehr. Ist in der Du-Form
 kein Vorname bekannt, beginnt die Antwort mit „Hallo,“.

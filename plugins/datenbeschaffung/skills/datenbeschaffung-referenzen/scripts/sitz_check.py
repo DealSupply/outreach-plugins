@@ -20,7 +20,7 @@ bekommen hier keinen Sitz. impressum-enrichment kostet Geld und füllt diese Lü
 nur für kleine, wertvolle Restmengen nehmen.
 
 Gedacht für Quellen ohne Sitzangabe (OMR Reviews, Google-Suche, LinkedIn-Standortsuche, die auch
-Niederlassungen internationaler Konzerne liefert). Ruft je Domain höchstens zwei Seiten ab.
+Niederlassungen internationaler Konzerne liefert). Ruft je Domain zwei Seiten ab, eine dritte Anfrage kommt dazu, wenn https nicht antwortet.
 """
 from __future__ import annotations
 

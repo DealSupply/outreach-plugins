@@ -95,6 +95,10 @@ python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in neu.csv --out l
   --quelle "<wie roh>" --uebergabe kontakt --verworfen leads-…-ohne-kontakt.csv
 ```
 
+Ab MCP 4.76.0 nimmt der Server auch Zeilen an, die nur eine `place_id` haben. `build_csv.py` legt sie trotzdem in die
+Datei der verworfenen Zeilen: die Zahl nennen und fragen, ob sie importiert werden sollen. Anschreiben lassen sie sich
+erst mit Adresse.
+
 Vorher sagen, was Leads ohne Adresse kosten: Jeder neue belegt einen Platz im Lead-Limit. Im Server-Lauf kosten Qualifizierung und Recherche Credits, auch wenn keine Adresse gefunden wird. Dann geht keine Mail raus.
 
 Auf älteren Servern und **immer ohne DealSupply** (Modus `email`) gilt das **E-Mail-Gate**: Zeilen,
@@ -121,6 +125,10 @@ in DealSupply prüfen (`quote_address_check` zeigt Zahl und Credits, erst nach d
 `start_address_check`), die Verifizierung in Instantly einschalten oder die Adressen selbst prüfen.
 Dafür zählt in `export_leads` die Spalte `sendingEmail`: Dorthin geht die Mail. `email` kann noch die
 alte Adresse aus der Liste sein.
+**Bei automatischer Übertragung vor der Freigabe prüfen:** Freigegebene Leads gehen sonst kurz danach auch mit
+ungeprüfter Adresse hinaus. Dafür `quote_address_check` mit `lead_ids` aufrufen, ohne sie zählen nur schon freigegebene
+Leads.
+
 **Vor dem Ja zur Prüfung in DealSupply** `get_instantly_status` lesen. Sind `auto_push_enabled` und
 `only_deliverable` an, überträgt eine bestätigte Adresse kurz danach alle wartenden freigegebenen Leads mit
 bestätigter Adresse nach Instantly, nicht nur die geprüften. Dort werden sie angeschrieben. Das und den
@@ -162,7 +170,7 @@ Vor der Übergabe je Quelle und Kategorie den Zusatznutzen nach Überschneidunge
 Mit DealSupply `../datenbeschaffung-referenzen/references/outreach-uebergabe.md` folgen, ohne
 DealSupply den letzten Punkt:
 
-- MIT MCP: `check_leads_exist` (Autoritäts-Check) und Treffer mit `do_not_contact` aus der Liste nehmen, denn der Import erkennt eine gesperrte Firma an einer neuen Adresse nur, wenn genau dieselbe Website dabeisteht → Platzprüfung wie in `datenbeschaffung`, Phase 3,
+- MIT MCP: `check_leads_exist` mit den Adressen und den Firmendomains aller Zeilen, auch der Zeilen mit Adresse (keine privaten Postfächer wie gmail.com; bei `summary.truncated: true` mit weniger Einträgen neu prüfen), und Treffer mit `do_not_contact` aus der Liste nehmen. Ob der Import eine gesperrte Firma an einer neuen Adresse selbst erkennt, hängt vom Stand des Servers ab, sicher nur bei genau derselben Website → Platzprüfung wie in `datenbeschaffung`, Phase 3,
   wiederholen, wenn die bereinigte Liste mehr neue Adressen hat als geplant (`get_credit_balance`,
   `account.free_slots`; passt sie nicht, den Nutzer fragen, nie ungefragt `allow_partial=true`) → `create_list` (mit Herkunft + realen Kosten) →
   `import_leads(leads, list_id, attribute_mappings)` (Attributnamen genau wie in `outreach-uebergabe.md`, Schritt 3; die Google-Spalten erkennt der Import selbst) → `get_job_status` bis `completed` → Report-Zahlen

@@ -16,7 +16,7 @@ als Subdomain; private Postfächer und Plattformen wie Instagram zählen nie als
 Website-Host schon ein Lead ohne E-Mail im Bestand trägt (der Import würde sie nur verknüpfen).
 Domains wie check_leads_exist nach ganzen Labels (ohne `www.`, Umlaut-Domains in Punycode):
 Derselbe Lead nur bei exakt gleichem Host; eine Zeile `praxis.de` gegen einen Bestands-Lead auf
-`shop.praxis.de` ist nur eine Warnung (ist dieser Lead gesperrt, fällt die Zeile meist weg),
+`shop.praxis.de` ist nur eine Warnung (ist dieser Lead gesperrt, fällt die Zeile weg),
 `baeckerei-praxis.de` trifft nie.
 Spalten erkennt das Skript am Namen (email, E-Mail; website, Webseite, URL), Trennzeichen von
 selbst. Fehlen Adresse und Website ganz, bricht es ab, statt ungeprüfte Zeilen durchzulassen.
@@ -228,6 +228,10 @@ def main() -> int:
                 if parent not in known_parents or status == "do_not_contact":
                     known_parents[parent] = status
 
+    # Ist nur shop.kunde.de gesperrt, ist auch kunde.de dieselbe Firma (wie in sperrliste.py).
+    blocked_parents = {".".join(d.split(".")[i:]) for d in blocked_domains for i in range(1, d.count("."))}
+    blocked_parents = {d for d in blocked_parents if not is_shared(d)}
+
     kept, dropped_known, dropped_dnc, domain_hits, no_email_kept, unchecked = [], [], [], 0, 0, 0
     fields, table = read_table(args.infile)
     mail_cols = columns(fields, "email", EMAIL_HEADERS)
@@ -247,7 +251,7 @@ def main() -> int:
         statuses = [known_emails[a] for a in mails if a in known_emails]
         domains = [d for d in [*sites, *map(mail_domain, mails)] if d]
         # Im Zweifel gesperrt: jede Adresse, jede Website und jede Adress-Domain zählt, auch als Subdomain.
-        if "do_not_contact" in statuses or any(under(d, blocked_domains) for d in domains):
+        if "do_not_contact" in statuses or any(under(d, blocked_domains) or d in blocked_parents for d in domains):
             dropped_dnc.append(email or f"(ohne E-Mail: {domains[0]})")
             continue
         if statuses:

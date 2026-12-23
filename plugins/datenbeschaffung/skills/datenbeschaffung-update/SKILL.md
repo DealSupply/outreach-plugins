@@ -42,4 +42,5 @@ Nach dem Neuladen prüfen, ob `datenbeschaffung-quellenstrategie`, `datenbeschaf
 ## Wenn danach noch alte Skills auftauchen
 
 Doppelte oder veraltete Skills stammen meist aus früheren `npx skills add`-Kopien →
-`datenbeschaffung-setup`, Schritt 5 (Aufräumen).
+`datenbeschaffung-setup`, Schritt 5 (Aufräumen). Das gilt nur, wo das Plugin installiert ist. In Cursor und anderen
+Clients ohne Plugins sind diese Kopien die Installation: nicht löschen, sondern mit dem Befehl oben aktualisieren.
