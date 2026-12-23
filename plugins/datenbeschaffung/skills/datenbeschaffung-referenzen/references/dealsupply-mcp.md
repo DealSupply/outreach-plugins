@@ -211,7 +211,7 @@ Datenbeschaffung heißt das: den Bestand zählen und eingrenzen, ohne Seiten zu 
   Werte immer von dort nehmen.
 - **Ausdruck:** `{"v":1,"where":[Bedingung | {"any":[Bedingungen]}],"search":"Text"}`. Bedingung:
   `{"field","op","values"}` (`in`, `not_in`), `{"field","op","value"}` (`eq`, `contains`,
-  `starts_with`, `gte`, `lte`, `before`, `after`, `last_days`), mit `"to"` bei `between`, nur
+  `starts_with`, `gte`, `lte`, `before`, `after`, `last_days`, `older_than_months` mit 1 bis 120 Monaten), mit `"to"` bei `between`, nur
   `{"field","op"}` bei `is_set` und `is_empty`. Bedingungen in `where` gelten zusammen, `{"any":[…]}`
   gilt, wenn eine davon gilt; `"__none__"` heißt „nicht gesetzt“.
 - **`count_leads(filter, view_id, facets, value_search)`** gibt `total` und den angewandten Ausdruck
@@ -293,6 +293,7 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
   über Name und Ort, bei Ketten und Praxen mit mehreren Ärzten trifft das öfter daneben.
 - **Die Person der Zeile** (`firstName`, `lastName`, `academicTitle`, `salutation` oder `fullName`, dazu `jobTitle`)
   übernimmt der Import ab MCP 4.1.0 ohne Mapping.
+- `google_id` (von Outscraper) bleibt ohne Mapping als Attribut „Google ID“ erhalten. Es ist nicht die Place ID.
 - **Alle anderen Schlüssel** (auch `inhaber`, `kategorie`,
   `companyClean`, `hinweis`, `quelle`) werden nur gespeichert, wenn sie in `attribute_mappings`
   deklariert sind; sonst gehen sie verloren. Empfohlene Namen: `outreach-uebergabe.md`, Schritt 3.
@@ -382,7 +383,8 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
   des Nutzers `start_lead_run`.
 - `mark_leads_contacted`: setzt den Kontaktstatus über alle Kampagnen des Workspaces (höchstens
   1000), entweder `emails`, `lead_ids` oder ab MCP 4.32.0 `filter`/`view_id`. `status` ist `contacted` (Standard), `replied`, `opportunity`, `do_not_contact` oder
-  `not_contacted` (Zurücksetzen nur mit `confirm_reset=true`). Status werden nie herabgestuft;
+  `not_contacted` (Zurücksetzen nur mit `confirm_reset=true`: Die Leads sind danach wieder anschreibbar, deshalb vorher
+  die Zahl nennen und eigens fragen). Status werden nie herabgestuft;
   `exported_to_instantly` setzt nur der Instantly-Push. Leads ohne E-Mail nur über `lead_ids`. Nicht gefundene Einträge stehen in
   `unmatched_emails` beziehungsweise `unmatched_lead_ids`. Dient dazu, extern kontaktierte Leads
   abzugleichen, damit niemand doppelt angeschrieben wird.
