@@ -1,5 +1,16 @@
 # Changelog
 
+## In Vorbereitung: outreach 0.22.2 (Warnungen vor ungewolltem Versand und falsche Kostenangaben)
+
+Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
+
+- **Angehängte Mail:** `outreach-kampagne-aendern` und `outreach-launch` sagen vor der Übertragung, dass Instantly auch Leads wieder aktiviert, die mit der Sequenz schon fertig sind ([Hilfe von Instantly](https://help.instantly.ai/en/articles/13924383-how-to-add-new-steps-to-an-active-campaign)), und fragen eigens.
+- **Abmeldungen:** `do_not_contact` stoppt eine laufende Sequenz in Instantly nicht. `outreach-launch` lässt den Kontakt zuerst dort stoppen. `mark_leads_contacted` bekommt `lead_ids` und `source`; `unmatched_emails` heißt: nicht gesperrt.
+- **Übertragung:** Vor `push_leads_to_instantly` müssen `mapping_checked`, `unmapped_required_count` und `sequence_outdated` stimmen. Zweite Personen gehen mit jedem bestätigten Aufruf mit. Eine gestörte Verknüpfung (`linked: false` mit gefüllter `instantly_campaign_id`) überträgt weiter. `only_deliverable=false` gibt zurückgehaltene Adressen frei. Eine zurückgenommene Freigabe holt nichts aus Instantly zurück.
+- **Export:** `scope="selection"` für den Versand nur mit nicht kontaktierten Leads. Der Vermerk „exportiert“ ist kein Kontaktstatus.
+- **Texte:** Der Server nimmt leere Texte als gespeichert an, `outreach-generate` und `lead-agent` prüfen den Inhalt vorher.
+- **Kosten:** Bewertungsfilter in Leads finden sparen ab MCP 4.91.0 Geld. Google-Bewertungen sind enthalten, wo der Server `billed: false` meldet. Neue Kampagnen übernehmen die Power-up-Standards ihres Workspace, auch bezahlte. Eine neue Ansprache kostet Recherche und Mail erneut.
+
 ## 2026-12-20 · outreach 0.22.1, fulfillment 0.2.2 · DS-557 (freiwillige Vorlagen nach dem Kampagnenabschluss)
 
 - Einen persönlichen Skill für die Leistung erst einmalig anbieten, wenn die Kampagne in DealSupply vollständig eingerichtet, geprüft und bereit zur Freigabe ist. Ein lokaler Plan genügt nicht. Die Freigabe selbst und der Versand müssen noch nicht erfolgt sein.

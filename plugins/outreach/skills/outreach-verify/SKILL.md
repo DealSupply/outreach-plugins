@@ -279,7 +279,7 @@ URTEIL lead={lead.id} ergebnis=<freigeben|ablehnen|hinweis> art=<text|recherche|
 Vor jeder Aktion die Fähigkeit und das jeweilige Werkzeug prüfen. Ohne `approval_reset` keine `lead_ids` statt `lead_id` senden und keine Rücknahme per MCP anbieten. Kein Rücksetzen ersetzt einen Kontaktstopp. Diese drei Wege ändern viele Leads auf einmal oder brauchen eine Rückfrage. Sie gehören in die Hauptsitzung, nach den Urteilen und nach einem Ja des Nutzers; in der Vorlage eines Prüf-Agenten stehen sie nie.
 
 - **Mehrere Leads auf einmal freigeben oder ablehnen** (ab `approval_reset` in `ping.features`, MCP 4.74.0): `approve_lead_variables` bzw. `reject_lead_variables` mit `lead_ids` (bis 1000) statt `lead_id`. Vor einer Sammelfreigabe die Instantly-Prüfung von oben: Bei `instantly.auto_push_enabled` den Gesamtumfang einschließlich aller wartenden geeigneten Leads und ungeprüften Adressen nennen. Ohne vollständigen Stand und Ja keine Freigabe. Entschieden werden nur Leads in Prüfung mit Werten; die Antwort zählt `updated` und die übersprungenen (`skipped`, `skipped_generating`, `skipped_unsendable`, `not_in_campaign`), diese Zahlen dem Nutzer nennen.
-- **Freigabe zurücknehmen** („doch nochmal prüfen“): nur mit `approval_reset` in `ping.features` und nach Ja `reset_lead_approval(campaign_id, lead_ids)`.
+- **Freigabe zurücknehmen** („doch nochmal prüfen“): nur mit `approval_reset` in `ping.features` und nach Ja `reset_lead_approval(campaign_id, lead_ids)`. **Vor dem Ja sagen:** Das holt keinen Lead aus Instantly zurück. Mit automatischer Übertragung bleiben nach einer Freigabe nur rund 45 Sekunden; danach muss der Nutzer die Leads in Instantly stoppen oder entfernen.
 - **Abweichung im Angebotsabsatz** (`deviationReason` an einer Zeile von `get_lead_variables`): ab `offer_block_review` dem Nutzer alten und neuen Absatz zeigen und nach seinem Ja `review_offer_block(campaign_id, lead_id, name, action)` mit `confirm` (angepassten Text behalten) oder `reset` (zurück zur Vorlage). `no_deviation` heißt: An diesem Baustein gibt es nichts zu bestätigen.
 
 ### Phase 4: Ergebnisse sammeln & Report
@@ -411,7 +411,7 @@ Ist die Kampagne mit Instantly verknüpft und die automatische Übertragung an, 
 ```
 
 - `unchecked_addresses`: so viele freigegebene Leads warten auf die Übertragung und haben eine Versandadresse ohne gültiges Prüfergebnis (nie geprüft oder die Prüfung ist zu alt), der gerade freigegebene mitgezählt. Die Freigabe wird deswegen nie abgelehnt.
-- `only_deliverable`: die Einstellung „Nur zustellbare Adressen“ der Kampagne. Mit `instantly_transfer` und `set_instantly_auto_push` nur nach ausdrücklichem Auftrag ändern, sonst im Reiter Versand. Die Änderung des Filters wird sofort gespeichert.
+- `only_deliverable`: die Einstellung „Nur zustellbare Adressen“ der Kampagne. Mit `instantly_transfer` und `set_instantly_auto_push` nur nach ausdrücklichem Auftrag ändern, sonst im Reiter Versand. Die Änderung des Filters wird sofort gespeichert. Ausschalten bei laufender Automatik gibt alle zurückgehaltenen Adressen frei, auch ungeprüfte: Die nächste Freigabe überträgt sie mit, ohne Rückfrage des Werkzeugs. Vorher die Zahl nennen und ein eigenes Ja holen.
 - Ohne Verknüpfung oder ohne automatische Übertragung fehlt der Schlüssel: Dann übergibt die Freigabe nichts an Instantly, und die App fragt beim Übertragen von Hand selbst nach.
 
 **Ungeprüfte Adressen vor weiteren Freigaben ansprechen.** Ist `unchecked_addresses` über 0, nach dieser Freigabe anhalten und dem Nutzer sagen, was gilt, bevor weitere Leads freigegeben werden:

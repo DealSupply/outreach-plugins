@@ -39,7 +39,7 @@ Fragen, was fehlt, und nichts erfinden:
 - **Branche:** Welche Betriebe? Bis zu 10 Branchen je Suche.
 - **Gebiet:** Bundesland (in der Schweiz Kanton), Stadt oder Postleitzahl in Deutschland, Österreich oder der Schweiz, bei Stadt und PLZ auf Wunsch mit Umkreis (2 bis 50 km, ab MCP 4.39.0 bis 100 km). Das Land gehört dazu: Viele Ortsnamen gibt es in mehreren Ländern. Bis zu 50 Gebiete je Suche. Ein großer Umkreis schneidet sehr viele Postleitzahlen an (100 km um eine Großstadt rund 900), und jede wird ganz durchsucht: Angebot und Reservierung wachsen entsprechend. Dort immer ein Budget vorschlagen.
 - **Budget:** Wie viele Credits höchstens? Für die erste Suche ein kleines Budget vorschlagen. Ohne Budget werden die ganzen Gebiete durchsucht.
-- **Nur auf Wunsch:** Rezensionstexte je Betrieb (`reviews_per_place`, kosten extra und landen am Lead), Mindestbewertung (`min_rating`), Mindestzahl Bewertungen (`min_reviews`), Ketten weglassen (`exclude_chains`). Die Filter sortieren nach der Suche aus und senken den Preis nicht. Ab MCP 4.76.0 außerdem nur Betriebe ohne eigene Website (`only_without_website`, Abschnitt „Betriebe ohne eigene Website“).
+- **Nur auf Wunsch:** Rezensionstexte je Betrieb (`reviews_per_place`, kosten extra und landen am Lead), Mindestbewertung (`min_rating`), Mindestzahl Bewertungen (`min_reviews`), Ketten weglassen (`exclude_chains`). Mindestbewertung und Mindestzahl lassen Betriebe ab MCP 4.91.0 weg, bevor sie berechnet werden: Was herausfällt, kostet nichts, und die Zahl im Angebot ist dann grob. `exclude_chains` senkt den Preis nicht: Filialen werden bezahlt und dann aussortiert. Auf älteren Servern gilt das für alle drei Filter. Ab MCP 4.76.0 außerdem nur Betriebe ohne eigene Website (`only_without_website`, Abschnitt „Betriebe ohne eigene Website“).
 
 ### 2. Branche und Gebiet aus dem Katalog holen
 
@@ -82,7 +82,7 @@ Vor der Frage nach der Zustimmung prüfen:
 | Hinweis `areas_covered`, `postal_codes_covered` | Ein Teil ist schon durchsucht und wird übersprungen | dem Nutzer sagen, der Rest wird gesucht |
 | Hinweis `cap_limits_result` | Das Budget reicht nicht für die ganzen Gebiete (ab MCP 4.41.0 kommt der Hinweis erst, wenn das Budget unter `estimate.range.area_low` liegt, dem unteren Ende der Schätzung für die ganzen Gebiete) | sagen, dass danach weitergesucht werden kann |
 | Hinweis `budget_below_entry_price` | Das Budget bezahlt keinen einzigen Eintrag | Budget erhöhen oder Rezensionen weglassen und neu kalkulieren |
-| Hinweis `filters_reduce_leads` | Filter sortieren Einträge aus, die trotzdem bezahlt werden | dem Nutzer sagen |
+| Hinweis `filters_reduce_leads` | Filter verringern die Zahl der neuen Leads. Filialen bei `exclude_chains` werden trotzdem berechnet, was Bewertungsfilter weglassen, ab MCP 4.91.0 nicht | dem Nutzer sagen |
 | Hinweis `estimate_from_start_values` | Die Schätzung stammt aus Ausgangswerten der Branche, nicht aus gemessenen Suchen | sagen, dass die Zahl nur ein Richtwert ist; der Höchstbetrag hält |
 | `estimate.rough: true` | Für die Branche gibt es keine belastbare Schätzung | sagen, dass die Zahl deutlich abweichen kann; ein Budget empfehlen |
 | Hinweis `without_website_needs_address_search` | Die Suche bringt Betriebe ohne eigene Website; sie kommen ohne E-Mail-Adresse | sagen, dass diese Leads erst nach der Adresssuche im Server-Lauf anschreibbar sind (Abschnitt „Betriebe ohne eigene Website“) |

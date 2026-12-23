@@ -14,7 +14,7 @@ Braucht MCP 4.4.0 (`ping`). Kennt der Server `export_campaign_leads` nicht, auf 
 
 **Für Instantly erst die Integration prüfen.** Will der Nutzer die Leads für Instantly (Zweck `sending`) und nennt
 `ping.features` `instantly_status`, zuerst `get_instantly_status(campaign_id)` lesen. Ist die Kampagne verknüpft
-(`instantly.linked`), ist die Übertragung über die Integration meist der bessere Weg: Mit `instantly_transfer` überträgt
+(`instantly.linked`; ist es falsch, `instantly_campaign_id` aber gefüllt, ist die Verknüpfung gestört: erst im Reiter „Versand“ klären), ist die Übertragung über die Integration meist der bessere Weg: Mit `instantly_transfer` überträgt
 `push_leads_to_instantly` die freigegebenen Leads mit Vorschau, `token` und Ja (`outreach-launch`, Phase 2,
 Schritt 3f), DealSupply führt dann den Stand und gleicht Antworten ab. Das anbieten; will der Nutzer trotzdem
 eine Datei, oder fehlen Fähigkeit oder Verknüpfung, gilt der Ablauf unten. Leads einer verknüpften
@@ -44,12 +44,18 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
      zurück (`lead_ids_truncated`), bei mehr den Filter teilen und die IDs sammeln. Die Sperren des Exports gelten
      weiter: Was nicht freigegeben oder gesperrt ist, nennt `dry_run` unter `excluded`. Auf älteren Servern die
      Auswahl über `list_leads` im Listen-Modus oder bekannte IDs.
+   - **Doppelt anschreiben vermeiden:** `selection` lässt schon kontaktierte und an Instantly übergebene Leads in der
+     Datei, und `list_leads` mit `filter` oder `view_id` blendet sie nicht aus. Für den Zweck `sending` deshalb immer
+     `contact_status="not_contacted"` an `list_leads` mitgeben und vom Nutzer genannte IDs vorher prüfen.
+     Kontaktierte nur auf ausdrücklichen Wunsch.
 4. **Erst zählen:** `export_campaign_leads(campaign_id, purpose, scope, dry_run=true)`. Dem Nutzer kurz nennen:
    `leads` in der Datei, was mit welchem Grund fehlt (`excluded`: `not_approved`, `do_not_contact`, `contacted`,
-   `no_address`, `foreign_address`) und was markiert ist (`flagged`).
+   `no_address`, `foreign_address`, `not_qualified`, `invalid_address`) und was markiert ist (`flagged`).
 5. **Markieren nur auf Wunsch:** `mark_exported=true` stempelt die Freigaben in der Datei beim ersten Download als
    exportiert, damit ein späterer `approved_new`-Export sie auslässt. Typisch beim Zweck `sending`, sonst nicht.
-   Fragen, wenn unklar.
+   Fragen, wenn unklar. Der Vermerk ist kein Kontaktstatus: Versendet der Nutzer die Datei selbst, gelten die Leads weiter
+   als nicht angeschrieben, und eine spätere Übertragung nach Instantly nimmt sie mit. Nach dem Versand anbieten, sie mit
+   `mark_leads_contacted(lead_ids=[…], status="contacted", source="<Werkzeug, Kampagne>")` zu markieren.
 6. **Starten:** Nur für den beauftragten Export im geprüften Workspace. Schon beim Probelauf dieselben `lead_ids`, Spalten, Format und Optionen verwenden. Bei Änderungen neu zählen, bei abweichendem Umfang erst klären. Dann derselbe Aufruf ohne `dry_run`. Die Antwort trägt `export_id` und `download_url`.
 7. **Warten:** `get_lead_export(export_id)` alle paar Sekunden, bis `status` = `ready`
    (`failed`: `error` nennen; `expired`: neuen Export anbieten). Bei mehreren Dateien je Teil den Stand berichten, fertige Teile nicht erneut erstellen.

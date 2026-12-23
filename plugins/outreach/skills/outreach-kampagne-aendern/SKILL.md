@@ -239,7 +239,8 @@ Vor jedem Schritt mit Versandwirkung die Startprüfung in `outreach-launch` für
   den alten Text, bis die Mails übertragen sind (`instantly_needs_transfer` in `notes`). Mit
   `instantly_transfer`: `transfer_mails_to_instantly(campaign_id)` ohne `confirm` ist die Vorschau; zeigen, Ja
   abwarten, mit `confirm=true` wiederholen. Ab dann gilt der Text auch für Leads, die schon in der
-  Instantly-Kampagne sind. Mails, die dort jemand geändert hat, ersetzt erst `confirm=true, confirm_overwrite=true` nach einer
+  Instantly-Kampagne sind. **Ist eine Mail dazugekommen,** eigens fragen: Laut seiner Doku aktiviert Instantly dann auch Leads wieder, die mit der Sequenz schon fertig sind
+  (Ausnahmen unter „Mails anhängen und löschen“). Mails, die dort jemand geändert hat, ersetzt erst `confirm=true, confirm_overwrite=true` nach einer
   zweiten Vorschau und einem eigenen Ja. Ohne die Fähigkeit: App, Reiter Versand, „Änderungen übertragen“.
 - **Schalter gehen sofort nach Instantly:** Eine Variante an- oder abschalten (`update_mail_variant` mit
   `active`) und einen Test beenden (`decide_variant_test`, `end`) ändern bei Mails in Instantly sofort, was
@@ -277,6 +278,11 @@ Variable, für die Leads mit Mails noch keinen Wert haben). Platzhalter nur `{{a
   letzte Mail: Eine Mail dahinter ändert, was er bedeutet; dann vorschlagen, die neue Mail vor den Abschied zu
   holen (Text des Abschieds in die neue letzte Mail, den alten Abschied umschreiben). Eine Dringlichkeits-Mail
   nur mit einem echten Grund des Nutzers. Ohne Vorschau: den Entwurf zeigen, Ja, dann anhängen.
+  **Stehen Leads schon in Instantly, das vor dem Anhängen sagen und vor der Übertragung noch einmal:** Die neue Mail gilt
+  nach der Übertragung für die ganze Instantly-Kampagne. Laut seiner Doku aktiviert Instantly dann auch Leads wieder, die mit der Sequenz schon fertig sind,
+  auch lange nach der letzten Mail. Ausgenommen sind dort Leads, die geantwortet haben, als interessiert
+  markiert sind oder wegen einer Antwort der Firma fertig sind. Ob Abgemeldete und Bounces ausgenommen sind, ist nicht belegt: dazusagen.
+  Die Zahl aus der Vorschau nennen (`leads_in_instantly`). Soll die Mail nur neue Leads erreichen, eine eigene Kampagne vorschlagen (`duplicate_campaign`).
 - `delete_campaign_mail(campaign_id, mail)` ohne `confirm` ist die Vorschau: Varianten, die mitgehen, Mails,
   die aufrücken, ein Betreff, der weitergegeben wird, Variablen, die nur diese Mail nutzte
   (`orphaned_variables`). Nach dem Ja mit `confirm=true` und `mail_id` aus der Vorschau; `mail_moved` heißt, die

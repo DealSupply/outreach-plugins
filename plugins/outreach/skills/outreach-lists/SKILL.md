@@ -182,6 +182,9 @@ auch für alle anderen, wenn sie für den Workspace galt.
 schneidet dabei nie ab: Mehr als 1000 Treffer lehnt er mit `limit_reached` ab, einen Filter ohne
 Bedingung mit `validation_failed`, null Treffer mit `no_leads_matched`. Bei mehr als 1000 den
 Filter enger fassen (etwa nach `list.id` oder `lead.created_at`) und in mehreren Aufrufen arbeiten.
+`mark_leads_contacted` schreibt sofort, ohne Vorschau. `source` immer mitgeben, sonst überschreibt der Server die
+Herkunft mit „mcp“. `status="not_contacted"` macht Leads wieder anschreibbar und braucht ein eigenes Ja. Kein Status
+stoppt eine laufende Sequenz in Instantly (`outreach-launch`, Phase 6).
 
 **Wann der alte Weg bleibt:** Eine ganze Liste in eine Kampagne schieben geht weiter mit `list_id`.
 Ein Lead nach Name, Adresse oder Domain finden: `search_leads` mit `query`. Dubletten vor einem

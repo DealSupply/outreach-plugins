@@ -414,7 +414,9 @@ Bis zu 5 Funde in dieser Form, nach dem Rang der RANGFOLGE DER ANKER geordnet (F
   steht nie im JSON der Variablen. Meldet das Tool `validation_failed: Unclosed quotation mark`,
   ist der genannte Wert an einem geraden " abgeschnitten: Zitat mit “ schließen und den vollständigen
   Text neu speichern. Meldet es, dass zwei Intro-Varianten mit demselben Schluss enden, die genannte
-  umschreiben (anderer oder kein Schluss). Nur mit vorhandener Hauptvariante A ist ein leerer Rückfall zulässig, andernfalls einen eigenen sachlichen Ersatzsatz verwenden. Weitere Ablehnungen mit
+  umschreiben (anderer oder kein Schluss). Prüfe vor dem Speichern jeden Wert auf Inhalt: Der Server nimmt auch einen leeren
+  Text als gespeichert an, und in der Mail steht dann eine Lücke. Leer sein dürfen nur Rückfälle, unverändert übernommene
+  Bausteine sowie `offer_text` und `offer_cta`. Nur mit vorhandener Hauptvariante A ist ein leerer Rückfall zulässig, andernfalls einen eigenen sachlichen Ersatzsatz verwenden. Weitere Ablehnungen mit
   `validation_failed`, die du nach dem Fehlertext behebst: ein Wert nur aus Satzzeichen (vollen Text
   schreiben), ein `routing` nach Fall D (oben), ein gemeldeter `schwerpunkt`, den die Schwerpunkt-Prüfung
   ausschließt, während `angebot_ausfuehrung` für ihn geschrieben ist (einen erlaubten Schwerpunkt melden und
