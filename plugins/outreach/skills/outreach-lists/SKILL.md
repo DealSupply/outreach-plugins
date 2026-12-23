@@ -215,10 +215,13 @@ gelten die Wege aus der Tabelle oben: `search_leads` mit seinen eigenen Filtern,
 ## Löschregeln (dem Nutzer VOR dem Löschen erklären)
 
 - Ohne `delete_leads`: nur die Klammer verschwindet, jeder Lead bleibt.
-- Mit `delete_leads=true` (verlangt `confirm_delete=true`): gelöscht werden NUR Leads, die nie
+- Mit `delete_leads=true`: Ab MCP 4.122.0 erst ohne `confirm_delete` aufrufen, das ist eine Vorschau (`leads`, `deletable`,
+  `kept`) und löscht nichts, außer die Liste ist leer, dann ist sie sofort weg. Die Zahlen zeigen und erst nach einem
+  ausdrücklichen Ja mit `confirm_delete=true` wiederholen. Ältere Server antworten dort mit `confirmation_required` und
+  haben keine Vorschau: `total` und Zähler aus `get_list` zeigen, dann fragen. Gelöscht werden NUR Leads, die nie
   kontaktiert oder exportiert wurden, in keiner Kampagne und in keiner anderen Liste sind und keinen
   laufenden Job und keine offene E-Mail-Suche haben. Alles andere wird entkoppelt. Der Report nennt
-  beide Zahlen, eine Vorschau gibt es nicht. Auch Leads, die schon vor dem Import im Bestand waren,
+  beide Zahlen. Auch Leads, die schon vor dem Import im Bestand waren,
   gehen mit, wenn nichts davon sie schützt: das vorher sagen. Das ist das Undo für Test-Importe und gibt die Plätze
   im Lead-Limit des Accounts sofort frei (`get_credit_balance.account.free_slots`); schon gebuchte
   Credits für gelöschte Leads werden nicht erstattet.

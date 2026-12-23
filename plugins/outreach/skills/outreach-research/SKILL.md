@@ -80,7 +80,8 @@ Prüfungen kosten nichts. Darum vor dem ersten Agenten:
    Qualifizierung eines Server-Laufs. Dem Nutzer hier nicht als Kosten nennen.
 3. **Erst nach seinem Ja starten.** Sagt er nein, die Agents mit dem Zusatz „ohne Power-ups“ im Auftrag
    starten (dann ruft keiner `run_power_up` auf), oder das Power-up nach seinem Ja mit
-   `set_power_up(campaign_id, power_up, enabled=false)` abschalten.
+   `set_power_up(campaign_id, power_up, enabled=false, stage="research")` abschalten. `stage` nie weglassen, sonst
+   geht ab MCP 4.122.0 auch die Adressprüfung der Qualifizierung aus.
 
 Ist kein bezahltes Power-up eingeschaltet, kurz sagen, dass der Lauf keine Credits kostet, und ohne
 Rückfrage weiter. Ein Power-up nur auf ausdrücklichen Wunsch einschalten (`set_power_up`), nie von sich aus.
