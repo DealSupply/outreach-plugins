@@ -239,10 +239,10 @@ Herkunft, Datum).
 **„Sind die schon im Bestand?" (vor einem Import)** → E-Mails sammeln, für Zeilen ohne E-Mail die
 Domains → `check_leads_exist` → Zusammenfassung: X neu, Y bekannt (E-Mail-Treffer und
 für Zeilen ohne E-Mail die Domain-Treffer mit `match_kind: website_identity`, der Import verlinkt sie nur; bei
-`matched_via` `secondary` oder `second_person` legt er ohne dieselbe Website in der Zeile trotzdem einen neuen Lead an), Z do_not_contact (namentlich, und diese Zeilen vor dem
-Import herausnehmen: Bei einem Treffer über eine weitere Adresse oder Person 2 legt der Import sonst einen
-neuen, anschreibbaren Lead an), W „Firma bekannt“ (Warnung). Vor einem Import auch für Zeilen mit E-Mail die
-Firmendomain prüfen: Eine Adresse, die bei einer gesperrten Firma nur im Kontaktprofil steht, findet nur die Domain.
+`matched_via` `secondary` oder `second_person` kann er je nach Stand des Servers ohne dieselbe Website in der Zeile trotzdem einen neuen Lead anlegen), Z do_not_contact (namentlich, und diese Zeilen vor dem
+Import herausnehmen: Bei einem Treffer über eine weitere Adresse oder Person 2 kann der Import sonst einen
+neuen, anschreibbaren Lead anlegen), W „Firma bekannt“ (Warnung). Vor einem Import auch für Zeilen mit E-Mail die
+Firmendomain prüfen: Eine Adresse, die bei einer gesperrten Firma nur im Kontaktprofil steht, findet auf manchen Servern nur die Domain.
 
 **„Gib mir den Abgleichsindex"** → `export_leads(format="index")` → als Datei speichern —
 damit gleicht der Nutzer die extern gescrapten Ergebnisse lokal ab, bevor Anreicherung oder Verifizierung Geld kostet.

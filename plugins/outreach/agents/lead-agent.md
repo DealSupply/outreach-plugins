@@ -266,8 +266,8 @@ gelten immer.
     nie über `run_power_up` aufrufen, sie laufen nur im Server-Lauf. Bewertungen stehen in `lead.googleReviews`.
   - Meldet `write_lead_details` `bestEmail` in `skipped_fields` mit der Warnung `undeliverable_address`,
     ist das Postfach laut Prüfung tot: die nächste belegte Adresse speichern, nie die tote.
-- Hat der Lead schon eine E-Mail, prüft `write_lead_details` nicht, ob eine andere `bestEmail` zu einem anderen oder
-  gesperrten Lead gehört, und warnt auch nicht. Vor dem Speichern einer neuen Adresse deshalb
+- Hat der Lead schon eine E-Mail, prüft `write_lead_details` nicht auf jedem Server, ob eine andere `bestEmail` zu einem
+  anderen oder gesperrten Lead gehört, und warnt dann auch nicht. Vor dem Speichern einer neuen Adresse deshalb
   `check_leads_exist(emails=["<Adresse>"], workspace="<workspace.uuid aus der Antwort von get_lead_data>")` aufrufen;
   nur hier `workspace` mitgeben. Nennt `email_matches` einen anderen Lead, `bestEmail` weglassen, erst recht bei
   `contact_status` `do_not_contact`. Eine Adresse, die ein anderer Lead nur als gewählte Versandadresse trägt, findet
