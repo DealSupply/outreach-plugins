@@ -92,7 +92,7 @@ Warmup heißt: Die Postfächer schreiben sich gegenseitig, öffnen Mails und ant
 - [ ] Wer Tracking doch einschaltet: eine **eigene** Tracking-Domain verwenden, keine geteilte. Eine Tracking-Domain, über die viele fremde Absender laufen, überträgt deren Reputation auf deine Links
 - [ ] **List-Unsubscribe-Header** im Versandtool aktivieren. Das ist der technische Abmeldeweg, den Mail-Anbieter im Client als Ein-Klick-Abmeldung anzeigen - eine Textzeile im Body allein erfüllt das nicht. Kostet eine Einstellung und senkt die Beschwerdequote messbar
 
-Wird die Instantly-Kampagne aus DealSupply heraus angelegt (Reiter „Instantly" der Kampagne), setzt DealSupply einen Standard-Zeitplan (Mo-Fr 09:00-17:00, Zeitzone Europe/Belgrade, also mitteleuropäische Zeit); er bleibt so. In der Kampagne nur noch das Tageslimit (Postfächer mal 30) setzen.
+Wird die Instantly-Kampagne aus DealSupply heraus angelegt (Reiter „Versand“ der Kampagne), setzt DealSupply einen Standard-Zeitplan (Mo-Fr 09:00-17:00, Zeitzone Europe/Belgrade, also mitteleuropäische Zeit); er bleibt so. In der Kampagne in Instantly noch die Postfächer zuordnen und das Tageslimit (Postfächer mal 30) setzen.
 
 Bei 10 Inboxen und 30 Mails ergibt das eine Obergrenze von 300 Mails pro Tag. Diese Grenze wird nicht ab Tag 1 gefahren, sondern über „Campaign slow ramp“ schrittweise erreicht: bei 10 Postfächern Tag 1 20, Tag 5 100, Tag 10 200, Tag 15 300 Mails - mehr in `launch-und-optimierung.md`.
 
@@ -102,7 +102,7 @@ Wer die Limits pro Inbox erhöht, statt Inboxen hinzuzufügen, verbrennt Domains
 
 Eine hohe Bounce Rate zerstört die Reputation schneller als schlechte Copy. Deshalb gehört Verifizierung zum Setup, nicht zur Optimierung:
 
-- [ ] Alle Adressen vor dem Import verifizieren: im Datenbeschaffungs-Paket ist das Schritt 3 von `listen-qualitaet` (Verifier im eigenen Konto beim Anbieter), sonst in Instantly
+- [ ] Alle Adressen vor dem Import verifizieren: im Datenbeschaffungs-Paket ist das Schritt 3 von `listen-qualitaet` (Verifier im eigenen Konto beim Anbieter), sonst nach dem Import in DealSupply („Adressen prüfen“, kostet Credits, nicht in jedem Konto) oder in Instantly
 - [ ] Zielwert: Bounce Rate unter 3 %, besser unter 1 %
 - [ ] Adressen ohne klares Ergebnis („unknown", „risky") aussortieren, nicht mitsenden
 - [ ] Rollen-Adressen wie info@, kontakt@, office@ nur bewusst nutzen - sie bouncen selten, landen aber oft bei niemandem
@@ -134,7 +134,7 @@ Zapmail geprüft am 26.10.2026, die übrigen Werte sind Richtwerte aus der Vorla
 | Instantly (Hypergrowth, empfohlen: 25.000 Kontakte, 100.000+ Mails/Monat) | ca. 97 USD/Monat, jährlich ca. 78 USD/Monat |
 | **Gesamt** | **ca. 125 EUR/Monat im empfohlenen Hypergrowth-Zuschnitt**; mit dem kleineren Growth-Plan (47 USD, 1.000 Kontakte) als Einstieg rund 80 EUR |
 
-Dazu kommen je nach Vorgehen die Kosten für Leads (beim Datenanbieter) und für die Verarbeitung in DealSupply (Credits je Lead im Server-Lauf, im Abo-Lauf keine Credits). Wer das Setup sparen will, spart am einzigen Teil, der nicht verhandelbar ist.
+Dazu kommen je nach Vorgehen die Kosten für Leads (beim Datenanbieter) und für die Verarbeitung in DealSupply (Credits je Lead im Server-Lauf, im Abo-Lauf nur für zugelassene Power-ups). Wer das Setup sparen will, spart am einzigen Teil, der nicht verhandelbar ist.
 
 ## Checkliste: Setup fertig?
 

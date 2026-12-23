@@ -41,8 +41,9 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
      `list_leads(campaign_id, filter=…, view_id=…)` holen (Ort `campaign`; Aufbau des Ausdrucks: `outreach-lists`,
      „Filter und Ansichten“) und deren `lead_ids` mit `scope="selection"` übergeben. Vorher mit
      `count_leads(place="campaign", campaign_id, filter=…, view_id=…)` zählen: `list_leads` gibt höchstens 2000 IDs
-     zurück (`lead_ids_truncated`), bei mehr den Filter teilen und die IDs sammeln. Die Sperren des Exports gelten
-     weiter: Was nicht freigegeben oder gesperrt ist, nennt `dry_run` unter `excluded`. Auf älteren Servern die
+     zurück (`lead_ids_truncated`), bei mehr den Filter teilen und die IDs sammeln. Beim Zweck `sending`
+     gelten die Sperren des Exports weiter: Was nicht freigegeben oder gesperrt ist, nennt `dry_run` unter `excluded`. Bei
+     `overview` und `crm` bleiben diese Leads in der Datei. Auf älteren Servern die
      Auswahl über `list_leads` im Listen-Modus oder bekannte IDs.
    - **Doppelt anschreiben vermeiden:** `selection` lässt schon kontaktierte und an Instantly übergebene Leads in der
      Datei, und `list_leads` mit `filter` oder `view_id` blendet sie nicht aus. Für den Zweck `sending` deshalb immer
@@ -51,7 +52,9 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
 4. **Erst zählen:** `export_campaign_leads(campaign_id, purpose, scope, dry_run=true)`. Dem Nutzer kurz nennen:
    `leads` in der Datei, was mit welchem Grund fehlt (`excluded`: `not_approved`, `do_not_contact`, `contacted`,
    `no_address`, `foreign_address`, `not_qualified`, `invalid_address`) und was markiert ist (`flagged`).
-5. **Markieren nur auf Wunsch:** `mark_exported=true` stempelt die Freigaben in der Datei beim ersten Download als
+   Nur mit `sendable_only` (Zweck `sending`) fehlen diese Leads. Sonst sind sie in der Datei; „nicht freigegeben“ und „schon kontaktiert“
+   stehen dann nicht unter `flagged`.
+5. **Markieren nur auf Wunsch:** `mark_exported=true` stempelt die Freigaben in der Datei beim ersten Download (auch durch eine automatische Link-Vorschau) als
    exportiert, damit ein späterer `approved_new`-Export sie auslässt. Typisch beim Zweck `sending`, sonst nicht.
    Fragen, wenn unklar. Der Vermerk ist kein Kontaktstatus: Versendet der Nutzer die Datei selbst, gelten die Leads weiter
    als nicht angeschrieben, und eine spätere Übertragung nach Instantly nimmt sie mit. Nach dem Versand anbieten, sie mit
@@ -77,7 +80,8 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
   zustellbare Adressen“ einer Kampagne (ab DealSupply v4.22.0) gilt nur für die Übertragung an Instantly, nicht
   für die Datei. Beim Zweck `sending` dem Nutzer deshalb sagen, dass die Datei auch Leads mit ungeprüfter
   Versandadresse enthalten kann, und eine Prüfung der Adressen vor dem Versand empfehlen: in der App über die Auswahl
-  der Leads („Adressen prüfen“, kostet Credits), als Power-up im Lauf oder im Versandwerkzeug. Siehe
+  der Leads („Adressen prüfen“, kostet Credits), über den MCP mit `quote_address_check` und nach dem Ja zum Preis
+  `start_address_check` (wenn `ping.features` `address_check` nennt), als Power-up im Lauf oder im Versandwerkzeug. Siehe
   `outreach-launch`, Phase 2.
 - Leads aus Leads finden tragen ab MCP 4.24.0 die Attribute `maps_claim_status` und `maps_star_scores`. In der
   Datei sind das die Spalten `attr_maps_claim_status` und `attr_maps_star_scores` (Zwecke `overview` und `crm`,

@@ -10,7 +10,7 @@ Versandbereitschaft und Interesse getrennt bewerten. Diese Hinweise sind kein Au
 
 ## Kampagne einrichten (in Instantly)
 
-1. [ ] Neue Kampagne erstellen, oder aus DealSupply heraus anlegen und verknüpfen (Reiter „Instantly" der DealSupply-Kampagne)
+1. [ ] Neue Kampagne erstellen, oder aus DealSupply heraus anlegen und verknüpfen (Reiter „Versand“ der DealSupply-Kampagne)
 2. [ ] Status, aktuelle Sequenz und Auswirkungen auf vorhandene Empfänger prüfen. Bei Versandwirkung zuerst den Launch-Check unten durchführen. Keine Testfreigabe zum Prüfen.
 3. [ ] Nur ausdrücklich gewählte Varianten beibehalten. Sequenz nach separater Bestätigung übertragen. Pflichtvariablen zuordnen und Vorschau kontrollieren.
 4. [ ] Nur korrekt eingerichtete Absender verwenden. Zeitfenster und Zeitzone prüfen. Bei zehn Postfächern mit je 30 Mails Tageslimit der Kampagne höchstens 300, bestehende Auslastung abziehen. Warm-up und Hochfahren separat prüfen.
@@ -37,9 +37,9 @@ Die Kampagne bekommt deshalb gleich 300 als Tageslimit; die Treppe macht Instant
 - [ ] E-Mails verifiziert (Bounce Rate Prognose unter 3 %)
 - [ ] Einstiege der ersten 40 Mails, bei kleineren Listen alle, vor der Übertragung geprüft (rund 20 Minuten Lesezeit; in DealSupply im Review bzw. mit `outreach-verify`)
 - [ ] Betreff nach `outreach-copy`: Step 1 mit 2-5 Wörtern, kein Spam-Wort, Firmenname nur als `{{ai.firma}}` (nie `{{lead.company}}`, nie `{{firstName}}`), Step 2, 3 und 4 ohne Betreff (Thread von Step 1)
-- [ ] Variablen korrekt gemappt (Variablen-Zuordnung im Reiter „Instantly" vollständig, sonst blockiert der Push; nach Einrichtung und vor dem Push die Vorschau ohne neue Freigabe ansehen)
-- [ ] Sperrliste geladen: Kontaktstatus in DealSupply aktuell (`do_not_contact`, bereits Kontaktierte) und Blockliste in Instantly gepflegt
-- [ ] Feste Abmeldezeile unter der Signatur von Step 1 und 3 (Wortlaut in `outreach-copy`, Abschnitt „Anatomie der Entry-Mail“), kein „STOPP“ und keine Opt-out-Fachsprache, List-Unsubscribe-Header aktiv
+- [ ] Variablen korrekt gemappt (Variablen-Zuordnung im Reiter „Versand“ vollständig, sonst blockiert der Push; wurden die Platzhalter noch nie gelesen, blockiert er nicht, und Mails können mit Lücken hinausgehen; nach Einrichtung und vor dem Push die Vorschau ohne neue Freigabe ansehen)
+- [ ] Sperrliste geladen: Kontaktstatus in DealSupply aktuell (`do_not_contact`, bereits Kontaktierte) und Blockliste in Instantly gepflegt. Eine Sperre in DealSupply stoppt keine laufende Sequenz in Instantly
+- [ ] Feste Abmeldezeile unter der Signatur von Step 1 und 3 (Wortlaut: `get_copy_rules`, Teil `formal`, siehe `outreach-copy`), kein „STOPP“ und keine Opt-out-Fachsprache, List-Unsubscribe-Header aktiv
 
 Der wichtigste Punkt ist die Stichprobe der AI-Opener. Wenn dort mehr als 8 von 40 durchfallen, wird nicht gestartet, sondern der Prompt nachgeschärft: Ablehnungen mit Begründung (`reject_lead_variables`, dazu `set_lead_email_feedback`), Prompt-Änderung über `outreach-kampagne-aendern` (`update_ai_variable`; erzeugte Werte bleiben stehen, die betroffenen Leads neu zu generieren kostet erneut und nur mit ausdrücklicher Zustimmung).
 
@@ -64,7 +64,7 @@ dieser Reihenfolge:
 
 1. **Offer** (größter Hebel) - komplett anderes Angebot testen
 2. **Betreffzeile** - 2-3 Varianten parallel
-3. **AI-Opener Angle** - Bewertungen vs. Website vs. Regional (der Angle steht im `intro`-Prompt; für einen Test die Leads auf zwei Kampagnen mit je eigenem Prompt aufteilen)
+3. **AI-Opener Angle** - Bewertungen vs. Website vs. Regional (der Angle steht im `intro`-Prompt; für einen Test eine weitere Variante von Mail 1 mit eigenem Intro anlegen, siehe `outreach-kampagne-aendern`, „Variante anlegen“)
 4. **CTA** - „Antworte kurz" vs. „Darf ich zusenden?" (kein Kalenderlink in der Entry Mail; ein Link frühestens ab Step 3, siehe `outreach-copy`)
 5. **FUP-Timing** - 3 vs. 5 vs. 7 Tage Abstand (Standard bleibt 0/3/5/7 aus `outreach-copy`, Abweichung nur als bewusster Test)
 
