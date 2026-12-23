@@ -118,7 +118,7 @@ const BAND = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 12, bodyColumns: 100, scroll: { offset: 0, bodyRows: 12 }, view: {} },
 }
 
-/** Claude calls a ListM8 tool; the hook beneath answers it as the server would. */
+/** Claude calls a DealSupply tool; the hook beneath answers it as the server would. */
 const toolCall = ($: Engine, tool: string, input: Record<string, unknown>) =>
   $.tool.call({ tool, ...input } as unknown as Parameters<typeof $.tool.call>[0])
 
@@ -543,7 +543,7 @@ describe('run status', () => {
     engineDraws(on)
     mock.clock(on)
     // list_lead_runs answers newest first; six runs started a second apart, none with work done yet.
-    const listed = [2240, 2238, 2236, 2237, 2235, 2234].map((campaignId, i) => ({
+    const listed = [106, 105, 103, 104, 102, 101].map((campaignId, i) => ({
       ...RUN_STATUS,
       id: `run-${campaignId}`,
       campaignId,
@@ -556,12 +556,12 @@ describe('run status', () => {
 
     const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
     expect(await band.find({ text: 'Outreach · 6 Läufe' })).toBeDefined()
-    for (const total of [2234, 2235, 2236, 2237, 2238, 2240]) {
+    for (const total of [101, 102, 103, 104, 105, 106]) {
       expect(await band.find({ text: `${total} Leads` })).toBeDefined()
     }
     const order = (await band.findAll({ text: /^\d+ Leads$/ })).map(e => e.text)
-    expect(order[0]).toBe('2234 Leads')
-    expect(order[order.length - 1]).toBe('2240 Leads')
+    expect(order[0]).toBe('101 Leads')
+    expect(order[order.length - 1]).toBe('106 Leads')
     await band.unmount()
   })
 
@@ -580,10 +580,10 @@ describe('local workflow phases', () => {
     engineDraws(on)
     mock.clock(on)
     on('tool.call', () => ({ result: { status: 'success' } }))
-    await progress($, { action: 'start', campaign_id: 2162, phase: 'research', total: 2 })
+    await progress($, { action: 'start', campaign_id: 107, phase: 'research', total: 2 })
 
     const write = (leadId: number, fields: Record<string, unknown>) =>
-      toolCall($, 'mcp__dealsupply__write_lead_details', { campaign_id: 2162, lead_id: leadId, fields })
+      toolCall($, 'mcp__dealsupply__write_lead_details', { campaign_id: 107, lead_id: leadId, fields })
     await write(1, { researchText: 'Bericht' })
     await write(1, { researchText: 'Bericht, nachgebessert' })
     await write(3, { qualificationFitLevel: 'qualified' })
@@ -604,9 +604,9 @@ describe('local workflow phases', () => {
     engineDraws(on)
     mock.clock(on)
     on('tool.call', () => ({ result: { status: 'success' } }))
-    for (const phase of ['qualification', 'research', 'email']) await progress($, { action: 'start', campaign_id: 2274, phase, total: 2 })
+    for (const phase of ['qualification', 'research', 'email']) await progress($, { action: 'start', campaign_id: 109, phase, total: 2 })
     const write = (tool: string, leadId: number, fields: Record<string, unknown>) =>
-      toolCall($, `mcp__dealsupply__${tool}`, { campaign_id: 2274, lead_id: leadId, fields, variables: '{}' })
+      toolCall($, `mcp__dealsupply__${tool}`, { campaign_id: 109, lead_id: leadId, fields, variables: '{}' })
 
     await write('write_lead_details', 1, { qualificationStatus: 'completed', qualificationFitLevel: 'qualified' })
     await write('write_lead_details', 2, { qualificationStatus: 'completed', qualificationFitLevel: 'not_qualified' })
@@ -629,9 +629,9 @@ describe('local workflow phases', () => {
       const contactEmailState = leadId === 2 ? 'not_found' : 'present'
       return { result: { status: 'success', lead: { id: leadId, email: null, contactEmailState } } }
     })
-    for (const phase of ['research', 'email']) await progress($, { action: 'start', campaign_id: 2280, phase, total: 2 })
+    for (const phase of ['research', 'email']) await progress($, { action: 'start', campaign_id: 110, phase, total: 2 })
     const write = (tool: string, leadId: number, fields: Record<string, unknown>) =>
-      toolCall($, `mcp__dealsupply__${tool}`, { campaign_id: 2280, lead_id: leadId, fields, variables: '{}' })
+      toolCall($, `mcp__dealsupply__${tool}`, { campaign_id: 110, lead_id: leadId, fields, variables: '{}' })
 
     await write('write_lead_details', 1, { research: 'Bericht', status: 'researched' })
     await write('write_lead_details', 2, { research: 'Bericht\n\n## Kontakt\nkeine Adresse', status: 'researched' })
@@ -651,9 +651,9 @@ describe('local workflow phases', () => {
       const contactEmailState = leadId === 2 ? 'not_found' : 'present'
       return { result: { status: 'success', lead: { id: leadId, email: null, contactEmailState } } }
     })
-    for (const phase of ['qualification', 'research', 'email']) await progress($, { action: 'start', campaign_id: 2281, phase, total: 2 })
+    for (const phase of ['qualification', 'research', 'email']) await progress($, { action: 'start', campaign_id: 111, phase, total: 2 })
     const write = (tool: string, leadId: number, fields: Record<string, unknown>) =>
-      toolCall($, `mcp__dealsupply__${tool}`, { campaign_id: 2281, lead_id: leadId, fields, variables: '{}' })
+      toolCall($, `mcp__dealsupply__${tool}`, { campaign_id: 111, lead_id: leadId, fields, variables: '{}' })
 
     await write('write_lead_details', 1, { qualificationStatus: 'completed', qualificationFitLevel: 'qualified' })
     await write('write_lead_details', 1, { research: 'Bericht', status: 'researched' })
@@ -669,18 +669,18 @@ describe('local workflow phases', () => {
   test('a local phase links into the app only once its server has named its origin', async ($, on) => {
     engineDraws(on)
     mock.clock(on)
-    const listed = { ...LIST_LEADS, campaign: { id: 2274, name: 'T', appUrl: 'https://listm8.test/campaigns/2274/leads' } }
+    const listed = { ...LIST_LEADS, campaign: { id: 109, name: 'T', appUrl: 'https://listm8.test/campaigns/109/leads' } }
     on('tool.call', (_$, e) => ({ result: String(e.tool).endsWith('list_leads') ? listed : { status: 'success' } }))
-    await progress($, { action: 'start', campaign_id: 2274, phase: 'research', total: 3 })
-    await toolCall($, 'mcp__dealsupply__write_lead_details', { campaign_id: 2274, lead_id: 1, fields: { research: 'x' } })
+    await progress($, { action: 'start', campaign_id: 109, phase: 'research', total: 3 })
+    await toolCall($, 'mcp__dealsupply__write_lead_details', { campaign_id: 109, lead_id: 1, fields: { research: 'x' } })
     let band = await $.ui.mount({ ...BAND, surface: 'terminal' })
     expect((await band.findAll({ type: 'Link' })).length).toBe(0)
     await band.unmount()
 
-    await toolCall($, 'mcp__dealsupply__list_leads', { campaign_id: 2274 })
+    await toolCall($, 'mcp__dealsupply__list_leads', { campaign_id: 109 })
     band = await $.ui.mount({ ...BAND, surface: 'terminal' })
     const hrefs = (await band.findAll({ type: 'Link' })).map(l => l.props.href)
-    expect(hrefs).toContain('https://listm8.test/campaigns/2274/leads')
+    expect(hrefs).toContain('https://listm8.test/campaigns/109/leads')
     await band.unmount()
   })
 
@@ -688,9 +688,9 @@ describe('local workflow phases', () => {
     engineDraws(on)
     mock.clock(on)
     on('tool.call', () => ({ result: { status: 'success' } }))
-    for (const phase of ['qualification', 'research', 'email']) await progress($, { action: 'start', campaign_id: 2261, phase, total: 1 })
-    await toolCall($, 'mcp__dealsupply__write_lead_details', { campaign_id: 2261, lead_id: 5, fields: { qualificationStatus: 'completed', qualificationFitLevel: 'qualified' } })
-    await toolCall($, 'mcp__dealsupply__save_lead_variables', { campaign_id: 2261, lead_id: 5, variables: '{}' })
+    for (const phase of ['qualification', 'research', 'email']) await progress($, { action: 'start', campaign_id: 108, phase, total: 1 })
+    await toolCall($, 'mcp__dealsupply__write_lead_details', { campaign_id: 108, lead_id: 5, fields: { qualificationStatus: 'completed', qualificationFitLevel: 'qualified' } })
+    await toolCall($, 'mcp__dealsupply__save_lead_variables', { campaign_id: 108, lead_id: 5, variables: '{}' })
     const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
     expect(await band.find({ text: '· Qual 1/1 · Rech 1/1 · Mail 1/1 · im Abo' })).toBeDefined()
     expect(await band.find({ text: 'alle beendet' })).toBeDefined()
@@ -906,7 +906,7 @@ describe('folded lookups', () => {
     }
   })
 
-  test('a group still running, or without ListM8 calls, is the engine’s alone', async ($, on) => {
+  test('a group still running, or without DealSupply calls, is the engine’s alone', async ($, on) => {
     engineDraws(on)
     const running = await $.ui.mount({ ...group([call('mcp__dealsupply__list_leads', LIST_LEADS, true)]), surface: 'terminal' })
     expect(await running.find({ text: /Dr\. Huber/ })).toBeUndefined()

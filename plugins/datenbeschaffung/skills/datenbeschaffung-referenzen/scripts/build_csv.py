@@ -211,8 +211,8 @@ def is_platform(host: str) -> bool:
 
 
 def base_label(domain: str) -> str:
-    """Name der Domain ohne Endung, Umlaute ausgeschrieben: xn--schtze-...de und schuetze-...de,
-    touch5.net und touch5.de gelten als dieselbe Firma."""
+    """Name der Domain ohne Endung, Umlaute ausgeschrieben: xn--mller-...de und mueller-...de,
+    musterfirma.net und musterfirma.de gelten als dieselbe Firma."""
     labels = domain.split(".")
     label = labels[-2] if len(labels) >= 2 else labels[0]
     if label.startswith("xn--"):

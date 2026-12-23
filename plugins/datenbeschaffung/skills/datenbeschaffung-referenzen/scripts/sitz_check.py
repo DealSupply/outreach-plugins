@@ -57,8 +57,8 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 BAD_EMAIL = re.compile(r"\.(png|jpe?g|svg|webp|gif)$|sentry|wixpress|example\.|domain\.", re.I)
 # PLZ + Ort; das Länderkürzel davor entscheidet, sonst die Ländermerkmale in der Nähe der Adresse.
 PLZ = re.compile(r"\b(D-|DE-|A-|AT-|CH-)?(\d{4,5})\s+([A-ZÄÖÜ][A-Za-zäöüß\-]+(?:\s(?:am|an der|im|bei|ob der|vor der)\s[A-ZÄÖÜ][a-zäöüß]+)?)")
-# Eine echte Anschrift hat kurz vor der PLZ eine Straße mit Hausnummer („Eschelsweg 4 (1.OG)“,
-# „Steinhöft 9 c/o …“) oder ein Feld „PLZ/Zip code“.
+# Eine echte Anschrift hat kurz vor der PLZ eine Straße mit Hausnummer („Musterweg 4 (1.OG)“,
+# „Musterstraße 9 c/o …“) oder ein Feld „PLZ/Zip code“.
 STREET = re.compile(r"[A-Za-zÄÖÜäöüß.\-]{3,}\s+\d{1,4}\s?[a-zA-Z]?\b|\b(zip|zip code|postal code|plz|postleitzahl)\b", re.I)
 PHONE = re.compile(r"\b(tel|telefon|fon|phone|fax|mobil|hotline)\b", re.I)
 NOT_A_PLACE = {"deutschland", "germany", "österreich", "austria", "schweiz", "switzerland", "kunden", "fax", "tel", "telefon", "geschäftsführer", "geschäftsführung", "united",
