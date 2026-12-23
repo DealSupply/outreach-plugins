@@ -40,12 +40,12 @@ Pausieren und Abschalten brauchen keine Rückfrage, wenn der Nutzer es verlangt:
 
 Steht `get_autopilot` nicht in der Tool-Liste, oder antwortet ein Aufruf mit `Tool not found`, kein Autopilot-Werkzeug aufrufen und keinen Fehler melden. `ping` sagt, was der Grund ist:
 
-- `version` unter 4.112.0: Dieser Server kennt den Autopiloten noch nicht.
-- `version` ab 4.112.0: Der Autopilot ist für dieses Konto noch nicht freigeschaltet.
+- `version` unter 4.113.0: Dieser Server kennt den Autopiloten noch nicht.
+- `version` ab 4.113.0: Der Autopilot ist für dieses Konto noch nicht freigeschaltet.
 
 Dem Nutzer das in einem Satz sagen, ohne einen Termin zu versprechen, und den Weg von Hand anbieten: neue Leads suchen (`outreach-leads-finden` oder `outreach-personensuche`), dann ein Lauf (`outreach-pipeline`). Jeder Schritt braucht dort seine eigene Zustimmung. Den Autopiloten nie nachbauen, also keine eigene Schleife und keinen Zeitplan aus Suchen und Läufen.
 
-Felder, die der Server nicht liefert, nicht erraten und nicht als 0 lesen: `trial.few_results` gibt es ab MCP 4.113.0, `trial.reach` ab 4.114.0, `trial.usual_credits` ab 4.115.0.
+Felder, die der Server nicht liefert, nicht erraten und nicht als 0 lesen: `trial.few_results` gibt es ab MCP 4.114.0, `trial.reach` ab 4.115.0, `trial.usual_credits` ab 4.116.0.
 
 ## Ablauf: einrichten
 
@@ -136,13 +136,13 @@ set_up_autopilot(
 | `target_workdays` | auffüllen bis auf so viele Sendetage (Standard 7), muss über `refill_below_workdays` liegen |
 | `backlog_limit` | bei `manual`: nichts mehr kaufen, sobald so viele Mails auf Freigabe warten (Standard 150) |
 
-**Das Tagesbudget begründen.** Bei einer neuen Kampagne ist das Sendetempo unbekannt und `budget.full_supply` deshalb leer. Dann in dieser Reihenfolge: Gebiet, Startwert `start_send_rate_per_day` und ein mit dem Nutzer vereinbartes vorläufiges Budget zusammen speichern (in der Einrichtung kauft das nichts), danach `get_autopilot` lesen und das Budget mit ihm festlegen. `budget.full_supply` nennt, was den Versand voll versorgt (`daily_credits`, `leads_per_day`), `budget.plan_spread` verteilt die verfallenden Credits des Plans bis zum Verfall, `budget.credits_per_lead` den Preis je Lead. `situation.instantly.suggested_new_leads_per_day` ist, was die Instantly-Kampagne am Tag an neuen Leads zulässt, und der passende Startwert für `start_send_rate_per_day`. Dem Nutzer die Varianten nennen und ihn wählen lassen. `budget.minimum_daily_credits` ist die Untergrenze: Ein Durchgang holt mindestens zehn Leads, ein Tagesbudget darunter kauft nie etwas. Liegt der Wunsch des Nutzers darunter, das vor dem Speichern sagen und ein höheres Budget vereinbaren. Gespeichert wird es trotzdem; die Antwort trägt dann `warnings` mit `daily_budget_below_minimum`, und `budget.leads_per_day` ist ab MCP 4.115.0 gleich 0. Mit Power-ups oder Personen liegt die Untergrenze höher, deshalb immer den Wert aus der Antwort nehmen.
+**Das Tagesbudget begründen.** Bei einer neuen Kampagne ist das Sendetempo unbekannt und `budget.full_supply` deshalb leer. Dann in dieser Reihenfolge: Gebiet, Startwert `start_send_rate_per_day` und ein mit dem Nutzer vereinbartes vorläufiges Budget zusammen speichern (in der Einrichtung kauft das nichts), danach `get_autopilot` lesen und das Budget mit ihm festlegen. `budget.full_supply` nennt, was den Versand voll versorgt (`daily_credits`, `leads_per_day`), `budget.plan_spread` verteilt die verfallenden Credits des Plans bis zum Verfall, `budget.credits_per_lead` den Preis je Lead. `situation.instantly.suggested_new_leads_per_day` ist, was die Instantly-Kampagne am Tag an neuen Leads zulässt, und der passende Startwert für `start_send_rate_per_day`. Dem Nutzer die Varianten nennen und ihn wählen lassen. `budget.minimum_daily_credits` ist die Untergrenze: Ein Durchgang holt mindestens zehn Leads, ein Tagesbudget darunter kauft nie etwas. Liegt der Wunsch des Nutzers darunter, das vor dem Speichern sagen und ein höheres Budget vereinbaren. Gespeichert wird es trotzdem; die Antwort trägt dann `warnings` mit `daily_budget_below_minimum`, und `budget.leads_per_day` ist ab MCP 4.116.0 gleich 0. Mit Power-ups oder Personen liegt die Untergrenze höher, deshalb immer den Wert aus der Antwort nehmen.
 
 **Art der Freigabe.** Im Zweifel `manual`. `direct` nur setzen, wenn der Nutzer es ausdrücklich will, und ihm vorher diese Punkte sagen:
 
 1. Kein Mensch liest die Mails, bevor sie rausgehen.
 2. Auch ungeprüfte und unsichere E-Mail-Adressen werden angeschrieben, ohne weitere Rückfrage. Nur Adressen, die als nicht zustellbar bekannt sind, bleiben liegen. Wer das nicht will, schaltet für die Kampagne „nur zustellbare Adressen“ ein: `set_instantly_auto_push(campaign_id, only_deliverable=true)`, wenn `ping.features` `instantly_transfer` nennt, sonst im Reiter „Versand“ der App. Das gilt für alle Übertragungen der Kampagne und braucht sein Ja. Nur zusammen mit der Adressprüfung (Power-up E-Mail) empfehlen. Zurückgehaltene Leads stehen in `situation.supply.held_back`, zählen nicht als Vorrat, und der Autopilot kauft Ersatz. Lässt sich kaum eine Adresse bestätigen, wartet er mit `addresses_unconfirmed`, statt weiter Credits auszugeben.
-3. Beim Umstellen von `manual` gibt er auch die wartenden Mails des laufenden Durchgangs frei (`situation.supply.pending_review` vorher nennen). Was ein Mensch freigegeben hat, überträgt er nicht: Es wartet auf die Übertragung durch den Nutzer (Skill `outreach-launch`; Zahl in `situation.supply.awaiting_transfer`) und zählt so lange als Vorrat, außer die automatische Übertragung der Kampagne ist an.
+3. Beim Umstellen von `manual` gibt er auch die wartenden Mails des laufenden Durchgangs frei (`situation.supply.pending_review` vorher nennen). Was ein Mensch freigegeben hat, überträgt er nicht: Es wartet auf die Übertragung durch den Nutzer (Skill `outreach-launch`; Zahl in `situation.supply.awaiting_transfer`) und zählt so lange als Vorrat. Steht `situation.supply.left_behind` über 0, blieben auch eigene Freigaben des Autopiloten liegen, zum Beispiel nach einer Pause: ebenfalls von Hand übertragen, er holt sie nur bei einer neuen Freigabe nach, außer die automatische Übertragung der Kampagne ist an.
 
 ### 4. Testlauf
 
