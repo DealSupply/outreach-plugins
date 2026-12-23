@@ -28,6 +28,9 @@
 - **Jede weitere Angabe** aus dem Datenkatalog lässt sich als Spalte füllen, etwa Follower. Eine schon bezahlte Antwort gilt 7 oder 30 Tage weiter. Noch einmal suchen kostet wieder, wenn dafür neu eingekauft wird.
 - **Funktioniert auch ohne die neue Tabelle:** Der Skill sieht zuerst nach, was das Konto kann. Fehlen Tabelle oder Datenkatalog, arbeitet er mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
 - **Anrufliste als Datei** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
+- **Geprüft vor dem Anruf:** Vor jeder Anrufliste sieht die KI jede Firma an ihrer Website an. Geschlossene und unpassende nimmt sie heraus und nennt den Grund. Den Preis dafür nennt sie zusammen mit der Suche.
+- **Keine Quelle, keine Liste:** Gibt es für eine Zielgruppe heute keine Quelle, sagt die KI ab und fragt, bevor sie etwas sucht oder anlegt.
+- **Eine Zuständigkeit:** Wer eine fertige Liste will oder anrufen möchte, landet bei `outreach-data`. `outreach-leads-finden` bedient die Kartensuche darin und nennt eine pausierte Suche nicht mehr „fertig“.
 - **Bestimmte Rolle:** Kennt das Konto die Suche nach Rolle, füllt die Tabelle auch Einkauf, Marketing oder Vertrieb als Ansprechpartner.
 - **Marktplätze:** Händler auf Amazon, eBay oder Etsy bietet der Skill nur an, wenn der Datenkatalog dafür heute eine Quelle nennt.
 - **Plugin datenbeschaffung 0.7.1:** Der Einstieg weist auf `outreach-data` hin und gibt dorthin ab, wenn der Skill installiert ist und das Konto Credits hat. Alle bisherigen Wege bleiben.

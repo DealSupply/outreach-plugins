@@ -1,6 +1,6 @@
 ---
 name: outreach-leads-finden
-description: Use when user says "Leads finden", "neue Leads suchen", "lokale Betriebe finden", "Betriebe auf Google Maps suchen", "Maps-Suche", "Branche und Gebiet", "Friseure in Freiburg finden", "Handwerker im Umkreis", "Suche fortsetzen", "weitersuchen", "weitere Gebiete suchen", "Stand der Suche", "Suche abbrechen", "Leads der Suche in eine Kampagne", "Betriebe ohne Website", "Firmen ohne eigene Website", "Signal-Suche", "Firmen, die gerade einstellen", "Firmen, die gerade werben", or wants new local businesses as leads without an account of their own at a data provider. Findet neue Leads über Google Maps direkt in DealSupply (quote_prospect_search, start_prospect_search): Branche und Gebiet aus dem Katalog, Angebot zeigen, Zustimmung einholen, starten, Stand abfragen, an eine Kampagne übergeben. Dazu Betriebe ohne eigene Website (only_without_website) und Signal-Suchen nach Firmen mit aktuellem Anlass (quote_signal_search, start_signal_search), wo der Server sie anbietet.
+description: Use when user says "Leads finden", "neue Leads suchen", "lokale Betriebe finden", "Betriebe auf Google Maps suchen", "Maps-Suche", "Branche und Gebiet", "Friseure in Freiburg finden", "Handwerker im Umkreis", "Suche fortsetzen", "weitersuchen", "weitere Gebiete suchen", "Stand der Suche", "Suche abbrechen", "Leads der Suche in eine Kampagne", "Betriebe ohne Website", "Signal-Suche", "Firmen, die gerade einstellen", "Firmen, die gerade werben", or wants to run one local search. Will der Nutzer anrufen oder eine geprüfte Liste: zuerst outreach-data. Findet neue Leads über Google Maps direkt in DealSupply (quote_prospect_search, start_prospect_search): Branche und Gebiet aus dem Katalog, Angebot zeigen, Ja abwarten, starten, Stand abfragen, an eine Kampagne übergeben. Dazu Betriebe ohne eigene Website (only_without_website) und Signal-Suchen nach Firmen mit aktuellem Anlass (quote_signal_search, start_signal_search), wo der Server sie anbietet.
 ---
 
 # Leads finden: neue Betriebe über Google Maps
@@ -13,7 +13,7 @@ DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutsc
 
 `search_leads` durchsucht nur den Bestand. Für neue lokale Firmen Branche, Ausschlüsse und Gebiet aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen. Geht es um Ansprechpartner bei schon feststehenden Firmen, stattdessen `outreach-personensuche` mit deren Domains anbieten.
 
-Ist offen, welcher Weg zur Zielgruppe passt, oder soll die Liste danach angereichert werden, führt `outreach-data` durch die ganze Beschaffung; dieser Skill ist die Kartensuche darin.
+**Wer führt:** Dieser Skill bedient die Suche. Braucht der Nutzer am Ende eine geprüfte Liste (er will anrufen, nennt eine Zahl passender Firmen, will sie anreichern) oder ist der Weg offen, lade zuerst `outreach-data` und nimm diesen Skill nur für die Kartensuche darin. Einträge der Suche sind Funde: Ob ein Betrieb passt und noch offen ist, prüft `outreach-data`, Schritt 3 und 8.
 
 **Kleiner Suchtest:** Für eine Probe (`outreach-data`, Schritt 3) ein enges Gebiet, passende Kategorien, Credit-Grenze und Prüfkriterien festlegen. Vor dem Ja die automatische Ablage der Treffer in der konkreten Liste nennen. Ist nur eine Vorschau ohne Anlage gewollt, beim Angebot stoppen. Sonst nach Schritt 6 einige Treffer anhand der vereinbarten Kriterien beurteilen, Standorte von neuen Firmen unterscheiden und stoppen. Keine Gebietserweiterung, Kampagnenübergabe oder Verarbeitung aus der Pilotfreigabe ableiten.
 
@@ -113,6 +113,8 @@ Endet ein Gebiet an der Obergrenze der Suche, während das Budget noch Einträge
 Der Nutzer muss nicht warten: Die Suche läuft auf dem Server weiter. Mit `list_prospect_searches` findet sich jede Suche später wieder (`search` nimmt Wörter wie „Friseur Freiburg“); `disrupted_areas` zeigt dort schon, ob eine Suche von einer Störung betroffen war.
 
 ### 6. Ergebnis berichten
+
+**Fertig ist die Suche nur bei `stop_reason: areas_exhausted` ohne Störung.** `status: finished` und `areas[].status: done` sagen nur, dass dieser Lauf zu Ende ist; `done` steht dort auch, wenn Postleitzahlen offen sind. Vor dem Ende des Laufs und bei `resumable: true` nie „durchsucht“, „abgeschlossen“ oder „fertig“ sagen, sondern was offen ist.
 
 Am Ende aus `get_prospect_search_status`:
 

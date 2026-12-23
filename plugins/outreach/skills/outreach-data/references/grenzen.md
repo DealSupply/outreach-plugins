@@ -9,7 +9,7 @@ Stand der Messungen vom Dezember 2026. Den Stand von heute nennt `get_data_catal
 | **Käufer auf Amazon** | Weder Produkt noch Rezension oder Rang belegen, wer gekauft hat. | Keine Käufer erfinden. Vielleicht genügt ein anderes Merkmal, etwa Händler derselben Produkte: den Wechsel vorher abstimmen. |
 | **Verkäufer auf eBay** | Produktdetails können Hinweise zum Verkäufer geben. Keine vollständige Händlerliste belegt. | Erst eine kleine Produktprobe anbieten. Händler von Marke trennen und über Betreiberseite und Impressum bestätigen. |
 | **Verkäufer auf Etsy mit Verkaufszahl** | Nur über einen Umweg: Die Produktsuche nennt Shops, die Verkaufszahl steht nicht im Treffer und muss je Shop-Seite geprüft werden. Vollständig ist das nicht | Shops über die Produktsuche, dann eine kleine Auswahl einzeln prüfen. Vor der Menge sagen, was eine Zeile kostet |
-| **Händler und Marken auf Amazon mit der Firma dahinter** | Nur, wenn die Marktplatzquellen für das Konto offen sind. Ein Teil lässt sich keiner Firma zuordnen. | Weg „Amazon-Händler“ in `rezepte.md`: Produkt, Händler, Profil, eigene Website, Impressum. Mit fünf Händlern beginnen. |
+| **Händler und Marken auf Amazon mit der Firma dahinter** | Nur, wenn die Marktplatzquellen für das Konto offen sind. Ein Teil lässt sich keiner Firma zuordnen. | Nennt `search_data_tools` keine Quelle: absagen, einen Ersatz vorschlagen (Marken mit eigenem Onlineshop) und fragen, bevor du etwas suchst oder anlegst. Sonst Weg „Amazon-Händler“ in `rezepte.md`: Produkt, Händler, Profil, eigene Website, Impressum. Mit fünf Händlern beginnen. |
 | **Alle Firmen einer Art in einer Region, vollständig** (etwa alle Softwarefirmen einer Stadt) | Keine Quelle erhebt eine Region vollständig. Filter nach Stadt taugen in Firmendaten kaum | Eine gute Liste ohne Anspruch auf Vollständigkeit: mehrere Wege kombinieren (`find_companies`, Firmensuche des Katalogs, Stellensuche), Sitz über das Impressum prüfen. Sagen, dass Firmen fehlen können |
 | **Verlässliche Mitarbeiterzahl kleiner Betriebe** | Fehlt oft oder ist geschätzt. In einer Messung hatten 30 von 100 kleinen Betrieben überhaupt eine Angabe | Die Suche „Firmendaten“ füllt, was es gibt. Danach die Teamseite ansehen, bevor du aussortierst |
 | **Zimmerzahl, Umsatz, Zahl der Standorte und ähnliche Kennzahlen** | Nur belegbar, wenn sie auf der Website stehen | Seite lesen und mit Quelle in eine eigene Spalte schreiben. Sonst leer lassen und sagen |
@@ -46,6 +46,7 @@ Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit die
 | Telefon | Die Kartensuche bringt es meist mit. In einer Kampagne `quote_phone_search`, wenn es in deiner Werkzeugliste steht |
 | Ansprechpartner | Personensuche mit den Domains der Firmen (`outreach-personensuche`), oder die Recherche der Kampagne |
 | E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
+| Unpassende Firma herausnehmen | Geht hier nicht. Im Bericht mit Grund nennen, nie dafür `delete_leads` nehmen |
 | Datei oder Anrufliste | `export_leads` mit `list_id`. Leads mit `do_not_contact` nimmst du für eine Anrufliste heraus |
 
 Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst. Mit Datenkatalog geht mehr: nächster Abschnitt.
