@@ -1,7 +1,7 @@
 ---
 name: datenbeschaffung
 description: >-
-  Einstieg bei „Datenbeschaffung“, „Leads beschaffen“, „Leadliste aufbauen“, „Leads scrapen“, „Liste für Instantly“ oder „Wo finde ich Leads?“. Plant mit dem Kunden kleine Vergleichsproben zuerst in DealSupply und ergänzt gezielt externe Quellen. Geschenklisten und persönliche Demos vor der normalen Beschaffung an demo-leadliste geben. Weg-Skills nicht direkt starten.
+  Einstieg, wenn der Skill outreach-data fehlt, das Konto keine Credits hat (eigener KI-Schlüssel), es kein DealSupply-Konto gibt oder jemand ausdrücklich „/datenbeschaffung“ sagt. Dann für „Leads beschaffen“, „Leadliste aufbauen“, „Leads scrapen“, „Liste für Instantly“ und „Wo finde ich Leads?“. Plant mit dem Kunden kleine Vergleichsproben zuerst in DealSupply und ergänzt gezielt externe Quellen. Geschenklisten und persönliche Demos vor der normalen Beschaffung an demo-leadliste geben. Weg-Skills nicht direkt starten.
 ---
 
 # Datenbeschaffung: Welche Firmen passen zum Angebot?

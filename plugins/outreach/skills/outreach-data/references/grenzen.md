@@ -29,6 +29,7 @@ Was du anbietest:
 - Eine eigene Datei importieren (`outreach-import`), vorher bereinigen nach `listenqualitaet.md`. Der Import kostet nichts.
 - Bei bestehender Kampagne kann die Recherche Kontaktadressen suchen. Vorher nach `outreach-pipeline` Laufart und zusätzliche Kosten klären. Kein Fund ist garantiert.
 - Die Zielgruppe trotzdem sauber fassen (Schritt 1 des Skills) und die Suchmerkmale nennen, mit denen der Nutzer seine eigene Quelle filtert.
+- Ist das Plugin `datenbeschaffung` noch installiert, geht die Suche dort mit einem eigenen Konto bei einem Datenanbieter weiter.
 - Für alles andere braucht es ein Konto mit Credits. Das sagst du einmal und klar, ohne zu drängen.
 
 Nicht verwechseln: `own_ai_key: true` bei `billing_mode: credits` ist ein Credit-Konto, dessen KI über den eigenen Schlüssel läuft. Dort gibt es Credits, und sie zahlen die Daten wie sonst.
@@ -47,11 +48,15 @@ Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit die
 | E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
 | Datei oder Anrufliste | `export_leads` mit `list_id`. Leads mit `do_not_contact` nimmst du für eine Anrufliste heraus |
 
-Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst.
+Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst. Mit Datenkatalog geht mehr: nächster Abschnitt.
+
+## Datenkatalog ohne gemeinsame Tabelle
+
+`apply_data_tool` holt auch hier eine Angabe je Lead einer Liste, etwa Follower (`datenkatalog.md`, letzter Abschnitt). Passende Treffer einer Websuche trägst du mit `import_leads` und `list_id` ein.
 
 ## Datenkatalog nicht freigeschaltet
 
-Steht `search_data_tools` nicht in deiner Werkzeugliste, biete keine Katalogabrufe an. Es bleiben die Wege von „Leads finden“, die Suchen der Tabelle (wenn `quote_table_fill` da ist) und der Import. Ohne Katalog fehlen: Websuche, Seiten und Verzeichnisse lesen, Werbebibliothek, bundesweite Stellensuche, Profile in Netzwerken und Marktplätze.
+Steht `search_data_tools` nicht in deiner Werkzeugliste, biete keine Katalogabrufe an. Es bleiben die Wege von „Leads finden“, die Suchen der Tabelle (wenn `quote_table_fill` da ist) und der Import. Ohne Katalog fehlen: Websuche, Seiten und Verzeichnisse lesen, Werbebibliothek, bundesweite Stellensuche, Profile in Netzwerken, Marktplätze und die Prüfung einzelner Adressen. Adressen prüft dann nur eine Kampagne (`quote_address_check`).
 
 Was trotzdem geht: Die Recherche der Kampagne liest die Website jedes Leads und sucht die Kontaktadresse. Die E-Mail-Suche der Personensuche findet Adressen zu Personen. Die Kartensuche bringt auf Wunsch Rezensionstexte mit. Sag dem Nutzer, was sein Konto heute kann, und versprich nicht, wann der Katalog kommt.
 

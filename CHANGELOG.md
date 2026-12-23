@@ -28,6 +28,7 @@
 - **Jede weitere Angabe** aus dem Datenkatalog lässt sich als Spalte füllen, etwa Follower. Eine schon bezahlte Antwort gilt 7 oder 30 Tage weiter. Noch einmal suchen kostet wieder, wenn dafür neu eingekauft wird.
 - **Funktioniert auch ohne die neue Tabelle:** Der Skill sieht zuerst nach, was das Konto kann. Fehlen Tabelle oder Datenkatalog, arbeitet er mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
 - **Anrufliste als Datei** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
+- **Bestimmte Rolle:** Kennt das Konto die Suche nach Rolle, füllt die Tabelle auch Einkauf, Marketing oder Vertrieb als Ansprechpartner.
 - **Marktplätze:** Händler auf Amazon, eBay oder Etsy bietet der Skill nur an, wenn der Datenkatalog dafür heute eine Quelle nennt.
 - **Plugin datenbeschaffung 0.7.1:** Der Einstieg weist auf `outreach-data` hin und gibt dorthin ab, wenn der Skill installiert ist und das Konto Credits hat. Alle bisherigen Wege bleiben.
 - **Angeschriebene Leads** dürfen ergänzt werden, etwa mit einer Telefonnummer. Kontaktstatus und Versandadresse bleiben unverändert, gesperrte Leads bleiben außen vor.

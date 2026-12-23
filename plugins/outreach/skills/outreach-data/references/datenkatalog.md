@@ -56,7 +56,7 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 - **Je Firma, Seite oder Person eine eigene Eingabe.** Nimmt eine Quelle auch eine Liste an, berechnet sie oft jeden Eintrag. Mehrere auf einmal lehnt der Katalog dann ab, ohne zu kaufen.
 - Felder so schreiben wie in `aufruf_vorlage`. Was `eingaben` nicht nennt, nimmt die Quelle nicht.
 - Steht `ausgang` auf `laeuft`, denselben Aufruf mit `batch` (Wert aus `stapel`) statt `inputs` wiederholen.
-- Bei einer Websuche steht jede Website einmal in `treffer`, mit Nummer und dem Hinweis, ob sie schon bekannt oder gesperrt ist. Die passenden Nummern gehen mit `add_table_rows` und `hits` in die Liste.
+- Bei einer Websuche steht jede Website einmal in `treffer`, mit Nummer und dem Hinweis, ob sie schon bekannt oder gesperrt ist. Die passenden Nummern gehen mit `add_table_rows` und `hits` in die Liste, ohne Tabelle die Firmen mit `import_leads` und `list_id`.
 - Land und Sprache immer setzen. Viele Quellen nehmen sonst die USA.
 
 **5. Beenden.** `get_data_order(order_id, close: true)` gibt den Rest frei und nennt die Kosten.
@@ -103,7 +103,7 @@ Firmen und Personen aus einer bezahlten Suche übernimmt der Server. Du trägst 
 - Eine E-Mail aus einem Verzeichnis kommt nur als eigene Spalte mit, nie als Versandadresse.
 - `columns` nimmt bis zu zwölf weitere Felder als Textspalten mit.
 - `ohne_betreiberbeleg` zählt Funde, bei denen nicht belegt ist, welche Firma dahintersteht. Das heißt nicht „nichts gefunden“.
-- Es werden alle Zeilen übernommen. Willst du nur einige, nimm `add_table_rows`.
+- Es werden alle Zeilen übernommen. Willst du nur einige, nimm `add_table_rows`, ohne Tabelle `import_leads`.
 - **Mehr Seiten derselben Suche:** `collect_until` nennt, wie viele Zeilen es insgesamt werden sollen, einschließlich Dubletten. Die erste Seite wird sofort übernommen, die weiteren kosten. Dafür Betrag nennen, Ja abwarten, dann `apply_data_tool` nur mit `order_id` und `run_id`. Geht nur bei Quellen mit Folgeseiten.
 
 ## Je Lead abrufen, wenn das Angebot der Tabelle nicht geht
