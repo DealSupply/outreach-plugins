@@ -21,8 +21,8 @@ bulk_set_lead_attributes(
 - `create_missing=true` legt die Felder beim ersten Mal an; danach sind sie für alle Leads da.
 - Die Antwort nennt neu angelegte Felder (`attributes_created`). Gab es die
   Felder schon, ist die Liste leer. `updated` muss 1 sein, sonst wurde nichts gespeichert und die ID steht
-  in `missing_lead_ids`. Ein vorhandener Wert wird ohne Rückfrage überschrieben. Deshalb vorher in der App
-  nachsehen, ob am Lead schon ein anderer Link steht.
+  in `missing_lead_ids`. Neue Felder legt der Aufruf trotzdem im Workspace an. Ein vorhandener Wert wird ohne Rückfrage überschrieben. Deshalb vorher
+  mit `count_leads` nachsehen, ob am Lead schon ein anderer Link steht (Aufruf in `demo-ausliefern`, Abschnitt C).
 - Datum als `JJJJ-MM-TT`, damit es sich sortieren lässt.
 - Braucht die Berechtigung `leads:write`. Fehlt sie, den Link dem Nutzer nennen. Er trägt ihn in der App am
   Lead ein, wenn es das Feld dort schon gibt. Bei `workspace_read_only` ist der Nutzer in diesem Workspace
@@ -81,7 +81,8 @@ Herr, „Guten Tag [Vorname] [Nachname],“. Ist die Person nicht klar, „Guten
 Österreich endet die Sie-Form mit „Freundliche Grüße“. Für die Schweiz und Liechtenstein gilt ss statt ß,
 und nach der Begrüßung steht kein Komma.
 
-Die Klammern füllt der Skill aus; im fertigen Text steht keine Klammer mehr.
+Die Klammern füllt der Skill aus; im fertigen Text steht keine Klammer mehr. Ist in der Du-Form
+kein Vorname bekannt, beginnt die Antwort mit „Hallo,“.
 
 ## Wann der Link verschickt wird
 

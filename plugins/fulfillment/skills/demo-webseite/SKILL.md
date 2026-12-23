@@ -21,7 +21,7 @@ Bei echten Antworten zuerst `../fulfillment/SKILL.md` (Abschnitt „Nach einer A
 
 - **Zusage:** Umfang, Format und ausdrücklich genanntes Detail. Bei fehlendem Wortlaut nachfragen, nicht aus dem heutigen Blueprint ableiten.
 - **Firma:** Belegte Angaben zu Website, Ort und Kontakt. Für angeschriebene Leads den `contact_gate` von `get_lead_data` respektieren.
-- **Absender:** Firma und Name des Nutzers für die Entwurfsleiste.
+- **Absender:** Firma und Name des Nutzers für die Entwurfsleiste, dazu der Link zu seinem Impressum für die Fußzeile.
 
 ## Ablauf
 
