@@ -16,6 +16,7 @@ Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 - **Copy:** Anfang des Angebotssatzes je Lead (`{{ai.uebergang}}`, ab MCP 4.96.0). Die Routing-Prompts sind wieder zeichengleich mit der App. Das Beispiel-Blueprint trägt den ganzen Routing-Prompt statt eines Platzhalters, den der Server ablehnt. `angles` nie senden.
 - **Kampagne:** Leere Kampagne mit `name` (ab MCP 4.107.0). Eine gekürzte `variants`-Liste löscht Varianten ohne Rückfrage. Gründe für „passt nicht“ mit Semikolon oder Zeile trennen.
 - **Einrichtung:** Fähigkeiten bis MCP 4.112.0, Knopf „Zugriff erlauben“. In Clients ohne Plugins (Cursor) löscht das Aufräumen keine Skill-Ordner mehr, denn sie sind dort die Installation. Bei offener Zahlung keinen Plankauf vorschlagen.
+- **Wunschkunden:** Der Vergleich in `outreach-icp` liest jetzt auch „CSV UTF-8“ aus Excel.
 - **Live-Ansicht:** Texte wie in der App („Guthaben reichte nicht“, „beim KI-Anbieter gestoppt“). `/outreach-status` sagt, dass es nur den Standard-Workspace zeigt.
 - **Zweite Ansprache vermeiden:** Kommt ein Lead in eine Kampagne zurück, gilt seine alte Freigabe wieder. Der Export mit `scope="approved"` nimmt schon exportierte Leads jedes Mal mit, für eine Folgeliste `approved_new` nehmen. Wer eine Freigabe zurücknimmt oder die Mail neu schreiben lässt, macht einen exportierten Lead wieder zu einem neuen.
 - **Fehlende Texte:** Hat eine Variable in der Mail keinen Wert, steht im Export wörtlich `[NOT GENERATED]`. Vor dem Export prüfen.

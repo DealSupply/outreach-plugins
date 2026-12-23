@@ -21,7 +21,9 @@ def eindeutig(werte):
 
 
 def vergleichen(datei):
-    zeilen = csv.reader(datei, delimiter=';', strict=True)
+    # „CSV UTF-8“ aus Excel beginnt mit einem unsichtbaren Zeichen.
+    ohne_marke = (z.removeprefix('\ufeff') if n == 0 else z for n, z in enumerate(datei))
+    zeilen = csv.reader(ohne_marke, delimiter=';', strict=True)
     if tuple(next(zeilen, ())) != FELDER:
         raise ValueError('Spalten wie im Beispiel verwenden.')
     firmen = {}

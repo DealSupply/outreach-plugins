@@ -34,6 +34,14 @@ class Wunschkunden(unittest.TestCase):
         self.assertEqual(g['interesse']['firmen'], 1)
         self.assertNotIn('F1', probe.stdout)
 
+    def test_datei_aus_excel_mit_zeichen_am_anfang(self):
+        # Excel setzt bei „CSV UTF-8“ ein unsichtbares Zeichen vor die erste Spalte, auch vor Anführungszeichen.
+        for kopf in (KOPF, '"firma";"stand";"vorbild";"merkmal";"beleg"\n'):
+            probe = subprocess.run([sys.executable, '-I', '-B', str(SCRIPT)], capture_output=True,
+                                   input=b'\xef\xbb\xbf' + (kopf + 'F1;gewonnen;ja;M1;ja\n').encode())
+            self.assertEqual(probe.returncode, 0, probe.stderr)
+            self.assertEqual(json.loads(probe.stdout)['firmen'], 1)
+
     def test_firma_nur_einmal_und_unbekannt_nicht_nein(self):
         daten = auswerten('F1;gewonnen;ja;M1;ja', 'F1;gewonnen;ja;M1;ja',
                           'F1;gewonnen;ja;M1;?', 'F2;gewonnen;ja;M1;?', 'F3;gewonnen;ja;M2;nein')
