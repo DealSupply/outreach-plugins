@@ -63,7 +63,7 @@ Eine Zustimmung gilt für Workspace, Kampagne, Laufart, Auswahl, Stufen, Optione
 4. **Ausführen**: Server-Lauf nach dem Abschnitt unten; Abo-Lauf: den Skill `outreach-abo-lauf` laden und mit der Lead-Liste aus Schritt 2 ausführen.
 5. **Bericht** im gemeinsamen Format (unten), danach der nächste Schritt.
 
-Review und Freigabe gehören bewusst NICHT in den Lauf: Er endet bei `pending_review`, freigeben entscheidet der Nutzer (Vier-Augen-Prinzip, `outreach-verify`). Die Stichprobe im Abo-Lauf urteilt nur, sie gibt nichts frei.
+Review und Freigabe gehören bewusst NICHT in den Lauf: Er endet bei `pending_review`, freigeben entscheidet der Nutzer (Vier-Augen-Prinzip, `outreach-verify`). Fragt der Nutzer nach der Freigabe, vorher sagen: Ist die automatische Übertragung an (`auto_push_enabled` in `get_instantly_status`), löst sie Versand aus und nimmt auch schon wartende Leads mit. Die Stichprobe im Abo-Lauf urteilt nur, sie gibt nichts frei.
 
 ## Server-Lauf (start_lead_run)
 
