@@ -58,7 +58,8 @@ Akquise an (`https://app.dealsupply.ai/sso/akquise`) und verbindet danach im sel
 der Anmeldeseite „Passwort vergessen“. Anmelden:
 
 - Claude Code: `/mcp` öffnen → `plugin:outreach:dealsupply` → anmelden.
-- Claude App / claude.ai: Customize → Plugins → `outreach` → Reiter „Connectors“ → bei `dealsupply` „Connect“.
+- Claude App / claude.ai: Customize → Plugins → `outreach` → Reiter „Connectors“ → bei `dealsupply` „Connect“,
+  anmelden und „Zugriff erlauben“ bestätigen.
 - ChatGPT Desktop / Codex: beim ersten Aufruf anmelden, in Codex alternativ `codex mcp login dealsupply`.
 
 Zum Prüfen gezielt die neue Plugin-Verbindung wählen. Ist sie nicht eindeutig erkennbar, die alten Einträge zuerst zeigen und nur auf ausdrücklichen Auftrag entfernen. Das betrifft eine von Hand angelegte Verbindung zu DealSupply und
@@ -81,5 +82,6 @@ die Punkte seit seiner installierten Version, wenn er danach fragt.
 
 ## Wenn danach noch alte Skills auftauchen
 
-Doppelte oder veraltete Skills stammen meist aus früheren `npx skills add`-Kopien → `outreach-setup`,
-Schritt 3 (Aufräumen).
+Doppelte oder veraltete Skills neben dem Plugin stammen meist aus früheren `npx skills add`-Kopien →
+`outreach-setup`, Schritt 3 (Aufräumen). In Cursor und anderen Clients ohne Plugins sind diese Kopien die
+Installation: nicht löschen, sondern mit dem Befehl oben aktualisieren.

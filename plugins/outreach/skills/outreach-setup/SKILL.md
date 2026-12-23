@@ -44,9 +44,10 @@ Rufe `list_campaigns` auf (nur lesend).
   - Claude Code: `/mcp` öffnen → `plugin:outreach:dealsupply` (so heißt die vom Plugin mitgebrachte
     Verbindung dort) → anmelden.
   - Claude App / claude.ai: Customize → Plugins → `outreach` → Reiter „Connectors“ → bei `dealsupply`
-    „Connect“ → bei DealSupply anmelden und „Autorisieren“ bestätigen.
+    „Connect“ → bei DealSupply anmelden und „Zugriff erlauben“ bestätigen.
   - ChatGPT Desktop / Codex: beim ersten Aufruf anmelden, in Codex alternativ `codex mcp login dealsupply`.
-  - Danach `list_campaigns` erneut aufrufen.
+  - Danach `list_campaigns` erneut aufrufen. Wer sich in der App abmeldet, trennt damit auch seine
+    KI-Verbindungen und meldet sie danach neu an.
 - **Zwei Verbindungen zur selben Adresse** (eine von Hand angelegt, eine aus dem Plugin): Eine reicht.
   Dem Nutzer empfehlen, die von Hand angelegte zu entfernen. In Claude Code entsteht sie mit dem
   Befehl aus der App,
@@ -62,7 +63,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
 
 - `ping`: Server-Version. Diese Skills setzen MCP 3.0.0 voraus. Liegt die Version darunter, kennt der
   Server noch keine Credits; das dem Nutzer sagen, Server-Läufe rechnen dann über das eigene
-  OpenRouter-Konto ab. Die Anleitungen beschreiben optionale Funktionen bis MCP 4.76.0. Maßgeblich sind die gemeldete Version, Fähigkeiten und Werkzeuge des aktuell verbundenen Servers. Was neuer ist als 3.0.0, nutzen sie
+  OpenRouter-Konto ab. Die Anleitungen beschreiben optionale Funktionen bis MCP 4.112.0. Maßgeblich sind die gemeldete Version, Fähigkeiten und Werkzeuge des aktuell verbundenen Servers. Was neuer ist als 3.0.0, nutzen sie
   nur, wenn der Server es kennt:
   - ab 4.0.0 Leads ohne E-Mail (E-Mail oder eigene Website je Lead), ab 4.4.0 der Kampagnen-Export als
     Datei, ab 4.5.0 Workspaces, ab 4.6.0 Power-ups, ab 4.7.0 englische Kampagnen (`campaign.language`;
@@ -106,7 +107,8 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
     neuere Wege dort nur, wenn `ping.features` sie nennt). Auf älteren Servern geht das nur über den
     Vollersatz oder in der App;
   - ab 4.31.0 wählt die App die KI-Modelle, der Nutzer stellt nur Denktiefe und Recherche-Stufe ein
-    (Seite Agents); `model_not_priced` und `model_missing` sind dann ein Fall für den Support;
+    (Seite Agents), nur mit eigenem KI-Schlüssel auch das Modell je Agent; `model_not_priced` und
+    `model_missing` sind bei Credits dann ein Fall für den Support;
   - ab 4.32.0 der Filter der App für Leads: `describe_lead_filters`, `count_leads`, `list_lead_views`,
     `save_lead_view`, `delete_lead_view` und die Parameter `filter` und `view_id` an den Lead-Werkzeugen
     (`outreach-lists`, „Filter und Ansichten“; Auswahl eines Laufs in `outreach-pipeline`). Auf älteren
@@ -146,18 +148,30 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
     ab 4.75.0 kann eine Suche über Leads finden in einem dünnen Gebiet pausieren (`stop_reason`
     `low_yield`, weitersuchen möglich); ab 4.76.0 findet Leads finden auf Wunsch nur Betriebe ohne
     eigene Website (`only_without_website`), und der Import nimmt Zeilen ohne E-Mail und Website an,
-    wenn sie eine Google-Place-ID tragen (alles in `outreach-leads-finden` bzw. `outreach-import`).
+    wenn sie eine Google-Place-ID tragen (alles in `outreach-leads-finden` bzw. `outreach-import`);
+  - ab 4.79.0 der Werbe-Check als bezahltes Power-up (nur wo `list_power_ups` ihn nennt); ab 4.91.0
+    lassen die Bewertungs-Filter von Leads finden Betriebe weg, bevor sie berechnet werden; ab 4.94.0
+    liest `get_instantly_workspace_analytics` auch Instantly-Kampagnen ohne DealSupply; ab 4.96.0 wählt
+    die KI den Anfang des Angebotssatzes je Lead (`uebergang`, `outreach-copy`);
+  - ab 4.100.0 Land der Empfänger und Form der Mail (`country`, `mail_form`); ab 4.107.0 eine leere
+    Kampagne (`create_campaign` mit `name`); ab 4.110.0 von Hand gesetzte Firmenangaben am Lead
+    (`source: manual`); ab 4.111.0 nennt das Angebot eines Server-Laufs die Leads ohne E-Mail-Adresse
+    (`without_address_count`); ab 4.112.0 nennt `mark_leads_contacted` beim Sperren die Jobs, die Leads
+    aus Instantly entfernen sollen (`removal_jobs`, jeden prüfen: `outreach-launch`).
 - `get_credit_balance`: Abrechnungsmodus und Konto. Bei `billing_mode: credits` die verfügbaren Credits
-  (`available`) nennen; ein eigener OpenRouter-Key ist dann nicht nötig. Bei `billing_mode: byok`
+  (`available`) nennen, bei `credits_visible: false` stattdessen, dass der Nutzer das Guthaben nicht sehen
+  darf; ein eigener OpenRouter-Key ist dann nicht nötig. Bei `billing_mode: byok`
   zahlt das Konto die KI mit dem eigenen OpenRouter-Key, der in der App hinterlegt sein muss (Seite
   Agents, früher KI-Modell-Einstellungen). Steht bei `billing_mode: credits` zusätzlich `own_ai_key: true`
   (ab MCP 4.37.0), läuft die KI dieses Credit-Kontos über den eigenen OpenRouter-Schlüssel: Das Guthaben
   nennen und dazusagen, dass es Power-ups und Daten zahlt und die KI im Server-Lauf keine Credits kostet.
   Die Option gehört zum Tarif; ein Admin des Workspaces schaltet sie in den Workspace-Einstellungen,
-  Reiter KI. Fragt der Nutzer danach und fehlt das Feld oder steht es auf `false`, dorthin verweisen;
+  Reiter KI. Ein- und Ausschalten beendet laufende Server-Läufe. Fragt der Nutzer danach und fehlt das Feld oder steht es auf `false`, dorthin verweisen;
   ohne die Option im Tarif fehlt die Kachel dort. In beiden Modi aus `account` die Leads im Account (`leads_in_account` von
-  `lead_limit`, `-1` = unbegrenzt) nennen. Steht `subscription_required` auf `true`, gibt es kein
-  aktives Abo: Der Nutzer wählt zuerst in der App einen Plan, sonst lässt sich nichts anlegen.
+  `lead_limit`, `-1` = unbegrenzt) nennen. Steht `subscription_required` auf `true`, lässt sich
+  nichts anlegen. Den Grund nennt `purchase.blocker`: Bei `payment_pending`, `wallet_blocked` oder
+  `not_payer` keinen Plankauf vorschlagen (offene Zahlung klären, oder die zahlende Person fragen), sonst
+  wählt der Nutzer zuerst in der App einen Plan.
 
 ## 2b. Workspace wählen
 
@@ -175,13 +189,15 @@ Rufe `list_workspaces` auf (nur lesend). Eine Verbindung gilt für alle Workspac
 - **Kein `list_workspaces`** (älterer Server): Schritt still überspringen, alles läuft im
   Standard-Workspace.
 
-## 3. Alte Skill-Kopien aufräumen (nur Claude Code, Codex, Cursor)
+## 3. Alte Skill-Kopien aufräumen (nur Claude Code, Codex)
 
 Frühere Installationen per `npx skills add` liegen als Kopien z. B. in `~/.claude/skills/`,
 `~/.agents/skills/`, `~/.codex/skills/` oder im Projektordner unter `.claude/skills/`. Sie laden
-zusätzlich zum Plugin und sind oft veraltet.
+zusätzlich zum Plugin und sind oft veraltet. **Nur aufräumen, wo das Plugin installiert ist.** In Cursor und
+anderen Clients ohne Plugins sind diese Ordner die Installation selbst: dort nichts löschen, sondern mit
+`outreach-update` aktualisieren.
 
-1. Suche Ordner mit den Namen `outreach-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
+1. Suche Ordner mit den Namen `outreach`, `outreach-*`, `fulfillment*`, `demo-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
    `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, `outscraper-bulk`.
 2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
    Ordner, die solche Skills enthalten, nie anfassen. Die konkreten Pfade zeigen und nachfragen.
