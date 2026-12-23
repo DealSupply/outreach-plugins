@@ -24,8 +24,9 @@ import {
 
 /**
  * The outreach MCP tools' results drawn readable and clickable in the chat,
- * and the lead runs and imports of this chat as one band above the prompt. The
- * band asks the server itself only for those, every POLL_MS, until each has ended.
+ * and lead runs, imports and local phases as one band above the prompt. The band
+ * asks the server itself only for its runs and imports, every POLL_MS, until each has
+ * ended; a run without a usable answer for MAX_MISSES rounds is given up.
  */
 
 const PREVIEW_ROWS = 6
@@ -52,8 +53,8 @@ let spinner: { cancel: () => void } | null = null
 let base = 'https://app.dealsupply.ai'
 
 /**
- * Which MCP servers speak the outreach tools. A server is recognised by
- * what it offers, not by its name: every customer names it as they like when
+ * Which MCP servers speak the outreach tools. The configured server is known by
+ * its name; any other one is recognised by what it offers, not by its name: every customer names it as they like when
  * setting it up ("dealsupply", "akquise", "listm8", "Outreach" ...), and one session may hold
  * several (a paid account and a local one). Cached per session; a server first
  * seen later (still connecting at start) is looked up when its first call comes.
@@ -175,7 +176,7 @@ const startLine = (el: El, run: RunView, resumed = false) => {
 const RUN_COLOR = (run: RunView) =>
   !run.isTerminal ? BRAND.accent : run.status === 'completed' ? BRAND.done : run.status === 'cancelled' ? 'gray' : BRAND.warn
 
-/** One run in the band: the stage it is in, done against the lead total, and why it stopped if it did. */
+/** Short stage names for a run's row in the band. */
 const STAGE_SHORT: Record<string, string> = { qualification: 'Qual.', research: 'Rech.', email: 'Mail' }
 
 /** Cells of a two-part bar: finished, set aside, and what is left, over `width`. */
@@ -262,7 +263,8 @@ const funnelRun = (el: El, run: RunView, step: number) => {
       {run.stages.map((s, i) => {
         const prev = run.stages[i - 1]
         const next = run.stages[i + 1]
-        // The first stage is reached by every lead once the run has prepared; later ones by those passed on.
+        // While the run prepares, the first stage stands for every lead. After that a stage counts the leads that got
+      // a job there: one whose first stage was already done starts further on.
         const reached = i === 0 && s.total === 0 && run.status === 'preparing' ? run.leadTotal : s.total
         // An ended run has nothing in flight, whatever its last counters still say.
         const inFlight = (x: StageView) => (run.isTerminal ? 0 : (x.pending || 0) + (x.running || 0))
@@ -346,9 +348,9 @@ const groupPhases = (phases: LocalRun[]): LocalRun[][] => {
 }
 
 /**
- * One run in the subscription as one row: its phases counted from the writes, so exact and without
+ * One run in the subscription as one row: its phases counted from the writes and the reported verdicts, without
  * polling. Leads judged not qualified leave the later phases and count as handled, so a run that
- * did all it could ends green, not as if work were missing.
+ * did all it could ends green, not as if work were missing. * A lead whose research found no address leaves the email phase the same way.
  */
 const localRow = (el: El, group: LocalRun[], href: string | null, usage: Usage) => {
   const { Box, Text, Link } = el
@@ -757,7 +759,7 @@ const countWrite = async (
 const endLocal = async ($: EngineInterface, local: LocalRun) => {
   const skipped = local.skippedLeadIds.length
   $.ui.toast(
-    `Outreach: ${STAGE_LABEL[local.phase] ?? local.phase} fertig · ${local.doneLeadIds.length}/${local.total} Leads` +
+    `Outreach: ${STAGE_LABEL[local.phase] ?? local.phase} beendet · ${local.doneLeadIds.length}/${local.total} Leads` +
       (skipped > 0 ? `, ${skipped} aussortiert` : ''),
   )
   $.clock.after(LINGER_MS, () =>
@@ -837,7 +839,7 @@ const reportProgress = async ($: EngineInterface, input: ProgressInput): Promise
   }
   await update($, locals, all => ({ ...all, [key]: local }))
   spin($)
-  return `Fortschritt läuft im Band: ${STAGE_LABEL[phase]} · 0/${total} Leads. Gezählt wird jeder erfolgreiche Schreibaufruf.`
+  return `Fortschritt läuft im Band: ${STAGE_LABEL[phase]} · 0/${total} Leads. Jeder Lead zählt einmal, sobald sein Ergebnis gespeichert oder sein Urteil gemeldet ist.`
 }
 
 /** The runs still going from a list_lead_runs answer join the band; ended ones are history and stay out. */
@@ -943,10 +945,10 @@ const registerProgressTool = async ($: EngineInterface) => {
     name: 'outreach_progress',
     description:
       'Zeigt den Fortschritt eines Abo-Laufs (Leads, die du selbst mit Subagents bearbeitest: outreach-abo-lauf, outreach-pipeline --abo, ' +
-      'outreach-qualify, outreach-research, outreach-generate) als eine Zeile im Outreach-Band über dem Prompt. Zu Beginn jeder Phase ' +
+      'outreach-qualify, outreach-research, outreach-generate, outreach-verify) als eine Zeile im Outreach-Band über dem Prompt. Zu Beginn jeder Phase ' +
       'einmal mit action=start, campaign_id, phase (qualification|research|email|verify) und total (Anzahl Leads der Phase) aufrufen. ' +
       'Gezählt wird danach automatisch: jeder erfolgreiche write_lead_details- bzw. save_lead_variables-Aufruf für einen ' +
-      'Lead dieser Kampagne zählt als erledigt, in der Phase verify jedes approve/reject mit lead_id (Sammelaufrufe mit lead_ids zählen nicht). Ein Prüf-Agent meldet sein Urteil ' +
+      'Lead dieser Kampagne zählt ihn als erledigt, jeden Lead nur einmal, in der Phase verify jedes approve/reject mit lead_id (Sammelaufrufe mit lead_ids zählen nicht). Ein Prüf-Agent meldet sein Urteil ' +
       'mit action=verdict, campaign_id, lead_id und outcome (freigeben|ablehnen|hinweis), auch wenn er nichts schreibt. ' +
       'action=end schließt die Phase vorzeitig ab. Nicht für Server-Läufe (start_lead_run).',
     inputSchema: {
@@ -969,7 +971,7 @@ const statusCommand = async ($: EngineInterface, e: { args?: string }) => {
   const arg = (e.args ?? '').trim().toLowerCase()
   if (arg === 'zu' || arg === 'ein' || arg === 'einklappen') {
     await update($, folded, () => true)
-    return { text: 'Outreach-Band eingeklappt – `/outreach-status auf` klappt es wieder auf.' }
+    return { text: 'Outreach-Band eingeklappt. `/outreach-status auf` klappt es wieder auf.' }
   }
   await update($, folded, () => false)
   let active = 0
@@ -987,8 +989,8 @@ const statusCommand = async ($: EngineInterface, e: { args?: string }) => {
       // Not connected: the others may still answer.
     }
   }
-  if (reached === 0) return { text: 'Der Outreach-MCP ist nicht erreichbar – ist er verbunden?' }
-  return { text: active === 0 ? 'Im Standard-Workspace läuft gerade kein Lead-Run. Nach anderen Workspaces Claude fragen.' : `${active} laufende(r) Lead-Run(s) – Fortschritt über dem Prompt.` }
+  if (reached === 0) return { text: 'Der Outreach-MCP ist nicht erreichbar. Ist er verbunden?' }
+  return { text: active === 0 ? 'Im Standard-Workspace läuft gerade kein Lead-Run. Nach anderen Workspaces Claude fragen.' : `${active} laufende(r) Lead-Run(s). Den Fortschritt zeigt das Band über dem Prompt.` }
 }
 
 export const register: Register = (on, options) => {
@@ -1051,7 +1053,7 @@ export const register: Register = (on, options) => {
     try {
       await $.command.register({
         name: 'outreach-status',
-        description: 'Was gerade läuft (Server-Läufe im Standard-Workspace, Abo-Läufe, Imports) über dem Prompt anzeigen; „zu“ klappt das Band auf eine Zeile ein, „auf“ wieder auf',
+        description: 'Was gerade läuft (Server-Läufe im Standard-Workspace, dazu Läufe, Abo-Läufe und Imports aus diesem Chat) über dem Prompt anzeigen; „zu“ klappt das Band auf eine Zeile ein, „auf“ wieder auf',
       })
       // The former name keeps working for habits and older notes.
       await $.command.register({ name: 'outreach-runs', description: 'Alter Name von /outreach-status' })

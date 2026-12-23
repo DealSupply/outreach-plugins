@@ -5,7 +5,7 @@ export type StageView = {
   pending: number
   running: number
   completed: number
-  /** Ended without success: failed, no result or cancelled. Each ends that lead's chain. */
+  /** Not successful so far: failed (a retry may still follow), no result, or cancelled (open again when the run is resumed). */
   failed: number
 }
 
@@ -32,7 +32,7 @@ export type RunView = {
   createdAt: number
   /** The run's page in the app as the server names it, tenant-correct; null when it names none. */
   appUrl: string | null
-  /** Why a run stopped short, as the server explains it; null while running or when completed. */
+  /** Why a run stopped short, as the server explains it, or the band's own note when the server stopped answering; null while running or when completed. */
   reason: string | null
 }
 
@@ -45,7 +45,7 @@ export type ImportView = {
   campaignId: number | null
   imported: number | null
   duplicates: number | null
-  /** Rows the server refused (no contact feature, only a platform link); null on servers before MCP 4.0.0. */
+  /** Rows the server refused (no usable email, website or Google Place ID, or an invalid one); null on servers before MCP 4.0.0. */
   rejected: number | null
   isTerminal: boolean
   isDemo: boolean
@@ -63,7 +63,7 @@ export type LocalRun = {
   total: number
   /** Leads whose result for this phase has been written, by id. */
   doneLeadIds: number[]
-  /** Leads that left the chain before this phase (judged not qualified): they count as handled. */
+  /** Leads that left the chain before this phase (judged not qualified, or no address found for the email phase): they count as handled. */
   skippedLeadIds: number[]
   isTerminal: boolean
   finishedAt: number | null
@@ -82,7 +82,7 @@ export type Verdict = 'freigeben' | 'ablehnen' | 'hinweis'
 declare module 'claude-code' {
   interface PluginState {
     'outreach': {
-      /** Runs started or checked in this chat, by id: what the band above the prompt shows. */
+      /** Runs started, checked or listed in this chat (also by `/outreach-status`), by id: what the band above the prompt shows. */
       runs: Record<string, RunView>
       /** Lead imports started or checked in this chat, by job id: they share the band with the runs. */
       imports: Record<string, ImportView>

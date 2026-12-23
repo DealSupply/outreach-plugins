@@ -62,7 +62,7 @@ describe('lead preview', () => {
     }
   })
 
-  test('a lead without an address (MCP 4.0.0) draws with its website and the address research found', async $ => {
+  test('a lead without an address or company name (MCP 4.0.0) draws with its website', async $ => {
     const withoutEmail = {
       ...LIST_LEADS,
       leads: [
@@ -362,7 +362,7 @@ describe('run status', () => {
     await band.unmount()
   })
 
-  test('leads run their own chains: the band counts leads through, not a stage', async ($, on) => {
+  test('leads run their own chains: the funnel counts each stage on its own and names the leads set aside', async ($, on) => {
     engineDraws(on)
     mock.clock(on)
     // Lead 1 is writing its mail, lead 2 was judged not qualified, lead 3 is still being researched.

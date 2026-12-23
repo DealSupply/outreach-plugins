@@ -123,7 +123,7 @@ export function inWorkspaceOf(row: Obj, answer: Obj): Obj {
 
 /**
  * A run from get_lead_run_status / list_lead_runs (camelCase resource plus snake_case extras),
- * start_lead_run (snake_case) or resume_lead_run (id, run_status and lead_total only: the rest
+ * start_lead_run (snake_case) or resume_lead_run (id, run_status, lead_total and budget_credits, no stages: the rest
  * comes from the view before, the run is back from credits_exhausted or budget_exhausted).
  */
 export function runFrom(p: Obj, previous?: RunView): RunView | null {
@@ -274,8 +274,8 @@ export function leadsFrom(p: Obj): LeadList | null {
 }
 
 /**
- * Leads whose chain has ended: done with every stage, judged not qualified,
- * failed, or with nothing left to do. The server chains the stages per lead
+ * Leads without a job waiting or running: done with every stage, judged not qualified,
+ * failed (also while a retry is still due), or with nothing left to do. The server chains the stages per lead
  * and runs the leads side by side, so this is the total less every lead that
  * still has a job waiting or running. In the moment between one stage ending
  * and the next being queued a lead counts as through; the next poll corrects it.
