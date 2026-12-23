@@ -1,6 +1,6 @@
 # Ablösung des Plugins „datenbeschaffung“
 
-Entwurf vom 19.12.2026 (DS-630). Nach der Umstellung läuft die geführte Datenbeschaffung nur noch über DealSupply: über die Wege von „Leads finden“ und den Datenkatalog, geführt vom Skill `outreach-data` im Plugin `outreach`. Ein eigenes Konto bei einem Datenanbieter braucht dafür niemand mehr. Die 23 Skills des Plugins `datenbeschaffung` (zuletzt 0.7.1) entfallen. Unter dem alten Namen bleibt nur ein Wegweiser (0.8.0) mit einem Skill, damit bestehende Installationen einen Hinweis statt eines Ladefehlers bekommen.
+Entwurf vom 19.12.2026 (DS-630). Nach der Umstellung läuft die geführte Datenbeschaffung nur noch über DealSupply: über die Wege von „Leads finden“ und den Datenkatalog, geführt vom Skill `outreach-data` im Plugin `outreach`. Ein eigenes Konto bei einem Datenanbieter braucht dafür niemand mehr. Das Plugin `datenbeschaffung` (zuletzt 0.7.1, 23 Skills) entfällt ganz.
 
 Diese Datei hält fest, was aus jedem alten Weg geworden ist, wo es keine Ablösung gibt und was außerhalb dieses Repos nachzuziehen ist.
 
@@ -60,7 +60,7 @@ Erhalten bleibt, unabhängig von fremden Werkzeugen: die Faustregeln zur Listenq
 
 ## Nachzuziehen außerhalb dieses Repos
 
-**Ablösung gesperrt, solange ein Konto das bisherige Paket braucht.** `outreach` 0.23.1 enthält beide Pakete nebeneinander, `outreach` 0.24.2 und `fulfillment` 0.2.4 gehören zur Ablösung. Vorher klären: was Nutzer ohne DealSupply-Konto und Konten ohne Credits bekommen, und wie das alte Plugin im Notfall zurückkommt. Reihenfolge und Rückweg in der App stehen in deren eigener Dokumentation. Kein Tarifwechsel aus der Installation ableiten.
+`outreach` 0.23.1 enthält beide Pakete nebeneinander, `outreach` 0.24.2 und `fulfillment` 0.2.4 gehören zur Ablösung. Beide kommen am selben Tag, dazwischen stellt die App ihre Einrichtung um.
 
 | Bereich | Was sich ändern muss |
 |---|---|
@@ -77,11 +77,9 @@ Nachgestellt am 23.12.2026 mit Claude Code 2.1.357, leerem Testkonto und einer l
 | Was nach der Ablösung im Marketplace steht | Was jemand mit installiertem altem Plugin erlebt, sobald sein Marketplace aktualisiert ist |
 |---|---|
 | kein Eintrag `datenbeschaffung` mehr | Claude lädt auch die installierte Kopie nicht mehr: „failed to load, Plugin datenbeschaffung not found in marketplace outreach-plugins“. Alle alten Skills sind sofort weg, ohne Hinweis auf den neuen Weg |
-| Wegweiser `datenbeschaffung` 0.8.0 | Ohne Plugin-Update bleibt der alte Stand nutzbar. Mit Update bleibt ein Skill `datenbeschaffung`, der zu `outreach-data` führt und die Schritte dorthin nennt |
+| kein Eintrag mehr, aber `"renames": {"datenbeschaffung": "outreach"}` (so umgesetzt) | Das alte Plugin ist weg, `outreach` ist in der neuen Fassung aktiv, auch wenn es vorher nicht installiert war |
 
-Deshalb bleibt der Eintrag bestehen. Ihn später zu löschen ist ein eigener Schritt: erst, wenn kaum noch jemand das alte Plugin installiert hat. Claude Code aktualisiert fremde Marketplaces nicht von selbst, der Wechsel erreicht Bestandskunden also erst mit ihrem nächsten Update. Codex, ChatGPT Desktop und die Claude App sind nicht nachgestellt.
-
-`outreach-setup` und `outreach-update` nennen das alte Plugin und schlagen vor, es zu entfernen (`/plugin uninstall datenbeschaffung@outreach-plugins` bzw. in der App unter Customize, Plugins). Entfernt wird nur nach Bestätigung.
+Claude Code aktualisiert fremde Marketplaces nicht von selbst. Bis dahin läuft eine alte Installation unverändert weiter. In Codex (0.177.1, lokales Verzeichnis) verschwindet das alte Plugin ohne Meldung aus der Liste. ChatGPT Desktop und die Claude App sind nicht nachgestellt. Den Eintrag `renames` nicht wieder entfernen: Er gilt für jeden, der später aktualisiert.
 
 ## Was sich für einen Abo-Lauf und für Demos ändert
 

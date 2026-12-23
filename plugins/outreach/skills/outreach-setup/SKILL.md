@@ -181,18 +181,14 @@ Frühere Installationen per `npx skills add` liegen als Kopien z. B. in `~/.clau
 `~/.agents/skills/`, `~/.codex/skills/` oder im Projektordner unter `.claude/skills/`. Sie laden
 zusätzlich zum Plugin und sind oft veraltet.
 
-**Altzugang zuerst klären:** Bei reinem BYOK, ungeklärtem Workspace-Zugang, Kursweg ohne Konto oder fehlendem Rückweg benötigte Kopien und bisherige Pakete behalten. In diesen Fällen keine Entfernung empfehlen. Ein Update ist kein Tarifwechsel. Für das bisherige Beschaffungspaket erst bei bestätigtem Paketwechsel, geprüftem Workspace, gesichertem Rückweg und nachgewiesenem Ersatz nach ausdrücklichem Ja aufräumen.
-
 1. Suche Ordner mit den Namen `outreach-*`, `datenbeschaffung*`, `weg-*`, `listen-qualitaet`,
    `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall` sowie weitere nachweisliche Kopien des alten Pakets.
 2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
    Ordner, die solche Skills enthalten, nie anfassen. Die konkreten Pfade zeigen und nachfragen.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
-4. Vom früheren Plugin `datenbeschaffung` gibt es nur noch einen Wegweiser, seine Aufgaben trägt `outreach-data` im Plugin
-   `outreach`. Ist es noch installiert (Claude Code: `/plugin` → „Installed“; Claude App: Customize →
-   Plugins), zuerst die Version ansehen. Ab 0.8.0 ist es nur der Hinweis: Entfernen anbieten
-   (Claude Code: `/plugin uninstall datenbeschaffung@outreach-plugins`). Davor enthält es noch die alten Wege:
-   den Altzugang wie oben prüfen und sagen, dass sie mit dem nächsten Update wegfallen. Nur nach Bestätigung.
+4. Das frühere Plugin `datenbeschaffung` gibt es nicht mehr, seine Aufgaben trägt `outreach-data` im Plugin
+   `outreach`. Claude Code stellt beim Aktualisieren des Marketplace selbst um. Steht es in Codex noch da:
+   `codex plugin remove datenbeschaffung@outreach-plugins`, in der Claude App unter Customize → Plugins. Nur nach Bestätigung.
 
 In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schritt.
 

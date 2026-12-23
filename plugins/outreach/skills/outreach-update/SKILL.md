@@ -28,17 +28,14 @@ Claude Code holt neue Versionen fremder Marketplaces nicht von selbst: Auto-Upda
 Marketplaces von Drittanbietern standardmäßig aus. Wer eine ältere Version hat, aktualisiert einmal
 von Hand:
 
-**Altpaket:** Die Installation ersetzt keinen Zugriff im Workspace. Bei reinem BYOK, ungeklärtem Kursweg oder fehlendem Rückweg ein benötigtes Paket behalten. Keine Deinstallation oder Tarifumstellung aus einem Updateauftrag ableiten. Vor einer Entfernung den bestätigten Paketwechsel, Workspace-Zugang, Ersatz und gesicherten Rückweg prüfen.
-
 1. **Marketplace aktualisieren:** `/plugin marketplace update outreach-plugins` (im Terminal:
    `claude plugin marketplace update outreach-plugins`). Immer mit dem Namen `outreach-plugins`.
 2. **Plugin aktualisieren, falls nötig:** Zeigt `/plugin` → Reiter „Installed“ bei `outreach` noch die
    alte Version, dort „Update now“ wählen, oder im Terminal
    `claude plugin update outreach@outreach-plugins`. Ebenso `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Das frühere Plugin
-   datenbeschaffung ist nur noch ein Wegweiser: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`.
-   **Vor seinem Update warnen:** Bis 0.7.1 enthält es die alten Wege, ab 0.8.0 nicht mehr. Hat der Nutzer kein Konto
-   mit Credits und braucht er sie, dieses Plugin nicht aktualisieren. Ab 0.8.0 kann es weg
-   (`/plugin uninstall datenbeschaffung@outreach-plugins`), nur nach Bestätigung. Liegt ein Plugin nur in einem Projekt
+   datenbeschaffung gibt es nicht mehr: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`. Nach Schritt 1 stellt
+   Claude Code eine alte Installation selbst um. Seine alten Skills sind dann weg, das vor dem Update sagen.
+   Liegt ein Plugin nur in einem Projekt
    (Projekt-Scope), den Befehl in diesem Projekt mit `--scope project` ausführen.
 3. **Laden:** `/reload-plugins` oder eine neue Sitzung starten.
 4. **Auto-Update auf Wunsch einschalten:** `/plugin` → Reiter „Marketplaces“ → `outreach-plugins` → Auto-Update

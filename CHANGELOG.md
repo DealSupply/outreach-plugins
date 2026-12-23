@@ -50,21 +50,21 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 
 ## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
-**outreach 0.24.2, fulfillment 0.2.4, datenbeschaffung 0.8.0 (nur noch ein Wegweiser)**
+**outreach 0.24.2, fulfillment 0.2.4, datenbeschaffung entfällt**
 
 Baut auf outreach 0.23.1 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
 
 - Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
 - Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
 - Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
-- Die 23 Skills des Plugins `datenbeschaffung` samt Referenzen, Skripten und Tests sind entfernt. Unter dem Namen bleibt ein Skill, der zu `outreach-data` führt und nichts sucht oder kauft. Grund: Fehlt der Eintrag im Marketplace, lädt Claude auch installierte Kopien nicht mehr und zeigt nur einen Fehler. Neu zu installieren sind weiterhin nur `outreach` und `fulfillment`.
+- Das Plugin `datenbeschaffung` ist entfernt: 23 Skills, Referenzen, Skripte und Tests. Ein Eintrag `renames` im Marketplace stellt bestehende Installationen in Claude Code beim nächsten Aktualisieren auf `outreach` um.
 - `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
 - `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
 - `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
-- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen. Das README nennt nur noch den Wegweiser.
+- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen.
 - fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
 
-**Vor der Ablösung:** Beim Übergang mit beiden Paketen bleiben. Solange ein Konto noch das alte Paket benötigt oder Kursweg, Auswahl je Workspace und Rückweg offen sind, die Ablösung nicht ausliefern. Einzelheiten in `docs/abloesung-datenbeschaffung.md`.
+**Reihenfolge:** Erst outreach 0.23.1 veröffentlichen und die App umstellen, dann diesen Stand, am selben Tag. Einzelheiten in `docs/abloesung-datenbeschaffung.md`.
 
 **Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
 
