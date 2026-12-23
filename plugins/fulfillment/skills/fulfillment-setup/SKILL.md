@@ -19,8 +19,8 @@ Desktop / Codex oder ein anderes KI-Werkzeug. In einem Satz nennen; was je Umgeb
 
 - `list_campaigns` aufrufen (nur lesend).
   - **Antwort kommt:** Verbindung steht, Anzahl der Kampagnen nennen. Gibt es `list_workspaces` und
-    mehr als einen Workspace, sie kurz nennen (Name, Rolle); welcher gilt, fragt `fulfillment` beim
-    Liefern.
+    mehr als einen Workspace, sie kurz nennen (Name, Rolle); `list_campaigns`
+    zählt ohne `workspace` nur den Standard-Workspace. Vor einem echten Fall mit dem Nutzer klären, welcher gilt.
   - **Kein Outreach-Tool:** Die Verbindung ist optional. Für einen echten Fall anhand einer knappen Übersicht des Nutzers auswählen und den gesendeten Wortlaut samt aktueller Antwort erfragen. Keine automatische Speicherung.
 - Ein Schreibrecht für `bulk_set_lead_attributes` ist für Vorschauen unnötig. Nie testweise schreiben.
 

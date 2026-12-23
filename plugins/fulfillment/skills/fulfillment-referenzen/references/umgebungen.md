@@ -31,5 +31,7 @@ In einem Satz nennen, welche Umgebung erkannt wurde, und den passenden Weg wähl
 - **Keine Datei möglich:** die komplette Seite als ein HTML-Code-Block ausgeben, mit der Anweisung:
   „In eine leere Datei kopieren, als `index.html` speichern (Endung prüfen, nicht `.html.txt`), in
   einen eigenen Ordner legen und den Ordner auf app.netlify.com/drop ziehen.“
-- **Keine Outreach-Verbindung:** alles geht, nur der Link wird in der App von Hand am Lead
-  eingetragen (Feld `demo-url`).
+- **Keine Outreach-Verbindung:** Die Demo lässt sich trotzdem bauen. Den Link trägt der Nutzer in
+  der App von Hand am Lead ein, aber nur, wenn es das Feld `demo-url` dort schon gibt. Beim Bearbeiten eines
+  Leads lässt sich kein neues Feld anlegen. Es entsteht über einen CSV-Import oder die Outreach-Verbindung.
+  Bis dahin den Link in einer eigenen Liste notieren.

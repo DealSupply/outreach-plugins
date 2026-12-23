@@ -33,8 +33,7 @@ Netlify hat einen offiziellen Connector (MCP-Server `https://netlify-mcp.netlify
 - **Claude Code:** `claude mcp add --transport http netlify https://netlify-mcp.netlify.app/mcp`,
   danach `/mcp` zum Anmelden.
 
-Damit kann die KI ein Projekt anlegen und die Dateien direkt veröffentlichen. Vor dem Veröffentlichen
-den Projektnamen nach dem Schema unten setzen und dem Nutzer zeigen, was veröffentlicht wird.
+Damit kann die KI ein Projekt anlegen und die Dateien direkt veröffentlichen. Vor dem Veröffentlichen Erst nach seinem Ja zu genau dieser Vorschau veröffentlichen, auch bei jeder Aktualisierung.
 Ob der Connector in claude.ai Dateien ohne lokalen Ordner hochladen kann, beim ersten Mal prüfen;
 klappt es nicht, Netlify Drop nehmen.
 
@@ -47,7 +46,7 @@ npx netlify-cli deploy --create-site <projektname> --dir <ordner> --prod
 npx netlify-cli deploy --dir <ordner> --prod --site <projektname>
 ```
 
-Die Befehle vor dem Ausführen nennen. Melden die Optionen einen Fehler (Versionen ändern sich),
+Die Befehle vor dem Ausführen nennen. Melden die Optionen einen Fehler (Versionen ändern sich), `--prod` stellt die Seite sofort öffentlich ins Netz. Deshalb Ordner, Adresse und mögliche Kosten zeigen und erst nach einem Ja ausführen.
 `npx netlify-cli deploy --help` lesen und anpassen, nicht raten.
 
 ## Pflicht in jeder Demo
@@ -76,5 +75,5 @@ weglassen, das Meta-Tag reicht für eine HTML-Demo. Listen (CSV) nie über Netli
 ## Aufräumen
 
 Demos ohne Auftrag nach spätestens 30 Tagen löschen (Netlify: Project configuration → Delete
-project). Der Nutzer führt eine kurze Liste (Lead, Adresse, Datum); `demo-ausliefern` erinnert daran.
+project). Der Nutzer führt eine kurze Liste (Lead, Adresse, Datum); `demo-ausliefern` nennt beim Veröffentlichen den Löschtermin, erinnert später aber nicht und löscht nichts von selbst.
 Bei Auftrag die Demo nicht weiterverwenden, sondern das echte Projekt neu aufsetzen.

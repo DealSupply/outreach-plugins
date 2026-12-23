@@ -1,7 +1,7 @@
 # Webseiten-Bauplan für Demos
 
-> Referenz zu `demo-webseite` (auch genutzt von `demo-seo` und `demo-anzeigen` als Hülle für die
-> Darstellung). Erfahrungswerte aus über 60 gebauten Demo-Seiten: was Interessenten überzeugt und
+> Referenz zu `demo-webseite` (auch genutzt von `demo-seo`, `demo-anzeigen`, `demo-leadliste` und `demo-kampagne`
+> als Hülle für die Darstellung). Erfahrungswerte aus über 60 gebauten Demo-Seiten: was Interessenten überzeugt und
 > welche Korrekturen am häufigsten nötig waren.
 
 ## 1. Steckbrief: erst sammeln, dann bauen

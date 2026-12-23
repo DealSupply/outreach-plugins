@@ -19,9 +19,9 @@ Fünf bis zehn Minuten eigener Arbeit pro Interessent sind ein Ziel, keine starr
 | Sichtbarkeit in KI-Suchmaschinen: was ChatGPT & Co. davon abhält, die Firma zu nennen, plus fertige `llms.txt` | `demo-seo` | 10–15 Min. | keine | keine Messung echter KI-Antworten, nur die Voraussetzungen |
 | 3 fertige Werbeanzeigen (Meta oder Google) mit Texten und Bildideen | `demo-anzeigen` | 15–20 Min. | keine; Bildgenerierung optional mit Freigabe | keine Schaltung, kein Werbekonto |
 | Fertige Stellenanzeige / Recruiting-Anzeige | `demo-anzeigen` | 15 Min. | keine | Gehaltsangaben nur vom Lead |
-| Geprüfte Auswahl passender Firmen mit Begründung, Anzahl nur nach tatsächlichem Ergebnis | `demo-leadliste` | 20–30 Min. | Scraping-Kosten im Konto des Nutzers (harter Deckel 2 $) | nur Firmendaten, keine Privatpersonen |
+| Geprüfte Auswahl passender Firmen mit Begründung, Anzahl nur nach tatsächlichem Ergebnis | `demo-leadliste` | 20–30 Min. | keine, solange vorhandene Firmendaten oder die kostenlose Firmensuche reichen. Bezahlte Beschaffung nur als eigener Auftrag nach einem Ja: höchstens 50 Treffer, externe Kosten zusammen höchstens 2 $. DealSupply-Credits nur mit eigenem, bestätigtem Angebot | nur Firmendaten, keine Privatpersonen |
 | Fertige Akquise-Kampagne: Zielgruppe, Offer, Mail-Sequenz, 3 personalisierte Beispiel-Mails | `demo-kampagne` | 25–30 Min. | keine (optional Leadliste) | nichts wird versendet |
-| 30-Tage-Content-Plan (Social Media, Blog) | `demo-anzeigen` (Abschnitt Content-Plan) | 15 Min. | keine | Themen nur aus belegten Leistungen |
+| 30-Tage-Content-Plan (Social Media, 12 Beiträge) | `demo-anzeigen` (Abschnitt Content-Plan) | 15 Min. | keine | Themen nur aus belegten Leistungen |
 | Hochformatmotiv oder statisches Anzeigenbild | `demo-creative` | nach Material | lokal oder gesondert beauftragt | Konzept und fertige Bilddatei unterscheiden |
 | Individuelle Erklärung mit eigener Aufnahme | `demo-video` | Schnitt und vollständige Wiedergabe | lokal mit vorhandenen Werkzeugen | Keine neue Aufnahme, MP4 ist nicht interaktiv |
 | Klickbare Prozessprobe | `demo-webseite` | abhängig von der Logik | lokal | nur synthetische Eingaben, keine echte Integration |
@@ -30,7 +30,7 @@ Fünf bis zehn Minuten eigener Arbeit pro Interessent sind ein Ziel, keine starr
 
 | Offer | Warum nicht | Was stattdessen |
 |---|---|---|
-| Neue persönliche Aufnahme ohne Ausgangsmaterial | Der Nutzer nimmt sich selbst auf. | Für eine vorhandene Aufnahme den Schnitt mit `demo-video` vorbereiten. |
+| Neue persönliche Aufnahme ohne Ausgangsmaterial | Der Nutzer nimmt sich selbst auf. | Mit `demo-video` nimmt er sich einmal selbst auf und nutzt die Aufnahme für mehrere Firmen. Eine vorhandene Aufnahme lässt sich dort schneiden. |
 | Passende Bewerber oder Lebensläufe (Shortlist) | nur mit eigenem Kandidatenpool des Nutzers (Recruiting), kein KI-Skill; Personendaten | ohne Pool: `demo-anzeigen` (Stellenanzeige oder Recruiting-Kampagne) |
 | Eingerichtetes Werbekonto / Tracking | braucht Zugang des Leads | `demo-anzeigen` mit Kampagnen-Struktur |
 | Förder-Einschätzung | Fachwissen und Haftung beim Nutzer | nur mit Angaben des Nutzers, nie als Zusage |
