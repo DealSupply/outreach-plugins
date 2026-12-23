@@ -24,14 +24,14 @@ Gibt es die Liste schon, beginne bei Schritt 6. Will der Nutzer nur einen Preis 
 
 **Vier Regeln gelten immer:**
 
-- **Keine Quelle, keine Liste.** Findet heute keine Quelle genau das Gesuchte, sag das zuerst, biete einen Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
+- **Keine Quelle, keine Liste.** Findet heute keine Quelle diese Art Firma, sag das zuerst, biete einen Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
 - **Kein bezahlter Schritt ohne Ja zu genau diesem Schritt.** „Mach mal“ ist kein Ja zu einem Betrag, den du nicht genannt hast.
 - **Erst proben, dann die Menge.** Sagt der Nutzer vorab „wenn es passt, mach weiter“, gilt das bis zum genannten Höchstbetrag.
 - **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“. Lücken bleiben leer, nichts wird erfunden.
 
 ## Schritt 0: Was dieses Konto kann
 
-Einmal je Gespräch: `ping`, `get_credit_balance` und deine Werkzeugliste. **Fehlen `ping` und alle anderen DealSupply-Werkzeuge,** fehlt nur die Verbindung: `outreach-setup` anbieten. Sonst gilt: Was in der Liste fehlt, ist für das Konto nicht freigeschaltet. Nicht versprechen, den Ersatz nehmen. Ein Feld, das ein Werkzeug nicht kennt, weglassen.
+Einmal je Gespräch: `ping`, `get_credit_balance` und deine Werkzeugliste. **Fehlen `ping` und alle anderen DealSupply-Werkzeuge,** fehlt nur die Verbindung: `outreach-setup` anbieten. Sonst gilt: Was in der Liste fehlt, ist für das Konto nicht freigeschaltet. Nicht versprechen. Ersatz: Tabelle. Ein Feld, das ein Werkzeug nicht kennt, weglassen.
 
 | Werkzeug | Dafür | Ersatz |
 |---|---|---|
@@ -86,7 +86,7 @@ Zuerst die Wege von „Leads finden“: feste Preise, Abgleich mit dem Bestand. 
 ## Schritt 3: Proben und vergleichen
 
 - Mit fünf Zeilen anfangen. Ist der bessere Weg offen, zwei Wege mit je 10 bis 25 Zeilen vergleichen.
-- **Je Firma an der Website entscheiden:** passt, teilweise, nein, nicht prüfbar. „Websites prüfen“ der Tabelle ist kostenlos, findet aber nur tote Websites. Ob der Betrieb noch offen ist und was er tut, steht auf der Startseite: mit dem Katalog lesen. Den Preis je Seite nennst du schon im ersten Angebot.
+- **Je Firma an der Website entscheiden:** passt, teilweise, nein, nicht prüfbar. „Websites prüfen“ der Tabelle ist kostenlos, findet aber nur tote Websites. Tätigkeit und Hinweise auf eine Schließung zeigt die Startseite: mit dem Katalog lesen. Den Preis je Seite nennst du schon im ersten Angebot.
 - Was schon im Bestand ist, zählt nicht als neu.
 - `find_companies` und Angebote der Kartensuche sind kostenlos. Eine Personensuche kann schon beim Zählen kosten: vorher `get_people_search` lesen und `search_cost.per_call` und `max_per_search` nennen.
 - Passt weniger als die Hälfte, Suchmerkmal oder Weg ändern, nicht mehr davon kaufen.
@@ -102,7 +102,7 @@ Sag dem Nutzer: „12 von 15 passen, 2 sind Ketten, 1 Website ist tot. Der Rest 
 | Datenkatalog | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
 - **Ein Ja im Chat genügt.**
-- Zahlen kommen aus dem Angebot. Nenne auch, was danach noch kostet.
+- Zahlen kommen aus dem Angebot. Nenne auch Folgekosten.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Sag das, bevor der Nutzer Ja sagt.
 - Nennt der Nutzer einen Rahmen, rechne mit und frag, bevor er überschritten wird.
@@ -152,7 +152,7 @@ Der teuerste Teil: eine Person je Firma und erst für Firmen, die passen.
 
 ## Schritt 8: Prüfen und übergeben
 
-**Vor jeder Anrufliste und bei kleinen Listen jede Firma prüfen** (Schritt 3), sonst 20 zufällige. Geschlossene und Unpassende (falsche Branche, Kette, anderer Ort) mit `remove_table_rows` herausnehmen und mit Grund nennen. Ein Verdacht steht nie unter den Empfohlenen, Ungeprüftes heißt „nicht geprüft“. 16 von 20 ist gut, darunter die Ursache beheben (`references/listenqualitaet.md`).
+**Vor jeder Anrufliste und bei kleinen Listen jede Firma prüfen** (Schritt 3), sonst 20 zufällige. Was belegt geschlossen ist oder das Ziel verfehlt, mit `remove_table_rows` herausnehmen und Grund nennen. Einträge des Nutzers nur nach Frage. Ein Verdacht steht nie unter den Empfohlenen, Ungeprüftes heißt „nicht geprüft“. 16 von 20 ist gut, darunter die Ursache beheben (`references/listenqualitaet.md`).
 
 **Will der Nutzer anrufen,** gib ihm die Anrufliste gleich als Datei (`export_table`, sonst `export_leads`).
 

@@ -47,6 +47,7 @@ Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit die
 | Telefon | Die Kartensuche bringt es meist mit. In einer Kampagne `quote_phone_search`, wenn es in deiner Werkzeugliste steht |
 | Ansprechpartner | Personensuche mit den Domains der Firmen (`outreach-personensuche`), oder die Recherche der Kampagne |
 | E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
+| Unpassende Firma herausnehmen | Geht hier nicht. Im Bericht mit Grund nennen, nie dafür `delete_leads` nehmen |
 | Datei oder Anrufliste | `export_leads` mit `list_id`. Leads mit `do_not_contact` nimmst du für eine Anrufliste heraus |
 
 Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst. Mit Datenkatalog geht mehr: nächster Abschnitt.

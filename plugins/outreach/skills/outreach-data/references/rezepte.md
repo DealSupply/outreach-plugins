@@ -81,7 +81,7 @@ Das sind Vorschläge für schwierige Zielgruppen, keine geprüften Trefferquoten
 
 ## Wege mit einer Messung vom 22.12.2026
 
-Je Weg wurde eine Liste mit 21 bis 26 Zeilen gebaut, das ist ein Hinweis und keine feste Quote. Beginne trotzdem mit fünf Zeilen und rechne dann hoch. Nennt `search_data_tools` eine Quelle nicht, ist sie für das Konto nicht offen: dann den Ersatzweg nehmen.
+Je Weg wurde eine Liste mit 21 bis 26 Zeilen gebaut, das ist ein Hinweis und keine feste Quote. Beginne trotzdem mit fünf Zeilen und rechne dann hoch. Nennt `search_data_tools` eine Quelle nicht, ist sie für das Konto nicht offen: dann dieselbe Art Firma über einen anderen Weg suchen. Gibt es keinen, absagen und fragen, bevor eine Liste entsteht.
 
 ### Firmen mit offener Stelle, über Bewerberportale
 
