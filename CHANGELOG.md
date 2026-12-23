@@ -17,6 +17,14 @@ Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 - **Kampagne:** Leere Kampagne mit `name` (ab MCP 4.107.0). Eine gekürzte `variants`-Liste löscht Varianten ohne Rückfrage. Gründe für „passt nicht“ mit Semikolon oder Zeile trennen.
 - **Einrichtung:** Fähigkeiten bis MCP 4.112.0, Knopf „Zugriff erlauben“. In Clients ohne Plugins (Cursor) löscht das Aufräumen keine Skill-Ordner mehr, denn sie sind dort die Installation. Bei offener Zahlung keinen Plankauf vorschlagen.
 - **Live-Ansicht:** Texte wie in der App („Guthaben reichte nicht“, „beim KI-Anbieter gestoppt“). `/outreach-status` sagt, dass es nur den Standard-Workspace zeigt.
+- **Zweite Ansprache vermeiden:** Kommt ein Lead in eine Kampagne zurück, gilt seine alte Freigabe wieder. Der Export mit `scope="approved"` nimmt schon exportierte Leads jedes Mal mit, für eine Folgeliste `approved_new` nehmen. Wer eine Freigabe zurücknimmt oder die Mail neu schreiben lässt, macht einen exportierten Lead wieder zu einem neuen.
+- **Fehlende Texte:** Hat eine Variable in der Mail keinen Wert, steht im Export wörtlich `[NOT GENERATED]`. Vor dem Export prüfen.
+- **Abgelehnte Mails** schreibt jeder Lauf mit der Stufe `email` neu und berechnet sie. Der Skill sagt das vor der Zustimmung.
+- **Power-ups abschalten:** `set_power_up` gilt je Stufe. Ohne `stage` bleibt die Adressprüfung der Qualifizierung an und kostet weiter.
+- **Fremde Adresse:** Gehört die Adresse eines Leads laut Recherche einer anderen Firma, tragen `lead-agent` und `outreach-research` sie unter `foreignAddresses` ein. Erst das sperrt Mail und Übertragung.
+- **Gesperrte Firmen:** Vor der Übernahme aus Maps-Suche, Personensuche und ähnlichen Firmen die Domains mit `check_leads_exist` prüfen. Eine Sperre kommt auch in Close nicht immer an: vor einem Anruf zählt der Kontaktstatus in DealSupply.
+- **A/B-Test:** Bei zwei Varianten braucht jede rund 2.550 Mails, vorher nennt die App keinen Gewinner.
+- **Routing:** Der Prompt kommt aus `get_copy_rules(parts=["routing"])`, auch auf Englisch. Für den Einbau in eine bestehende Kampagne reicht eine gezielte Änderung.
 
 ## In Vorbereitung: datenbeschaffung 0.7.1, fulfillment 0.2.3 (Sperren, Kosten und Zustimmung)
 
