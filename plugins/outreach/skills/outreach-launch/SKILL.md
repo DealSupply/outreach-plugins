@@ -59,6 +59,8 @@ Käufe und Abos (Domains, Zapmail, Instantly) entscheidet und bezahlt der Kunde.
    Abgleich mit Instantly in DealSupply zu `do_not_contact`, Beschwerden trägst du auf Ansage des Nutzers selbst ein; einen Lead nur aus der Kampagne zu nehmen reicht nicht. `do_not_contact` nie
    zurücksetzen. **Eine laufende Sequenz in Instantly stoppt der Status nicht:** Den Kontakt zuerst dort stoppen oder
    entfernen, dann hier sperren (Phase 6).
+   Die Sperre gilt für genau diesen Lead und seine zweite Person. Weitere Leads derselben Firma einzeln sperren, sonst
+   werden sie weiter angeschrieben.
 6. **Nichts behaupten, was nicht passiert ist.** Weder Versand noch Zustellung noch Antworten aus
    DealSupply ableiten, solange der Nutzer oder der Kontaktstatus es nicht belegt.
 7. **Was nach Instantly geht, nur nach Vorschau und Ja.** Die Werkzeuge mit einem Bestätigungsschritt
@@ -86,6 +88,7 @@ Käufe und Abos (Domains, Zapmail, Instantly) entscheidet und bezahlt der Kunde.
       geänderter Aufruf braucht eine neue. `outcome: unknown`: nie wiederholen, erst den Stand lesen und es
       dem Nutzer sagen. `confirmation_expired`, `connection_changed`, `confirmation_not_found`: es wurde nichts
       gesendet, neue Vorschau.
+      `rate_limited` oder `integration_unavailable`: Auch hier ging nichts hinaus, dieselbe `confirmation_id` gilt aber weiter.
    Wo ein eigenes Werkzeug den Wunsch abdeckt (`set_close_sync`, die Werkzeuge der Kampagne in Phase 2), geht
    es über das Werkzeug, nicht über den Tunnel.
 
@@ -106,7 +109,7 @@ Nicht erst nach der Übertragung prüfen. Diese Schranke gilt vor der ersten ver
 1. Workspace und Zielkampagne zuordnen. Mit `campaign_part_edit` den Stand über `get_campaign_part(campaign_id, part="state")` lesen, sonst die App nutzen. Aktuelle Sequenz und Varianten prüfen. Wenn `instantly_status` und das passende Werkzeug verfügbar sind, `get_instantly_status(campaign_id)` verwenden. Die Daten unter `instantly` sind der gespeicherte Stand. Für Verknüpfung und Mapping das Merkmal `instantly_link`, für Mailtransfer, Auto-Push und Lead-Push `instantly_transfer` aus `ping.features` und das jeweils verfügbare Werkzeug prüfen. Bei unklarer Verbindung, aktivem Job, offener Einrichtung oder unklarem Versandstatus stoppen. Ohne Werkzeug den Stand in der App klären. Eine scheinbar fehlende Verbindung nie durch einen direkten API-Schreibaufruf umgehen.
 2. **Stichprobe vor Übertragung:** Die ersten 40 Einstiege der aktuellen Fassung im Prüfmodus ansehen. Bei weniger Empfängern alle prüfen und kleine Basis nennen. Die zehn regulären Reviewfälle sind kein Ersatz. Bei mehr als acht Mängeln unter 40 oder einem systematischen Fehler den Start zurückstellen und eine Korrektur empfehlen. Fehlerhafte Einzelmails ausschließen. Keine Freigabe, Ablehnung oder Neugenerierung zur Probe. Schon erledigte Prüfungen nur für identische Auswahl, unveränderten Text und gleiches Ziel übernehmen.
 3. Postfächer, Absender, Signatur, Zustellbarkeit, Sperren, Zeitplan und Limits nach `references/launch-und-optimierung.md` prüfen. Fehlende Zuordnungen erst **nach** der Sequenzübertragung prüfen, wenn die Zielsequenz vorher noch nicht existiert. Bei einer bereits aktiven Zielkampagne Änderungen an der Sequenz vorab auf Folgen für vorhandene Empfänger prüfen. Vor einem Lead-Push müssen alle Pflichtfelder zugeordnet sein. Ohne Beleg keine Startfreigabe empfehlen.
-4. `list_leads` mit `campaign_status="approved", fit_level="", research_status="", contact_status="all"` und den wartenden Gesamtbestand prüfen. Bei eingeschalteter Automatik kann die nächste Freigabe, mit „Nur zustellbare Adressen“ auch eine Adressprüfung, **alle wartenden Freigaben** übertragen, nicht nur den aktuellen Lead. Ohne Zustimmung zum vollständigen Umfang nichts auslösen. Eine in Instantly laufende Kampagne kann direkt senden. Die normale Prüfung endet hier mit einem Befund.
+4. Den wartenden Gesamtbestand aus `get_instantly_status` nennen (`pushable_lead_count`, eine Obergrenze). Die Leads dazu zeigt `list_leads` mit `campaign_status="approved", fit_level="", research_status="", contact_status="not_contacted", limit=200`; `total` nennt die ganze Zahl, weitere Seiten kommen mit `offset`. Mit `contact_status="all"` zählen auch schon übertragene und angeschriebene Leads mit. Bei eingeschalteter Automatik kann die nächste Freigabe, mit „Nur zustellbare Adressen“ auch eine Adressprüfung, **alle wartenden Freigaben** übertragen, nicht nur den aktuellen Lead. Ohne Zustimmung zum vollständigen Umfang nichts auslösen. Eine in Instantly laufende Kampagne kann direkt senden. Die normale Prüfung endet hier mit einem Befund.
 
 ### Gesondert beauftragte Übergabe
 
@@ -121,7 +124,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    (`mails_in_instantly`) und ob Instantly einen älteren Text hält als DealSupply
    (`instantly_outdated`: dann fehlt noch die Übertragung der Änderungen). Mit `instantly_status` in
    `ping.features` liest `get_instantly_status(campaign_id)` den ganzen Stand des Reiters Versand (Schritt 3a).
-2. Freigegebene Leads prüfen: `list_leads` mit `campaign_status="approved", fit_level="", research_status="", contact_status="all"`. Fehlt der Review noch,
+2. Freigegebene Leads prüfen: `list_leads` mit `campaign_status="approved", fit_level="", research_status="", contact_status="not_contacted", limit=200` (ohne `limit` kommen nur 10 Leads, `total` nennt alle). Fehlt der Review noch,
    zuerst `outreach-verify`. Ab MCP 4.32.0 nennt `list_lead_views(place="review", campaign_id,
    with_counts=true)` die Zahlen der Review-Reiter der App in einem Aufruf (offen, freigegeben,
    exportiert, abgelehnt), ohne die Leads zu laden.
@@ -144,6 +147,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    Freigabe. Dann nichts freigeben und nichts übertragen, sondern den Nutzer die Verknüpfung im Reiter „Versand“ prüfen lassen.
    Die Automatik lässt sich in diesem Zustand nicht abschalten, auch nicht über `set_instantly_auto_push`
    (`campaign_not_linked`): Der Nutzer testet die Verknüpfung dort neu oder löst sie, das Lösen beendet auch die Automatik.
+   `unlink_instantly_campaign` antwortet hier `unchanged` und löst nichts. Das heißt nicht, dass keine Verknüpfung besteht.
 
    **3b. Verknüpfen oder anlegen.**
    - Bestehende Instantly-Kampagne (`instantly_link`): `list_instantly_campaigns(campaign_id, search?)` fragt
@@ -164,6 +168,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
      gehen Zuordnungen, Automatik und der Stand der Mails verloren und kommen beim neuen Verknüpfen nicht zurück;
      Trichter, Quoten und Tests bekommen nichts Neues. Der Filter „Nur zustellbare Adressen“ bleibt dagegen, wie er war. Schon übertragene Leads gehen in eine neue
      Instantly-Kampagne nicht von selbst mit. `transfer_busy`, solange Leads übertragen werden.
+     Nutzt der Workspace noch die Instantly-Verbindung des Inhabers, kann danach nur der Inhaber wieder verknüpfen. Das vorher sagen.
    - `setup_open`: Die Einrichtung der Kampagne ist noch offen; erst freigeben (`outreach-campaign`).
 
    **3c. Variablen zuordnen (`instantly_link`).** `get_instantly_variables(campaign_id)` liest die Platzhalter
@@ -186,7 +191,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    schon in der Instantly-Kampagne sind. **Ist eine Mail dazugekommen,** aktiviert Instantly laut seiner Doku auch Leads wieder,
    die mit der Sequenz schon fertig sind, auch lange nach der letzten Mail. Ausgenommen sind dort Leads, die geantwortet haben, als interessiert
    markiert sind oder wegen einer Antwort der Firma fertig sind. Ob Abgemeldete und Bounces ausgenommen sind, ist nicht belegt: dazusagen.
-   Die Zahl aus `leads_in_instantly` als Obergrenze nennen und eigens fragen, ob diese Leads sie bekommen sollen: Sie zählt alle je übertragenen Leads der Kampagne, auch wieder entfernte und die einer früher verknüpften Instantly-Kampagne. **Bringen die Mails neue Platzhalter mit,**
+   Die Zahl aus `leads_in_instantly` nennen und eigens fragen, ob diese Leads sie bekommen sollen. Sie zeigt nur, was DealSupply übertragen hat, und kann in beide Richtungen danebenliegen: Zweite Personen und Leads, die jemand direkt in Instantly hochgeladen hat, fehlen, bekommen die neuen Texte aber auch. Wieder entfernte Leads und die einer früher verknüpften Instantly-Kampagne zählen mit. **Bringen die Mails neue Platzhalter mit,**
    gelten die Texte sofort, die Werte für Leads in Instantly folgen erst nach und nach, für fertige Leads gar nicht: Die Kampagne
    vorher vom Nutzer in Instantly pausieren lassen, sonst gehen Mails mit Lücken hinaus. Nach dem Ja mit `confirm=true`. Hält Instantly Mails, die diese
    Kampagne nicht geschrieben hat oder die dort geändert wurden, kommt eine zweite Vorschau mit `differences`
@@ -194,6 +199,8 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    Mail 1 (`first_step_subject_missing`), bei einem Platzhalter, den Instantly selbst belegt
    (`placeholder_collision`), bei einer Lücke in den Buchstaben der Varianten und ohne Mails (`no_sequence`):
    die Ursache in der Kampagne beheben (`outreach-kampagne-aendern`), dann erneut.
+   Bei `not_confirmed` oder `not_recorded` können die neuen Texte schon in Instantly stehen, obwohl der Aufruf scheitert.
+   Nie als „nichts passiert“ melden, sondern zuerst die Mails in Instantly ansehen lassen.
 
    **3e. Vorschau eines Leads.** Mit `lead_mails` zeigt `get_lead_mails(campaign_id, lead_id)` die aktuelle Fassung wie im Export. Fehlende Werte und den Stand in Instantly beachten; einen leer gespeicherten Text nennt `missing` nicht, die Lücke steht nur im Text der Mail. Weder eine Freigabe zur Probe noch den Abruf als Nachweis einer versandten Fassung verwenden.
 
@@ -211,6 +218,8 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    `job_ids`, `already_running` oder `nothing_to_transfer`; zweite Personen je Firma folgen nach eigenem Plan
    (`second_people`). Was angekommen ist und warum nicht, zeigt danach `get_instantly_status` unter
    `instantly.last_push_outcome`. Bei unklarer Antwort zuerst die Aufträge mit `get_job_status` prüfen, niemals blind erneut pushen.
+   Soll ein Lead doch nicht hinaus und wartet seine Übertragung noch, hält ihn eine zurückgenommene Freigabe auf
+   (`reset_lead_approval`, wenn `ping.features` `approval_reset` nennt). Was schon in Instantly liegt, bleibt dort.
 
    **3g. Automatisch übertragen (`instantly_transfer`).** `set_instantly_auto_push(campaign_id, enabled,
    only_deliverable?)` nie von sich aus einschalten, nur auf ausdrücklichen Wunsch. Ist es an, geht jeder
@@ -219,8 +228,13 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    Ja mit `confirm=true`. Es überträgt im Moment nichts; die nächste Freigabe (mit „Nur zustellbare Adressen“ auch eine Adressprüfung, die eine Adresse bestätigt) stößt einen Lauf über alle
    wartenden geeigneten Leads an. Bei `blocked_by` oder unklarem Umfang stoppen. Abschalten und `only_deliverable` gelten sofort.
    Abschalten holt nichts zurück; schon eingeplante Übertragungen und geplante zweite Personen gehen weiter hinaus. Filter separat vor der Aktivierung setzen und die Vorschau danach neu lesen.
+   Hat Instantly beim letzten Mal wegen seines Lead-Limits abgelehnt, setzt die Automatik aus, obwohl der Schalter an bleibt.
+   Sie läuft erst wieder, wenn danach eine Übertragung von Hand durchgeht.
    **`only_deliverable=false` bei eingeschalteter Automatik** gibt alle bisher zurückgehaltenen Adressen frei, auch
    ungeprüfte: Die nächste Freigabe überträgt sie mit. Das Werkzeug fragt nicht nach. Vorher die Zahl nennen und ein eigenes Ja holen.
+   Die Zahl steht nicht in der Vorschau: Solange der Filter an ist, meldet `unchecked_addresses` dort 0. Die ungeprüften nennt
+   `quote_address_check` unter `unchecked.pushable`. Unsichere Adressen fehlen darin; die zuletzt zurückgehaltenen stehen in
+   `last_push_outcome`.
 
    **3h. Ohne die Fähigkeiten** (älterer Server oder Name fehlt in `features`): Im Reiter „Versand“ der
    Kampagne die Instantly-Kampagne verknüpfen oder anlegen, die Sequenz übertragen, die Variablen-Zuordnung
@@ -254,6 +268,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
      bleiben freigegeben in der App, bis eine Prüfung sie als zustellbar bestätigt. Unsichere bleiben liegen, bis der Lead eine
      andere Versandadresse hat oder die Einstellung aus ist; „Adressen prüfen“ überspringt sie 90 Tage lang.
      Der CSV-Export bleibt davon unberührt.
+     Auch „zustellbar“ gilt nur 90 Tage. Danach zählt die Adresse wieder als ungeprüft und bleibt bis zu einer neuen Prüfung liegen.
    - Mit Auto-Push fragt niemand nach: Freigaben werden gesammelt und kurz darauf übertragen. Über den MCP nennt
      `approve_lead_variables` dann `instantly.unchecked_addresses` und `instantly.only_deliverable`
      (`outreach-verify`); eine Zahl über 0 dem Nutzer vor weiteren Freigaben sagen.
@@ -329,13 +344,14 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
     eine abweichende Versandadresse aus der Recherche. Danach immer `unmatched_emails` lesen: Was dort steht, ist **nicht
     gesperrt**, auch wenn der Aufruf `success` meldet. Den Lead mit `search_leads(filter={"v":1,"search":"<Adresse>"})` suchen (ab MCP 4.32.0; `query` findet die Versandadresse nicht) und mit
     `lead_ids` wiederholen.
+    Die Liste nennt höchstens 50 Adressen, `unmatched` die ganze Zahl. Ist sie größer als 50, in kleineren Paketen aufrufen.
   - **`source` immer mitgeben** (woher der Kontakt stammt): Ohne Angabe überschreibt der Server die bisherige Herkunft mit
     „mcp“. Leads aus Instantly nicht von Hand auf `contacted` setzen, sondern `sync_instantly` aufrufen. Sonst fällt der
     Schutz weg, der einen nie abgeglichenen Lead vor dem Zurücksetzen bewahrt.
 - Neue Ansprache versendeter Leads ohne Reaktion (etwa über eine neue Domain): In DealSupply fragt der
   KI-Lauf beim Start, ob sie neu bearbeitet werden sollen. Per MCP entweder direkt
   `start_lead_run(reset_contacted=true)` (vorher `quote_lead_run(reset_contacted=true)` für den Preis; in beiden die Leads als
-  `lead_ids` oder mit `contact_status="all"` wählen, sonst fehlen die kontaktierten)
+  `lead_ids` wählen; ein Filter nur mit `contact_status="all"` findet Leads mit schon geschriebener Mail nicht)
   oder erst `mark_leads_contacted(status="not_contacted", confirm_reset=true)`, dann `start_lead_run`;
   beides nur nach ausdrücklicher Zustimmung des Nutzers. Der Server setzt auf beiden Wegen nur
   kontaktierte Leads ohne Reaktion und mit beendeter Instantly-Sequenz zurück; `mark_leads_contacted`
@@ -344,6 +360,10 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
   hält DealSupply ihn zurück. **Vor dem Lauf klären,** dass eine andere Instantly-Kampagne verknüpft ist: Recherche und
   Mail werden neu berechnet, und ohne neue Verknüpfung kostet der Lauf, ohne dass die Leads hinausgehen
   (`blocked_same_campaign_count` in `get_instantly_status`, sichtbar erst nach der neuen Freigabe).
+  **Nur von Hand als kontaktiert markiert (etwa nach dem Versand per Datei):** Solche Leads behalten beim Zurücksetzen ihre
+  alte Freigabe. Der Lauf kann dann Recherche kosten, schreibt ihre Mail aber nicht neu, und die nächste Übertragung schickt
+  die alte Mail, bei eingeschalteter Automatik schon nach der nächsten Freigabe. Deshalb vor dem Zurücksetzen die Freigabe mit
+  `reset_lead_approval(campaign_id, lead_ids)` zurücknehmen und im Angebot und im Lauf `regenerate_emails=true` mitgeben.
 - Hochgeladene, noch nicht angeschriebene Leads in eine andere Kampagne holen (etwa eine Sie-Fassung):
   erst in Instantly löschen, dann `mark_leads_contacted(status="not_contacted", confirm_reset=true)`.
   Ab MCP 4.23.0 (`ping`) setzt der Aufruf sie nicht selbst zurück, sondern startet einen Job und nennt
@@ -363,6 +383,7 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
   eigenen Satz und zählt die unbekannten Adressen: dem Nutzer so weitergeben und nicht wiederholen,
   bevor er die fremden Adressen in Instantly geklärt hat. Einzeln lassen sich solche Leads auch in der
   App nicht zurücksetzen.
+  Zurückgesetzte Leads haben keine Freigabe mehr. Sie gehen erst nach einer neuen Freigabe wieder hinaus.
 - Die nächste Liste entsteht, während die Kampagne läuft (`datenbeschaffung`); der Bestandsabgleich
   dort berücksichtigt den Kontaktstatus.
 

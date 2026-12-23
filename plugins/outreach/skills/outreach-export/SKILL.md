@@ -50,6 +50,8 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
      Datei, und `list_leads` mit `filter` oder `view_id` blendet sie nicht aus. Für den Zweck `sending` deshalb immer
      `contact_status="not_contacted"` an `list_leads` mitgeben und vom Nutzer genannte IDs vorher prüfen.
      Kontaktierte nur auf ausdrücklichen Wunsch.
+     `count_leads` kennt `contact_status` nicht und zählt Kontaktierte mit. Für dieselbe Zahl die Bedingung
+     `{"field":"contact.status","op":"in","values":["not_contacted"]}` in den Filter aufnehmen.
 4. **Erst zählen:** `export_campaign_leads(campaign_id, purpose, scope, dry_run=true)`. Dem Nutzer kurz nennen:
    `leads` in der Datei, was mit welchem Grund fehlt (`excluded`: `not_approved`, `do_not_contact`, `contacted`,
    `no_address`, `foreign_address`, `not_qualified`, `invalid_address`) und was markiert ist (`flagged`).
@@ -61,6 +63,7 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
    als nicht angeschrieben, und eine spätere Übertragung nach Instantly nimmt sie mit. Nach dem Versand anbieten, sie mit
    `mark_leads_contacted(lead_ids=[…], status="contacted", source="<Werkzeug, Kampagne>")` zu markieren.
 6. **Starten:** Nur für den beauftragten Export im geprüften Workspace. Schon beim Probelauf dieselben `lead_ids`, Spalten, Format und Optionen verwenden. Bei Änderungen neu zählen, bei abweichendem Umfang erst klären. Dann derselbe Aufruf ohne `dry_run`. Die Antwort trägt `export_id` und `download_url`.
+   Kommt `status: empty`, passt kein Lead. Dann gibt es weder Datei noch Link.
 7. **Warten:** `get_lead_export(export_id)` alle paar Sekunden, bis `status` = `ready`
    (`failed`: `error` nennen; `expired`: neuen Export anbieten). Bei mehreren Dateien je Teil den Stand berichten, fertige Teile nicht erneut erstellen.
 8. **Ausliefern:**
@@ -91,6 +94,7 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
   `phone_number_e164` und `phone_type` (`mobile`, `landline`, `service`, `unchecked` = nicht geprüft), dazu
   `profile_phone_types` zu den Nummern aus `profile_phones`. Für das Nachtelefonieren hilft das beim Sortieren;
   gesucht wird dabei keine Nummer.
+  Die Kürzel stehen in der CSV. Excel zeigt dafür deutsche Wörter.
 - Höchstens 25.000 Leads je Datei (`too_large`): Umfang eingrenzen oder in Auswahlen teilen.
 - Wie viele Leads in welchem Review-Reiter stehen (offen, freigegeben, exportiert, abgelehnt), nennt ab MCP 4.32.0
   `list_lead_views(place="review", campaign_id, with_counts=true)` in einem Aufruf; `dry_run` bleibt die Zahl, die
@@ -100,3 +104,5 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
   `second_person_email`, `_first_name`, `_last_name`, `_role` und `_status`. `rows_per_person=true` (nur CSV)
   gibt Person 2 eine eigene Zeile; für Instantly fragen, ob der Nutzer das will (jede Person ein eigener
   Kontakt), sonst bleibt eine Zeile je Firma.
+  Eine Datei kennt weder den Abstand von einem Tag zwischen beiden Personen noch den Stopp der Firma nach einer Antwort. Beides
+  muss der Nutzer im Versandwerkzeug selbst einrichten.

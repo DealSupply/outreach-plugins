@@ -164,4 +164,4 @@ Diese Schritte gehören nicht zum Pflichtprogramm, ersparen aber Ärger:
 
 ## Das Wichtigste
 
-Fünf Domains, zehn Postfächer, drei DNS-Einträge, 14 Tage Geduld und ein Health Score nahe 100. Wer diese vier Dinge macht, hat den Kanal. Wer eines davon überspringt, schreibt Mails, die niemand liest - und sucht den Fehler dann in der Copy.
+Fünf Domains, zehn Postfächer, drei DNS-Einträge, 14 Tage Geduld und ein Health Score nahe 100. Wer diese fünf Dinge macht, hat den Kanal. Wer eines davon überspringt, schreibt Mails, die niemand liest - und sucht den Fehler dann in der Copy.
