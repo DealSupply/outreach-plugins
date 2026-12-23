@@ -164,6 +164,7 @@ class Skill(unittest.TestCase):
 
     def test_adresse_braucht_urteil_und_person(self):
         self.assertIn('Nie Adressen raten', skill('outreach-data'))
+        self.assertIn('wenn der Nutzer das ausdrücklich will', skill('outreach-data'))
         for text in (ref('datenkatalog.md'), ref('listenqualitaet.md')):
             self.assertIn('bestaetigt', text)
             for urteil in ('andere_domain', 'unbestaetigt', 'ungeprueft', 'ungueltig'):

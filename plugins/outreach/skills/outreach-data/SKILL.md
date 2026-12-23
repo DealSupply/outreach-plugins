@@ -57,7 +57,7 @@ Eine geschenkte Liste für einen Interessenten baut `demo-leadliste` (Plugin ful
 | **prüfbar:** steht auf der Website oder im Profil | Leistung, Inhaberführung, eigene Marke, Follower | wird eine Spalte zum Aussortieren |
 | **nicht belegbar** | Größe kleiner Betriebe, Umsatz | vorher sagen, dass es offen bleibt |
 
-Sag in zwei Sätzen, wie du suchst und was offen bleibt. Suchbegriffe und Fehltreffer: `references/suchbegriffe.md`.
+Sag in zwei Sätzen, wie du suchst und was offen bleibt. Fehltreffer: `references/suchbegriffe.md`.
 
 ## Schritt 2: Den Weg wählen
 
@@ -130,7 +130,7 @@ Sag dem Nutzer: „12 von 15 passen, 2 sind Ketten, 1 Website ist tot. Der Rest 
 Lies vor der ersten Bearbeitung `references/tabellen.md`. Dort steht der Ablauf vom Angebot bis zum Start.
 
 - **Biete nur an, was im Angebot steht.**
-- **Andere Angabe,** etwa Follower: Quelle mit `search_data_tools` suchen, als Spalte anbieten.
+- **Andere Angabe,** etwa Follower: mit `search_data_tools` suchen, als Spalte anbieten.
 - **Was auf der Website steht,** trägst du mit `write_table_cells` ein, jeden Wert mit seiner Seite.
 - **Angeschriebene Leads dürfen ergänzt werden.** Kontaktstatus und Versandadresse bleiben, wie sie sind.
 
@@ -147,7 +147,7 @@ Der teuerste Teil: eine Person je Firma und erst für Firmen, die passen.
 
 - **Findet sich die Rolle nicht,** sag es und gib keine andere Person dafür aus.
 - **Nie Adressen raten.** Geprüft heißt: Das Postfach nimmt Mails an und gehört dieser Person bei dieser Firma. info@ bleibt eine Sammeladresse.
-- **Firma ohne gesuchte Person:** Eine geprüfte Adresse ihrer Website wird nur auf Wunsch Versandadresse. Nenne sie Geschäftsadresse.
+- **Firma ohne gesuchte Person:** Eine geprüfte Adresse ihrer Website wird Versandadresse nur, wenn der Nutzer das ausdrücklich will. Nenne sie Geschäftsadresse.
 - Vorhandene Adressen prüfen: in der Kampagne `quote_address_check`, sonst `references/datenkatalog.md`. Die Versandadresse wechselst du nur auf Wunsch (`switch_primary_email`).
 
 ## Schritt 8: Prüfen und übergeben
