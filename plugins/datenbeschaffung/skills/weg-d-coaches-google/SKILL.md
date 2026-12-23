@@ -118,9 +118,13 @@ Onepager ohne auslesbares Impressum gehen in den `kontaktseiten-fallback`.
 
 ```
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in impressum.json \
-  --quelle "apify:<serp-actor>+impressum <datum>" --land <de|at|ch> \
+  --quelle "apify:<serp-actor>+impressum <datum>" --land <de|at|ch> --keep email_status \
   --out leads-<nische>-<region>-<datum>.csv
 ```
+
+Vorher bei Zeilen mit `email_status` UNDELIVERABLE die Adresse in `impressum.json` leeren. Mit
+`--keep email_status` bleibt sichtbar, welche Adressen schon geprüft sind. Ohne die Spalte gehen unzustellbare Adressen
+unbemerkt in den Versand, und geprüfte Adressen werden noch einmal bezahlt geprüft.
 
 **Personalisierungs-Hebel:** Positionierung und Angebot in eigenen Worten (Bio, Headline,
 Caption) und die Reichweite (`../datenbeschaffung-referenzen/references/personalisierung.md`).

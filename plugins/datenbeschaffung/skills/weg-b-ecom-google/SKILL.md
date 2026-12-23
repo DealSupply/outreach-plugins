@@ -151,9 +151,13 @@ Kundenbewertung zitieren, Saisonalität. `kategorie` nur mit tatsächlich belegt
 
 ```
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in impressum.json \
-  --quelle "apify:<serp-actor>+impressum <datum>" --land <de|at|ch> \
+  --quelle "apify:<serp-actor>+impressum <datum>" --land <de|at|ch> --keep email_status \
   --out leads-<nische>-<region>-<datum>.csv
 ```
+
+Vorher bei Zeilen mit `email_status` UNDELIVERABLE die Adresse in `impressum.json` leeren. Mit
+`--keep email_status` bleibt sichtbar, welche Adressen schon geprüft sind. Ohne die Spalte gehen unzustellbare Adressen
+unbemerkt in den Versand, und geprüfte Adressen werden noch einmal bezahlt geprüft.
 
 ## Schritt 7 — Übergabe
 

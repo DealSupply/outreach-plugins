@@ -112,9 +112,13 @@ viele bekannte Firmen nur, und du bezahlst ihre Anreicherung noch einmal.
 
 ```
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in impressum.json \
-  --quelle "apify:<serp-actor>+impressum <datum>" --land <de|at|ch> \
+  --quelle "apify:<serp-actor>+impressum <datum>" --land <de|at|ch> --keep email_status \
   --out leads-<branche>-<region>-<datum>.csv
 ```
+
+Vorher bei Zeilen mit `email_status` UNDELIVERABLE die Adresse in `impressum.json` leeren. Mit
+`--keep email_status` bleibt sichtbar, welche Adressen schon geprüft sind. Ohne die Spalte gehen unzustellbare Adressen
+unbemerkt in den Versand, und geprüfte Adressen werden noch einmal bezahlt geprüft.
 
 **Personalisierungs-Hebel** (Kurshandbuch Kap. 4): Der Suchtreffer selbst trägt keinen. Funding,
 LinkedIn-Post, Tech-Stack und neue Einstellungen notiert der Nutzer je Lead von Hand oder mit der

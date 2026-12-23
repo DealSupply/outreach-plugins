@@ -51,14 +51,17 @@ Der Index kann Minuten alt sein — die Übergabe prüft gegen die Wahrheit:
 check_leads_exist(emails=[...], domains=[...])     # bis 1.000 Einträge je Call (E-Mails und Domains zusammen)
 ```
 
-Im selben Workspace wie der Index. E-Mails aller Zeilen mit Adresse und die Domains aller Zeilen
-ohne Adresse prüfen (ab MCP 4.0.0). Für eine Zeile ohne E-Mail ist ein Domain-Treffer mit
+Im selben Workspace wie der Index. E-Mails aller Zeilen mit Adresse und die Domains **aller**
+Zeilen prüfen (ab MCP 4.0.0), auch derer mit Adresse. Trägt eine Zeile eine neue Adresse einer gesperrten Firma,
+zeigt nur die Domain die Sperre. Ohne Website die Domain der Adresse nehmen, private Postfächer wie gmail.com
+ausgenommen. Bei Subdomains auch die Hauptdomain prüfen, `shop.firma.de` trifft einen Lead auf `firma.de` nicht. Für eine Zeile ohne E-Mail ist ein Domain-Treffer mit
 `match_kind: website_identity` derselbe Lead (wird nur verlinkt); `company_known` heißt „Firma
 bekannt“ (Warnung, kein Ausschluss). Liefert der Server kein `match_kind` (älterer Server,
 Teilstring-Vergleich), selbst nachprüfen: derselbe Lead nur, wenn der Host der `website` des
 Treffers (ohne `www.`) gleich der geprüften Domain ist.
 **Treffer mit `do_not_contact` vor dem Import aus der Liste nehmen.** Der Import erkennt gesperrte Leads nur an
-ihrer eigenen und ihrer Versandadresse. Bei einer weiteren Adresse oder der zweiten Person der Firma kann sonst
+ihrer eigenen und ihrer Versandadresse und an genau derselben Website. Fehlt die Website in der Zeile, ist es eine
+Subdomain oder ist es die zweite Person der Firma, kann sonst
 ein neuer Lead entstehen, der angeschrieben wird.
 Ergebnis dem Nutzer zeigen: „X neu, Y schon im Bestand (werden nur verlinkt), Z gesperrt (aus der Liste
 genommen).“
@@ -183,5 +186,5 @@ Zeilen mit Grund im Ergebnis). Läuft die App noch mit einem älteren Server (un
 Übergabe-CSV mit `build_csv.py --uebergabe email` bauen.
 Der Vorab-Abgleich entfällt dann — im Bericht ausdrücklich sagen, dass Duplikate erst der
 App-Import abfängt und `do_not_contact` NICHT vorab geprüft werden konnte.
-Der App-Import erkennt gesperrte Leads nur an ihrer eigenen und ihrer Versandadresse. Bekannte Abmeldungen
+Der App-Import erkennt gesperrte Leads nur an ihrer eigenen und ihrer Versandadresse und an genau derselben Website. Bekannte Abmeldungen
 deshalb vorher aus der Datei nehmen.

@@ -110,7 +110,10 @@ def read_table(path: str) -> tuple[list[str], list[dict]]:
     head = text.split("\n", 1)[0]
     delimiter = max(",;\t", key=lambda d: len(next(csv.reader([head], delimiter=d), [])))
     reader = csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)
-    return list(reader.fieldnames or []), list(reader)
+    fields, rows = list(reader.fieldnames or []), list(reader)
+    if not rows:
+        print(f"WARNUNG: {path} enthält keine Einträge. Ist es eine CSV mit Kopfzeile?", file=sys.stderr)
+    return fields, rows
 
 
 def spellings(address: str) -> set[str]:

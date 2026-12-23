@@ -93,8 +93,14 @@ Laufzeit: mehrere Minuten je 100 Places — alle 2–4 Minuten pollen.
 
 ```
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in maps.json \
-  --quelle "apify:<actor-id> <datum>" --land <de|at|ch> --out leads-<nische>-<region>-<datum>.csv
+  --quelle "apify:<actor-id> <datum>" --land <de|at|ch> --keep emails \
+  --out leads-<nische>-<region>-<datum>.csv
 ```
+
+**Alle gefundenen Adressen gegen die Sperren prüfen.** In `email` steht nur die gewählte Adresse, in `emails` stehen
+alle. Gehört eine davon zu einem gesperrten Kontakt, fällt die ganze Zeile weg. `sperrliste.py` und
+`dedup.py` prüfen `emails` mit, deshalb nach diesem Schritt noch einmal laufen lassen. Danach die Spalte `emails` löschen, bevor die Übergabe-CSV entsteht. Sonst holt
+`build_csv.py` daraus auch verworfene Adressen zurück.
 
 Danach ICP-Fremde Kategorien aussortieren (die notierten Beifang-Kategorien) — mechanisch nach
 `kategorie`-Spalte, nicht Lead für Lead.

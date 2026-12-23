@@ -163,6 +163,10 @@ class SperrlisteTest(unittest.TestCase):
         self.assertIn("Muster GmbH ist weder Domain noch Adresse", result.stderr)
         self.assertIn("1 Leads ohne Adresse und ohne Website ließen sich nicht prüfen", result.stderr)
 
+    def test_a_file_without_entries_is_named(self) -> None:
+        _, _, result = self.block('[{"email": "info@kunde-a.de"}]\n')
+        self.assertIn("enthält keine Einträge", result.stderr)
+
     def test_unknown_column_option_is_named(self) -> None:
         _, _, result = self.block("email,website\ninfo@kunde-a.de,\n", "", "--domain-spalten", "Webseite")
         self.assertIn("keine Spalte Webseite", result.stderr)

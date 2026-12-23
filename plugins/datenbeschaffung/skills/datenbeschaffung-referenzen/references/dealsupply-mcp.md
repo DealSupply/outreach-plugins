@@ -157,7 +157,8 @@ Antwort: `email_matches[]` (`query`, `lead_id`, `email`, `contact_status`, `in_c
 `domains_checked`, `domains_matched`, `do_not_contact_hits`, `truncated`. Vor bezahlter Anreicherung und noch einmal unmittelbar vor
 `import_leads` ausführen. `do_not_contact`-Leads niemals in eine Kampagne importieren.
 Treffer mit `contact_status: do_not_contact` vor jedem Import aus der Liste nehmen, auch ohne Kampagne.
-Der Import erkennt einen gesperrten Lead nur an seiner eigenen und seiner Versandadresse. Steht die
+Der Import erkennt einen gesperrten Lead nur an seiner eigenen und seiner Versandadresse und an genau derselben
+Website. Hat die Zeile keine Website oder eine Subdomain, entsteht ein neuer Lead. Steht die
 Adresse dort nur als weitere Adresse (`matched_via: secondary`) oder gehört sie der zweiten Person der
 Firma (`second_person`), kann sonst ein neuer Lead entstehen, der angeschrieben wird. Eine abweichende
 Versandadresse findet umgekehrt nur der Import, nicht diese Prüfung.

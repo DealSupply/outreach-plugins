@@ -125,9 +125,12 @@ eine Format bringen:
 
 ```
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in outscraper.json \
-  --quelle "outscraper:google_maps_service_v2 <datum>" --land <de|at|ch> \
+  --quelle "outscraper:google_maps_service_v2 <datum>" --land <de|at|ch> --keep email_status \
   --out leads-<nische>-<region>-<datum>.csv
 ```
+
+Vorher `email.emails_validator.status` als `email_status` in die JSON übernehmen und nach Schritt 4 filtern. `RECEIVING` gilt als
+geprüft. Ohne die Spalte weiß `listen-qualitaet` nichts von der Prüfung und lässt dieselben Adressen noch einmal bezahlt prüfen.
 
 Deduplizierung über Läufe hinweg macht `../datenbeschaffung-referenzen/scripts/dedup.py` gegen den Bestandsindex — nicht von
 Hand, und nicht über eine eigene Konsolidierungs-Datei.

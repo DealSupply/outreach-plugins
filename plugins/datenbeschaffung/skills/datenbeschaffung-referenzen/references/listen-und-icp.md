@@ -57,7 +57,7 @@ Fehlt eine Website, konkrete Belege aus der Quelle prüfen, etwa eine Rezension 
 
 ## Die zentrale Sperrliste
 
-Gleiche jede Liste vor dem Import mit einer zentralen Sperrliste ab. Das passiert nicht von selbst: Der Import in DealSupply erkennt nur Leads, die im Workspace schon gesperrt sind, und nur an derselben Adresse, Place ID oder, ohne E-Mail, an derselben Website. Eine zweite Person einer gesperrten Firma kann als neuer Lead durchkommen. Was in die Sperrliste gehört:
+Gleiche jede Liste vor dem Import mit einer zentralen Sperrliste ab. Das passiert nicht von selbst: Der Import in DealSupply erkennt nur Leads, die im Workspace schon gesperrt sind, und nur an derselben Adresse, Place ID oder genau derselben Website. Eine zweite Person einer gesperrten Firma kann als neuer Lead durchkommen. Was in die Sperrliste gehört:
 
 - Bestandskunden und ehemalige Kunden
 - Wettbewerber

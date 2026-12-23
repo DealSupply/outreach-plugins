@@ -83,6 +83,9 @@ Vor dem ersten Test aktuellen Preis je Domain, Validierung und Startgebühr prü
   `inhaber`; `instantly_csv.py` teilt ihn später in Vor- und Nachname, wo das eindeutig ist. Bei
   mehreren Geschäftsführern nur den ersten nehmen, nie raten. Weitere Entscheider,
   `register_number` und `vat_id` nicht übernehmen: kein Einstieg für die Mail.
+- Liefert der Actor mehrere Adressen (`emails`), alle gegen die Sperren prüfen, bevor eine gewählt wird.
+  `build_csv.py` behält nur eine, die anderen gehen ohne `--keep emails` verloren. Gehört eine zu einem
+  gesperrten Kontakt, fällt die ganze Zeile weg. Die Spalte `emails` vor der Übergabe löschen.
 - Merge zurück in die Roh-CSV über die Root-Domain (`build_csv.py`-Format bleibt erhalten;
   `quelle` um `+impressum` ergänzen).
 

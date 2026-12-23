@@ -201,8 +201,13 @@ Product Hunt (gesperrt), Dealroom (nur 8 % Deutschland, keine Website).
 ```
 python3 ../datenbeschaffung-referenzen/scripts/build_csv.py --in geprueft.json \
   --quelle "linkedin+startbase+omr <datum>" \
-  --keep produkt,omr_url,kostenlos_testen,quellen,gruendung --out leads-saas-<region>-<datum>.csv
+  --keep emails,produkt,omr_url,kostenlos_testen,quellen,gruendung --out leads-saas-<region>-<datum>.csv
 ```
+
+**Alle gefundenen Adressen gegen die Sperren prüfen.** In `email` steht nur die gewählte Adresse, in `emails` stehen
+alle. Gehört eine davon zu einem gesperrten Kontakt, fällt die ganze Zeile weg. `sperrliste.py` und
+`dedup.py` prüfen `emails` mit, deshalb nach diesem Schritt noch einmal laufen lassen. Danach die Spalte `emails` löschen, bevor die Übergabe-CSV entsteht. Sonst holt
+`build_csv.py` daraus auch verworfene Adressen zurück.
 
 Im Beispiel `--quelle` an die tatsächlich eingesetzten Quellen anpassen. Je Anbieter die konkrete Produktkategorie, OMR-Bewertung und Anzahl (`bewertung`, `bewertungen_anzahl`, `plattform`), LinkedIn-Seite, Mitarbeiter und Follower nur soweit belegt mitführen. `quellen` und `omr_url` für den Abgleich in `listen-qualitaet` erhalten. Produkt, Rechtsträger und Standort nicht gleichsetzen.
 
