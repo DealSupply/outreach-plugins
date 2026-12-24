@@ -138,7 +138,8 @@ Die Antwort von `import_leads` meldet sofort `accepted` und `rejected_total` mit
 `rejected_rows` (Zeile, Code, Grund): Abgelehnte Zeilen nennen, nicht wiederholen. Der Job-Report
 (`result` aus `get_job_status`) liefert die Zahlen `imported`, `created` (davon `created_without_email` ohne E-Mail, auf neueren Servern), `relinked`,
 `consolidated`, `email_filled`, `total`, `rejected_count` (mit `rejected_by_code`) und
-`notices_count`, dazu `linked_to_list` und die **Listen** `duplicates` (nur verlinkt, nie doppelt),
+`notices_count`, ab MCP 4.126.0 `blocked` (Zeilen, die ein gesperrter Lead aufgehalten hat) und ab 4.134.0
+`known_values_kept` (Werte bekannter Leads, die stehen blieben), dazu `linked_to_list` und die **Listen** `duplicates` (nur verlinkt, nie doppelt),
 `internalDuplicates`, `do_not_contact_hits` und `errors` – davon die Anzahl
 der Einträge berichten. Importieren startet keine KI-Verarbeitung und kostet keine Credits. Jeder neue
 Lead belegt aber einen Platz im Lead-Limit des Plans: vor dem Import

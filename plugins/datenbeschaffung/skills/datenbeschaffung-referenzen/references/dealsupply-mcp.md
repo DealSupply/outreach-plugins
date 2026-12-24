@@ -132,7 +132,8 @@ delete_list(list_id: integer, delete_leads?: boolean = false, confirm_delete?: b
 Bis zu 1000 Einträge je Aufruf (E-Mails und Domains zusammen).
 
 - **E-Mail-Treffer** berücksichtigen auch Zweitadressen (`matched_via`: `primary` oder
-  `secondary`, ab MCP 4.11.0 auch `second_person` für die zweite Person der Firma).
+  `secondary`, ab MCP 4.11.0 auch `second_person` für die zweite Person der Firma, ab MCP 4.126.0
+  `blocked` für jede weitere Adresse, die ein gesperrter Lead führt, etwa auf seiner Kontaktkarte).
 - **Domain-Treffer** (`firma.de`, ohne Protokoll und `www`) treffen Website-Host und E-Mail-Domain
   nach ganzen Labels: `mueller.de` trifft `mueller.de` und `shop.mueller.de`, nie
   `baeckerei-mueller.de`. Umlaut-Eingaben rechnet der Server in Punycode um.
@@ -157,7 +158,9 @@ Antwort: `email_matches[]` (`query`, `lead_id`, `email`, `contact_status`, `in_c
 `domains_checked`, `domains_matched`, `do_not_contact_hits`, `truncated`. Vor bezahlter Anreicherung und noch einmal unmittelbar vor
 `import_leads` ausführen. `do_not_contact`-Leads niemals in eine Kampagne importieren.
 Treffer mit `contact_status: do_not_contact` vor jedem Import aus der Liste nehmen, auch ohne Kampagne.
-Der Import erkennt einen gesperrten Lead je nach Stand des Servers nur an seiner eigenen und seiner Versandadresse und an genau derselben
+Ab MCP 4.126.0 hält der Import jede Zeile auf, deren Adresse oder Person ein gesperrter Lead führt, und zählt sie in
+`blocked`. Kollegen und Adressen, die der gesperrte Lead nicht nennt, werden trotzdem neue, anschreibbare Leads.
+Auf älteren Servern erkennt der Import einen gesperrten Lead nur an seiner eigenen und seiner Versandadresse und an genau derselben
 Website. Hat die Zeile keine Website oder eine Subdomain, kann ein neuer Lead entstehen. Steht die
 Adresse dort nur als weitere Adresse (`matched_via: secondary`) oder gehört sie der zweiten Person der
 Firma (`second_person`), kann sonst ein neuer Lead entstehen, der angeschrieben wird. Eine abweichende
@@ -358,6 +361,8 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
 | `duplicates` | Liste der schon bekannten Leads, bei denen keine Kampagne zu verknüpfen war (nie doppelt angelegt). Bekannte, die neu in die Kampagne kamen, zählt `relinked`. Je Eintrag `email` (kann null sein), `website`, `matchedVia` (`email`, `domain` oder `place_id`) |
 | `internalDuplicates` | Liste der Dubletten innerhalb der Eingabe, mit `matchedVia` und `duplicateOfRowIndex` |
 | `do_not_contact_hits` | Liste der Treffer mit `do_not_contact` (`leadId`, `email`, kann null sein) |
+| `blocked` | Ab MCP 4.126.0: Zeilen, die ein gesperrter Lead aufgehalten hat. Weder in `imported` noch in `consolidated` enthalten |
+| `known_values_kept` | Ab MCP 4.134.0: Werte bekannter Leads, die der Import stehen ließ: `kept_by_hand` (von Hand gesetzt), `kept_cleared` (von Hand geleert), `kept_existing` (schon gefüllt). Zahlen über 0 nennen, nicht nachschreiben |
 | `rejected` / `rejected_count` / `rejected_by_code` | Abgelehnte Zeilen (`rowIndex`, `code`, `field`, `value`; höchstens 500) mit Gesamtzahl und Zahl je Code |
 | `notices` / `notices_count` | Hinweise zu angenommenen Zeilen (`invalid_email_ignored`, `website_ignored`, `website_shortened`, `phone_dropped`, `field_truncated`) |
 | `linked_to_list` | Bei `list_id`: `list_id`, `name`, `newly_linked`; sonst null |
