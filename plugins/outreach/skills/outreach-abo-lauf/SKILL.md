@@ -90,7 +90,8 @@ bzw. `view_id` und `run_stages`, vorher `count_leads`; `outreach-pipeline`, geme
    (`grund=fremde-adresse`: Die Versandadresse gehört laut Recherche einer anderen Firma) als „fremde Adresse“.
    `grund=gesperrte-adresse` (`blocked_address`, ab MCP 4.129.0) heißt: Die Adresse gehört zu einem anderen, gesperrten Lead. Meldet ein Agent
    `wartet=ansprechpartner` (`still_waits`, ab MCP 4.142.0), ist die Mail gespeichert, geht aber nicht hinaus: im Bericht nennen,
-   der Nutzer entscheidet in der App (`outreach-verify`, „Mail wartet nach neuem Ansprechpartner“).
+   der Nutzer entscheidet in der App (`outreach-verify`, „Mail wartet nach neuem Ansprechpartner“). `freigabe=zurück` heißt: Die
+   Recherche hat Versandadresse oder Ansprechpartner geändert, eine schon freigegebene Mail des Leads wartet wieder auf Freigabe. Im Bericht nennen.
 
 ## Workflow-Skript (Claude Code)
 

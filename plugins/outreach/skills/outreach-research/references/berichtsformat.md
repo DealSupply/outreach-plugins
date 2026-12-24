@@ -1,6 +1,6 @@
 # Berichtsformat der Recherche (wie der Server)
 
-Wortlaut aus `LeadResearchPromptBuilder::reportFormat()` von DealSupply (Stand MCP 4.112.0). Der Server-Lauf schreibt
+Wortlaut aus `LeadResearchPromptBuilder::reportFormat()` von DealSupply (Stand MCP 4.142.0). Der Server-Lauf schreibt
 seine Rechercheberichte genau so, nur der SEO-Agent hat einen eigenen Aufbau. Der Bericht gilt kampagnenübergreifend, also auch für spätere Server-Läufe und
 andere Kampagnen. Darum schreiben Abo-Lauf und Manuell-Modus dasselbe Format, mit allen Abschnitten in dieser
 Reihenfolge und den Überschriften wörtlich.
@@ -33,7 +33,7 @@ stehen mit Klammern im fertigen Bericht.
 
 ## Unternehmen im Überblick
 
-**Geschäftsmodell:** [B2B/B2C/SaaS/Agentur/etc.] · **Unternehmensgröße:** [Einzelunternehmen/Klein/Mittel/Groß + Details] · **Positionierung:** [Budget/Standard/Premium, nur wenn Preise oder die eigene Aussage der Firma es belegen; sonst lass "Positionierung" ganz weg]
+**Geschäftsmodell:** [B2B/B2C/SaaS/Agentur/etc.] · **Unternehmensgröße:** [Einzelunternehmen/Klein/Mittel/Groß + Details] · **Positionierung:** [Budget/Standard/Premium; belegen es weder Preise noch die eigene Aussage der Firma, endet die Zeile schon nach der Unternehmensgröße]
 **Hauptleistungen:** [Liste] · **Zielgruppe:** [Wer sind deren Kunden?]
 **Besonderheiten:** [was sie laut Quelle besonders macht, als Tatsache, ohne Vergleich mit anderen Betrieben]
 
@@ -74,7 +74,7 @@ stehen mit Klammern im fertigen Bericht.
 ## Team & Kontaktinformationen
 
 ### Geschäftsführung & Entscheidungsträger
-**[Name wie auf der Quelle, mit Titel; Herr/Frau nur, wenn die Quelle es schreibt, nie aus dem Vornamen ergänzt]** — Position: [Position] · E-Mail: [Email oder "Nicht persönlich gefunden"] · Gefunden: [Impressum/Team-Seite/etc.]
+**[Name wie auf der Quelle, mit Titel; Herr/Frau nur, wenn die Quelle es schreibt, nie aus dem Vornamen ergänzt]** — Position: [Funktion der Person laut Quelle, z. B. "Inhaberin" oder "Geschäftsführer"; steht im Impressum nur "Vertreten durch" vor dem Namen, schreibe "vertretungsberechtigt laut Impressum"] · E-Mail: [Email oder "Nicht persönlich gefunden"] · Gefunden: [Impressum/Team-Seite/etc.]
 [Weitere Entscheider falls gefunden]
 
 ### Weitere Ansprechpartner
@@ -89,7 +89,7 @@ stehen mit Klammern im fertigen Bericht.
 
 ## Konkrete Funde
 
-Bis zu 5 Funde in dieser Form, der stärkste zuerst (Reihenfolge wie bei den Ankern oben):
+[Bis zu 5 Funde in dieser Form, der stärkste zuerst, Reihenfolge wie bei den Ankern oben]
 ### Fund [N]: [Aussagekräftiger Titel]
 **Wo gefunden:** [URL oder Seitenname] · **Details:** [Was genau, mit konkretem Kontext; bei Geschichte, Über-uns oder Projekt dazu ein kurzes Stück im Wortlaut der gelesenen Seite in „…“, nur wenn es dort genau so steht]
 **Anker:** [Anker-Satz als schlichte Tatsache wie in den Anker-Regeln oben, mit Quellentyp-Tag bei Zahlen]

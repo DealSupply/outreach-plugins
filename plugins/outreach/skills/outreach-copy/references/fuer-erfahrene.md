@@ -121,7 +121,8 @@ Satz und dieselbe Schlussfrage. Nur der Anfang des Angebotssatzes kann je Lead w
   `ping.features` `offer_per_lead_edit` (ab MCP 4.71.0), schaltet `update_campaign_offer` die Option an
   oder aus und `change_offer_card` ändert die Karten (Skill `outreach-kampagne-aendern`, Abschnitt
   „Angebot je Lead“), mit Vorschau und Ja, auch wenn Leads schon Mails haben. Vorher sagen: Ausschalten
-  löscht die je Lead geschriebenen Angebotstexte, wieder Anschalten holt sie nicht zurück. Mails, die schon
+  löscht die je Lead geschriebenen Angebotstexte, wieder Anschalten holt sie nicht zurück. Freigegebene Leads, die noch
+  nicht in Instantly sind, bekommen die geänderten Mails ohne neue Prüfung. Texte neu schreiben kostet erneut Credits. Mails, die schon
   in Instantly sind, behalten dort den alten Text, bis sie neu übertragen werden.
   Der Vollersatz ist nur der Rückfall ohne diese Fähigkeit: per `edit_campaign` (Vollersatz aus dem Export)
   genauso gebaut wie beim Anlegen, und nur, solange noch kein Lead Mails hat. Das zeigt `list_leads` mit

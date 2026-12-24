@@ -87,6 +87,9 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
   geteilte Dokumente kopieren.
 - `get_lead_export` wiederholt den Link nicht. Ihn aus der Antwort von Schritt 6 nehmen.
 - KI-Variablen und Mails stehen nur bei freigegebenen Leads. Fehlende Freigaben melden, nicht nachholen. Mit Datei oder Link endet der Auftrag. Weder `sending` noch `crm` erlaubt Übertragung, Versand, Statuswechsel auf kontaktiert oder weitere Verarbeitung.
+- **Die Datei enthält immer Variante A,** auch wenn A abgeschaltet ist oder den Test verloren hat. Soll eine andere Fassung hinaus, ihren Text vorher in A übernehmen
+  (`outreach-kampagne-aendern`). Unterschrift und Abmeldelink fehlen, das Versandwerkzeug muss sie ergänzen.
+- Wer nach dem Schreiben der Datei gesperrt wird, bleibt darin: kurz vor dem Versand neu exportieren.
 - Spalten nur ändern, wenn der Nutzer es will: `dry_run` nennt in `columns` die Schlüssel; `columns` oder `preset`
   (`full`, `sending`, `crm`) überschreiben den Zweck, ebenso `format` (`xlsx`, `csv`) und `sendable_only`.
 - Ungeprüfte Adressen: Der Export prüft keine Adressen und hält dafür nichts zurück. Die Einstellung „Nur
@@ -113,5 +116,6 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
   `second_person_email`, `_first_name`, `_last_name`, `_role` und `_status`. `rows_per_person=true` (nur CSV)
   gibt Person 2 eine eigene Zeile; für Instantly fragen, ob der Nutzer das will (jede Person ein eigener
   Kontakt), sonst bleibt eine Zeile je Firma.
+  Ohne `sendable_only` nennt `second_person_email` auch Personen, die sich abgemeldet haben, unzustellbar oder schon in Instantly sind: vor dem Versand `second_person_status` prüfen.
   Eine Datei kennt weder den Abstand von einem Tag zwischen beiden Personen noch den Stopp der Firma nach einer Antwort. Beides
   muss der Nutzer im Versandwerkzeug selbst einrichten.

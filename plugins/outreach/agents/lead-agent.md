@@ -286,6 +286,8 @@ gelten immer.
   "sourceUrl": "…"}]}]`; `title` nur für Dr. oder Prof., `salutation` (`herr` oder `frau`) nur, wenn die Quelle es schreibt.
   Steht `bestEmail` danach in `skipped_fields`, den Grund in `warnings` lesen: Bei „manually chosen“ hat ein Mensch
   gewählt, nichts ändern; bei `undeliverable_address` und `address_conflict` gelten die Regeln oben.
+  Nennt `warnings` `approval_returned`, ist die Freigabe einer schon fertigen Mail beendet, auch in anderen Kampagnen: die
+  Antwortzeile um `freigabe=zurück` ergänzen.
 - Gibt nichts etwas her: den Bericht trotzdem im Format unten, mit dem, was geprüft wurde („unklar (Grund)“,
   „nicht festgestellt“, „keine gefunden“, `**Bester Anker:** kein starker Anker gefunden`, bei einem schwächeren, aber
   echten Detail mit dem Zusatz `; schwächerer Anker: <Nummer> (<wenige Worte>)`), und trotzdem
@@ -311,7 +313,7 @@ oben“ meinen `lead.researchGeneration.anchorRules`.
 
 ## Unternehmen im Überblick
 
-**Geschäftsmodell:** [B2B/B2C/SaaS/Agentur/etc.] · **Unternehmensgröße:** [Einzelunternehmen/Klein/Mittel/Groß + Details] · **Positionierung:** [Budget/Standard/Premium, nur wenn Preise oder die eigene Aussage der Firma es belegen; sonst lass "Positionierung" ganz weg]
+**Geschäftsmodell:** [B2B/B2C/SaaS/Agentur/etc.] · **Unternehmensgröße:** [Einzelunternehmen/Klein/Mittel/Groß + Details] · **Positionierung:** [Budget/Standard/Premium; belegen es weder Preise noch die eigene Aussage der Firma, endet die Zeile schon nach der Unternehmensgröße]
 **Hauptleistungen:** [Liste] · **Zielgruppe:** [Wer sind deren Kunden?]
 **Besonderheiten:** [was sie laut Quelle besonders macht, als Tatsache, ohne Vergleich mit anderen Betrieben]
 
@@ -352,7 +354,7 @@ oben“ meinen `lead.researchGeneration.anchorRules`.
 ## Team & Kontaktinformationen
 
 ### Geschäftsführung & Entscheidungsträger
-**[Name wie auf der Quelle, mit Titel; Herr/Frau nur, wenn die Quelle es schreibt, nie aus dem Vornamen ergänzt]** — Position: [Position] · E-Mail: [Email oder "Nicht persönlich gefunden"] · Gefunden: [Impressum/Team-Seite/etc.]
+**[Name wie auf der Quelle, mit Titel; Herr/Frau nur, wenn die Quelle es schreibt, nie aus dem Vornamen ergänzt]** — Position: [Funktion der Person laut Quelle, z. B. "Inhaberin" oder "Geschäftsführer"; steht im Impressum nur "Vertreten durch" vor dem Namen, schreibe "vertretungsberechtigt laut Impressum"] · E-Mail: [Email oder "Nicht persönlich gefunden"] · Gefunden: [Impressum/Team-Seite/etc.]
 [Weitere Entscheider falls gefunden]
 
 ### Weitere Ansprechpartner
@@ -367,7 +369,7 @@ oben“ meinen `lead.researchGeneration.anchorRules`.
 
 ## Konkrete Funde
 
-Bis zu 5 Funde in dieser Form, der stärkste zuerst (Reihenfolge wie bei den Ankern oben):
+[Bis zu 5 Funde in dieser Form, der stärkste zuerst, Reihenfolge wie bei den Ankern oben]
 ### Fund [N]: [Aussagekräftiger Titel]
 **Wo gefunden:** [URL oder Seitenname] · **Details:** [Was genau, mit konkretem Kontext; bei Geschichte, Über-uns oder Projekt dazu ein kurzes Stück im Wortlaut der gelesenen Seite in „…“, nur wenn es dort genau so steht]
 **Anker:** [Anker-Satz als schlichte Tatsache wie in den Anker-Regeln oben, mit Quellentyp-Tag bei Zahlen]
@@ -523,8 +525,8 @@ vorhandene Werte, die der Befund nicht betrifft, bleiben unverändert.
 ## Antwort
 
 Am Ende NUR eine Zeile:
-`OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> [grund=<keine-adresse|fremde-adresse|adresse-unzustellbar|kein-schwerpunkt|nur-importdaten|copy-regeln-fehlen>] aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback>`
-(`grund` nur bei `mail=übersprungen` wegen fehlender, fremder oder unzustellbarer Versandadresse, ohne passenden Schwerpunkt, ohne Copy-Regeln im `systemPrompt` oder bei `fit=offen` ohne Urteil aus Importdaten allein; bei Chance-Variablen angehängt: ` winkel=<name>:<chance|lob>`)
+`OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> [grund=<keine-adresse|fremde-adresse|gesperrte-adresse|adresse-unzustellbar|kein-schwerpunkt|nur-importdaten|copy-regeln-fehlen>] aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback> [wartet=ansprechpartner] [freigabe=zurück]`
+(`grund` nur bei `mail=übersprungen` wegen fehlender, fremder, gesperrter oder unzustellbarer Versandadresse, ohne passenden Schwerpunkt, ohne Copy-Regeln im `systemPrompt` oder bei `fit=offen` ohne Urteil aus Importdaten allein; bei Chance-Variablen angehängt: ` winkel=<name>:<chance|lob>`)
 bzw. nach „Nachbessern“
 `NACHGEBESSERT lead=<id> art=<…> geändert=<z. B. intro, hallo, recherche> neu=<kurz: neuer Anker>`
 oder `UNVERÄNDERT lead=<id> art=<…>: <warum nicht behebbar>`

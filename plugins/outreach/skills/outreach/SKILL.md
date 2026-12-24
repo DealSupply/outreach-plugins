@@ -165,7 +165,7 @@ Nicht jeder Versand erzeugt sofort einen Eintrag in Close. Die App spiegelt Lead
   und für Abo-Läufe mit eingeschalteten Power-ups (`outreach-abo-lauf`, `outreach-research`).
 - **Nichts anstoßen, was Mails verschickt, ohne eigenes Ja.** Auch eine Freigabe gehört dazu: Ist die automatische
   Übertragung der Kampagne an (`auto_push_enabled` in `get_instantly_status`), gehen freigegebene Leads kurz darauf von
-  selbst nach Instantly, samt allen, die schon warten, und werden angeschrieben. Das vor der Freigabe sagen, mit Zahl.
+  selbst nach Instantly, samt allen, die schon warten, und werden angeschrieben. Das vor der Freigabe sagen, mit Zahl. Schreibt die Kampagne zwei Personen je Firma an, gilt die Freigabe für beide: Person 2 folgt frühestens einen Tag nach der ersten Mail an Person 1 von selbst, auch wenn die automatische Übertragung aus ist.
 - Ausnahme für die optionale Kampagneneinrichtung ohne Preisangebot: Nur bei vollständiger Weiche aus `outreach-campaign` und ausdrücklichem Auftrag. Vor dem Websiteabruf und jedem Vorschlagslauf die Verbrauchsabrechnung bestätigen lassen, die Erzeugung und die Freigabe jeweils separat. Nur den tatsächlichen Gesamtverbrauch aus `spent_credits` nennen. Bei verlangtem, aber nicht durchsetzbarem Budget nicht starten.
 - Für alle bepreisten Wege mit Angebot gilt dieselbe Reihenfolge: erst das Angebot holen (`quote_…`), es dem
   Nutzer zeigen, auf sein Ja zu genau diesem Angebot warten, erst dann starten. Das gilt für Server-Läufe
