@@ -175,7 +175,7 @@ DealSupply den letzten Punkt:
   `account.free_slots`; passt sie nicht, den Nutzer fragen, nie ungefragt `allow_partial=true`) → `create_list` (mit Herkunft + realen Kosten) →
   `import_leads(leads, list_id, attribute_mappings)` (Attributnamen genau wie in `outreach-uebergabe.md`, Schritt 3; die Google-Spalten erkennt der Import selbst) → `get_job_status` bis `completed` → Report-Zahlen
   berichten: `imported`, `linked_to_list`, abgelehnte Zeilen (`rejected_total` aus der Antwort,
-  `rejected_by_code` aus dem Job) sowie die Anzahl der Einträge in den Listen `duplicates` und
+  `rejected_by_code` aus dem Job), ab MCP 4.126.0 `blocked` (Zeilen, die ein gesperrter Lead aufgehalten hat, sie fehlen in `imported`) sowie die Anzahl der Einträge in den Listen `duplicates` und
   `do_not_contact_hits`. Abgelehnte Zeilen nicht wiederholen, sondern mit Grund nennen.
   Signaturen: `dealsupply-mcp.md`. In eine Kampagne (`add_leads_to_campaign`) nur auf ausdrücklichen Wunsch.
 - Mit DealSupply-Konto, aber OHNE MCP: finale CSV liefern + Import-Anleitung für die App, mit dem

@@ -27,8 +27,8 @@ sobald eine Zeile ohne gültige E-Mail dabei ist. Welcher Kontrakt gilt, entsche
 - Kosten fallen beim Anbieter an. DealSupply erfasst sie nicht; wer sie festhalten will, trägt sie in
   `source` der Liste ein (`costUsd`).
 - Import und Listen kosten in DealSupply keine Credits. Credits kosten die KI-Verarbeitung im
-  Server-Lauf (`start_lead_run`), Leads finden, die Personensuche und bezahlte Zusätze wie E-Mail-Check,
-  E-Mail-Suche und Werbe-Check. Vorher immer den Preis zeigen und ein Ja einholen. Jeder neue Lead belegt aber einen Platz im Lead-Limit des Plans.
+  Server-Lauf (`start_lead_run`), Leads finden, die Personensuche, die Übernahme ähnlicher Firmen und bezahlte Zusätze wie
+  E-Mail-Check, E-Mail-Suche und Werbe-Check. Vorher immer den Preis zeigen und ein Ja einholen. Jeder neue Lead belegt aber einen Platz im Lead-Limit des Plans.
 - Es gibt keinen Probelauf als Produktfunktion. Der Pilot ist ein kleiner, freigegebener Scrape beim
   Anbieter.
 
@@ -178,6 +178,9 @@ Versandadresse findet umgekehrt nur der Import, nicht diese Prüfung.
   Query-Ausschlüsse geben.
 - `format="json"` liefert Zeilen (`email` kann null sein), `format="csv"` CSV-Text (Zelle `email`
   dann leer). Beide ohne Qualifizierungsinfo (Urteile gelten pro Kampagne).
+- **Keine Versandliste:** Ohne `contact_status` stehen auch kontaktierte und gesperrte Leads darin. Freigabe,
+  Qualifizierung und Adresse sind nicht geprüft, auch nicht mit `contact_status="not_contacted"`. Zum Anschreiben
+  `export_campaign_leads` nehmen (`outreach-export`).
 - `list_id` begrenzt auf eine Liste, ohne Angabe gilt der gesamte Bestand des Workspaces. `contact_status` filtert
   (leer = alle). `limit` 1 bis 10000 (Standard 1000, beim Index 10000), paginiert über `offset`;
   die Antwort trägt `total` und `remaining`.
@@ -278,7 +281,8 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
 - Eine ungültige E-Mail neben einer brauchbaren Website wird verworfen, der Lead kommt ohne E-Mail
   rein (Hinweis `invalid_email_ignored`).
 - Zeilen ohne E-Mail werden über die Website (Host) dedupliziert: Eine zweite Zeile mit derselben
-  Website und ein Bestands-Lead mit dieser Website gelten als derselbe Lead.
+  Website und ein Bestands-Lead mit dieser Website gelten als derselbe Lead. Ausnahme: Eine Person aus der Personensuche
+  ohne E-Mail erkennt der Import nicht an der Website. Die Zeile wird ein neuer Firmen-Lead und belegt einen Platz.
 - **Bekannte Google-Maps-Schlüssel** behält der Import auch ohne Mapping: `place_id`/`placeId`,
   `cid`, `rating`/`totalScore`, `reviews_count`/`reviewsCount`, `reviews_tags`/`reviewsTags`,
   `google_rezensionstexte` (Zeilen `JJJJ-MM-TT · N★ · Text` oder Array aus `{text,
@@ -295,7 +299,9 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
   ersetzen die Place ID nicht. Ohne Place ID sucht das Bewertungs-Power-up den Eintrag später
   über Name und Ort, bei Ketten und Praxen mit mehreren Ärzten trifft das öfter daneben.
 - **Die Person der Zeile** (`firstName`, `lastName`, `academicTitle`, `salutation` oder `fullName`, dazu `jobTitle`)
-  übernimmt der Import ab MCP 4.1.0 ohne Mapping.
+  übernimmt der Import ab MCP 4.1.0 ohne Mapping. Bei bekannten Leads ersetzt der Name der Zeile eine recherchierte
+  Schreibweise derselben Person, nie eine von Hand berichtigte. Das ändert auch die Anrede. Firma, Telefon und Ort bekannter
+  Leads füllt der Import nicht, auch nicht, wenn sie leer sind.
 - `google_id` (von Outscraper) bleibt ohne Mapping als Attribut „Google ID“ erhalten. Es ist nicht die Place ID.
 - **Alle anderen Schlüssel** (auch `inhaber`, `kategorie`,
   `companyClean`, `hinweis`, `quelle`) werden nur gespeichert, wenn sie in `attribute_mappings`
@@ -304,7 +310,10 @@ Bis zu 10000 Leads je Aufruf; Aufruf asynchron, Antwort mit `job_id`.
   `{"action":"create_new","name":"Anzeigename","fieldType":"text"}` oder
   `{"action":"map_existing","fieldKey":"bestehender_key"}`.
 - `campaign_id` verknüpft die Leads mit einer Kampagne (Pipeline-Status `processing`); ohne Angabe
-  liegen sie unkategorisiert im Bestand.
+  liegen sie unkategorisiert im Bestand. Bekannte Leads kommen auch dann dazu, wenn sie schon in einer anderen Kampagne
+  laufen. Sie können zweimal Credits kosten. Und sie bekommen zwei Mails, wenn eine der Kampagnen über eine Datei
+  verschickt wird und niemand die Angeschriebenen mit `mark_leads_contacted` einträgt. Deshalb vorher `in_campaigns` aus
+  `check_leads_exist` ansehen und fragen.
 - `list_id` (aus `create_list`) sammelt ALLE Leads des Imports in der Liste, neue wie bereits
   bekannte.
 - Der Import startet **keine** KI-Verarbeitung. Qualifizierung, Recherche und E-Mail-Texte starten
@@ -374,7 +383,9 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
 - `bulk_set_lead_attributes`: dieselben Attributwerte auf bis zu 1000 Leads (höchstens 10
   Attribute; die Leads über `lead_ids` oder ab MCP 4.32.0 über `filter`/`view_id`), z. B. `{"kategorie":"Sanitär","quelle":"apify 2026-10-03"}`. Attribute werden über
   den `fieldKey` angesprochen; unbekannte Keys schlagen fehl, außer `create_missing=true` (legt sie
-  als Textattribute an). Bestehende Werte werden überschrieben. Antwort: `updated`,
+  als Textattribute an). Bestehende Werte werden sofort überschrieben, ohne Vorschau und ohne Zurück, `null` oder ein
+  leerer Text leert sie: vorher fragen. Steht das Attribut als Platzhalter in einer Mail, ändert sich die Mail aller Leads,
+  die noch nicht in Instantly sind, auch die von freigegebenen und ohne neue Prüfung. Antwort: `updated`,
   `missing_lead_ids`, `attributes_written`, `attributes_created`. Für unterschiedliche Werte je Lead
   `write_lead_details` verwenden.
 - `add_leads_to_campaign`: genau eines von `list_id`, `lead_ids` (höchstens 1000) oder ab MCP 4.32.0
@@ -384,6 +395,10 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
   (bis 10.000 Leads). Bereits zugeordnete Leads werden übersprungen, `do_not_contact`-Leads **nie** verlinkt.
   Antwort: `added`, `already_in_campaign`, `skipped_do_not_contact`. Die Qualifizierung beginnt in
   der Zielkampagne von vorn (Urteile gelten pro Kampagne), vorhandene Recherche wird wiederverwendet.
+  Ausnahme: War der Lead schon einmal in dieser Kampagne, gelten sein altes Urteil und seine alten Mails wieder. Ab MCP
+  4.127.0 geht eine alte Freigabe dabei zurück in die Prüfung, solange der Lead nicht in Instantly ist. Auf älteren Servern
+  gilt sie wieder, bei automatischer Übertragung geht der Lead dann ohne neue Prüfung hinaus. Schon kontaktierte Leads
+  werden ohne Hinweis zugeordnet, bekommen aber keine neue Mail.
   Die Verarbeitung ist ein eigener Schritt: erst das Angebot aus `quote_lead_run` zeigen, nach dem Ja
   des Nutzers `start_lead_run`.
 - `mark_leads_contacted`: setzt den Kontaktstatus über alle Kampagnen des Workspaces (höchstens
@@ -397,8 +412,10 @@ Antwort: `job_id`, `appUrl`, `type`, `status` (`pending`, `processing`, `complet
   Mail bekommen hat, bekommt weiter Folgemails. Deshalb den Kontakt zuerst in Instantly stoppen oder
   entfernen (unter der Versandadresse, bei zwei Personen je Firma auch Person 2), dann hier sperren. Das dem
   Nutzer jedes Mal sagen. Wer übergeben ist, aber noch keine Mail hat: Ab MCP 4.112.0 nennt die Antwort dafür
-  `removal_jobs`. Jeden Job mit `get_job_status` prüfen. Endet er mit `failed` oder nennt er Leads, die bleiben,
-  diese in Instantly von Hand entfernen.
+  `removal_jobs`. Jeden Job mit `get_job_status` prüfen. Endet er mit `failed` oder nennt die Meldung eine Zahl von
+  Kontakten, die bleiben, kann Instantly die gesperrten Leute weiter anschreiben. Welche es sind, sagt der Job nicht: Alle
+  Leads dieses Aufrufs in Instantly nachsehen und dort von Hand entfernen. Das Löschen kann auf dem Server ausgeschaltet
+  sein, dann endet jeder Job mit `failed`.
   **`emails` findet nicht jeden Lead:** Gesucht wird nur nach der eigenen Adresse des Leads und der von Person 2,
   nicht nach einer abweichenden Versandadresse. Die Antwort sagt trotzdem `success`. Was in `unmatched_emails`
   steht, ist nicht gesperrt (die Liste nennt höchstens 50, die ganze Zahl steht in `unmatched`). Diese Leads mit

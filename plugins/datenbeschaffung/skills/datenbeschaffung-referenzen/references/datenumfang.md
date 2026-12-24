@@ -122,6 +122,6 @@ aussprechen:
 | Größere Firmen, die Informationen von Drittquellen brauchen | `deep` |
 
 Die Empfehlung ändert nichts von selbst; der Nutzer entscheidet in der Kampagne. Die Tiefe steuert
-nur das Seitenbudget der Recherche. Den Credit-Preis je Lead im Server-Lauf bestimmt die
+das Seitenbudget der Recherche und in der Stufe `deep` auch die Zahl der Suchen (2, 3 oder 5). Den Credit-Preis je Lead im Server-Lauf bestimmt die
 Recherche-Stufe (`researchAgentConfig.researchTier`: `basis`, `smart`, `deep`; im Standardmodell
 etwa 0,75, 1 bzw. 2 Credits, verbindlich ist das Angebot von `quote_lead_run`).

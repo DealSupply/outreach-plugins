@@ -112,8 +112,10 @@ Mobilnummern kommen praktisch keine heraus. Nur bei kleinen Mengen und knappem B
    ohne DealSupply die Datei für Instantly). Auch dieser Baustein übergibt nichts selbst. Neue
    Adressen laufen durch die Verifizierung, sofern das Tool keinen eigenen Zustellbarkeits-Status
    mitliefert. Nur mit DealSupply: Bereits importierte Leads nicht neu importieren (ein Re-Import überschreibt keine Kernfelder), sondern die gefundene Adresse nur nach Prüfung von Sperren und Kontaktstatus sowie ausdrücklichem Änderungsauftrag am richtigen Lead ergänzen: nur bei bestätigter Kampagnenzuordnung per `write_lead_details(campaign_id, lead_id, fields={"bestEmail": "<belegte Adresse>"}, mode="patch")` oder in der App. Ohne Kampagnenzuordnung die App verwenden, nicht zum Schreiben eine Kampagne erfinden. Bei einem Lead ohne E-Mail wird sie dabei auch seine Identität, und die Sperre `no_contact_email` fällt weg; meldet die Antwort `address_conflict`, gehört die Adresse schon einem anderen Lead. Vorher `check_leads_exist` mit den neuen Adressen. Meldet es `do_not_contact`, die Adresse nicht eintragen: Hat der Lead schon eine eigene Adresse, nimmt `write_lead_details` je nach Stand des Servers auch die eines gesperrten Leads ohne Warnung an, und sie wird sofort seine Versandadresse.
-   **Vor dem Schreiben warnen:** `bestEmail` gilt sofort als Versandadresse, auch für freigegebene Mails,
-   die noch nicht in Instantly sind. Hat der Lead schon eine Adresse, etwa info@, prüft
+   **Vor dem Schreiben warnen:** `bestEmail` gilt sofort als Versandadresse. Ist die Mail schon freigegeben und noch
+   nicht in Instantly, geht sie je nach Stand des Servers zurück in die Prüfung (`approval_returned` unter `warnings`): Das
+   dem Nutzer nennen, er gibt sie neu frei. Fehlt der Hinweis, gilt die alte Freigabe weiter, und die Mail geht mit ihrer
+   bisherigen Anrede an die neue Adresse. Hat der Lead schon eine Adresse, etwa info@, prüft
    `write_lead_details` nicht auf jedem Server, ob ein anderer Lead bereits an die neue Adresse sendet. Auch
    `check_leads_exist` erkennt das nicht immer. Instantly nimmt eine Adresse normalerweise nur einmal an, einer der beiden
    Leads fällt dann aus. Nach dem Zurücksetzen in eine andere Kampagne oder über eine Export-Datei kann dieselbe
