@@ -135,7 +135,7 @@ immer mit demselben `place` und derselben `campaign_id` lesen wie die Zählung d
      | hat gerade keine Adresse, an die eine Mail gehen könnte (weder importiert noch gefunden) | `contact.sending_address` mit `is_empty` (mit `is_set`: hat eine) |
      | die Suche läuft noch bzw. steht noch aus (keine Adresse, Recherche nicht abgeschlossen) | `contact.email_state` `in` `["searching"]` |
      | nicht gefunden (keine Adresse, Recherche abgeschlossen; diese Leads bekommen nie eine Mail) | `contact.email_state` `in` `["not_found"]` |
-     | nicht anschreibbar, mit Grund | `contact.send_block` `in` `["no_address"]` (keine Adresse), `["foreign_address"]` (die Adresse ist als fremd gesperrt, derselbe Grund wie `foreign_address` im Lauf), `["invalid_address"]` (das Postfach existiert laut Prüfung nicht); `["__none__"]` heißt: von der Adresse her darf eine Mail raus |
+     | nicht anschreibbar, mit Grund | `contact.send_block` `in` `["no_address"]` (keine Adresse), `["foreign_address"]` (die Adresse ist als fremd gesperrt, derselbe Grund wie `foreign_address` im Lauf), `["invalid_address"]` (das Postfach existiert laut Prüfung nicht), ab MCP 4.129.0 `["blocked_address"]` (die Adresse gehört zu einem anderen, gesperrten Lead), ab MCP 4.142.0 `["person_changed"]` (die Mail wartet nach einem neuen Ansprechpartner, `outreach-verify`); `["__none__"]` heißt: von der Adresse her darf eine Mail raus |
      | gesperrt, darf nie angeschrieben werden (Abmeldung, Bounce, Sperre) | `contact.status` `in` `["do_not_contact"]`. Das ist ein eigener Grund und steht nicht in `contact.send_block`: Für „alle, die ich nicht anschreiben kann“ beide Bedingungen in einem `{"any":[…]}` verbinden und bei `contact.status` auch `exported_to_instantly`, `contacted`, `replied` und `opportunity` nennen: Schon Angeschriebene bekommen ebenfalls keine neue Mail |
 
      `contact.email_state` `present` ist dasselbe wie `contact.sending_address` `is_set`. Ob ein
@@ -248,8 +248,8 @@ Herkunft, Datum).
 Domains → `check_leads_exist` → Zusammenfassung: X neu, Y bekannt (E-Mail-Treffer und
 für Zeilen ohne E-Mail die Domain-Treffer mit `match_kind: website_identity`, der Import verlinkt sie nur; bei
 `matched_via` `secondary` oder `second_person` kann er je nach Stand des Servers ohne dieselbe Website in der Zeile trotzdem einen neuen Lead anlegen), Z do_not_contact (namentlich, und diese Zeilen vor dem
-Import herausnehmen: Bei einem Treffer über eine weitere Adresse oder Person 2 kann der Import sonst einen
-neuen, anschreibbaren Lead anlegen), W „Firma bekannt“ (Warnung). Vor einem Import auch für Zeilen mit E-Mail die
+Import herausnehmen: Vor MCP 4.126.0 kann der Import bei einem Treffer über eine weitere Adresse oder Person 2 sonst einen
+neuen, anschreibbaren Lead anlegen, danach hält er die Zeile auf und zählt sie in `blocked`), W „Firma bekannt“ (Warnung). Vor einem Import auch für Zeilen mit E-Mail die
 Firmendomain prüfen: Eine Adresse, die bei einer gesperrten Firma nur im Kontaktprofil steht, findet auf manchen Servern nur die Domain.
 
 **„Gib mir den Abgleichsindex"** → `export_leads(format="index")` → bei `remaining` über 0 mit höherem `offset` weiterholen (höchstens 10.000 Leads je Aufruf) → als Datei speichern —

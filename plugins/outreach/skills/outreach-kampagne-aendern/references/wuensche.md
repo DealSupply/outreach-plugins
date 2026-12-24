@@ -1,6 +1,6 @@
 # Wünsche an eine bestehende Kampagne
 
-Stand MCP 4.112.0 (23.12.2026). Jede Zeile gilt nur, wenn die Fähigkeit in
+Stand MCP 4.142.0 (24.12.2026). Jede Zeile gilt nur, wenn die Fähigkeit in
 `ping.features` steht; sonst die letzte Spalte.
 
 **Fähigkeit** `campaign_part_edit` heißt: auf Servern ohne `features` (MCP 4.27.0 bis 4.56.x) genügt es, dass
@@ -22,7 +22,7 @@ Mails schreibt (`campaign_is_writing`).
 | 3 | einen Satz oder Absatz einer Mail ändern | `update_campaign_mail(mail, body=ganzer Text)` | `campaign_part_edit` | `mail_1`; `mail_2` bis `mail_4` nur bei vier Mails, sonst `mails` | nur die geänderten Sätze gegenüberstellen; ein laufender Test der Mail startet neu | B, I, S | Vollersatz oder App |
 | 4 | eine Mail neu schreiben | `update_campaign_mail(mail, body)` | `campaign_part_edit` | ganz | Entwurf zeigen; ein laufender Test der Mail startet neu | B (A bei neuem Platzhalter), I, S | Vollersatz oder App |
 | 5 | Wartezeit einer Mail | `update_campaign_mail(mail, delay_days, delay_unit?)` | `campaign_part_edit` | – | Mail 1 hat keine; höchstens 60 Tage oder 1440 Stunden; die Einheit allein rechnet nicht um | I, S | Vollersatz oder App |
-| 6 | eine Mail anhängen | `append_campaign_mail` | `sequence_edit` | ganz | der Abschied bleibt die letzte Mail; Dringlichkeit nur mit echtem Grund; höchstens 25 Mails; nach der Übertragung können auch fertige Leads in Instantly sie bekommen | A bei neuer Variable, I, S | Vollersatz (`confirm_pushed_sequence_change` bei Instantly) |
+| 6 | eine Mail anhängen | `append_campaign_mail` | `sequence_edit` | ganz | der Abschied bleibt die letzte Mail; Dringlichkeit nur mit echtem Grund; höchstens 25 Mails; nach der Übertragung bekommen sie Leads in Instantly, deren Mailfolge noch läuft, vor MCP 4.123.0 auch fertige | A bei neuer Variable, I, S | Vollersatz (`confirm_pushed_sequence_change` bei Instantly) |
 | 7 | eine Mail löschen | `delete_campaign_mail` (Vorschau, dann `confirm` mit `mail_id`) | `sequence_edit` | – | Varianten gehen mit, Betreff wandert, Abschied oder Routing fallen weg; bei Instantly eigens fragen (`confirm_pushed_sequence_change`) | I, S | Vollersatz |
 | 8 | Mails umstellen | – | – | – | Zahlen in Instantly hingen an der falschen Mail | I, S | Vollersatz oder App; Wunsch melden anbieten |
 | 9 | Anrede du ⇄ Sie | `update_campaign_setting(salutation)` plus Mails, Varianten, Prompts | `campaign_part_edit` | ganz | Liste der Stellen, ein Ja (Ablauf „Anrede oder Sprache umstellen“); nur deutsche Kampagnen | A, I; Texte S | Vollersatz |

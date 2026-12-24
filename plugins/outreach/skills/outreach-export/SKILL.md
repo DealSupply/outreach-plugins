@@ -35,7 +35,8 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
      Personen, Mails und Recherche; nichts fällt weg, Probleme sind markiert.
    - `crm`: CSV fürs CRM. Firma, Ansprechpartner, Kontaktwege, Urteil, Status, eigene Felder.
 3. **Welche Leads:** `scope` = `approved` (Standard, nimmt auch schon exportierte Leads wieder mit), `approved_new`
-   (Freigaben, die noch nicht exportiert sind; für eine Folgeliste zum Versand diesen nehmen),
+   (Freigaben, die noch nicht exportiert sind; für eine Folgeliste zum Versand diesen nehmen; ab MCP 4.127.0 fehlt ein
+   exportierter Lead darin auch nach neuer Mail und neuer Freigabe, die neue Fassung steht dann nur in `approved`),
    `all` (alle der Kampagne) oder `selection` mit `lead_ids`.
    - **Auswahl nach Filter oder Ansicht (ab MCP 4.32.0):** `export_campaign_leads` nimmt selbst keinen Filter.
      Will der Nutzer nur einen Teil („nur die aus Wien“, „die Ansicht Score über 70“), die Leads mit
@@ -55,7 +56,14 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
      `{"field":"contact.status","op":"in","values":["not_contacted"]}` in den Filter aufnehmen.
 4. **Erst zählen:** `export_campaign_leads(campaign_id, purpose, scope, dry_run=true)`. Dem Nutzer kurz nennen:
    `leads` in der Datei, was mit welchem Grund fehlt (`excluded`: `not_approved`, `do_not_contact`, `contacted`,
-   `no_address`, `foreign_address`, `not_qualified`, `invalid_address`) und was markiert ist (`flagged`).
+   `not_qualified`, `no_address`, `foreign_address`, `blocked_address`, `invalid_address`, `person_changed`, `missing_text`) und was markiert ist (`flagged`).
+   - **`exported_before` (ab MCP 4.127.0) immer nennen,** wenn es über 0 liegt: So viele Leads der Datei standen schon in einer früheren. Wurde die verschickt, bekämen sie dieselbe
+     Ansprache noch einmal. `exported_left_out` zählt, wer bei `approved_new` deshalb fehlt.
+   - **`missing_text` (ab MCP 4.124.0):** Diesen Leads fehlt ein KI-Text, sie bekommen in keiner Datei eine Mail. `missing_texts` nennt die ersten 50 mit den
+     Variablen: vor dem Export schreiben lassen. Auf älteren Servern steht stattdessen `[NOT GENERATED]` in der Mail.
+   - **`person_changed` (ab MCP 4.142.0):** Der Ansprechpartner hat gewechselt, die Mail grüßt noch die frühere Person oder ginge an ihr Postfach
+     (`outreach-verify`, „Mail wartet nach neuem Ansprechpartner“). Mit solchen Leads in der Datei kommt die Spalte `send_blocked` immer dazu: diese Zeilen nicht anschreiben.
+   - **`blocked_address` (ab MCP 4.129.0):** Die Versandadresse gehört zu einem anderen, gesperrten Lead: auslassen.
    Nur mit `sendable_only` (Zweck `sending`) fehlen diese Leads. Sonst sind sie in der Datei; „nicht freigegeben“ und „schon kontaktiert“
    stehen dann nicht unter `flagged`. Einen leer gespeicherten KI-Text nennt keine der beiden Listen, die Mail in der Datei hat dort eine Lücke.
 5. **Markieren nur auf Wunsch:** `mark_exported=true` stempelt die Freigaben in der Datei beim ersten Download (auch durch eine automatische Link-Vorschau) als

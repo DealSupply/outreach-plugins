@@ -164,5 +164,5 @@ behalten ihn beim Bearbeiten, außer der Nutzer will umstellen. Dann nach
 `outreach-kampagne-aendern` zuerst die Variable `routing` anlegen (`create_ai_variable`), danach den Body der
 letzten Mail wie oben ändern (`update_campaign_mail`). Leads, die schon Mails haben, bekommen den neuen
 Absatz erst, wenn ihre Mails neu geschrieben sind, und das kostet erneut. Vorher nicht exportieren oder
-übertragen: Im Export steht sonst `[NOT GENERATED]` an der Stelle des Absatzes. Sind die Mails schon in Instantly, gilt
+übertragen: Im Export fehlen sonst die Mails dieser Leads (`missing_text`), vor MCP 4.124.0 steht `[NOT GENERATED]` an der Stelle des Absatzes. Sind die Mails schon in Instantly, gilt
 dort der alte Text bis zur nächsten Übertragung. Ein Vollersatz ist dafür nicht nötig.

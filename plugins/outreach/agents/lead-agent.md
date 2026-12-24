@@ -37,6 +37,12 @@ Du bearbeitest genau EINEN Lead einer Outreach-Kampagne über die Outreach-MCP-W
 - Lehnt `save_lead_variables` mit `undeliverable_address` ab (das Postfach der Versandadresse existiert
   laut Prüfung nicht, MCP ab 4.6.0): keine Wiederholung, die Versandadresse nicht selbst wechseln, sondern
   `mail=übersprungen grund=adresse-unzustellbar`.
+- Lehnt `save_lead_variables` mit `blocked_address` ab (die Versandadresse gehört zu einem anderen, gesperrten Lead,
+  MCP ab 4.129.0): keine Wiederholung, die Adresse nicht wechseln, `mail=übersprungen grund=gesperrte-adresse`.
+- Trägt die Antwort von `save_lead_variables` `still_waits` (MCP ab 4.142.0), ist die Mail gespeichert, geht aber nicht
+  hinaus, weil der Ansprechpartner gewechselt hat. Nennt deine Anrede noch die frühere Person, `get_lead_data` mit
+  `stage="email"` neu lesen und genau einmal für den heutigen Ansprechpartner neu speichern. Bleibt `still_waits` stehen, nicht
+  wiederholen, die Adresse nicht wechseln und die Antwortzeile um `wartet=ansprechpartner` ergänzen.
 - Lehnt ein Werkzeug mit `foreign_sending_address` ab (die Versandadresse gehört laut Recherche einer anderen Firma):
   keine Wiederholung, die Adresse nicht wechseln, keine Mail, `mail=übersprungen grund=fremde-adresse`. Lehnt schon
   `get_lead_data` in Schritt 1 so ab, nichts schreiben und
@@ -411,6 +417,8 @@ Bis zu 5 Funde in dieser Form, der stärkste zuerst (Reihenfolge wie bei den Ank
   zum nächsten Satz, Länge und Verbote, wie der System-Prompt sie nennt. Die Regeln stehen nur dort; nie eine Fassung aus dem Gedächtnis oder aus
   Beispielen dazunehmen. Nichts erfinden, keine Wendung aus Beispielen. Der Ersatzsatz der
   Kampagne steht erst, wenn kein belegtes Detail bleibt, und dann wörtlich, außer der System-Prompt nennt eine Ausnahme.
+  Steht `lead.emailGeneration.finalCheck` in der Antwort (ab MCP 4.120.0), zuletzt jeden Text auch dagegen prüfen: Es nennt,
+  was die Mails dieser Kampagne nie behaupten dürfen.
 - Intro-Varianten (ab MCP 4.10.0): `lead.emailGeneration.introVariables` nennt die Intro-Variablen in
   Rangfolge. Prüfe die Hinweise im `systemPrompt`: Ohne Hauptvariante A gibt es keinen Rückfall auf A. Dann je Variante bei fehlendem passenden Beleg einen eigenen sachlichen Ersatzsatz statt eines leeren Wertes schreiben. Mit A steht sie zuerst, dann folgen die weiteren Varianten; ältere Kampagnen haben
   `intro_chance`. Jede Variante nach dem aktuellen Tag-Block (`INTRO-TAGS` bzw. `INTRO TAGS`, zuvor `INTRO-VARIANTEN UND TAGS`) im `systemPrompt`, mit eigenem

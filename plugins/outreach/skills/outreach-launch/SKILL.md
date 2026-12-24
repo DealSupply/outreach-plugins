@@ -188,9 +188,9 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    **3d. Mails übertragen (`instantly_transfer`).** `transfer_mails_to_instantly(campaign_id)` ohne `confirm`
    ist die Vorschau aus dem gespeicherten Stand (`mails`, `sequence_outdated`, `leads_in_instantly`, was die
    Übertragung stoppen würde). Dem Nutzer sagen: Ab dann sendet Instantly genau diese Texte, auch an Leads, die
-   schon in der Instantly-Kampagne sind. **Ist eine Mail dazugekommen,** aktiviert Instantly laut seiner Doku auch Leads wieder,
-   die mit der Sequenz schon fertig sind, auch lange nach der letzten Mail. Ausgenommen sind dort Leads, die geantwortet haben, als interessiert
-   markiert sind oder wegen einer Antwort der Firma fertig sind. Ob Abgemeldete und Bounces ausgenommen sind, ist nicht belegt: dazusagen.
+   schon in der Instantly-Kampagne sind. **Ist eine Mail dazugekommen,** bekommen sie ab MCP 4.123.0 nur
+   Leads, deren Mailfolge noch läuft. Wer schon alle Mails hatte, bleibt fertig: das vor dem Ja sagen. Auf älteren Servern aktiviert Instantly laut
+   seiner Doku auch fertige Leads wieder, auch lange nach der letzten Mail, außer nach einer Antwort oder mit Interesse. Ob Abgemeldete und Bounces dort ausgenommen sind, ist nicht belegt: dazusagen.
    Die Zahl aus `leads_in_instantly` nennen und eigens fragen, ob diese Leads sie bekommen sollen. Sie zeigt nur, was DealSupply übertragen hat, und kann in beide Richtungen danebenliegen: Zweite Personen und Leads, die jemand direkt in Instantly hochgeladen hat, fehlen, bekommen die neuen Texte aber auch. Wieder entfernte Leads und die einer früher verknüpften Instantly-Kampagne zählen mit. **Bringen die Mails neue Platzhalter mit,**
    gelten die Texte sofort, die Werte für Leads in Instantly folgen erst nach und nach, für fertige Leads gar nicht: Die Kampagne
    vorher vom Nutzer in Instantly pausieren lassen, sonst gehen Mails mit Lücken hinaus. Nach dem Ja mit `confirm=true`. Hält Instantly Mails, die diese
@@ -220,6 +220,10 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
    `instantly.last_push_outcome`. Bei unklarer Antwort zuerst die Aufträge mit `get_job_status` prüfen, niemals blind erneut pushen.
    Soll ein Lead doch nicht hinaus und wartet seine Übertragung noch, hält ihn eine zurückgenommene Freigabe auf
    (`reset_lead_approval`, wenn `ping.features` `approval_reset` nennt). Was schon in Instantly liegt, bleibt dort.
+   **Gründe in `last_push_outcome`, die ein Mensch klären muss:** `blocked_address` (ab MCP 4.129.0): Die Versandadresse gehört zu einem anderen, gesperrten
+   Lead. Den Lead auslassen oder nach Wunsch des Nutzers eine andere Adresse wählen, die Sperre nie umgehen. `person_changed` (ab MCP 4.142.0): Jemand hat in der App
+   einen anderen Ansprechpartner eingetragen, die Mail grüßt noch die frühere Person oder ginge an ihr Postfach. Sie wartet trotz Freigabe:
+   `outreach-verify`, „Mail wartet nach neuem Ansprechpartner“.
 
    **3g. Automatisch übertragen (`instantly_transfer`).** `set_instantly_auto_push(campaign_id, enabled,
    only_deliverable?)` nie von sich aus einschalten, nur auf ausdrücklichen Wunsch. Ist es an, geht jeder
@@ -360,8 +364,8 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
   hält DealSupply ihn zurück. **Vor dem Lauf klären,** dass eine andere Instantly-Kampagne verknüpft ist: Recherche und
   Mail werden neu berechnet, und ohne neue Verknüpfung kostet der Lauf, ohne dass die Leads hinausgehen
   (`blocked_same_campaign_count` in `get_instantly_status`, sichtbar erst nach der neuen Freigabe).
-  **Nur von Hand als kontaktiert markiert (etwa nach dem Versand per Datei):** Solche Leads behalten beim Zurücksetzen ihre
-  alte Freigabe. Der Lauf kann dann Recherche kosten, schreibt ihre Mail aber nicht neu, und die nächste Übertragung schickt
+  **Nur von Hand als kontaktiert markiert (etwa nach dem Versand per Datei):** Ab MCP 4.127.0 endet beim Zurücksetzen auch ihre alte Freigabe. Auf älteren
+  Servern behalten sie sie. Der Lauf kann dort dann Recherche kosten, schreibt ihre Mail aber nicht neu, und die nächste Übertragung schickt
   die alte Mail, bei eingeschalteter Automatik schon nach der nächsten Freigabe. Deshalb vor dem Zurücksetzen die Freigabe mit
   `reset_lead_approval(campaign_id, lead_ids)` zurücknehmen und im Angebot und im Lauf `regenerate_emails=true` mitgeben.
 - Hochgeladene, noch nicht angeschriebene Leads in eine andere Kampagne holen (etwa eine Sie-Fassung):

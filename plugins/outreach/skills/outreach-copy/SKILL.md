@@ -71,6 +71,8 @@ So wird gelesen:
    `country`, `mail_form` (die Form, die gilt) und `mail_form_rule`. Ist `mail_form_rule` gesetzt, geht sie
    jeder anderen Regel zu Grußwort, Komma, groß oder klein weiter, ss oder ß und Grußformel vor. Bei der
    Standardform ist sie `null`.
+   Steht `claim_guardrails_rule` in der Antwort (ab MCP 4.120.0, nur bei einer Kampagne mit Eintrag unter
+   „Was die Mail nie behauptet“), sind das Verbote des Kunden: Sie gelten für jeden festen Satz und jede Variante.
 3. **Die Regeln sind für die App geschrieben.** Sie nennen Blöcke aus deren Prompt (etwa `FESTER
    MAILTEXT`, `KAMPAGNE`, `WEBSITE-BEFUND`); `reading_notes` sagt, wo diese Daten über den MCP liegen.
 4. **Prüfen mit der Prüfliste des Teils.** Jeder Teil kommt mit `checklist`. Sie ist noch ein Entwurf
@@ -504,7 +506,8 @@ Aufgelöst werden nur diese Platzhalter (abschließende Liste für Betreff und B
 - `{{accountSignature}}` nur im Body, in jeder Mail direkt unter der Grußformel
 
 Alles andere (`{{firstName}}`, `{{companyName}}`, `{{sender.*}}`, If-Blöcke, Default-Syntax)
-landet als Rohtext beim Empfänger. Ein nicht erzeugter AI-Wert erscheint als „[NOT GENERATED]“.
+landet als Rohtext beim Empfänger. Fehlt ein AI-Wert, bekommt der Lead ab MCP 4.124.0 im Export keine Mail
+(`missing_text`), vorher stand „[NOT GENERATED]“ in der Mail.
 Firmenname des Empfängers im Body: `{{lead.company}}` (bzw. `{{ai.firma}}`, wenn die Kampagne den
 Kurznamen führt), nie `{{companyName}}`. Im Betreff nie das rohe `{{lead.company}}` (Teil `subject`).
 

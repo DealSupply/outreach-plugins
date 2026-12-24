@@ -63,7 +63,7 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
 
 - `ping`: Server-Version. Diese Skills setzen MCP 3.0.0 voraus. Liegt die Version darunter, kennt der
   Server noch keine Credits; das dem Nutzer sagen, Server-Läufe rechnen dann über das eigene
-  OpenRouter-Konto ab. Die Anleitungen beschreiben optionale Funktionen bis MCP 4.112.0. Maßgeblich sind die gemeldete Version, Fähigkeiten und Werkzeuge des aktuell verbundenen Servers. Was neuer ist als 3.0.0, nutzen sie
+  OpenRouter-Konto ab. Die Anleitungen beschreiben optionale Funktionen bis MCP 4.142.0. Maßgeblich sind die gemeldete Version, Fähigkeiten und Werkzeuge des aktuell verbundenen Servers. Was neuer ist als 3.0.0, nutzen sie
   nur, wenn der Server es kennt:
   - ab 4.0.0 Leads ohne E-Mail (E-Mail oder eigene Website je Lead), ab 4.4.0 der Kampagnen-Export als
     Datei, ab 4.5.0 Workspaces, ab 4.6.0 Power-ups, ab 4.7.0 englische Kampagnen (`campaign.language`;
@@ -157,7 +157,14 @@ Steht die Verbindung, zwei weitere lesende Aufrufe:
     Kampagne (`create_campaign` mit `name`); ab 4.110.0 von Hand gesetzte Firmenangaben am Lead
     (`source: manual`); ab 4.111.0 nennt das Angebot eines Server-Laufs die Leads ohne E-Mail-Adresse
     (`without_address_count`); ab 4.112.0 nennt `mark_leads_contacted` beim Sperren die Jobs, die Leads
-    aus Instantly entfernen sollen (`removal_jobs`, jeden prüfen: `outreach-launch`).
+    aus Instantly entfernen sollen (`removal_jobs`, jeden prüfen: `outreach-launch`);
+  - ab 4.120.0 stehen Verbote des Kunden bei den Mailregeln (`finalCheck`, `claim_guardrails_rule`); ab 4.122.0
+    schaltet `set_power_up` beim Ausschalten ohne `stage` jede Stufe aus; ab 4.123.0 bekommen fertige Leads in
+    Instantly keine angehängte Mail; ab 4.124.0 bekommt ein Lead mit fehlendem Text im Export keine Mail
+    (`missing_text`); ab 4.126.0 hält der Import Adressen gesperrter Leads auf (`blocked`), ab 4.129.0 auch
+    Freigabe, Übertragung und Export (`blocked_address`); ab 4.127.0 bleibt der Vermerk „exportiert“ stehen,
+    und eine alte Freigabe endet, wenn ein Lead zurückkommt oder zurückgesetzt wird; ab 4.142.0 wartet eine
+    Mail nach einem neuen Ansprechpartner auf den Nutzer (`contact_person_changed`, `outreach-verify`).
 - `get_credit_balance`: Abrechnungsmodus und Konto. Bei `billing_mode: credits` die verfügbaren Credits
   (`available`) nennen, bei `credits_visible: false` stattdessen, dass der Nutzer das Guthaben nicht sehen
   darf; ein eigener OpenRouter-Key ist dann nicht nötig. Bei `billing_mode: byok`

@@ -229,13 +229,15 @@ Dem Nutzer die Zahlen nennen und fragen: „N Leads haben Mails nach dem alten S
 werden? Das kostet erneut; den Preis hole ich vorher.“ Nur nach einem Ja weiter mit `outreach-pipeline`
 (Angebot, Ja, Start), mit den Argumenten aus `rewrite` (Stufe `email`, `regenerate_emails=true`):
 
+- **Was der Kunde nie behaupten will:** Trägt `get_copy_rules(campaign_id)` `claim_guardrails_rule` (ab MCP 4.120.0, nur mit Eintrag in der Kampagne), gelten diese
+  Verbote auch für feste Mails und Varianten: vor `update_campaign_mail`, `append_campaign_mail` und `add_mail_variant` dagegen prüfen.
 - Freigegebene Leads nimmt der Lauf nicht; ihre Freigabe muss vorher weg, und das nur nach einem eigenen Ja: mit
   `approval_reset` `reset_lead_approval(campaign_id, lead_ids)`, sonst `reject_lead_variables` einzeln mit
   `lead_id` (mit `lead_ids` überspringt es freigegebene). Leads in Instantly schreibt der Lauf nicht neu, und
   beides holt dort niemanden zurück. **Vorher die Leads heraussuchen, die schon als Datei exportiert sind:**
-  `list_leads(campaign_id, filter={"v":1,"where":[{"field":"campaign.csv_exported_at","op":"is_set"}]}, limit=200)`. Sobald ihre Freigabe
-  zurückgenommen oder ihre Mail neu geschrieben ist, gelten sie wieder als neu: Auch `scope="approved_new"` nimmt sie
-  dann mit, und sie bekommen womöglich eine zweite erste Mail (`scope="approved"` nimmt schon Exportierte immer mit). Sie nur einschließen, wenn der Nutzer sicher ist, dass sie noch keine Mail haben.
+  `list_leads(campaign_id, filter={"v":1,"where":[{"field":"campaign.csv_exported_at","op":"is_set"}]}, limit=200)`. Ab MCP 4.127.0 bleibt ihr Vermerk
+  „exportiert“ stehen, `scope="approved_new"` lässt sie also auch mit neuer Mail aus, und die neue Fassung steht nur in `scope="approved"`. Auf älteren Servern gelten sie
+  danach wieder als neu. Mit `approved` (und dort auch mit `approved_new`) bekommen sie womöglich eine zweite erste Mail. Sie nur einschließen, wenn der Nutzer sicher ist, dass sie noch keine Mail haben.
 - **Die neuen Mails brauchen eine neue Freigabe, und die kann Versand auslösen:** Ist die automatische Übertragung
   an (`auto_push_enabled` in `get_instantly_status`), gehen freigegebene Leads kurz darauf von selbst nach Instantly,
   samt allen, die schon warten. Das vor der Freigabe sagen (`outreach-verify`).
@@ -255,8 +257,7 @@ Vor jedem Schritt mit Versandwirkung die Startprüfung in `outreach-launch` für
   den alten Text, bis die Mails übertragen sind (`instantly_needs_transfer` in `notes`). Mit
   `instantly_transfer`: `transfer_mails_to_instantly(campaign_id)` ohne `confirm` ist die Vorschau; zeigen, Ja
   abwarten, mit `confirm=true` wiederholen. Ab dann gilt der Text auch für Leads, die schon in der
-  Instantly-Kampagne sind. **Ist eine Mail dazugekommen,** eigens fragen: Laut seiner Doku aktiviert Instantly dann auch Leads wieder, die mit der Sequenz schon fertig sind
-  (Ausnahmen unter „Mails anhängen und löschen“). **Nutzen die Mails eine neue Variable,** gilt der Text sofort, die Werte für Leads in Instantly folgen erst nach und nach, für fertige gar nicht:
+  Instantly-Kampagne sind. **Ist eine Mail dazugekommen,** eigens fragen: Wer sie bekommt, steht unter „Mails anhängen und löschen“ (ab MCP 4.123.0 nur Leads, deren Mailfolge noch läuft). **Nutzen die Mails eine neue Variable,** gilt der Text sofort, die Werte für Leads in Instantly folgen erst nach und nach, für fertige gar nicht:
   die Instantly-Kampagne vorher vom Nutzer pausieren lassen. Immer erst die Mails übertragen, dann die Leads. Mails, die dort jemand geändert hat, ersetzt erst `confirm=true, confirm_overwrite=true` nach einer
   zweiten Vorschau und einem eigenen Ja. Ohne die Fähigkeit: App, Reiter Versand, „Änderungen übertragen“.
 - **Schalter gehen sofort nach Instantly:** Eine Variante an- oder abschalten (`update_mail_variant` mit
@@ -302,10 +303,10 @@ Variable, für die Leads mit Mails noch keinen Wert haben). Platzhalter nur `{{a
   holen (Text des Abschieds in die neue letzte Mail, den alten Abschied umschreiben). Eine Dringlichkeits-Mail
   nur mit einem echten Grund des Nutzers. Ohne Vorschau: den Entwurf zeigen, Ja, dann anhängen.
   **Stehen Leads schon in Instantly, das vor dem Anhängen sagen und vor der Übertragung noch einmal:** Die neue Mail gilt
-  nach der Übertragung für die ganze Instantly-Kampagne. Laut seiner Doku aktiviert Instantly dann auch Leads wieder, die mit der Sequenz schon fertig sind,
-  auch lange nach der letzten Mail. Ausgenommen sind dort Leads, die geantwortet haben, als interessiert
-  markiert sind oder wegen einer Antwort der Firma fertig sind. Ob Abgemeldete und Bounces ausgenommen sind, ist nicht belegt: dazusagen.
-  Die Zahl nennt `leads_in_instantly` in der Vorschau von `transfer_mails_to_instantly`; vor fertigen Leads warnt diese Vorschau nicht. Soll die Mail nur neue Leads erreichen, eine eigene Kampagne vorschlagen (`duplicate_campaign`).
+  nach der Übertragung für alle Leads der Instantly-Kampagne, deren Mailfolge noch läuft. Wer schon alle Mails hatte, bleibt ab MCP 4.123.0 fertig und bekommt sie nicht.
+  Auf älteren Servern aktiviert Instantly laut seiner Doku auch fertige Leads wieder, auch lange nach der letzten Mail, außer nach einer Antwort
+  oder mit Interesse. Ob Abgemeldete und Bounces dort ausgenommen sind, ist nicht belegt: dazusagen.
+  Die Zahl nennt `leads_in_instantly` in der Vorschau von `transfer_mails_to_instantly`; wie viele davon fertig sind, steht dort nicht. Soll die Mail nur neue Leads erreichen, eine eigene Kampagne vorschlagen (`duplicate_campaign`).
 - `delete_campaign_mail(campaign_id, mail)` ohne `confirm` ist die Vorschau: Varianten, die mitgehen, Mails,
   die aufrücken, ein Betreff, der weitergegeben wird, Variablen, die nur diese Mail nutzte
   (`orphaned_variables`). Nach dem Ja mit `confirm=true` und `mail_id` aus der Vorschau; `mail_moved` heißt, die

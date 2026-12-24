@@ -128,8 +128,8 @@ Satz und dieselbe Schlussfrage. Nur der Anfang des Angebotssatzes kann je Lead w
   `contact_status="all"`, `sort_by="email"` und nacheinander `campaign_status` `"pending_review"`,
   `"approved"` und `"rejected"`: `total` muss jedes Mal 0 sein (auch ein abgelehnter Lead hat Werte). Ohne
   `contact_status="all"` fehlen schon übertragene und angeschriebene Leads, ohne `sort_by` auch nicht
-  passende und nicht recherchierte. Haben Leads schon Mails, geht es über den Blueprint nicht (diese Leads
-  zeigten „[NOT GENERATED]“): dann in der App (Angebots-Blatt, Schalter „Angebot je Lead“).
+  passende und nicht recherchierte. Haben Leads schon Mails, geht es über den Blueprint nicht (diesen Leads
+  fehlte ein Text, sie bekämen im Export keine Mail, vor MCP 4.124.0 eine mit „[NOT GENERATED]“): dann in der App (Angebots-Blatt, Schalter „Angebot je Lead“).
   Gezielt und in der App geht es nur, wenn die Kampagne eine Station trägt (sonst ist `offer_per_lead` in
   `get_campaign_part(part="offer")` leer und im Export fehlt `campaign.station`). Standard-Kampagnen aus dem
   Plugin haben keine. Hat dort noch kein Lead Mails, legt `edit_campaign` die Station mit an, wenn

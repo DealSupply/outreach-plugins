@@ -22,7 +22,9 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
     `reject_lead_variables(reason=…)`; bei `hinweis` nichts schreiben. Lehnt `approve_lead_variables`
     mit `no_contact_email` (keine Versandadresse), `foreign_sending_address` oder `undeliverable_address`
     (Postfach existiert laut Prüfung nicht) ab: nicht wiederholen, `FEHLER lead=<id>: keine Versandadresse`
-    bzw. `…: fremde Versandadresse` bzw. `…: unzustellbare Versandadresse` melden.
+    bzw. `…: fremde Versandadresse` bzw. `…: unzustellbare Versandadresse` melden. Ebenso bei `blocked_address` (ab MCP 4.129.0)
+    `…: Adresse eines gesperrten Leads` und bei `contact_person_changed` (ab MCP 4.142.0) `…: Mail wartet nach neuem Ansprechpartner`:
+    Darüber entscheidet der Nutzer, nie selbst die Adresse bestätigen oder neu schreiben.
 - Nie `report_feedback` aufrufen. Ein Fehler, den du nicht lösen kannst, gehört mit Werkzeug und
   Fehlercode in die Antwortzeile; ob gemeldet wird, fragt die Sitzung, die die Prüfung gestartet hat.
 - Liefert ein Werkzeug statt der Daten einen Dateipfad, lies die Datei. Prüfe danach, dass `lead.id`
@@ -64,6 +66,8 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
    groß: gezielt diese Schlüssel lesen, den Rest nicht ausgeben:
    - `lead.emailGeneration.systemPrompt`: die Copy-Regeln der App für die Werte dieses Leads, die Prüfgrundlage
      für jede Variable (Blöcke unten unter „Regeln der App“), dazu `language` und `salutationRule`;
+   - `lead.emailGeneration.finalCheck` (ab MCP 4.120.0, nur wenn der Kunde etwas eingetragen hat): was die Mails dieser Kampagne
+     nie behaupten dürfen. Ein Verstoß ist ein Grund für `ablehnen`;
    - `lead.emailVerdicts`, `lead.companyFacts`, `lead.websiteFacts` und `lead.adSignals`: `get_lead_variables`
      liefert sie nicht (`companyFacts` erst ab MCP 4.110.0).
    Lehnt der Aufruf mit `contact_gate` ab, ist der Lead schon übertragen, kontaktiert oder gesperrt: `hinweis`,
