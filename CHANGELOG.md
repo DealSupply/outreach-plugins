@@ -2,9 +2,12 @@
 
 ## In Vorbereitung: outreach 0.22.2 (Warnungen vor ungewolltem Versand und falsche Kostenangaben)
 
-Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
+Abgleich der Skills mit MCP 4.142.0. Kein neues Werkzeug nötig. Was erst ab einer Version gilt, steht mit ihr dabei, ältere Server laufen weiter wie bisher.
 
-- **Angehängte Mail:** `outreach-kampagne-aendern` und `outreach-launch` sagen vor der Übertragung, dass Instantly auch Leads wieder aktiviert, die mit der Sequenz schon fertig sind ([Hilfe von Instantly](https://help.instantly.ai/en/articles/13924383-how-to-add-new-steps-to-an-active-campaign)), und fragen eigens.
+- **Angehängte Mail:** `outreach-kampagne-aendern` und `outreach-launch` sagen vor der Übertragung, wer sie bekommt, und fragen eigens. Ab MCP 4.123.0 sind das nur Leads, deren Mailfolge noch läuft. Vorher aktivierte Instantly auch fertige Leads wieder ([Hilfe von Instantly](https://help.instantly.ai/en/articles/13924383-how-to-add-new-steps-to-an-active-campaign)).
+- **Neuer Ansprechpartner (ab MCP 4.142.0):** Trägt jemand in der App eine andere Person ein, wartet die schon geschriebene Mail, auch wenn sie freigegeben ist. Die Skills erklären `contact_person_changed`, `person_changed` und `still_waits`, schreiben nach einem Ja neu und überlassen die Entscheidung sonst dem Nutzer. Wechselt die Versandadresse zu einer anderen Person, nennen sie die zurückgenommene Freigabe (`approval_returned`).
+- **Adressen gesperrter Leads (ab MCP 4.126.0 und 4.129.0):** `blocked` beim Import, `blocked_address` bei Freigabe, Übertragung und Export. Die Skills lassen solche Leads aus und umgehen die Sperre nie.
+- **Verbote des Kunden (ab MCP 4.120.0):** Was in der Kampagne unter „Was die Mail nie behauptet“ steht, prüfen Schreiben, Prüfen und Ändern mit (`finalCheck`, `claim_guardrails_rule`).
 - **Abmeldungen:** `do_not_contact` stoppt eine laufende Sequenz in Instantly nicht. `outreach-launch` lässt den Kontakt zuerst dort stoppen. Ab MCP 4.112.0 nennt die Antwort `removal_jobs`: Aufträge, die übertragene, noch nicht angeschriebene Leads aus Instantly entfernen sollen. Das Löschen kann auf dem Server ausgeschaltet sein. Jeden prüfen, bei `failed` dort von Hand entfernen. `mark_leads_contacted` bekommt `lead_ids` und `source`; `unmatched_emails` heißt: nicht gesperrt.
 - **Übertragung:** Vor `push_leads_to_instantly` müssen `mapping_checked`, `unmapped_required_count` und `sequence_outdated` stimmen. Zweite Personen gehen mit jedem bestätigten Aufruf mit. Eine gestörte Verknüpfung (`linked: false` mit gefüllter `instantly_campaign_id`) überträgt weiter. `only_deliverable=false` gibt zurückgehaltene Adressen frei. Eine zurückgenommene Freigabe holt nichts aus Instantly zurück.
 - **Export:** `scope="selection"` für den Versand nur mit nicht kontaktierten Leads. Der Vermerk „exportiert“ ist kein Kontaktstatus.
@@ -15,11 +18,11 @@ Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 - **Freigabe:** Mit automatischer Übertragung löst sie Versand aus, die Skills, die freigeben lassen, sagen das vorher. Freigegebene Leads bekommen geänderte feste Texte ohne neue Prüfung.
 - **Copy:** Anfang des Angebotssatzes je Lead (`{{ai.uebergang}}`, ab MCP 4.96.0). Die Routing-Prompts sind wieder zeichengleich mit der App. Das Beispiel-Blueprint trägt den ganzen Routing-Prompt statt eines Platzhalters, den der Server ablehnt. `angles` nie senden.
 - **Kampagne:** Leere Kampagne mit `name` (ab MCP 4.107.0). Eine gekürzte `variants`-Liste löscht Varianten ohne Rückfrage. Gründe für „passt nicht“ mit Semikolon oder Zeile trennen.
-- **Einrichtung:** Fähigkeiten bis MCP 4.112.0, Knopf „Zugriff erlauben“. In Clients ohne Plugins (Cursor) löscht das Aufräumen keine Skill-Ordner mehr, denn sie sind dort die Installation. Bei offener Zahlung keinen Plankauf vorschlagen.
+- **Einrichtung:** Fähigkeiten bis MCP 4.142.0, Knopf „Zugriff erlauben“. In Clients ohne Plugins (Cursor) löscht das Aufräumen keine Skill-Ordner mehr, denn sie sind dort die Installation. Bei offener Zahlung keinen Plankauf vorschlagen.
 - **Wunschkunden:** Der Vergleich in `outreach-icp` liest jetzt auch „CSV UTF-8“ aus Excel.
 - **Live-Ansicht:** Texte wie in der App („Guthaben reichte nicht“, „beim KI-Anbieter gestoppt“). `/outreach-status` sagt, dass es nur den Standard-Workspace zeigt.
-- **Zweite Ansprache vermeiden:** Kommt ein Lead in eine Kampagne zurück, gilt seine alte Freigabe wieder. Der Export mit `scope="approved"` nimmt schon exportierte Leads jedes Mal mit, für eine Folgeliste `approved_new` nehmen. Wer eine Freigabe zurücknimmt oder die Mail neu schreiben lässt, macht einen exportierten Lead wieder zu einem neuen.
-- **Fehlende Texte:** Hat eine Variable in der Mail keinen Wert, steht im Export wörtlich `[NOT GENERATED]`. Vor dem Export prüfen.
+- **Zweite Ansprache vermeiden:** Kommt ein Lead in eine Kampagne zurück, gilt seine alte Freigabe vor MCP 4.127.0 wieder, danach geht sie zurück in die Prüfung. Der Export mit `scope="approved"` nimmt schon exportierte Leads jedes Mal mit, für eine Folgeliste `approved_new` nehmen. Ab MCP 4.127.0 bleibt der Vermerk „exportiert“ auch nach neuer Mail stehen, und `exported_before` nennt vorher, wer schon in einer Datei stand. Auf älteren Servern wird ein exportierter Lead dadurch wieder zu einem neuen.
+- **Fehlende Texte:** Fehlt einem Lead ein KI-Text, bekommt er im Export ab MCP 4.124.0 keine Mail, und `missing_texts` nennt ihn. Vorher stand wörtlich `[NOT GENERATED]` in der Mail.
 - **Abgelehnte Mails** schreibt jeder Lauf mit der Stufe `email` neu und berechnet sie. Der Skill sagt das vor der Zustimmung.
 - **Power-ups abschalten:** `set_power_up` gilt je Stufe, `stage` deshalb immer mitgeben. Ohne sie bleibt vor MCP 4.122.0 die Adressprüfung der Qualifizierung an und kostet weiter, danach gehen alle Stufen aus.
 - **Fremde Adresse:** Gehört die Adresse eines Leads laut Recherche einer anderen Firma, tragen `lead-agent` und `outreach-research` sie unter `foreignAddresses` ein. Erst das sperrt Mail und Übertragung.
@@ -30,6 +33,7 @@ Abgleich der Skills mit MCP 4.112.0. Kein neues Werkzeug nötig.
 ## In Vorbereitung: datenbeschaffung 0.7.1, fulfillment 0.2.3 (Sperren, Kosten und Zustimmung)
 
 **datenbeschaffung**
+- **Import-Ergebnis:** Zeilen, die ein gesperrter Lead aufhält (`blocked`, ab MCP 4.126.0), und Werte, die der Import stehen ließ (`known_values_kept`, ab MCP 4.134.0), gehören in den Bericht.
 - **Sperrliste und Abgleich:** `sperrliste.py` und `dedup.py` lesen auch Dateien aus deutschem Excel (Semikolon, Spalten wie `E-Mail` und `Webseite`). Jede Adresse und jede Website einer Zeile zählt, ein Treffer nimmt die ganze Zeile heraus. Bisher blieben gesperrte Personen in solchen Dateien ohne Meldung stehen. Private Postfächer und Plattformen wie Instagram gelten nie als Firma.
 - **Warnungen:** Beide Skripte nennen, was sie nicht sperren oder prüfen können, und brechen ab, wenn weder Adresse noch Website zu finden ist. Diese Warnungen dem Nutzer immer zeigen.
 - **Gesperrte Firmen:** Je nach Stand des Servers erkennt der Import sie nur an derselben Adresse oder genau derselben Website, und die Personensuche nur Personen aus einer früheren Übernahme. Deshalb die Domains aller Zeilen vorher mit `check_leads_exist` prüfen, nach jeder Maps-Probe und nach dem Anreichern noch einmal.
