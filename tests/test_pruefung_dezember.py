@@ -129,6 +129,20 @@ class GrossePruefung(unittest.TestCase):
         self.assertEqual([t['lead'] for t in json.loads(r.stdout)['ausschliessen']], ['A'])
         self.assertIn('export_leads', lies('outreach-data/references/listenqualitaet.md').split('## Ausschließen')[1].split('\n## ')[0])
 
+    def test_feldname_einer_quelle_wird_nie_geraten(self):
+        # Gespräch C am 25.12.: 24 Credits für fünf leere Zellen, weil der Weg zum Feld geraten war.
+        teil = lies('outreach-data/references/tabellen.md').split('## Eine Angabe, für die es keine Suche gibt')[1].split('\n## ')[0]
+        self.assertRegex(teil, r'`path` nie raten')
+        self.assertLess(teil.index('`run_data_tool`'), teil.index('fünf testen'))
+        self.assertIn('kostenlos nachlesen', teil)
+        self.assertNotIn('"path": "followers"', teil)
+
+    def test_erst_die_kartensuche_klaeren_dann_namen_und_mails(self):
+        self.assertRegex(lies('outreach-data/SKILL.md'), r'jedes Mal, auch ohne Fund[^\n]*Namen und E-Mails erst danach')
+        schritt = lies('outreach-leads-finden/SKILL.md').split('### 8. Weitersuchen')[1].split('### 9.')[0]
+        self.assertIn('nenn dieses Angebot trotzdem dazu', schritt)
+        self.assertIn('Ansprechpartner und E-Mails erst suchen, wenn der Nutzer entschieden hat', schritt)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,8 +1,8 @@
 # Die gemeinsame Tabelle
 
-Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table` in deiner Werkzeugliste, nimm „Ohne gemeinsame Tabelle“ in `grenzen.md`.
+Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table`, nimm „Ohne gemeinsame Tabelle“ in `grenzen.md`.
 
-**Adresse der Tabelle** in jedem Aufruf: `"list:12"`, `"campaign:7"` oder `"all"`. In einer Kampagne arbeitest du direkt mit `campaign:7`, eine Hilfsliste ist nicht nötig. Nur `"all"` braucht zusätzlich `workspace`, wenn es nicht der Standard ist. Sonst triffst du die falschen Leads.
+**Adresse der Tabelle** in jedem Aufruf: `"list:12"`, `"campaign:7"` oder `"all"`. In einer Kampagne brauchst du keine Hilfsliste. Nur `"all"` braucht zusätzlich `workspace`, wenn es nicht der Standard ist. Sonst triffst du falsche Leads.
 
 **Welche Leads gemeint sind,** sagst du immer ausdrücklich:
 
@@ -10,7 +10,7 @@ Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, 
 - ein Filter: `{"filter": {…}}`, Felder vorher mit `describe_lead_filters` lesen
 - alle: `{"all": true}`, nur wenn der Nutzer alle meint
 
-**„Die markierten“ siehst du nicht.** Bitte den Nutzer, über der Tabelle „Markierte für deine KI kopieren“ zu drücken und den Text einzufügen. Nie raten, nie alle nehmen.
+**„Die markierten“ siehst du nicht.** Der Nutzer drückt über der Tabelle „Markierte für deine KI kopieren“ und fügt den Text ein. Nie raten, nie alle nehmen.
 
 ## Lesen
 
@@ -19,7 +19,7 @@ Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, 
 ```
 
 - `columns` zeigt jede Spalte mit Füllstand, `rows` die Werte, `fills` laufende Suchen, `person_changes` die letzten Änderungen des Nutzers.
-- `states` nennt den Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
+- `states`, Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
 - `details: true` zeigt Herkunft und Seite eines Werts.
 
 ## Lücken füllen: ein Angebot, ein Ja
@@ -28,7 +28,7 @@ Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, 
 {"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"all": true}}}
 ```
 
-Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Leads, Bezahlregel und Höchstbetrag.
+Das Angebot ist kostenlos und gilt 24 Stunden, je Suche eine Zeile.
 
 | Suche | Füllt | Bezahlt wird |
 |---|---|---|
@@ -68,16 +68,17 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 
 Etwa Follower oder verlinkende Websites.
 
-1. `search_data_tools` in kurzen Aufgabenwörtern fragen, `get_data_tool` lesen: Eingabe, Preis, Feld der Antwort.
+1. `search_data_tools` in kurzen Aufgabenwörtern fragen, `get_data_tool` lesen.
 2. Als Spalte anbieten, immer allein in einem Angebot:
 
 ```json
-{"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"lead_ids": [259, 260], "count": 2}, "source": {"tool_id": "<Kennung aus search_data_tools>", "inputs": {"domain": "{{lead.domain}}"}, "columns": [{"path": "followers", "name": "Follower"}], "max_credits_per_lead": 1}}}
+{"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"lead_ids": [259, 260], "count": 2}, "source": {"tool_id": "<Kennung aus search_data_tools>", "inputs": {"domain": "{{lead.domain}}"}, "columns": [{"path": "<Weg aus der Antwort>", "name": "Follower"}], "max_credits_per_lead": 1}}}
 ```
 
-- Platzhalter: `{{lead.domain}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.linkedin}}` und jede eigene Spalte mit `{{lead.attr.<Spalte>}}`, etwa eine Profiladresse.
-- `max_credits_per_lead` klein halten, ohne Zustimmung höchstens 2. Ein Sammelweg fragt sonst auch teure Quellen.
-- Immer erst fünf testen: Das Feld (`path`) kann anders heißen.
+- Platzhalter: `{{lead.domain}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.linkedin}}` und jede eigene Spalte mit `{{lead.attr.<Spalte>}}`.
+- `max_credits_per_lead` klein halten, ohne Zustimmung höchstens 2.
+- **`path` nie raten,** sonst zahlt er für leere Zellen. Erst einen Lead mit `run_data_tool` abrufen (eigener Schritt im Plan) und den vollen Weg aus der Antwort nehmen, etwa `tasks.0.result.0.rank`. In der Tabelle kostet sie nicht noch einmal. Dann fünf testen.
+- Alle Zellen leer: nicht weiterkaufen, Antwort kostenlos nachlesen, Weg berichtigen.
 
 Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 

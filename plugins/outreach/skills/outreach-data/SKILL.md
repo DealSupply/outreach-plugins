@@ -1,6 +1,6 @@
 ---
 name: outreach-data
-description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „welche Firmen …?“, „wer hat … gekauft“, „Liste anreichern“, „ich hab Firmen als CSV oder Excel, ergänze Telefon und Geschäftsführer“, „Telefonnummern ergänzen“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Wählt den Weg, nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Nur eine einzelne Suche: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import, um eine Datei nur zu laden.'
+description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „welche Firmen …?“, „wer hat … gekauft“, „Liste anreichern“, „ich hab Firmen als CSV oder Excel, ergänze Telefon und Geschäftsführer“, „Telefonnummern ergänzen“, „trag … in meine Liste ein“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Nur eine einzelne Suche: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import, um eine Datei nur zu laden.'
 ---
 
 # Von der Zielgruppe zur fertigen Liste
@@ -27,7 +27,7 @@ Liste schon da: Schritt 6. Eine Datei holst du mit `outreach-import`, ihre Werte
 
 ## Schritt 0: Was dieses Konto kann
 
-Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen `ping` und alle anderen DealSupply-Werkzeuge,** fehlt nur die Verbindung: `outreach-setup` anbieten. Was sonst fehlt, ist für das Konto nicht freigeschaltet: Ersatz nehmen, nichts versprechen.
+Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen `ping` und alle anderen DealSupply-Werkzeuge,** fehlt nur die Verbindung: `outreach-setup` anbieten. Was sonst fehlt, ist nicht freigeschaltet: Ersatz nehmen, nichts versprechen.
 
 | Fehlt … | dann |
 |---|---|
@@ -97,7 +97,7 @@ Ab drei Wegen: `scripts/vergleich.py`.
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
 - **Ein Ja deckt genau einen Start.** Hol zuerst jedes mögliche Angebot. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu. **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** und Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Es zählt, solange du es hier noch siehst, höchstens 24 Stunden danach. Sag, was läuft.
-- **Hält die Kartensuche an,** sofort Angebot holen und neu fragen: `outreach-leads-finden`, Schritt 8.
+- **Hält die Kartensuche an,** sofort Angebot holen und neu fragen, jedes Mal, auch ohne Fund: `outreach-leads-finden`, Schritt 8. Namen und E-Mails erst danach, ihr Ja gilt für einen Start.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird.
@@ -117,18 +117,18 @@ Ab drei Wegen: `scripts/vergleich.py`.
 - **Eine Firma braucht ihre eigene Website.** Marktplatz, Buchungsportal, Verzeichnis und Netzwerkprofil sind keine.
 - **Gesperrte Leads** (`do_not_contact`) bleiben gesperrt, auch mit einer anderen Adresse derselben Person.
 - **Was der Nutzer herausnimmt,** trägst du nicht wieder ein.
-- **Dranbleiben:** Dauer nennen (Suche, Namen, Prüfung je ein bis drei Minuten) und den Stand abfragen, möglichst mit `sleep 30`, bis es fertig ist. Nicht um „weiter“ bitten, solange es vorangeht.
+- **Dranbleiben:** Dauer nennen (je Schritt ein bis drei Minuten) und den Stand abfragen, möglichst mit `sleep 30`, bis es fertig ist. Nicht um „weiter“ bitten.
 
 ## Schritt 6: Lücken füllen
 
 Vorhandenes bleibt. Mehr: `references/tabellen.md`.
 
-- **Datei mit Ansprechpartner oder E-Mail?** Biete die Prüfung vorher an (Schritt 8) und ergänze dann nur die passenden.
-- **Nicht doppelt zahlen:** Liest du das Impressum, Telefon und Inhaber daraus eintragen, dann nur für den Rest `quote_table_fill`.
+- **Datei mit Ansprechpartner oder E-Mail?** Biete die Prüfung vorher an (Schritt 8), dann nur die passenden.
+- **Nicht doppelt zahlen:** Aus einem gelesenen Impressum Telefon und Inhaber eintragen, Rest mit `quote_table_fill`.
 - **Telefon ist die Nummer der Firma.** Handynummern von Personen gibt es noch nicht, vorher sagen.
-- **Andere Angabe:** mit `search_data_tools` suchen, als Spalte anbieten.
+- **Andere Angabe:** `search_data_tools`, erst eine Antwort ansehen, dann als Spalte.
 - **Selbst Gelesenes:** `write_table_cells`, je Wert die Seite.
-- **Angeschriebene Leads dürfen ergänzt werden.** Kontaktstatus und Versandadresse bleiben, wie sie sind.
+- **Angeschriebene Leads dürfen ergänzt werden.** Kontaktstatus und Versandadresse bleiben.
 
 ## Schritt 7: Ansprechpartner und Adresse
 
@@ -156,7 +156,7 @@ Eine Person je Firma, zuletzt.
 
 **Will der Nutzer anrufen,** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
 
-**Bericht:** Link und Weg. Wie viele Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf „Bitte prüfen“. Kosten.
+**Bericht:** Link und Weg. Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf Prüfung. Kosten.
 
 **Anbieten, nicht selbst starten:** Kampagne (`add_leads_to_campaign`, `outreach-campaign`), Verarbeitung (`outreach-pipeline`). Kein Lauf, kein Versand.
 
