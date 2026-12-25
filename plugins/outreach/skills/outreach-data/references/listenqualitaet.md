@@ -33,7 +33,7 @@ Zum Telefonieren alle Firmen, sonst die Stichprobe. Ein Eintrag bei Google sagt 
 1. **Kostenlos zuerst:** „Websites prüfen“ im Angebot der Tabelle. Es zeigt, welche Website nicht erreichbar ist. Vom Text der Seite sagt es nichts.
 2. **Startseite lesen:** Quelle mit `search_data_tools` suchen („read a web page“), Preis je Seite lesen. Vor dem Ja das Angebot der Suche holen und mit `open_data_order` den Auftrag fürs Lesen vorschlagen, beides kostenlos. Dann beide Höchstbeträge zusammen nennen: „Die Suche kostet höchstens …, das Prüfen der Websites höchstens …“. Nach dem Ja genau diese beiden starten. Je Aufruf bis zu 25 Seiten.
 3. **Entscheiden:** offen, richtige Tätigkeit, richtiger Ort, kein Großhändler, keine Filiale, wenn der Nutzer Betriebe sucht. Fehlt eine Telefonnummer oder der Inhaber, dieselbe Quelle für das Impressum nehmen.
-4. **Aussortieren:** nur, was belegt ist. Urteil in die Spalte „Passt“, in Datei und Kampagne nur die passenden, dem Nutzer Name und Grund nennen. Was er selbst eingetragen hat, nur nach Frage.
+4. **Aussortieren:** nur, was belegt ist. Aus der Liste nehmen, wenn ein Werkzeug das kann, ohne den Lead zu löschen. Sonst Urteil in die Spalte „Passt“, in Datei und Kampagne nur die passenden, dem Nutzer Name und Grund nennen. Was er selbst eingetragen hat, nur nach Frage.
 5. **Nicht prüfbar:** Ist die Website nicht erreichbar oder lesbar oder fehlt dem Konto der Datenkatalog, sag „nicht geprüft“ und stell die Firma getrennt von den geprüften dar. Eine tote Website belegt keine Schließung.
 6. **Der Nutzer will das Prüfen nicht bezahlen:** Er bekommt die Datei trotzdem, mit dem Hinweis „nicht geprüft“.
 

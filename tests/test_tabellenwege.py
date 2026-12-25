@@ -16,7 +16,7 @@ REF = DATA / 'references'
 VERTRAG = json.loads((ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8'))
 WERKZEUGE = VERTRAG['werkzeuge']
 # Werkzeuge einer früheren Fassung. Kein Server kennt sie.
-ALT = ('lead_table', 'count_sources')
+ALT = ('lead_table', 'count_sources', 'add_table_rows', 'remove_table_rows', 'not_entered')
 
 _spec = importlib.util.spec_from_file_location('vertrag_erzeugen', ROOT / 'scripts/vertrag-erzeugen.py')
 ERZEUGER = importlib.util.module_from_spec(_spec)
@@ -61,7 +61,7 @@ class Vertrag(unittest.TestCase):
 
     def test_auswahl_steht_in_jedem_aufruf_der_leads_trifft(self):
         for datei, aufruf in aufrufe():
-            if aufruf['tool'] in ('quote_table_fill', 'export_table', 'remove_table_rows', 'apply_data_tool'):
+            if aufruf['tool'] in ('quote_table_fill', 'export_table', 'apply_data_tool'):
                 with self.subTest(datei=datei, tool=aufruf['tool']):
                     self.assertRegex(aufruf['arguments']['table'], r'^(all|list:\d+|campaign:\d+)$')
                     self.assertEqual(len({'lead_ids', 'filter', 'all'} & set(aufruf['arguments']['selection'])), 1)
@@ -118,7 +118,7 @@ class Verfuegbarkeit(unittest.TestCase):
     def test_ohne_tabelle_und_katalog_bleibt_ein_weg(self):
         text = (REF / 'grenzen.md').read_text(encoding='utf-8')
         weg = text.split('## Ohne gemeinsame Tabelle')[1].split('\n## ')[0]
-        neu = {'get_table_changes', 'add_table_rows', 'write_table_cells', 'edit_table', 'quote_table_fill', 'start_table_fill',
+        neu = {'get_table_changes', 'write_table_cells', 'edit_table', 'quote_table_fill', 'start_table_fill',
                'export_table', 'search_data_tools', 'run_data_tool', 'open_data_order', 'apply_data_tool'}
         self.assertEqual(ERZEUGER.genannt(weg) & neu, set(), 'Der Ersatz darf nichts brauchen, was dort fehlt.')
         for name in ('import_leads', 'get_list', 'bulk_set_lead_attributes', 'export_leads', 'quote_people_email_search'):
@@ -199,7 +199,7 @@ class Nachbarskills(unittest.TestCase):
     def test_geschenk_legt_keine_leads_an(self):
         text = (ROOT / 'plugins/fulfillment/skills/demo-leadliste/SKILL.md').read_text(encoding='utf-8')
         self.assertNotRegex(text, r'USD|öffentlicher Websuche|externen, explizit')
-        for wort in ('kein Import', 'DealSupply', 'search_data_tools', 'das Ja des Nutzers', '`add_table_rows`'):
+        for wort in ('kein Import', 'DealSupply', 'search_data_tools', 'das Ja des Nutzers', 'Zeilen in eine Liste legt'):
             self.assertIn(wort, text)
 
     def test_pruefurteil_beschafft_nicht_aber_nachrecherche_hat_stufengrenze(self):

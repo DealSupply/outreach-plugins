@@ -264,7 +264,7 @@ class Telefonieren(unittest.TestCase):
     def test_jede_firma_wird_vorher_an_ihrer_website_geprueft(self):
         text = skill('outreach-data').split('## Schritt 8:')[1]
         for wort in ('**Vor jeder Übergabe prüfen**', 'zum Telefonieren und bis 50 Firmen jede', 'Spalte „Passt“',
-                     'Datei und Kampagne bekommen nur die passenden', 'nie `delete_leads`',
+                     'Datei und Kampagne bekommen nur die passenden', 'nie `delete_leads`', 'wenn ein Werkzeug das kann, ohne zu löschen',
                      'Ein Verdacht steht nie unter den Passenden', 'nach dem Prüfen den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`'):
             self.assertIn(wort, text)
         weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]

@@ -148,7 +148,7 @@ Eine Person je Firma, zuletzt und nur für passende Firmen.
 
 ## Schritt 8: Übergeben
 
-**Vor jeder Übergabe prüfen** (Schritt 3): zum Telefonieren und bis 50 Firmen jede, sonst 20 zufällige. Das Urteil trägst du in eine Spalte „Passt“ ein (ja, nein, nicht geprüft). Datei und Kampagne bekommen nur die passenden. Herausnehmen kann sie der Nutzer in der App, nie `delete_leads`. Ein Verdacht steht nie unter den Passenden. Zahlt der Nutzer das Prüfen nicht oder ist eine Website nicht lesbar, steht „nicht geprüft“ dabei. Unter 16 von 20 die Ursache beheben (`references/listenqualitaet.md`).
+**Vor jeder Übergabe prüfen** (Schritt 3): zum Telefonieren und bis 50 Firmen jede, sonst 20 zufällige. Unpassende nimmst du aus der Liste, wenn ein Werkzeug das kann, ohne zu löschen. Sonst Urteil in eine Spalte „Passt“. Datei und Kampagne bekommen nur die passenden, nie `delete_leads`. Ein Verdacht steht nie unter den Passenden. Zahlt der Nutzer das Prüfen nicht oder ist eine Website nicht lesbar, steht „nicht geprüft“ dabei. Unter 16 von 20 die Ursache beheben (`references/listenqualitaet.md`).
 
 **Will der Nutzer anrufen,** gib ihm nach dem Prüfen den „Export zum Telefonieren“ (sag nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
 
