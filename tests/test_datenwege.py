@@ -124,7 +124,8 @@ class Skill(unittest.TestCase):
         for wort in ('ein Hinweis und keine feste Quote', 'fünf Zeilen', 'Marke und Händler sind zweierlei'):
             self.assertIn(wort, neu)
         wege = {w.split('\n')[0]: w for w in neu.split('\n### ')[1:]}
-        self.assertEqual(list(wege), ['Software nach Produktart: OMR Reviews', 'Firmen mit offener Stelle, über Bewerberportale', 'Hotels', 'Amazon-Händler', 'Aussteller einer Messe'])
+        self.assertEqual(list(wege), ['Software nach Produktart: OMR Reviews', 'Firmen mit offener Stelle, über eine Stellenquelle', 'Firmen mit offener Stelle, über Bewerberportale',
+                                      'Anrufgrund: Warum gerade die anrufen', 'Hotels', 'Amazon-Händler', 'Aussteller einer Messe'])
         for name, weg in wege.items():
             self.assertRegex(weg, r'Messung', name)
         self.assertIn('90 Tage', wege['Firmen mit offener Stelle, über Bewerberportale'])
@@ -137,6 +138,33 @@ class Skill(unittest.TestCase):
         signale = text.split('### 11. Signal-Suchen')[1]
         self.assertLess(signale.index('Die Stadt muss nur in der Anzeige stehen'), signale.index('**Start:**'))
         self.assertIn('Als Beleg für den Sitz taugt nur `address`', signale)
+
+    def test_stellenquelle_nennt_die_eingaben_und_prueft_ob_die_stelle_offen_ist(self):
+        weg = ref('rezepte.md').split('### Firmen mit offener Stelle, über eine Stellenquelle')[1].split('\n### ')[0]
+        beispiel = json.loads(re.search(r'```json\n(.*?)\n```', weg, re.S).group(1))
+        self.assertEqual(beispiel['company']['employee_count'], {'min': 20, 'max': 50})
+        self.assertEqual(beispiel['job']['location']['country_code'], {'include': ['DE']})
+        for wort in ('`blitzapi.jobs.search`', 'höchstens 30 Tage', 'ob die Stelle noch offen ist', 'vor den Ansprechpartnern', 'Handwerk'):
+            self.assertIn(wort, weg)
+
+    def test_anrufgrund_braucht_einen_beleg(self):
+        weg = ref('rezepte.md').split('### Anrufgrund: Warum gerade die anrufen')[1].split('\n### ')[0]
+        for wort in ('Fundseite', 'leer', 'nie erfinden', 'Reihenfolge', 'Ja', 'nicht, ob die Firma passt'):
+            self.assertIn(wort, weg)
+
+    def test_sterne_und_anzahl_senken_den_preis_ketten_nicht(self):
+        text = skill('outreach-leads-finden')
+        self.assertNotIn('Die Filter sortieren nach der Suche aus und senken den Preis nicht', text)
+        satz = next(z for z in text.splitlines() if z.startswith('- **Nur auf Wunsch:**'))
+        for feld in ('`min_rating`', '`max_rating`', '`min_reviews`', '`max_reviews`'):
+            self.assertIn(feld, satz)
+        self.assertRegex(satz, r'vor dem Berechnen')
+        self.assertRegex(satz, r'Ketten.*trotzdem bezahlt')
+
+    def test_je_gewerk_eine_suche_steht_ueberall_wo_branchen_empfohlen_werden(self):
+        for text in (skill('outreach-data'), ref('suchbegriffe.md'), ref('grenzen.md')):
+            zeile = next(z for z in text.splitlines() if re.search('(?i)drei bis fünf verwandte Branchen', z))
+            self.assertRegex(zeile, 'je Gewerk')
 
     def test_onlineshops_zuerst_ueber_filter_ohne_satz(self):
         zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Onlineshops'))

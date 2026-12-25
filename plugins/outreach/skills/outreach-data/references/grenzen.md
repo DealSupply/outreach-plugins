@@ -18,7 +18,7 @@ Stand der Messungen vom Dezember 2026. Den Stand von heute nennt `get_data_catal
 | **Berater und Coaches über LinkedIn-Profile** | Die Profilsuche des Katalogs trug in der Messung kaum | Personensuche von „Leads finden“, ergänzend Google-Suche und Impressum |
 | **Coaches mit engem Followerband** | Geht, aber unwirtschaftlich: Die meisten Profile fallen aus dem Band | Das Band weiter fassen oder die Menge senken. Kosten je passendem Profil vorher nennen |
 | **Werbung bei Google, LinkedIn oder TikTok mit Anzeigentext** | Nur Einzelquellen, teils ohne Text. Für Meta gibt es einen Sammelweg | Meta-Werbebibliothek nehmen, wo sie passt. Sonst an einer Firma proben |
-| **Kartensuche mit freiem Suchbegriff** | Im Katalog nicht offen, „Leads finden“ sucht nach Branchen | Drei bis fünf verwandte Branchen nehmen und aussortieren. Ergänzend Google-Suche mit Begriff und Ort |
+| **Kartensuche mit freiem Suchbegriff** | Im Katalog nicht offen, „Leads finden“ sucht nach Branchen | Drei bis fünf verwandte Branchen nehmen, je Gewerk eine eigene Suche, und aussortieren. Ergänzend Google-Suche mit Begriff und Ort |
 | **Name des Chefs bei jedem Handwerksbetrieb** | Bei örtlichen Betrieben steht seltener ein Name bereit als bei Agenturen oder Softwarefirmen | Die Suche „Ansprechpartner“ liest zuerst das Impressum und kostet nur bei einem Fund. Vorher sagen, dass Lücken bleiben |
 | **Ziele außerhalb des deutschsprachigen Raums** | Die Abdeckung hängt von der Suche ab | Länderfilter des Standardwegs prüfen. Sonst Katalog, kleine Probe, Kontaktseite statt Impressum (`suchbegriffe.md`) |
 

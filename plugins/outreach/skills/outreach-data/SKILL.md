@@ -57,13 +57,13 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
-| örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen | Websuche mit Ort |
+| örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche |
 | Software, Agenturen, Industrie | `find_companies` mit Land, Größe und Leistung im Satz | Firmensuche des Katalogs |
 | eine Rolle in bestimmten Firmen | erst die Firmen finden, dann die Rolle (Schritt 7) | Personensuche |
 | Berater und andere Einzelpersonen | Personensuche (`outreach-personensuche`) | Google-Suche und Impressum |
 | wie gute Kunden | ähnliche Firmen (`outreach-aehnliche-firmen`) | `find_companies` |
-| mit Anlass: wirbt, stellt ein | Signal-Suche je Stadt (`outreach-leads-finden`) | Werbebibliothek und Stellensuche des Katalogs |
+| mit Anlass: wirbt, stellt ein | Signal-Suche je Stadt (`outreach-leads-finden`) | Werbung und Stellen: `references/rezepte.md` |
 | Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` eine Quelle für diesen Marktplatz nennt. Sonst absagen und fragen | Händlername über Websuche und Impressum zur Firma |
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
 | Onlineshops nach Sortiment oder Shop-System | `find_companies` mit `industries`, `technologies`, `countries`, ohne Satz (`references/rezepte.md`) | Google-Suche mit Produktbegriffen |
