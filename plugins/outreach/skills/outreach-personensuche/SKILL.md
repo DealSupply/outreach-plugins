@@ -1,6 +1,6 @@
 ---
 name: outreach-personensuche
-description: Use when user says "Personensuche", "Entscheider finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Personen als Leads übernehmen", "E-Mail-Adressen suchen", "E-Mail-Suche", "Adressen für die Personen finden", "Übernahme stoppen", or wants decision makers in companies as leads. Sucht der Nutzer erst passende Firmen und will dazu eine Person („20 Agenturen mit Geschäftsführer“): zuerst outreach-data. Findet Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
+description: Use when user says "Personensuche", "Entscheider finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Personen als Leads übernehmen", "Adressen für die Personen finden", "E-Mail-Suche für die Personensuche", "Übernahme stoppen", or wants decision makers in companies as leads. Sucht der Nutzer erst passende Firmen und will dazu eine Person („20 Agenturen mit Geschäftsführer“): zuerst outreach-data. Findet Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
 ---
 
 # Personensuche: Entscheider in Firmen finden
@@ -9,7 +9,7 @@ description: Use when user says "Personensuche", "Entscheider finden", "Personen
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
-**Wer führt:** Dieser Skill bedient die Personensuche. Sucht der Nutzer passende Firmen samt Ansprechpartner (eine Zahl Firmen einer Art, eines Orts oder einer Größe), lade zuerst `outreach-data`: Es findet und prüft die Firmen und nimmt diesen Skill nur für die Personen darin.
+**Wer führt:** Dieser Skill bedient die Personensuche. Sucht der Nutzer passende Firmen samt Ansprechpartner (eine Zahl Firmen einer Art, eines Orts oder einer Größe), lade zuerst `outreach-data`: Es findet und prüft die Firmen und nimmt diesen Skill nur für die Personen darin. Auch **Adressen zu einer Liste aus Kartensuche oder Datei** gehören dorthin (`quote_table_fill`): Die E-Mail-Suche hier braucht die Nummer einer Personensuche.
 
 Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröße und Ort. Sie hat drei Teile, davor optional die Firmensuche nach Beschreibung:
 

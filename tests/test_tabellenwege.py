@@ -94,7 +94,7 @@ class Vertrag(unittest.TestCase):
 
     def test_vertragsdatei_nennt_nichts_internes(self):
         text = (ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8')
-        self.assertEqual(set(VERTRAG), {'server', 'werkzeuge', 'felder', 'nur_in_antworten', 'angekuendigt'})
+        self.assertEqual(set(VERTRAG), {'server', 'faehigkeiten', 'werkzeuge', 'felder', 'nur_in_antworten', 'angekuendigt'})
         self.assertNotRegex(text, r'(?i)https?:|[\\/]')
 
 

@@ -263,7 +263,7 @@ class Telefonieren(unittest.TestCase):
 
     def test_geprueft_wird_in_einer_kampagne_und_nie_durch_lesen_von_websites(self):
         # Decided on 2026-12-25: the AI reads no website to sort companies out, free or paid; a campaign without mails does.
-        self.assertIn('**Keine Websites lesen, um auszusortieren,** auch nicht kostenlos', skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0])
+        self.assertIn('**Keine Websites lesen, um zu beurteilen, ob eine Firma passt,** auch nicht kostenlos', skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0])
         text = skill('outreach-data').split('## Schritt 8:')[1]
         for wort in ('noch nicht geprüft, die Kampagne sortiert aus', '**Als Export oder Datei:** Sag, dass nicht geprüft ist', 'Verschickt wird nichts',
                      '`remove_table_rows`', 'nie `delete_leads`', 'gib ihm den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`', 'Ungefragt keine Rechtshinweise'):

@@ -1,0 +1,70 @@
+"""Funde der großen Prüfung vom 25.12.2026, je Fund ein Test."""
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / 'plugins/outreach/skills'
+DATEN = SKILLS / 'outreach-data'
+
+
+def lies(pfad):
+    return (SKILLS / pfad).read_text(encoding='utf-8')
+
+
+def beschreibung(skill):
+    return re.search(r'^description: (.*)$', lies(f'{skill}/SKILL.md'), re.M).group(1)
+
+
+class GrossePruefung(unittest.TestCase):
+    def test_pruefung_kommt_vor_ansprechpartner_und_email(self):
+        schritt6 = lies('outreach-data/SKILL.md').split('## Schritt 6')[1].split('## Schritt 7')[0]
+        self.assertRegex(schritt6, r'(?s)Ansprechpartner oder E-Mail.*Prüfung vorher an.*nur die passenden')
+
+    def test_angeschriebene_werden_genannt_und_mitgefuehrt(self):
+        teil = lies('outreach-data/references/listenqualitaet.md').split('## Prüfen lassen')[1].split('\n## ')[0]
+        self.assertIn('angeschrieben', teil)
+        self.assertIn('not_started', teil)
+
+    def test_jede_genannte_faehigkeit_kennt_der_server(self):
+        vertrag = json.loads((ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8'))
+        # campaign_setup ist angekündigt, der Skill nennt dort den Weg ohne sie.
+        kennt = set(vertrag['faehigkeiten']) | {'campaign_setup'}
+        fehlt = []
+        for datei in SKILLS.rglob('*.md'):
+            for zeile in datei.read_text(encoding='utf-8').splitlines():
+                for name in re.findall(r'`ping\.features`(?: den Eintrag)? `([a-z_]+)`|`([a-z_]+)` in `ping\.features`', zeile):
+                    fehlt += [f'{datei.name}: {n}' for n in name if n and n not in kennt]
+        self.assertEqual(fehlt, [])
+
+    def test_rolle_wird_immer_gesetzt(self):
+        for datei in ('SKILL.md', 'references/tabellen.md'):
+            self.assertIn('management', lies(f'outreach-data/{datei}'), datei)
+
+    def test_adressen_zur_liste_fuehren_zum_richtigen_skill(self):
+        self.assertNotIn('"E-Mail-Adressen suchen"', beschreibung('outreach-personensuche'))
+        self.assertIn('quote_table_fill', lies('outreach-personensuche/SKILL.md'))
+        self.assertIn('E-Mail-Adressen zu meiner Liste', beschreibung('outreach-data'))
+
+    def test_kein_lesen_zum_aussortieren_in_den_nachschlageseiten(self):
+        for datei in DATEN.rglob('*.md'):
+            self.assertNotRegex(datei.read_text(encoding='utf-8'), r'jede Website ansehen|DealSupply-Belegen prüfen', datei.name)
+        self.assertIn('die richtige Website einer Firma', lies('outreach-data/SKILL.md'))
+
+    def test_excel_datei_mit_umlauten(self):
+        with tempfile.TemporaryDirectory() as ordner:
+            k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')
+            k.write_text('Firma;Straße;Webseite\nMüller Bau;Königsallee 1;https://www.müller-bau.example\n', encoding='cp1252')
+            l.write_text('Firma,Website\nA,xn--mller-bau-q9a.example\nB,neu.example\n', encoding='utf-8')
+            r = subprocess.run([sys.executable, '-I', DATEN / 'scripts/ausschluss.py', '--kunden', k, '--leads', l], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-200:])
+        self.assertEqual([t['lead'] for t in json.loads(r.stdout)['ausschliessen']], ['A'])
+        self.assertIn('export_leads', lies('outreach-data/references/listenqualitaet.md').split('## Ausschließen')[1].split('\n## ')[0])
+
+
+if __name__ == '__main__':
+    unittest.main()

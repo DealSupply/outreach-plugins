@@ -43,7 +43,7 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 **Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, zuerst `unavailable` lesen: Manche braucht ein eigenes Angebot (`searches`). Steht sie nirgends, hat das Konto sie nicht: Ersatz nennen. Preise nie aus dieser Tabelle ableiten.
 
 1. **Nur bestimmte Spalten:** `columns` mit Adressen aus `get_table`, etwa `["lead:phone"]`. Bestimmte Suchen: `searches` mit Schlüsseln aus einem früheren Angebot.
-2. **Bestimmte Rolle:** Kennt `quote_table_fill` das Feld `contact_role`, nimm den passenden Wert daraus. Es füllt nur Leads ohne Ansprechpartner.
+2. **Rolle immer angeben:** `contact_role`, für Inhaber und Geschäftsführung `management`. Sonst gilt die letzte. Es füllt nur Leads ohne Ansprechpartner.
 3. **Dem Nutzer sagen:** Zahl der Leads, die ersten Namen, jede Zeile mit dem Satz aus `pays.text`, die Summe `max_credits`. Nennt das Angebot `spending`, auch was die Liste bisher gekostet hat.
 4. **Weitergeben, was das Angebot dazu sagt:** `options` nennt Leads, die der Nutzer dazunehmen kann, etwa mit nur einer allgemeinen Adresse. Nur wenn er will, neu fragen mit `options` und dem `key`. `mails` sagt, was mit fertigen Mails passiert.
 5. **Probe anbieten,** wenn `test` da ist: fünf Leads zu `test.max_credits`. Bei `trial_only` geht zuerst nur die Probe.

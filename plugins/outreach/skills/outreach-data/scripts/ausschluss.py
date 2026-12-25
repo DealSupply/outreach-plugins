@@ -8,6 +8,7 @@ Domain samt Subdomains aus, ein privates Postfach (gmail.com, gmx.de) nur sich s
 """
 import argparse
 import csv
+import io
 import json
 import re
 import sys
@@ -57,10 +58,14 @@ def merkmale(zeile):
 
 
 def lies(pfad):
-    with open(pfad, encoding='utf-8-sig', newline='') as datei:
-        kopf = datei.readline()
-        datei.seek(0)
-        return list(csv.DictReader(datei, delimiter=max(',;\t', key=kopf.count)))
+    with open(pfad, 'rb') as datei:
+        roh = datei.read()
+    try:
+        text = roh.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        text = roh.decode('cp1252', errors='replace')  # Excel unter Windows
+    kopf = text.partition('\n')[0]
+    return list(csv.DictReader(io.StringIO(text, newline=''), delimiter=max(',;\t', key=kopf.count)))
 
 
 def main():

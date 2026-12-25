@@ -27,19 +27,22 @@ Das macht eine Kampagne, die nur prüft. Du liest dafür keine Websites, auch ni
 
 3. **Leads hinein:** `add_leads_to_campaign` mit `campaign_id` und `list_id`. Bestandskunden vorher herausnehmen.
 4. **Nichts Bezahltes mitlaufen lassen:** `list_power_ups` lesen. Steht bei einem bezahlten `stages.qualification` auf `true`, mit `set_power_up` ausschalten.
-5. **Preis nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben und `quote_hash`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
+5. **Schon angeschriebene Firmen prüft der Lauf nicht.** Nenne ihre Zahl vor dem Lauf (`count_leads` mit `place: campaign` und Filter auf `contact.status`) und in der Datei als „nicht geprüft“, statt sie wegzulassen.
+6. **Preis nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben und `quote_hash`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
 
 ```json
 {"tool": "quote_lead_run", "arguments": {"campaign_id": 7, "stages": ["qualification"], "select_by_filter": true, "fit_level": "", "research_status": ""}}
 ```
 
-6. **Warten:** `get_lead_run_status`, bis der Lauf fertig ist.
-7. **Nur die passenden ausgeben:**
+7. **Warten:** `get_lead_run_status`, bis der Lauf fertig ist.
+8. **Nur die passenden ausgeben:**
 
 ```json
 {"tool": "export_table", "arguments": {"table": "campaign:7", "purpose": "calling", "selection": {"filter": {"v": 1, "where": [{"field": "campaign.qualification", "op": "in", "values": ["highly_qualified", "qualified", "mid_qualified"]}]}}}}
 ```
 
+- **Ungeprüfte mitgeben,** etwa angeschriebene: `not_started` und `failed` in den Filter dazunehmen und ihre Namen als „nicht geprüft“ nennen.
+- **Kommen Ansprechpartner oder E-Mail dazu,** ergänze sie erst jetzt: `quote_table_fill` auf `campaign:7` mit demselben Filter.
 - **Viele Firmen?** Lass zuerst zehn prüfen (`lead_ids`). Passt weniger als die Hälfte, erst den Suchweg ändern.
 - **Bericht:** wie viele passen, wie viele nicht und warum, wie viele ohne Nummer. „9 von 12“, nicht „75 Prozent“.
 - **Nicht lesbare Website:** „nicht prüfbar“, getrennt nennen. Sie belegt keine Schließung.
@@ -56,7 +59,7 @@ Eine Kampagne braucht Nachschub. Die nächste Liste entsteht, während die laufe
 `check_leads_exist` kennt nur Firmen, die schon Leads im Workspace sind. Kunden aus dem CRM kennt es nicht.
 
 1. **Einmal fragen,** wenn der Nutzer nichts gesagt hat: „Gibt es Kunden oder andere Firmen, die nicht auf die Liste sollen? Eine Datei oder ein paar Websites reichen.“ Sagt er nein, geht es weiter.
-2. **Abgleichen** nach Domain, nicht nach Namen: `python3 -I scripts/ausschluss.py --kunden kunden.csv --leads leads.csv`. Ohne Skript selbst vergleichen. Private Postfächer (gmail.com, gmx.de) sperren nur diese Adresse. Zeilen ohne Website oder E-Mail kann niemand abgleichen: Zahl nennen.
+2. **Abgleichen** nach Domain, nicht nach Namen: `python3 -I scripts/ausschluss.py --kunden kunden.csv --leads leads.csv`. `leads.csv` ist der Export der Liste (`export_leads` mit `list_id`). Ohne Skript selbst vergleichen. Private Postfächer (gmail.com, gmx.de) sperren nur diese Adresse. Zeilen ohne Website oder E-Mail kann niemand abgleichen: Zahl nennen.
 3. **Vor dem Import** weglassen. Landen Funde von selbst in der Liste (Kartensuche), danach mit `remove_table_rows` herausnehmen, bevor du Lücken füllst. Sag vorher, dass die Suche sie trotzdem finden und berechnen kann.
 4. **Nicht ungefragt sperren.** Will der Nutzer sie dauerhaft nie anschreiben, ist das eine Kontaktsperre im ganzen Workspace (`outreach-launch`), ein eigener Schritt.
 
