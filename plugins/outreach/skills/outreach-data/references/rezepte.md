@@ -2,7 +2,7 @@
 
 Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen neuen Fall lies den Wegweiser der App und vergleiche bei offener Wahl die aussichtsreichsten Wege am selben Ziel. Eine passendere Probe schlägt die Empfehlung. Nicht alle Alternativen waren freigeschaltet.
 
-**Die Gegenprüfung zählt.** Je Liste wurden acht Zeilen an öffentlichen Seiten geprüft, meist jede dritte ab der ersten, nicht zufällig. Die vier Zahlen bedeuten **ja / teilweise / nein / nicht prüfbar**. Von 168 geprüften Zeilen passten 111 klar (66 %), 26 teilweise, 14 nicht, 17 waren nicht prüfbar. Mit Teiltreffern sind es 82 %. Das gewichtet alle Gruppen gleich. Auch „ja“ belegt nicht jedes Pflichtmerkmal oder die Zustellbarkeit. Die erste Einschätzung bezog sich je nach Suchweg auf die Vorauswahl oder die Liste, nicht auf diese acht Zeilen.
+**„Was du prüfst“** nennt die Kriterien für eine Prüfkampagne, keinen Auftrag, Websites zu lesen. **Die Gegenprüfung zählt.** Je Liste wurden acht Zeilen an öffentlichen Seiten geprüft, meist jede dritte ab der ersten, nicht zufällig. Die vier Zahlen bedeuten **ja / teilweise / nein / nicht prüfbar**. Von 168 geprüften Zeilen passten 111 klar (66 %), 26 teilweise, 14 nicht, 17 waren nicht prüfbar. Mit Teiltreffern sind es 82 %. Das gewichtet alle Gruppen gleich. Auch „ja“ belegt nicht jedes Pflichtmerkmal oder die Zustellbarkeit. Die erste Einschätzung bezog sich je nach Suchweg auf die Vorauswahl oder die Liste, nicht auf diese acht Zeilen.
 
 **Credits je 100 Listenzeilen**, hochgerechnet aus kleinen Versuchen vom Dezember 2026. **Die Zahlen vergleichen Wege, sie sind kein Preis:** Seither haben sich Preise geändert, Wege über den Katalog kosten heute deutlich mehr. Je nach Versuch sind Zusatzspalten, verworfene Wege oder einzelne Kontaktproben enthalten. Das sind weder Preise für 100 bestätigte Kontakte noch einheitliche Paketpreise. Verbindlich sind das Angebot und die Preisangabe des Werkzeugs im aktuellen Auftrag. Die feste Grenze nennst du vor dem Ja.
 
@@ -64,7 +64,7 @@ Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Lä
 
 Je Probe 5 eindeutige Domains, deutlich teurer als die DataForSEO-Probe; den heutigen Preis nennt `get_data_tool`. Die Technik über die verknüpften Einträge in `included` je Treffer zuordnen, nicht nach Reihenfolge. In beiden Proben passte sie jeweils bei allen 5 Domains. Kein DE-Filter und kein Länderbeleg: 7 von 10 Domains endeten auf `.de`. Das belegt keinen Firmensitz.
 
-**Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Sag das. Will der Nutzer eine Prüfung, prüfe mit zugeordneten DealSupply-Belegen Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
+**Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Sag das. Will der Nutzer eine Prüfung, macht das eine Kampagne (`listenqualitaet.md`). Kriterien dafür: Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
 
 ## Vom Signal zur Firma
 

@@ -14,28 +14,36 @@ Die Liste entscheidet über die Obergrenze der Kampagne, die Mail nur über die 
 
 Die Liste muss nicht perfekt sein. Jede Stufe filtert für die nächste: Die Suche darf Beifang enthalten, die Qualifizierung der Kampagne sortiert aus, streng sind erst Stichprobe und Freigabe. Investiert wird in gute Suchmerkmale, nicht in stundenlanges Polieren einer schiefen Liste. Die einzige harte Grenze gilt auf jeder Stufe: Gesperrte Kontakte werden nie angefasst.
 
-## Die Stichprobe
+## Prüfen lassen: passt die Firma?
 
-Nur, wenn der Nutzer eine Prüfung will: 20 zufällige Leads, bei kleinen Listen alle. Je Lead eine Frage: Ist das plausibel ein möglicher Kunde nach dem Satz oben? Website und Fundstelle ansehen, nicht nach dem Namen raten.
+Das macht eine Kampagne, die nur prüft. Du liest dafür keine Websites, auch nicht kostenlos. **Sag dem Nutzer zuerst: Es wird nichts verschickt, die Kampagne hat keine Mails.** Für eine Liste zum Anrufen braucht er mehr nicht.
 
-- **16 von 20 oder mehr passen:** Als Richtwert ist die Liste gut.
-- **Weniger als 16 von 20:** nicht nachpolieren, sondern die Ursache beheben. Suchmerkmal schärfen, anderen Weg proben, dann neu. Der Richtwert ersetzt nicht das Urteil des Nutzers: Bei einer schwer zu findenden Zielgruppe kann auch eine niedrigere Quote die beste erreichbare sein, dann sagst du das.
-- Zeig dem Nutzer die Stichprobe: Firma, Website, passt oder passt nicht mit einem Halbsatz. Das Urteil gehört ihm.
-- Keine Quote vortäuschen: Bei 12 geprüften Zeilen heißt es „9 von 12“, nicht „75 Prozent“.
-- Zufällig heißt zufällig. Handverlesene Spitzentreffer sagen nichts über die Liste.
+1. **Kriterien in einem Satz bestätigen lassen:** wer passt, wer nicht. Daraus wird `target_customer_profile`.
+2. **Kampagne anlegen,** mit `blueprint`. Nur mit `name` startet kein Lauf.
 
-Die Schwelle gilt für die fertige Liste. Im Vergleich zweier Wege zählt, welcher mehr passende neue Firmen je Credit bringt.
+```json
+{"tool": "create_campaign", "arguments": {"blueprint": {"schemaVersion": 1, "campaign": {"name": "Prüfung: Dachdecker Dortmund", "language": "de", "qualificationSettings": {"target_customer_profile": "Dachdeckerbetriebe in Dortmund, die selbst arbeiten. Kein Großhandel, keine Kette, nicht geschlossen."}}}}}
+```
 
-## Firmen an der Website prüfen
+3. **Leads hinein:** `add_leads_to_campaign` mit `campaign_id` und `list_id`. Bestandskunden vorher herausnehmen.
+4. **Nichts Bezahltes mitlaufen lassen:** `list_power_ups` lesen. Steht bei einem bezahlten `stages.qualification` auf `true`, mit `set_power_up` ausschalten.
+5. **Preis nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben und `quote_hash`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
 
-Nur auf Bestellung. Für eine Kampagne sortiert sie selbst aus, dort liest du keine Website bezahlt. Ein Eintrag bei Google sagt nicht, ob der Betrieb noch offen ist, deshalb bietest du das Prüfen beim Export an.
+```json
+{"tool": "quote_lead_run", "arguments": {"campaign_id": 7, "stages": ["qualification"], "select_by_filter": true, "fit_level": "", "research_status": ""}}
+```
 
-1. **Kostenlos zuerst:** „Websites prüfen“ im Angebot der Tabelle. Es zeigt, welche Website nicht erreichbar ist. Vom Text der Seite sagt es nichts.
-2. **Startseite lesen:** Quelle mit `search_data_tools` suchen („read a web page“), Preis je Seite lesen. Vor dem Ja das Angebot der Suche holen und mit `open_data_order` den Auftrag fürs Lesen vorschlagen, beides kostenlos. Dann beide Höchstbeträge zusammen nennen: „Die Suche kostet höchstens …, das Prüfen der Websites höchstens …“. Nach dem Ja genau diese beiden starten. Je Aufruf bis zu 25 Seiten.
-3. **Entscheiden:** offen, richtige Tätigkeit, richtiger Ort, kein Großhändler, keine Filiale, wenn der Nutzer Betriebe sucht. Fehlt eine Telefonnummer oder der Inhaber, dieselbe Quelle für das Impressum nehmen.
-4. **Aussortieren:** nur, was belegt ist. Ein Verdacht steht nie unter den Passenden. Mit `remove_table_rows` aus der Liste nehmen, der Lead bleibt im Konto. Fehlt es: Urteil in die Spalte „Passt“, in Datei und Kampagne nur die passenden, dem Nutzer Name und Grund nennen. Was er selbst eingetragen hat, nur nach Frage.
-5. **Nicht prüfbar:** Ist die Website nicht erreichbar oder lesbar oder fehlt dem Konto der Datenkatalog, sag „nicht geprüft“ und stell die Firma getrennt von den geprüften dar. Eine tote Website belegt keine Schließung.
-6. **Der Nutzer will nicht prüfen lassen:** Er bekommt die Datei mit dem Hinweis „nicht geprüft“.
+6. **Warten:** `get_lead_run_status`, bis der Lauf fertig ist.
+7. **Nur die passenden ausgeben:**
+
+```json
+{"tool": "export_table", "arguments": {"table": "campaign:7", "purpose": "calling", "selection": {"filter": {"v": 1, "where": [{"field": "campaign.qualification", "op": "in", "values": ["highly_qualified", "qualified", "mid_qualified"]}]}}}}
+```
+
+- **Viele Firmen?** Lass zuerst zehn prüfen (`lead_ids`). Passt weniger als die Hälfte, erst den Suchweg ändern.
+- **Bericht:** wie viele passen, wie viele nicht und warum, wie viele ohne Nummer. „9 von 12“, nicht „75 Prozent“.
+- **Nicht lesbare Website:** „nicht prüfbar“, getrennt nennen. Sie belegt keine Schließung.
+- Mails, Recherche oder Versand sind eigene Schritte, nur auf Wunsch.
 
 ## Was von einer Rohliste übrig bleibt
 
@@ -49,7 +57,7 @@ Eine Kampagne braucht Nachschub. Die nächste Liste entsteht, während die laufe
 
 1. **Einmal fragen,** wenn der Nutzer nichts gesagt hat: „Gibt es Kunden oder andere Firmen, die nicht auf die Liste sollen? Eine Datei oder ein paar Websites reichen.“ Sagt er nein, geht es weiter.
 2. **Abgleichen** nach Domain, nicht nach Namen: `python3 -I scripts/ausschluss.py --kunden kunden.csv --leads leads.csv`. Ohne Skript selbst vergleichen. Private Postfächer (gmail.com, gmx.de) sperren nur diese Adresse. Zeilen ohne Website oder E-Mail kann niemand abgleichen: Zahl nennen.
-3. **Vor dem Import** weglassen. Landen Funde von selbst in der Liste (Kartensuche), danach wie unpassende Firmen behandeln, bevor du Lücken füllst. Sag vorher, dass die Suche sie trotzdem finden und berechnen kann.
+3. **Vor dem Import** weglassen. Landen Funde von selbst in der Liste (Kartensuche), danach mit `remove_table_rows` herausnehmen, bevor du Lücken füllst. Sag vorher, dass die Suche sie trotzdem finden und berechnen kann.
 4. **Nicht ungefragt sperren.** Will der Nutzer sie dauerhaft nie anschreiben, ist das eine Kontaktsperre im ganzen Workspace (`outreach-launch`), ein eigener Schritt.
 
 ## Bestand, Dubletten und Sperren

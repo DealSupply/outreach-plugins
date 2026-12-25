@@ -103,7 +103,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - **Von Hand Eingetragenes bleibt stehen,** auch wenn du etwas anderes gefunden hast. Dein Wert wartet dann als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche (`left`).
 - **`paused_by_person`:** Der Nutzer hat deine Änderungen angehalten. Hör auf, sag es ihm und such keinen anderen Weg.
 - **Eigene Fehler** nimmst du mit `undo_table_change` und der `change_id` zurück. Credits und versendete Mails kommen nicht zurück.
-- **Unpassende Firmen:** Mit `remove_table_rows` aus der Liste nehmen, der Lead bleibt im Konto. Fehlt es: Urteil in die Spalte „Passt“, Datei und Kampagne nur mit den passenden (`lead_ids`, über 200 ein Filter). `delete_leads` ist kein Ersatz.
+- **Aus der Liste nehmen:** `remove_table_rows`. Der Lead bleibt im Konto, zurück mit `undo_table_change`. `delete_leads` ist kein Ersatz. **Umbenennen:** `edit_table` mit `name`.
 - Eine Spalte löschen oder als Telefon oder E-Mail übernehmen geht in zwei Schritten: erst ohne `confirm` die Folgen zeigen, nach dem Ja mit `"confirm": true` in derselben Änderung: `{"delete": {"column": "Notiz alt", "confirm": true}}`.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes, eindeutig benennen.
 
@@ -122,6 +122,6 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
 ## Weiter in die Kampagne
 
-`add_leads_to_campaign` mit den bestätigten Leads. Alle Spalten sind dort schon da. Es startet nichts. Ein Teil als neue Liste: `create_list` mit `table` und `selection`, wenn es die Felder gibt.
+`add_leads_to_campaign` mit den bestätigten Leads. Alle Spalten sind dort schon da. Es startet nichts. Ein Teil als neue Liste: `create_list` mit `table` und `selection`.
 
 Steht `set_agent_source` in deiner Werkzeugliste, kann ein Agent der Kampagne eine Quelle des Katalogs selbst je Lead fragen. Das Zuweisen kostet nichts, was die Quelle höchstens kostet, steht im Angebot des Laufs (`outreach-pipeline`).

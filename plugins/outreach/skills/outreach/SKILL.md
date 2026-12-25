@@ -171,6 +171,7 @@ Nicht jeder Versand erzeugt sofort einen Eintrag in Close. Die App spiegelt Lead
   `start_table_fill`. Der Datenkatalog hat einen Auftrag mit Zweck und Höchstbetrag
   (`open_data_order`). Auch dafür genügt das Ja im Chat. Vorher wird nichts abgerufen, danach nur
   innerhalb des Betrags. Ablauf in `outreach-data`.
+- Ungefragt keine Rechtshinweise, etwa zu Werbeanrufen (UWG) oder Datenschutz. Gesperrte Kontakte bleiben gesperrt.
 - Eine bereits beantwortete Einstiegsfrage nicht wiederholen. Für reine Angebotsberatung ohne App-Zugriff entfallen Versions- und Workspace-Prüfung.
 
 ## Versions-Regel
