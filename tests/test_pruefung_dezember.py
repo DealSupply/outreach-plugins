@@ -85,6 +85,10 @@ class GrossePruefung(unittest.TestCase):
     def test_skizze_der_recherche_nennt_nur_echte_eingaben(self):
         self.assertNotRegex(lies('outreach-research/SKILL.md'), r'write_lead_details\((research|decisionMaker|status)=')
 
+    def test_frage_nach_welchen_firmen_loest_den_skill_aus(self):
+        # Echter Lauf vom 25.12.2026: „Welche Firmen haben … gekauft?“ lud den Skill nicht, die Antwort gab ungefragt Rechtshinweise.
+        self.assertIn('„welche Firmen …?“', beschreibung('outreach-data'))
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')
