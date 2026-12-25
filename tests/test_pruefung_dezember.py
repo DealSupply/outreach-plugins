@@ -82,6 +82,9 @@ class GrossePruefung(unittest.TestCase):
         self.assertNotIn('outreach-import für eine fertige Datei', text)
         self.assertLessEqual(len(text), 1024)
 
+    def test_skizze_der_recherche_nennt_nur_echte_eingaben(self):
+        self.assertNotRegex(lies('outreach-research/SKILL.md'), r'write_lead_details\((research|decisionMaker|status)=')
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')
