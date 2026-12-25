@@ -9,7 +9,7 @@ description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem
 
 **So läuft es ab:**
 
-1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie?
+1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie, wer soll nicht darauf (Bestandskunden)?
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle die Gesuchten findet.
 3. **Probe mit fünf:** ansehen, was die Suche liefert. Kostet das, erst Preis und Ja.
 4. **Preis nennen:** Suchen und Ergänzen in einem Angebot, je mit Höchstbetrag.
@@ -45,7 +45,7 @@ Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen
 
 ## Schritt 1: Zielgruppe in Suchmerkmale übersetzen
 
-Übernimm, was `Kundengespräch v1` und `Offer-Briefing v1` festlegen. Frag nur Fehlendes, eine Frage je Runde mit Empfehlung. **Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,** wer nicht auf die Liste soll. Abgleich: „Ausschließen“ in `references/listenqualitaet.md`. Ordne jedes Merkmal ein:
+Übernimm, was `Kundengespräch v1` und `Offer-Briefing v1` festlegen. Frag nur Fehlendes, eine Frage je Runde mit Empfehlung. **Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,** spätestens zusammen mit dem ersten Preis. Abgleich: „Ausschließen“ in `references/listenqualitaet.md`. Ordne jedes Merkmal ein:
 
 | Merkmal ist … | Beispiel | Folge |
 |---|---|---|
@@ -68,7 +68,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Berater und andere Einzelpersonen | Personensuche (`outreach-personensuche`) | Google-Suche und Impressum |
 | wie gute Kunden | ähnliche Firmen (`outreach-aehnliche-firmen`) | `find_companies` |
 | mit Anlass: wirbt, stellt ein | Signal-Suche je Stadt (`outreach-leads-finden`) | Werbebibliothek und Stellensuche des Katalogs |
-| Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` heute eine Quelle für diesen Marktplatz nennt. Sonst „Keine Quelle, keine Liste“: absagen und fragen | Händlername über Websuche und Impressum zur Firma |
+| Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` eine Quelle für diesen Marktplatz nennt. Sonst absagen und fragen | Händlername über Websuche und Impressum zur Firma |
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
 | Onlineshops nach Sortiment | Google-Suche mit kurzen Produktbegriffen | `find_companies` |
 | Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz | „Shop-System“ in `references/rezepte.md` |
@@ -76,7 +76,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 - **Je Zielgruppe:** `references/rezepte.md`. Lücken: `references/grenzen.md`.
 - **Heutiger Stand:** `get_data_catalog_guide`, mit `audience` (etwa „Dachdecker“) der ganze Weg. Es gilt die App.
-- Bei `find_companies` den Satz ändern statt blättern.
+- `find_companies`: Satz ändern, nie blättern.
 
 ## Schritt 3: Proben und vergleichen
 
@@ -84,10 +84,10 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 - **Ansehen, was der Fund schon zeigt:** Name, Branche, Ort, geschlossen. „Websites prüfen“ der Tabelle ist kostenlos, findet aber nur tote Websites.
 - **Websites nie von dir aus bezahlt lesen,** um auszusortieren. Das macht die Kampagne. Nur lesen, wenn der Nutzer eine Prüfung oder eine Angabe von der Website verlangt.
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Nachbarort, wenn kein Umkreis gilt. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
-- **Nie mit Unpassenden auffüllen.** Weitersuchen oder weniger liefern, das sagen.
+- **Nie mit Unpassenden auffüllen.** Weitersuchen oder weniger liefern.
 - **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma in der Liste, auch wenn genug andere passen. Der Wert heißt „unbekannt“.
 - `find_companies` und das Angebot der Kartensuche sind kostenlos. Neue ähnliche Firmen kosten je Suche, eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.per_call` und `max_per_search` aus `get_people_search` nennen, Ja abwarten.
-- Passt weniger als die Hälfte: Suchmerkmal oder Weg ändern.
+- Passt weniger als die Hälfte: Weg ändern.
 
 Ab drei Wegen: `scripts/vergleich.py` (`scripts/README.md`).
 
@@ -147,11 +147,11 @@ Eine Person je Firma, zuletzt.
 
 ## Schritt 8: Übergeben
 
-**In eine Kampagne:** nicht prüfen. Sag, dass die Firmen noch nicht geprüft sind und die Kampagne aussortiert.
+**In eine Kampagne:** nicht prüfen. Sag: noch nicht geprüft, die Kampagne sortiert aus.
 
-**Als Export oder Datei:** Sag, dass die Firmen nicht geprüft sind, biete das Prüfen mit Preis an und warte. Ohne Ja kommt die Datei mit „nicht geprüft“.
+**Als Export oder Datei:** Sag, dass nicht geprüft ist, biete das Prüfen mit Preis an und warte. Ohne Ja kommt die Datei mit „nicht geprüft“.
 
-**Prüfung bestellt:** nach `references/listenqualitaet.md`, bis 50 Firmen jede, sonst 20 zufällige. Unpassende mit `remove_table_rows` herausnehmen. Fehlt es: Urteil in Spalte „Passt“. Datei und Kampagne bekommen nur die passenden, nie `delete_leads`.
+**Prüfung bestellt:** nach `references/listenqualitaet.md`, bis 50 Firmen jede, sonst 20 zufällige, auch solche ohne Nummer. Unpassende mit `remove_table_rows` herausnehmen. Fehlt es: immer bei jeder Firma das Urteil in Spalte „Passt“. Datei und Kampagne bekommen nur die passenden, nie `delete_leads`.
 
 **Will der Nutzer anrufen,** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
 
