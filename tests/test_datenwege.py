@@ -248,18 +248,18 @@ class Telefonieren(unittest.TestCase):
         self.assertIn('zuerst outreach-data', skill('outreach-personensuche').split('---', 2)[1])
         self.assertIn('lade zuerst `outreach-data`', skill('outreach-personensuche').split('## Die eine Regel')[0])
 
-    def test_im_genannten_rahmen_laeuft_die_suche_ohne_neue_frage_weiter(self):
-        # Three test talks stopped after a pause and asked again, although the agreed maximum was far from used.
+    def test_haelt_die_suche_an_wird_mit_den_richtigen_zahlen_gefragt(self):
+        # Decided on 2026-12-25: credits.max of the status grows with every run, so nothing goes on without a new yes.
         kosten = skill('outreach-data').split('## Schritt 4:')[1].split('## Schritt 5:')[0]
-        for wort in ('**Hält die Kartensuche selbst an,** mit genau dem Restbetrag fortsetzen', '**Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck',
-                     'E-Mail samt Prüfung'):
+        for wort in ('**Hält die Kartensuche an,** Rest nennen und neu fragen', '**Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck', 'E-Mail samt Prüfung'):
             self.assertIn(wort, kosten)
-        schritt = skill('outreach-leads-finden').split('### 8. Weitersuchen')[1].split('### 9.')[0]
-        for wort in ('minus `credits.spent`', 'nie `credits.max` aus dem Suchstand', 'nie `progress.credits_so_far` abziehen', '`credits.reserved` 0', 'weniger als 1 Credit',
-                     '`budget_below_entry_price`', 'älter als 24 Stunden', '**Nie ohne `budget_credits` unter einem alten Ja fortsetzen.**'):
+        text = skill('outreach-leads-finden')
+        schritt = text.split('### 8. Weitersuchen')[1].split('### 9.')[0]
+        for wort in ('1,2 von 3 Credits sind verbraucht. Mit höchstens 1,8 weitermachen?', 'Ohne Ja startet nichts', '**Verbraucht ist `credits.spent`,**', 'Nie `progress.credits_so_far` nehmen',
+                     'nie `credits.max` aus dem Suchstand', '`credits.reserved` 0', '2. Erst nach seiner Zustimmung'):
             self.assertIn(wort, schritt)
-        self.assertNotIn('`budget_credits` höchstens der Rest', skill('outreach-leads-finden'))
-        self.assertNotIn('`progress.credits_so_far` (bisher berechnet)', skill('outreach-leads-finden'))
+        self.assertNotRegex(text, r'(?i)ohne neue Frage')
+        self.assertNotIn('`progress.credits_so_far` (bisher berechnet)', text)
 
     def test_was_das_impressum_sagt_wird_nicht_noch_einmal_gekauft(self):
         luecken = skill('outreach-data').split('## Schritt 6:')[1].split('## Schritt 7:')[0]
