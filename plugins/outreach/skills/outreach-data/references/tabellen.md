@@ -66,8 +66,6 @@ Das Angebot ist kostenlos und gilt 24 Stunden, je Suche eine Zeile.
 
 ## Eine Angabe, für die es keine Suche gibt
 
-Etwa Follower oder verlinkende Websites.
-
 1. `search_data_tools` in kurzen Aufgabenwörtern fragen, `get_data_tool` lesen.
 2. Als Spalte anbieten, immer allein in einem Angebot:
 
@@ -75,7 +73,7 @@ Etwa Follower oder verlinkende Websites.
 {"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"lead_ids": [259, 260], "count": 2}, "source": {"tool_id": "<Kennung aus search_data_tools>", "inputs": {"domain": "{{lead.domain}}"}, "columns": [{"path": "<Weg aus der Antwort>", "name": "Follower"}], "max_credits_per_lead": 1}}}
 ```
 
-- Platzhalter: `{{lead.domain}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.linkedin}}` und jede eigene Spalte mit `{{lead.attr.<Spalte>}}`.
+- Platzhalter: `{{lead.domain}}`, für eine volle Adresse `{{lead.website}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.linkedin}}` und jede eigene Spalte mit `{{lead.attr.<Spalte>}}`.
 - `max_credits_per_lead` klein halten, ohne Zustimmung höchstens 2.
 - **`path` nie raten,** sonst zahlt er für leere Zellen. Erst einen Lead mit `run_data_tool` abrufen (eigener Schritt im Plan) und den vollen Weg aus der Antwort nehmen, etwa `tasks.0.result.0.rank`. In der Tabelle kostet sie nicht noch einmal. Dann fünf testen.
 - Alle Zellen leer: nicht weiterkaufen, Antwort kostenlos nachlesen, Weg berichtigen.

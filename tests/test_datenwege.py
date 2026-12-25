@@ -166,6 +166,18 @@ class Skill(unittest.TestCase):
             zeile = next(z for z in text.splitlines() if re.search('(?i)drei bis fünf verwandte Branchen', z))
             self.assertRegex(zeile, 'je Gewerk')
 
+    def test_alte_websites_mit_filter_und_ehrlicher_menge(self):
+        weg = skill('outreach-leads-finden').split('**Alte Websites')[1].split('\n### ')[0]
+        for wort in ('`website_filter`', '`outdated`', '`both`', 'Webdesign', 'Agenturen', 'kostet nichts', 'sehr eng', '4 Firmen aus 6 Suchen', 'nicht zusammen mit `only_without_website`'):
+            self.assertIn(wort, weg)
+        zeile = next(z for z in ref('grenzen.md').splitlines() if z.startswith('| **Betriebe mit alter Website**'))
+        self.assertIn('rund 900', zeile)
+
+    def test_volle_adresse_kommt_aus_lead_website(self):
+        for datei in dateien():
+            self.assertNotRegex(datei.read_text(encoding='utf-8'), r'https?://\{\{lead\.domain', datei.name)
+        self.assertIn('`{{lead.website}}`', ref('tabellen.md'))
+
     def test_onlineshops_zuerst_ueber_filter_ohne_satz(self):
         zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Onlineshops'))
         erster, ersatz = zeile.strip('| ').split(' | ')[1:]

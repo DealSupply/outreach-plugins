@@ -195,6 +195,14 @@ Nur bei bestätigter Serverversion ab 4.76.0 und ausdrücklichem Wunsch („Betr
 - Nicht jeder Betrieb hat eine auffindbare Adresse. Keine Quote versprechen; nach dem Lauf sagen, wie viele eine bekommen haben.
 - Findet die Suche eine eigene Website, die das Google-Profil nicht verlinkt, steht sie am Lead als Attribut `maps_unlinked_website`; `lead.website` bleibt leer. Reine Information.
 
+**Alte Websites (`website_filter`, ab MCP 4.93.0):** Für Nutzer, die Websites verkaufen (Webdesign, Agenturen). `outdated` bringt nur Betriebe, deren Website technisch veraltet wirkt, `both` dazu Betriebe ohne eigene Website, nicht zusammen mit `only_without_website`. Was der Filter aussortiert, kostet nichts.
+
+- **Vor dem Angebot ehrlich sagen: Der Filter ist sehr eng.** Er erkennt nur feste, breite Tabellen-Layouts. Eine fehlende Handy-Ansicht, Frames oder ein altes Datum zählen nicht, eine nicht lesbare Website fällt ohne Hinweis weg.
+- **Messung 25.12.2026:** 4 Firmen aus 6 Suchen über 37 Branchen, alle vier wirklich alt, zusammen 0,4 Credits. Die Suchen halten dabei oft mit `low_yield` an.
+- Das Angebot nennt keine Trefferzahl. Nur Preis je Eintrag und Höchstbetrag nennen, keine Menge versprechen.
+- Will der Nutzer viele, daneben normal suchen und die Kampagne beurteilen lassen. Alte Websites sind selten: etwa jede fünfzehnte.
+- Der Treffer ist ein technischer Hinweis, kein Baujahr. Den Grund zeigt nur `list_prospect_entries` (`legacy_layout_width`), nicht die Tabelle.
+
 ### 11. Signal-Suchen: Firmen mit aktuellem Anlass (ab MCP 4.69.0)
 
 Statt aller Betriebe einer Branche findet eine Signal-Suche Firmen, die gerade etwas tun: Stellen ausschreiben oder Anzeigen schalten. Die sechs Werkzeuge (`quote_signal_search`, `start_signal_search`, `get_signal_search_status`, `list_signal_entries`, `list_signal_searches`, `cancel_signal_search`) stehen nur in der Tool-Liste, wenn DealSupply die Signale für das Konto freigeschaltet hat. Fehlen sie, dem Nutzer sagen, dass die Funktion für sein Konto noch nicht verfügbar ist, und die normale Suche anbieten; nicht raten und nicht erneut versuchen.
