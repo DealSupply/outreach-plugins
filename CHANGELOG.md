@@ -52,6 +52,8 @@
 - **E-Mail-Adressen zu einer Liste** führen zu `outreach-data`, nicht zur Personensuche.
 - **Prüfen in der Testphase:** Erlaubt das Konto nur eine Kampagne, fragt Claude, bevor die Prüfung den Platz belegt.
 - **Handynummern:** Claude sagt vor dem Preis, dass es nur die Nummer der Firma gibt.
+- **Dranbleiben:** Claude nennt die übliche Dauer und fragt den Stand ab, bis das Ergebnis da ist, statt den Nutzer „weiter“ schreiben zu lassen.
+- **Software nach Produktart:** OMR Reviews als Weg, je Kategorie die ersten rund 50 Produkte.
 - **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
 - **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.181.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
 

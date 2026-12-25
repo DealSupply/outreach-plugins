@@ -89,6 +89,21 @@ class GrossePruefung(unittest.TestCase):
         # Echter Lauf vom 25.12.2026: „Welche Firmen haben … gekauft?“ lud den Skill nicht, die Antwort gab ungefragt Rechtshinweise.
         self.assertIn('„welche Firmen …?“', beschreibung('outreach-data'))
 
+    def test_bleibt_dran_statt_um_weiter_zu_bitten(self):
+        # Echte Läufe vom 25.12.2026: Claude fragte dreimal in zehn Sekunden und ließ den Kunden dann „weiter“ schreiben.
+        text = lies('outreach-data/SKILL.md')
+        self.assertRegex(text, r'(?s)Dranbleiben.{0,260}bis es fertig ist')
+        self.assertRegex(text, r'Nicht um „weiter“ bitten')
+
+    def test_fragen_nach_kaeufern_und_plattformen_loesen_den_skill_aus(self):
+        text = beschreibung('outreach-data')
+        self.assertIn('„wer hat … gekauft“', text)
+        self.assertLessEqual(len(text), 1024)
+
+    def test_omr_als_weg_fuer_software(self):
+        teil = lies('outreach-data/references/rezepte.md')
+        self.assertRegex(teil, r'OMR Reviews.{0,400}nur die ersten rund 50')
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')

@@ -124,7 +124,7 @@ class Skill(unittest.TestCase):
         for wort in ('ein Hinweis und keine feste Quote', 'fünf Zeilen', 'Marke und Händler sind zweierlei'):
             self.assertIn(wort, neu)
         wege = {w.split('\n')[0]: w for w in neu.split('\n### ')[1:]}
-        self.assertEqual(list(wege), ['Firmen mit offener Stelle, über Bewerberportale', 'Hotels', 'Amazon-Händler', 'Aussteller einer Messe'])
+        self.assertEqual(list(wege), ['Software nach Produktart: OMR Reviews', 'Firmen mit offener Stelle, über Bewerberportale', 'Hotels', 'Amazon-Händler', 'Aussteller einer Messe'])
         for name, weg in wege.items():
             self.assertRegex(weg, r'Messung', name)
         self.assertIn('90 Tage', wege['Firmen mit offener Stelle, über Bewerberportale'])

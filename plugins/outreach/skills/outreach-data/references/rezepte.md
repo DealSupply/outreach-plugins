@@ -83,6 +83,14 @@ Das sind Vorschläge für schwierige Zielgruppen, keine geprüften Trefferquoten
 
 Je Weg wurde eine Liste mit 21 bis 26 Zeilen gebaut, das ist ein Hinweis und keine feste Quote. Beginne trotzdem mit fünf Zeilen und rechne dann hoch. Nennt `search_data_tools` eine Quelle nicht, ist sie für das Konto nicht offen: dann dieselbe Art Firma über einen anderen Weg suchen. Gibt es keinen, absagen und fragen, bevor eine Liste entsteht.
 
+### Software nach Produktart: OMR Reviews
+
+Wenn `find_companies` zu breit ist und der Nutzer eine Produktart nennt (CRM, Zeiterfassung): `ds.web.extract` auf die Kategorieseite `https://omr.com/de/reviews/category/crm`, dann je Produkt die Produktseite. Sie nennt die Website des Herstellers. OMR Reviews zeigt je Kategorie nur die ersten rund 50 Produkte, Weiterblättern bringt dieselben.
+
+- Der Hersteller sitzt oft im Ausland: Land über das Impressum als Angabe holen, bevor du ergänzt.
+- Die Adresse der Kategorie vorher über die Google-Suche bestätigen, geratene Adressen führen ins Leere.
+- **Messung 25.12.2026:** Kategorie CRM mit 58 Produkten, bei 3 von 3 geprüften Seiten die richtige Website, 0,08 Credits je Seite.
+
 ### Firmen mit offener Stelle, über Bewerberportale
 
 Für den Anlass „stellt gerade ein“ zuerst diesen Weg nehmen, wenn die Zielgruppe ihre Stellen über ein Bewerberportal veröffentlicht. Bei Softwarefirmen war das oft so.
