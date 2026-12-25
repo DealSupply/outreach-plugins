@@ -16,7 +16,7 @@ Die Liste muss nicht perfekt sein. Jede Stufe filtert für die nächste: Die Suc
 
 ## Prüfen lassen: passt die Firma?
 
-Das macht eine Kampagne, die nur prüft. Du liest dafür keine Websites, auch nicht kostenlos. **Sag dem Nutzer zuerst: Es wird nichts verschickt, die Kampagne hat keine Mails.** Für eine Liste zum Anrufen braucht er mehr nicht.
+Das macht eine Kampagne, die nur prüft. Du liest dafür keine Websites, auch nicht kostenlos. Ausnahme ist eine ausdrücklich verlangte, nachprüfbare Angabe, etwa der Sitz im Impressum: Preis nennen, je Firma nachlesen, was abweicht oder offen bleibt, mit Zahl sagen. Ob die Firma sonst passt, beurteilst du dabei nicht. **Sag dem Nutzer zuerst: Es wird nichts verschickt, die Kampagne hat keine Mails.** Für eine Liste zum Anrufen braucht er mehr nicht.
 
 1. **Kriterien in einem Satz bestätigen lassen:** wer passt, wer nicht. Daraus wird `target_customer_profile`.
 2. **Freien Platz prüfen:** `campaigns` und `campaign_limit` aus `get_credit_balance`. Erlaubt das Konto nur eine Kampagne, sag, dass die Prüfung diesen Platz belegt, und frag vorher. Gibt es sie schon, frag, ob die Leads dort hinein sollen. Später bekommt dieselbe Kampagne die Mails.
@@ -111,3 +111,24 @@ Bringt der Nutzer eine eigene Datei mit (alter Export, gekaufte Liste, Messeverz
 9. **Bestand prüfen** (`check_leads_exist`), Ausschlüsse, freie Plätze und Mapping zeigen, erst nach Importauftrag übertragen. Bei CSV Trennzeichen prüfen, Umlaute bewahren, mehrzeilige Werte korrekt quotieren. Firmenname, Domain, Herkunft, Fundstelle und Datum nachvollziehbar halten.
 
 Schätzwerte einer Quelle (Umsatz, Besucher, Mitarbeiter) nie als Tatsache in eine Mail schreiben.
+
+### Nur Name und Ort in der Datei
+
+Ein Lead braucht eine E-Mail, eine eigene Website oder eine Google-Place-ID. Zeilen nur mit Name und Ort lehnt der Import ab. Sag vorher, wie viele das sind, und such sie zuerst auf der Karte:
+
+1. **Zeilen mit E-Mail oder Website** gleich importieren. Den Rest einzeln nachschlagen.
+2. **Quelle und Preis:** `search_data_tools` mit „google maps place“, eine Firma je Abruf, `get_data_tool` lesen. Preis nennen und Ja abwarten (`open_data_order`). Reserviert wird je Abruf deutlich mehr, als gebucht wird: `max_credits` nach der Beschreibung setzen, nacheinander abrufen.
+3. **Eingaben,** wenn die Quelle sie so nennt: „query“ der Firmenname aus der Datei, „location“ als „Ort, Deutschland“, „language“ „de“. Betriebe ohne Website nicht herausfiltern („website“ auf „allPlaces“).
+4. **Abgleichen, jede Firma.** `found: true` heißt nur, dass irgendein Eintrag kam. Übernimm ihn, wenn Name **und** Ort passen, dazu Telefon oder Straße, falls die Datei sie nennt. Der Nachbarort zählt nur mit gleichem Namen und gleicher Branche. Eine Ladesäule, ein Wohnhaus oder eine andere Firma im selben Ort ist kein Treffer.
+5. **Passende übernehmen** mit `import_leads`: Name aus der Datei, „place_id“, Telefon und die eigene Website. Steht als Website nur „/url“, weglassen.
+6. **Unsicheres bleibt offen.** Zeig dem Nutzer diese Zeilen mit dem gefundenen Eintrag und frag. Für Lücken hilft eine Google-Suche „Name Ort Impressum“, mit eigenem Preis.
+
+Live-Test vom 25.12.2026 an einer Datei: 37 von 40 Firmen richtig, die drei falschen kamen ebenfalls mit `found: true`. Gebucht wurden 0,028 Credits je Firma, reserviert 0,35. Ein Hinweis, keine feste Quote.
+
+### Wem die Werte aus der Datei gehören
+
+Importierst du die Datei, gelten in der App als deine Werte, was in Wahrheit vom Nutzer kommt. Versprich deshalb keinen Schutz:
+
+- **Suchen der Tabelle** füllen Lücken und lassen seine Werte stehen.
+- **Du selbst** kannst sie mit `write_table_cells`, `bulk_set_lead_attributes` oder `apply_data_tool` ersetzen, ohne dass die App nachfragt. Tu das nur nach einem Ja, mit altem und neuem Wert.
+- **Fest geschützt** sind sie, wenn der Nutzer die Datei selbst in der App hochlädt (mit der gemeinsamen Tabelle wartet dein anderer Wert dann als „Bitte prüfen“) oder einen Wert dort von Hand einträgt. Sind ihm die Werte wichtig, biete ihm das vor dem Import an.

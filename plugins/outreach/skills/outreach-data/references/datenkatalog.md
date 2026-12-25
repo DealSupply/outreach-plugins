@@ -88,7 +88,7 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 - **Ein einzelner Abruf kostet ohne andere Angabe höchstens 2 Credits.** Ist eine Quelle teurer, nenn den Preis je Abruf und frag, bevor du `max_credits` höher setzt.
 - `max_credits` knapp über den erwarteten Preis setzen. Ein Sammelweg fragt sonst weiter bis zum Deckel.
 - **Grenzen nennt nur der Server.** Lies Betrag und Zeitpunkt aus seiner Antwort vor, nie aus dem Gedächtnis. Nennt er keinen Zeitpunkt, sag das. Zu nachgekauften Credits versprichst du nichts.
-- Karten- und E-Mail-Suche gibt es hier in der Regel nicht, weil „Leads finden“ und die Tabelle sie anbieten. Dann dorthin wechseln.
+- Gebiete auf der Karte und E-Mails suchen „Leads finden“ und die Tabelle. Eine einzelne Firma auf der Karte nachschlagen geht hier („Nur Name und Ort“ in `listenqualitaet.md`).
 
 ## Zeilen als Leads übernehmen
 

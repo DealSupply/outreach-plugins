@@ -74,6 +74,21 @@ Je Probe 5 eindeutige Domains, deutlich teurer als die DataForSEO-Probe; den heu
 
 **Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Sag das. Will der Nutzer eine Prüfung, macht das eine Kampagne (`listenqualitaet.md`). Kriterien dafür: Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
 
+### Shopify-Shops, die gerade werben
+
+Der Weg, wenn der Nutzer Shops sucht, die Geld in Werbung stecken. Er ersetzt die Signal-Suche je Stadt, denn bei Onlineshops ist die Stadt egal.
+
+1. **Werbebibliothek nach Suchwort:** `search_data_tools` mit „meta ads library search“, `get_data_tool` lesen. Land DE, nur aktive Anzeigen, 30 je Suchwort. Suchwörter nach Produkt, wie es in einer Anzeige steht („Yoga Kleidung“, „Anti-Aging Creme“), viele kurze statt einer langen. Damit ist „wirbt gerade“ belegt.
+2. **Werber statt Anzeigen:** `import_data_rows` erst als Vorschau. Firma ist „page_name“, Website ist „link_url“, nie der Titel der Anzeige. Steht der Titel im Vorschlag, die beiden Felder selbst nennen. Mehrere Anzeigen eines Shops werden ein Lead. Portale, Marktplätze und bekannte Leads vorher aussortieren.
+3. **Shopify und Bestseller:** „https://<shop>/collections/all?sort_by=best-selling“ lesen. Antwortet die Seite mit Produkten, ist es ein Shopify-Shop, und oben stehen die Bestseller. Gibt es die Seite nicht, belegt das nicht das Gegenteil. Zubehör wie Shaker oder Gutschein überspringen.
+4. **Betreiber:** „https://<shop>/policies/legal-notice“ lesen: Sitz, Geschäftsführung, Telefon, E-Mail. Leer oder nicht da: das verlinkte Impressum. Firmenname und Person von dort, denn manche Anzeigen laufen unter erfundenen Namen.
+5. **Sitz prüfen, wenn der Nutzer deutsche Shops verlangt.** Die Endung .de und eine deutsche Anzeige belegen ihn nicht. Wer woanders sitzt, kommt nicht in die Liste, wer kein lesbares Impressum hat, heißt „Sitz offen“.
+6. **Eintragen statt noch einmal kaufen:** Gelesenes mit `write_table_cells` und der Seite als Quelle, erst danach die Lücken suchen lassen. Die E-Mail aus dem Impressum ist eine Firmenadresse und keine geprüfte Adresse einer Person.
+
+Vor dem Start einen Auftrag über alle Schritte nennen: Suchwörter mal Preis, dazu zwei Seiten je Shop.
+
+Live-Test vom 25.12.2026: 41 Suchwörter, 768 Anzeigen, 269 Zielseiten, 112 Kandidaten, 65 Shops in der Liste. Bei 60 war der deutsche Sitz belegt, bei 57 ein Ansprechpartner gefunden, 13 Shops mit Sitz im Ausland fielen erst durch das Impressum auf. Ein Durchgang, ein Hinweis, keine feste Quote.
+
 ## Vom Signal zur Firma
 
 Das sind Vorschläge für schwierige Zielgruppen, keine geprüften Trefferquoten. Nimm zuerst den passenden eingebauten Weg, sofern er die Pflichtmerkmale abdeckt. Prüfe zusätzliche Kennungen mit `search_data_tools` und `get_data_tool` auf der aktuellen Verbindung. Jeder bezahlte Schritt braucht ein Ja zum Zweck und Preis. Beginne mit wenigen Kandidaten und folge nur eindeutigen Verweisen. Ist ein erwartetes Feld leer, ist der Sachverhalt unbekannt.
