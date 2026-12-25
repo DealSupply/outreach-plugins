@@ -115,11 +115,11 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 {"tool": "export_table", "arguments": {"table": "list:12", "selection": {"all": true}, "purpose": "calling"}}
 ```
 
-- **Namen für den Nutzer:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. Mit „Anrufliste“ meint er den ersten.
+- **Namen für den Nutzer:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. „Anrufliste“ meint den ersten.
 - Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
-- Danach `get_lead_export(export_id)` lesen, bis `ready`, und den Link geben. Er gilt 24 Stunden.
+- `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
 - Er kommt als Excel mit führenden Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
-- Eine Zentrale ist keine Durchwahl. So sagen, wie es in der Spalte „Art der Nummer“ steht.
+- Eine Zentrale ist keine Durchwahl. Es gilt die Spalte „Art der Nummer“.
 - Mailtexte und Versanddateien: `outreach-export`.
 
 ## Weiter in die Kampagne
