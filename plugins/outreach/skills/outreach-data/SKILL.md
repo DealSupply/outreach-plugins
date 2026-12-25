@@ -1,6 +1,6 @@
 ---
 name: outreach-data
-description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „welche Firmen …?“, „wer hat … gekauft“, „Liste anreichern“, „ich hab Firmen als CSV oder Excel, ergänze Telefon und Geschäftsführer“, „Telefonnummern ergänzen“, „trag … in meine Liste ein“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Nur eine einzelne Suche: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import, um eine Datei nur zu laden.'
+description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „welche Firmen …?“, „wer hat … gekauft“, „Liste anreichern“, „ich hab Firmen als CSV oder Excel, ergänze Telefon und Geschäftsführer“, „Telefonnummern ergänzen“, „trag … in meine Liste ein“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Einzelne Suche: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import, um eine Datei nur zu laden.'
 ---
 
 # Von der Zielgruppe zur fertigen Liste
@@ -49,9 +49,7 @@ Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen
 |---|---|---|
 | **suchbar:** eine Quelle filtert danach | Branche in den Karten, Land, Rolle | bestimmt den Weg |
 | **prüfbar:** steht auf Website oder Profil | Leistung, Inhaberführung, Follower | als Spalte anbieten |
-| **nicht belegbar** | Größe kleiner Betriebe, Umsatz | vorher sagen, dass es offen bleibt |
-
-Fehltreffer: `references/suchbegriffe.md`.
+| **nicht belegbar** | Größe kleiner Betriebe, Umsatz | vorher sagen, bleibt offen |
 
 ## Schritt 2: Den Weg wählen
 
@@ -72,7 +70,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz | „Shop-System“ in `references/rezepte.md` |
 | Aussteller, Verbandsmitglieder | Verzeichnis auslesen | mitgebrachte Datei |
 
-- Je Zielgruppe `references/rezepte.md`, Lücken `references/grenzen.md`.
+- Je Zielgruppe `references/rezepte.md`, Lücken `references/grenzen.md`, Fehltreffer `references/suchbegriffe.md`.
 - **Heutiger Stand:** `get_data_catalog_guide`, mit `audience` der ganze Weg. Es gilt die App.
 - `find_companies`: Satz ändern, nie blättern.
 
@@ -93,6 +91,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Lücken in der Tabelle | `quote_table_fill` | `start_table_fill` |
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
+| Spalte aus einer Datenquelle | **zwei Schritte:** eine Antwort ansehen (`open_data_order`), dann `quote_table_fill` | `run_data_tool` für einen Lead, daraus `path` |
 
 - **Ein Ja deckt genau einen Start.** Hol zuerst jedes mögliche Angebot. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu. **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** und Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Es zählt, solange du es hier noch siehst, höchstens 24 Stunden danach. Sag, was läuft.
 - **Hält die Kartensuche an,** sofort Angebot holen und neu fragen, jedes Mal, auch ohne Fund: `outreach-leads-finden`, Schritt 8. Namen und E-Mails erst danach, ihr Ja gilt für einen Start.
@@ -115,7 +114,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 - **Eine Firma braucht ihre eigene Website.** Marktplatz, Buchungsportal, Verzeichnis und Netzwerkprofil sind keine.
 - **Gesperrte Leads** (`do_not_contact`) bleiben gesperrt, auch mit anderer Adresse.
 - **Was der Nutzer herausnimmt,** trägst du nicht wieder ein.
-- **Dranbleiben:** Dauer nennen (je Schritt ein bis drei Minuten) und den Stand abfragen, möglichst mit `sleep 30`, bis es fertig ist. Nicht um „weiter“ bitten.
+- **Dranbleiben:** Dauer nennen (je Schritt bis drei Minuten), den Stand abfragen, möglichst mit `sleep 30`, bis es fertig ist. Nicht um „weiter“ bitten.
 
 ## Schritt 6: Lücken füllen
 
@@ -124,7 +123,7 @@ Vorhandenes bleibt. Erst `references/tabellen.md` lesen.
 - **Datei mit Ansprechpartner oder E-Mail?** Prüfung vorher anbieten (Schritt 8), dann nur die passenden.
 - **Nicht doppelt zahlen:** Aus einem gelesenen Impressum Telefon und Inhaber eintragen, Rest mit `quote_table_fill`.
 - **Telefon ist die Nummer der Firma.** Handynummern von Personen gibt es noch nicht, vorher sagen.
-- **Andere Angabe,** etwa Follower: `search_data_tools`. **`path` nie raten,** das kauft leere Zellen: erst einen Lead mit `run_data_tool` abrufen (eigener Schritt), `path` aus der Antwort nehmen, dann als Spalte. Dort kostet sie nicht neu.
+- **Andere Angabe:** `search_data_tools`, zwei Schritte (Schritt 4). **`path` nie raten,** auch nicht für einen Lead.
 - **Gelesenes:** `write_table_cells`, je Wert die Seite.
 - **Angeschriebene Leads dürfen ergänzt werden.** Kontaktstatus und Versandadresse bleiben.
 
@@ -142,17 +141,17 @@ Eine Person je Firma, zuletzt.
 - **Findet sich die Rolle nicht,** sag es und gib keine andere Person dafür aus.
 - **Nie Adressen raten.** Geprüft heißt: Das Postfach nimmt Mails an und gehört dieser Person bei dieser Firma. info@ bleibt eine Sammeladresse.
 - **Firma ohne gesuchte Person:** Eine geprüfte Adresse ihrer Website wird Versandadresse nur, wenn der Nutzer das ausdrücklich will. Nenne sie Geschäftsadresse.
-- Adressen prüfen: in der Kampagne `quote_address_check`, sonst `references/datenkatalog.md`. Versandadresse nur auf Wunsch wechseln (`switch_primary_email`).
+- Adressen prüfen: `quote_address_check` in der Kampagne, sonst `references/datenkatalog.md`. Versandadresse nur auf Wunsch wechseln (`switch_primary_email`).
 
 ## Schritt 8: Übergeben
 
-**In eine Kampagne:** Sag: noch nicht geprüft, die Kampagne sortiert aus.
+**In eine Kampagne:** noch nicht geprüft, die Kampagne sortiert aus.
 
 **Als Export oder Datei:** Sag, dass nicht geprüft ist, und biete die Prüfung an: Eine Kampagne prüft, ob die Firmen passen. Verschickt wird nichts („Prüfen lassen“ in `references/listenqualitaet.md`). Sonst Datei mit „nicht geprüft“.
 
 **Unpassende und Bestandskunden** nimmst du mit `remove_table_rows` heraus. Der Lead bleibt im Konto, nie `delete_leads`.
 
-**Will der Nutzer anrufen,** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
+**Zum Anrufen** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
 
 **Bericht:** Link und Weg. Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf Prüfung. Kosten.
 

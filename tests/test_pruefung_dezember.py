@@ -138,7 +138,9 @@ class GrossePruefung(unittest.TestCase):
         self.assertNotIn('"path": "followers"', teil)
         # Im zweiten Durchgang hat Claude die Unterlage nicht geöffnet: Die Regel steht deshalb auch im Hauptteil.
         schritt6 = lies('outreach-data/SKILL.md').split('## Schritt 6')[1].split('## Schritt 7')[0]
-        self.assertRegex(schritt6, r'`path` nie raten[^\n]*`run_data_tool`[^\n]*dann als Spalte')
+        self.assertRegex(schritt6, r'zwei Schritte \(Schritt 4\)[^\n]*`path` nie raten')
+        plan = next(z for z in lies('outreach-data/SKILL.md').splitlines() if z.startswith('| Spalte aus einer Datenquelle'))
+        self.assertLess(plan.index('eine Antwort ansehen'), plan.index('`quote_table_fill`'))
 
     def test_erst_die_kartensuche_klaeren_dann_namen_und_mails(self):
         self.assertRegex(lies('outreach-data/SKILL.md'), r'jedes Mal, auch ohne Fund[^\n]*Namen und E-Mails erst danach')
