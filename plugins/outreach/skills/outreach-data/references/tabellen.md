@@ -84,12 +84,12 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 ## Selbst eintragen
 
 ```json
-{"tool": "import_leads", "arguments": {"list_id": 12, "leads": [{"website": "duftgarten.example", "company": "Duftgarten", "city": "Hamburg"}]}}
+{"tool": "add_table_rows", "arguments": {"table": "list:12", "rows": [{"website": "duftgarten.example", "company": "Duftgarten", "city": "Hamburg", "source": "https://duftgarten.example/impressum"}]}}
 ```
 
-- Kostenlos. Je Zeile Website, E-Mail oder Google-Place-ID. Vorher `check_leads_exist` mit den Domains.
-- Danach `get_job_status` lesen, bis er fertig ist. Er nennt abgewiesene und gesperrte Zeilen und was der Nutzer herausgenommen hat (`removed_by_person`).
-- Website und Name genau aus der Quelle übernehmen.
+- Kostenlos, bis 200 Zeilen. Je Zeile Website, E-Mail oder Google-Place-ID, genau aus der Quelle.
+- Treffer einer Websuche per Nummer: `hits: {"batch": "<stapel>", "pick": [1001, 3007]}`, dazu `values` mit dem Firmennamen.
+- Sag dem Nutzer, was gesperrt ist (`blocked`) und was er selbst herausgenommen hatte (`removed_by_person`).
 - Eine neue Spalte legt `edit_table` an: `changes: [{"add": {"name": "Zimmer", "format": "number"}}]`.
 
 ```json
@@ -103,7 +103,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - **Von Hand Eingetragenes bleibt stehen,** auch wenn du etwas anderes gefunden hast. Dein Wert wartet dann als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche (`left`).
 - **`paused_by_person`:** Der Nutzer hat deine Änderungen angehalten. Hör auf, sag es ihm und such keinen anderen Weg.
 - **Eigene Fehler** nimmst du mit `undo_table_change` und der `change_id` zurück. Credits und versendete Mails kommen nicht zurück.
-- **Aus der Liste nehmen:** `remove_table_rows`. Der Lead bleibt im Konto, zurück mit `undo_table_change`. `delete_leads` ist kein Ersatz. **Umbenennen:** `edit_table` mit `name`.
+- **Aus der Liste nehmen:** `remove_table_rows`. Der Lead bleibt im Konto, zurück mit `undo_table_change`. `delete_leads` ist kein Ersatz. Hat der Nutzer dort selbst etwas eingetragen, vorher fragen. **Umbenennen:** `edit_table` mit `name`.
 - Eine Spalte löschen oder als Telefon oder E-Mail übernehmen geht in zwei Schritten: erst ohne `confirm` die Folgen zeigen, nach dem Ja mit `"confirm": true` in derselben Änderung: `{"delete": {"column": "Notiz alt", "confirm": true}}`.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes, eindeutig benennen.
 
@@ -118,10 +118,10 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
 - Er kommt als Excel mit führenden Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
 - Zentrale oder Durchwahl sagt die Spalte „Art der Nummer“.
-- Mailtexte und Versanddateien: `outreach-export`.
+- Mailtexte: `outreach-export`.
 
 ## Weiter in die Kampagne
 
-`add_leads_to_campaign` mit den bestätigten Leads. Alle Spalten sind dort schon da. Es startet nichts. Ein Teil als neue Liste: `create_list` mit `table` und `selection`.
+`add_leads_to_campaign` mit den bestätigten Leads. Es startet nichts. Ein Teil als neue Liste: `create_list` mit `table` und `selection`.
 
 Steht `set_agent_source` in deiner Werkzeugliste, kann ein Agent der Kampagne eine Quelle des Katalogs selbst je Lead fragen. Das Zuweisen kostet nichts, was die Quelle höchstens kostet, steht im Angebot des Laufs (`outreach-pipeline`).

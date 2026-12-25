@@ -114,7 +114,7 @@ Ab drei Wegen: `scripts/vergleich.py` (`scripts/README.md`).
 |---|---|
 | Kartensuche, Signale | landen von selbst dort |
 | Personensuche, ähnliche Firmen | `import_people`, `import_similar_companies` |
-| `find_companies`, Websuche, selbst Recherchiertes | `add_table_rows`, fehlt es `import_leads` mit `list_id`: Website und Firma |
+| `find_companies`, Websuche, selbst Recherchiertes | `add_table_rows` mit Website, Firma und `source`. Websuche: `hits` mit den Nummern der passenden Treffer |
 | Firmen- und Personenzeilen des Katalogs | `import_data_rows`, erst Vorschau, dann übernehmen |
 
 - **Eine Firma braucht ihre eigene Website.** Marktplatz, Buchungsportal, Verzeichnis und Netzwerkprofil sind keine.

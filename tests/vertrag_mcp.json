@@ -1,9 +1,13 @@
 {
- "server": "4.180.0",
+ "server": "4.181.0",
  "werkzeuge": {
   "add_leads_to_campaign": {
    "eingaben": ["campaign_id", "list_id", "lead_ids", "filter", "view_id"],
    "pflicht": ["campaign_id"]
+  },
+  "add_table_rows": {
+   "eingaben": ["table", "rows", "hits", "values"],
+   "pflicht": ["table"]
   },
   "apply_data_tool": {
    "eingaben": ["order_id", "tool_id", "list_id", "params", "column", "result_path", "options", "max_credits_per_row", "only_missing", "limit", "after_lead_id", "columns", "where", "paid_misses", "background", "run_id", "sending_address", "reuse_from_order", "confirm_overrun", "table", "selection"],
@@ -80,10 +84,6 @@
   "get_instantly_status": {
    "eingaben": ["campaign_id"],
    "pflicht": ["campaign_id"]
-  },
-  "get_job_status": {
-   "eingaben": ["job_id"],
-   "pflicht": ["job_id"]
   },
   "get_lead_data": {
    "eingaben": ["campaign_id", "lead_id", "stage"],
@@ -226,7 +226,7 @@
    "pflicht": ["table"]
   }
  },
- "felder": ["abgelehnt", "abruf", "action", "adresse_urteil", "affordable", "all", "alle_quellen_gefragt", "andere_domain", "antwort", "approval_mismatch", "approval_required", "approved_max_credits", "attribute_mappings", "audience", "aufruf_vorlage", "ausgang", "available", "batch", "bestaetigt", "billed", "billing_mode", "blueprint", "byok_account", "call", "call_cap_exceeded", "call_running", "campaign", "campaign_id", "campaign_writing", "catalog_daily_cap", "catch_all_unconfirmed", "cells", "change_id", "city", "closest", "collect_until", "column", "columns", "company", "companyFacts", "confirm", "contact_gate", "contact_role", "count", "countries", "country", "credits", "credits_per_hit", "daily_limit_reached", "do_not_contact", "domain", "download_url", "eingaben", "emailVerdicts", "end", "ergebnis", "estimated_credits", "export_id", "failed", "field", "fill_id", "fills", "filter", "find_person_email", "first_name", "fit_level", "fixed_step", "for_crm", "free_slots", "freigabe_link", "gaps", "gedeckelt", "gestoert", "goal", "googlePlaceId", "googleReviews", "hinweis_mehrere_quellen", "included", "input", "input_schema", "inputs", "insufficient_credits", "invalid", "kein_treffer", "key", "laeuft", "language", "last_name", "lead_id", "lead_ids", "leads", "left", "left_out", "limit", "limit_reached", "list_id", "list_name", "mails", "mapping", "max_credits", "max_credits_per_lead", "max_credits_per_row", "max_per_search", "max_provider_cost_credits_per_call", "mode", "monthly_limit_reached", "naechste_quelle_ab_credits", "name", "nicht_uebernehmbar", "none", "not_contacted", "not_found", "null", "obergrenze_credits", "offer_changed", "offer_expired", "offer_id", "on_their_way", "op", "options", "order_exhausted", "order_id", "outcome_unclear", "own_ai_key", "paid_misses", "paid_misses_required", "params", "path", "pause", "per_call", "person_changes", "person_name", "platform", "powerUps", "power_ups", "proposed", "purpose", "question_open", "quote_hash", "ready", "removed_by_person", "request_rejected", "researchGeneration", "researchTier", "research_status", "researched", "rest", "result_path", "rows", "run_id", "runs_as", "search_cost", "searches", "select_by_filter", "selection", "source", "spending", "stage", "stages", "stapel", "states", "table", "target_customer_profile", "target_not_found", "technologies", "test", "tool", "tool_id", "tool_not_available", "tool_paused", "treffer", "trial_only", "true", "uebernehmbar", "unavailable", "unbestaetigt", "ungeprueft", "ungueltig", "unknown", "unlesbar", "unreachable", "unsicher", "unvollstaendig", "usage_limit_exceeded", "use_as", "valid", "value", "values", "verify_email", "vor_dem_ja_sagen", "voruebergehend_gestoert", "warnung_filter", "warnung_firma", "warnung_firma_zeilen", "warnung_kosten", "website", "websiteFacts", "where", "workspace", "writing", "written"],
+ "felder": ["abgelehnt", "abruf", "action", "adresse_urteil", "affordable", "all", "alle_quellen_gefragt", "andere_domain", "antwort", "approval_mismatch", "approval_required", "approved_max_credits", "attribute_mappings", "audience", "aufruf_vorlage", "ausgang", "available", "batch", "bestaetigt", "billed", "billing_mode", "blocked", "blueprint", "byok_account", "call", "call_cap_exceeded", "call_running", "campaign", "campaign_id", "campaign_writing", "catalog_daily_cap", "catch_all_unconfirmed", "cells", "change_id", "city", "closest", "collect_until", "column", "columns", "company", "companyFacts", "confirm", "contact_gate", "contact_role", "count", "countries", "country", "credits", "credits_per_hit", "daily_limit_reached", "do_not_contact", "domain", "download_url", "eingaben", "emailVerdicts", "end", "ergebnis", "estimated_credits", "export_id", "failed", "field", "fill_id", "fills", "filter", "find_person_email", "first_name", "fit_level", "fixed_step", "for_crm", "free_slots", "freigabe_link", "gaps", "gedeckelt", "gestoert", "goal", "googlePlaceId", "googleReviews", "hinweis_mehrere_quellen", "hits", "included", "input", "input_schema", "inputs", "insufficient_credits", "invalid", "kein_treffer", "key", "laeuft", "language", "last_name", "lead_id", "lead_ids", "left", "left_out", "limit", "limit_reached", "list_id", "list_name", "mails", "mapping", "max_credits", "max_credits_per_lead", "max_credits_per_row", "max_per_search", "max_provider_cost_credits_per_call", "mode", "monthly_limit_reached", "naechste_quelle_ab_credits", "name", "nicht_uebernehmbar", "none", "not_contacted", "not_found", "null", "obergrenze_credits", "offer_changed", "offer_expired", "offer_id", "on_their_way", "op", "options", "order_exhausted", "order_id", "outcome_unclear", "own_ai_key", "paid_misses", "paid_misses_required", "params", "path", "pause", "per_call", "person_changes", "person_name", "platform", "powerUps", "power_ups", "proposed", "purpose", "question_open", "quote_hash", "ready", "removed_by_person", "request_rejected", "researchGeneration", "researchTier", "research_status", "researched", "rest", "result_path", "rows", "run_id", "runs_as", "search_cost", "searches", "select_by_filter", "selection", "source", "spending", "stage", "stages", "stapel", "states", "table", "target_customer_profile", "target_not_found", "technologies", "test", "tool", "tool_id", "tool_not_available", "tool_paused", "treffer", "trial_only", "true", "uebernehmbar", "unavailable", "unbestaetigt", "ungeprueft", "ungueltig", "unknown", "unlesbar", "unreachable", "unsicher", "unvollstaendig", "usage_limit_exceeded", "use_as", "valid", "value", "values", "verify_email", "vor_dem_ja_sagen", "voruebergehend_gestoert", "warnung_filter", "warnung_firma", "warnung_firma_zeilen", "warnung_kosten", "website", "websiteFacts", "where", "workspace", "writing", "written"],
  "nur_in_antworten": ["agent_tool", "catch_all", "existed", "guidance", "inputSchema", "last_visited", "ohne_betreiberbeleg", "paused_by_person", "pfad", "powerUpCalls", "role_type"],
- "angekuendigt": ["add_table_rows"]
+ "angekuendigt": []
 }

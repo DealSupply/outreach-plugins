@@ -57,7 +57,7 @@ class Vertrag(unittest.TestCase):
                 self.assertLessEqual(set(aufruf['arguments']), set(WERKZEUGE[aufruf['tool']]['eingaben']))
                 self.assertLessEqual(set(WERKZEUGE[aufruf['tool']]['pflicht']), set(aufruf['arguments']))
                 gesehen.add(aufruf['tool'])
-        self.assertLessEqual({'get_table', 'quote_table_fill', 'start_table_fill', 'import_leads', 'write_table_cells',
+        self.assertLessEqual({'get_table', 'quote_table_fill', 'start_table_fill', 'add_table_rows', 'write_table_cells',
                               'export_table', 'open_data_order', 'run_data_tool', 'import_data_rows', 'apply_data_tool'}, gesehen)
 
     def test_keine_werkzeuge_frueherer_fassungen(self):

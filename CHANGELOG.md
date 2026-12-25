@@ -45,7 +45,7 @@
 - **Klare Zuständigkeit:** „E-Mail-Adressen prüfen“ führt zu `outreach-data`, `outreach-verify` prüft nur Mailtexte.
 - **Aus der Liste nehmen,** einen Teil als neue Liste anlegen und Listen umbenennen geht im Gespräch. Der Lead bleibt im Konto.
 - **Ähnliche Firmen:** `outreach-aehnliche-firmen` nennt jetzt den Preis einer neuen Suche und wartet auf das Ja.
-- **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.180.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
+- **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.181.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
 
 Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
 
