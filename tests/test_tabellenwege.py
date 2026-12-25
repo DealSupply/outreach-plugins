@@ -16,7 +16,7 @@ REF = DATA / 'references'
 VERTRAG = json.loads((ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8'))
 WERKZEUGE = VERTRAG['werkzeuge']
 # Werkzeuge einer früheren Fassung. Kein Server kennt sie.
-ALT = ('lead_table', 'count_sources', 'add_table_rows', 'remove_table_rows', 'not_entered')
+ALT = ('lead_table', 'count_sources', 'not_entered')
 
 _spec = importlib.util.spec_from_file_location('vertrag_erzeugen', ROOT / 'scripts/vertrag-erzeugen.py')
 ERZEUGER = importlib.util.module_from_spec(_spec)
@@ -33,9 +33,16 @@ def aufrufe():
 
 class Vertrag(unittest.TestCase):
     def test_jedes_genannte_werkzeug_und_feld_gibt_es(self):
-        bekannt = {*WERKZEUGE, *VERTRAG['felder'], *VERTRAG['nur_in_antworten']}
+        bekannt = {*WERKZEUGE, *VERTRAG['felder'], *VERTRAG['nur_in_antworten'], *VERTRAG['angekuendigt']}
         fehlt = {datei: sorted(ERZEUGER.genannt(text) - bekannt) for datei, text in ERZEUGER.texte().items()}
         self.assertEqual({datei: namen for datei, namen in fehlt.items() if namen}, {})
+
+    def test_angekuendigtes_steht_nie_ohne_ersatz_da(self):
+        self.assertEqual(set(VERTRAG['angekuendigt']) & set(WERKZEUGE), set(), 'Ist es da, gehört es zu den Werkzeugen.')
+        for datei, text in ERZEUGER.texte().items():
+            for zeile in text.splitlines():
+                if any(f'`{name}`' in zeile for name in VERTRAG['angekuendigt']):
+                    self.assertRegex(zeile, r'[Ff]ehlt es', datei)
 
     def test_vertrag_fuehrt_nichts_mehr_was_niemand_nennt(self):
         genannt = set().union(*(ERZEUGER.genannt(text) for text in ERZEUGER.texte().values()))
@@ -87,7 +94,7 @@ class Vertrag(unittest.TestCase):
 
     def test_vertragsdatei_nennt_nichts_internes(self):
         text = (ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8')
-        self.assertEqual(set(VERTRAG), {'server', 'werkzeuge', 'felder', 'nur_in_antworten'})
+        self.assertEqual(set(VERTRAG), {'server', 'werkzeuge', 'felder', 'nur_in_antworten', 'angekuendigt'})
         self.assertNotRegex(text, r'(?i)https?:|[\\/]')
 
 

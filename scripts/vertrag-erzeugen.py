@@ -76,14 +76,16 @@ def main():
     alt = json.loads(VERTRAG.read_text(encoding='utf-8')) if VERTRAG.exists() else {}
     extra = set(alt.get('nur_in_antworten', []))
     namen = set().union(*(genannt(t) for t in texte().values()))
-    fehlt = sorted(namen - kennt - extra)
+    # Zugesagt, aber auf diesem Server noch nicht da: Der Skill nennt dazu immer den Ersatz.
+    kommt = set(alt.get('angekuendigt', [])) - kennt
+    fehlt = sorted(namen - kennt - extra - kommt)
     if fehlt:
         print('Der Skill nennt, was der Server nicht kennt:\n  ' + '\n  '.join(fehlt), file=sys.stderr)
         return 1
     werkzeuge = {n: {'eingaben': list(server[n].get('inputSchema', {}).get('properties', {})),
                      'pflicht': server[n].get('inputSchema', {}).get('required', [])} for n in sorted(namen & set(server))}
     vertrag = {'server': wahl.server, 'werkzeuge': werkzeuge, 'felder': sorted((namen & kennt) - set(server)),
-               'nur_in_antworten': sorted(namen & extra - kennt)}
+               'nur_in_antworten': sorted(namen & extra - kennt), 'angekuendigt': sorted(namen & kommt)}
     zeilen = json.dumps(vertrag, ensure_ascii=False, indent=1)
     zeilen = re.sub(r'\[\s+([^\[\]{}]*?)\s+\]', lambda m: '[' + re.sub(r'\s*\n\s*', ' ', m.group(1)) + ']', zeilen)
     VERTRAG.write_text(zeilen + '\n', encoding='utf-8')

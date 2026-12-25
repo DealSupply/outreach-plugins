@@ -114,7 +114,7 @@ Ab drei Wegen: `scripts/vergleich.py` (`scripts/README.md`).
 |---|---|
 | Kartensuche, Signale | landen von selbst dort |
 | Personensuche, ähnliche Firmen | `import_people`, `import_similar_companies` |
-| `find_companies`, Websuche, selbst Recherchiertes | `import_leads` mit `list_id`, mit Website und Firma |
+| `find_companies`, Websuche, selbst Recherchiertes | `add_table_rows`, fehlt es `import_leads` mit `list_id`: Website und Firma |
 | Firmen- und Personenzeilen des Katalogs | `import_data_rows`, erst Vorschau, dann übernehmen |
 
 - **Eine Firma braucht ihre eigene Website.** Marktplatz, Buchungsportal, Verzeichnis und Netzwerkprofil sind keine.
@@ -151,7 +151,7 @@ Eine Person je Firma, zuletzt.
 
 **Als Export oder Datei:** Sag, dass die Firmen nicht geprüft sind, biete das Prüfen mit Preis an und warte. Ohne Ja kommt die Datei mit „nicht geprüft“.
 
-**Prüfung bestellt:** nach `references/listenqualitaet.md`, bis 50 Firmen jede, sonst 20 zufällige. Unpassende nimmst du aus der Liste, wenn ein Werkzeug das kann, ohne zu löschen. Sonst Urteil in Spalte „Passt“. Datei und Kampagne bekommen nur die passenden, nie `delete_leads`.
+**Prüfung bestellt:** nach `references/listenqualitaet.md`, bis 50 Firmen jede, sonst 20 zufällige. Unpassende mit `remove_table_rows` herausnehmen. Fehlt es: Urteil in Spalte „Passt“. Datei und Kampagne bekommen nur die passenden, nie `delete_leads`.
 
 **Will der Nutzer anrufen,** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
 

@@ -71,7 +71,7 @@ class Skill(unittest.TestCase):
 
     def test_liste_und_link_kommen_vor_der_suche(self):
         bau = skill('outreach-data').split('## Schritt 5:')[1].split('## Schritt 6:')[0]
-        self.assertLess(bau.index('`create_list`'), bau.index('`import_leads` mit `list_id`'))
+        self.assertLess(bau.index('`create_list`'), bau.index('`add_table_rows`'))
         self.assertIn('Link geben', bau)
 
     def test_angeschriebene_werden_ergaenzt_gesperrte_nicht(self):
@@ -267,7 +267,7 @@ class Telefonieren(unittest.TestCase):
         text = skill('outreach-data').split('## Schritt 8:')[1]
         for wort in ('**In eine Kampagne:** nicht prüfen', 'noch nicht geprüft', '**Als Export oder Datei:**', 'biete das Prüfen mit Preis an und warte',
                      '**Prüfung bestellt:**', 'bis 50 Firmen jede', 'Spalte „Passt“',
-                     'Datei und Kampagne bekommen nur die passenden', 'nie `delete_leads`', 'wenn ein Werkzeug das kann, ohne zu löschen',
+                     'Datei und Kampagne bekommen nur die passenden', 'nie `delete_leads`', '`remove_table_rows` herausnehmen. Fehlt es:',
                      'gib ihm den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`'):
             self.assertIn(wort, text)
         weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]

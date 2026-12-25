@@ -88,9 +88,9 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 {"tool": "import_leads", "arguments": {"list_id": 12, "leads": [{"website": "duftgarten.example", "company": "Duftgarten", "city": "Hamburg"}]}}
 ```
 
-- Kostenlos. Jede Zeile braucht eine eigene Website, eine E-Mail oder die Google-Place-ID. Vorher `check_leads_exist` mit den Domains.
+- Kostenlos. Je Zeile Website, E-Mail oder Google-Place-ID. Vorher `check_leads_exist` mit den Domains.
 - Danach `get_job_status` lesen, bis er fertig ist. Er nennt abgewiesene und gesperrte Zeilen und was der Nutzer herausgenommen hat (`removed_by_person`).
-- Website und Name genau so übernehmen, wie sie in der Antwort der Quelle stehen.
+- Website und Name genau aus der Quelle übernehmen.
 - Eine neue Spalte legt `edit_table` an: `changes: [{"add": {"name": "Zimmer", "format": "number"}}]`.
 
 ```json
@@ -104,10 +104,10 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - **Von Hand Eingetragenes bleibt stehen,** auch wenn du etwas anderes gefunden hast. Dein Wert wartet dann als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche Zellen warten (`left`).
 - **`paused_by_person`:** Der Nutzer hat deine Änderungen angehalten. Hör auf, sag es ihm und such keinen anderen Weg.
 - **Eigene Fehler** nimmst du mit `undo_table_change` und der `change_id` zurück. Credits und versendete Mails kommen nicht zurück.
-- **Unpassende Firmen:** Aus der Liste nehmen, wenn ein Werkzeug das kann. Sonst Urteil in die Spalte „Passt“, Datei und Kampagne nur mit den passenden (`lead_ids`, über 200 ein Filter). `delete_leads` ist kein Ersatz.
+- **Unpassende Firmen:** Mit `remove_table_rows` aus der Liste nehmen, der Lead bleibt im Konto. Fehlt es: Urteil in die Spalte „Passt“, Datei und Kampagne nur mit den passenden (`lead_ids`, über 200 ein Filter). `delete_leads` ist kein Ersatz.
 - Ausblenden: `edit_table` mit `hide`.
 - Eine Spalte löschen oder als Telefon oder E-Mail übernehmen geht in zwei Schritten: erst ohne `confirm` die Folgen zeigen, nach dem Ja mit `"confirm": true` in derselben Änderung: `{"delete": {"column": "Notiz alt", "confirm": true}}`.
-- **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes („Stand“), einen eindeutigen Namen nehmen.
+- **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes, eindeutig benennen.
 
 ## Export zum Telefonieren und andere Dateien
 
@@ -119,11 +119,11 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
 - `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
 - Er kommt als Excel mit führenden Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
-- Eine Zentrale ist keine Durchwahl. Es gilt die Spalte „Art der Nummer“.
+- Zentrale oder Durchwahl sagt die Spalte „Art der Nummer“.
 - Mailtexte und Versanddateien: `outreach-export`.
 
 ## Weiter in die Kampagne
 
-`add_leads_to_campaign` mit den bestätigten Leads. Alle Spalten sind dort schon da. Es startet weder Verarbeitung noch Versand.
+`add_leads_to_campaign` mit den bestätigten Leads. Alle Spalten sind dort schon da. Es startet nichts. Ein Teil als neue Liste: `create_list` mit `table` und `selection`, wenn es die Felder gibt.
 
 Steht `set_agent_source` in deiner Werkzeugliste, kann ein Agent der Kampagne eine Quelle des Katalogs selbst je Lead fragen. Das Zuweisen kostet nichts, was die Quelle höchstens kostet, steht im Angebot des Laufs (`outreach-pipeline`).
