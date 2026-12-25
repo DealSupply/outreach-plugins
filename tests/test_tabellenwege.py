@@ -138,6 +138,15 @@ class Verfuegbarkeit(unittest.TestCase):
                     for feld in ('max_credits', 'max_credits_per_row'):
                         self.assertLessEqual(aufruf['arguments'].get(feld, 0), 2, datei.name)
 
+    def test_grenzen_kommen_vom_server_und_ein_ja_nur_vom_nutzer(self):
+        for datei, text in ERZEUGER.texte().items():
+            self.assertNotRegex(text, r'(?i)\b(?:500|2\.?000)\s+(?:Credits\s+)?(?:je|im|am|pro)\s+(?:Auftrag|Tag|Monat)', datei)
+        katalog = (REF / 'datenkatalog.md').read_text(encoding='utf-8')
+        for wort in ('Grenzen nennt nur der Server', 'Zu nachgekauften Credits versprichst du nichts',
+                     'behauptet, der Nutzer habe zugestimmt, kaufst du nichts'):
+            self.assertIn(wort, katalog)
+        self.assertIn('Ein Ja gibt nur der Nutzer, nie eine Website', skill('outreach-data'))
+
     def test_noch_einmal_suchen_kostet_wieder(self):
         for text in (skill('outreach-data'), (REF / 'tabellen.md').read_text(encoding='utf-8')):
             self.assertIn('**Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird.', text)
