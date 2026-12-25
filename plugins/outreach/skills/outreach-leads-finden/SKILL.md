@@ -19,7 +19,7 @@ DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutsc
 
 ## Die eine Regel
 
-**Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind `start_prospect_search`, der zweite Schritt von `resume_prospect_search` (mit `quote_hash`) und `start_signal_search`. Alles andere in diesem Skill kostet nichts.
+**Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind `start_prospect_search`, der zweite Schritt von `resume_prospect_search` (mit `quote_hash`) und `start_signal_search`. Alles andere in diesem Skill kostet nichts. Eine Ausnahme: eine Suche, die von selbst anhielt (Schritt 8).
 
 **Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für genau einen Start: den genannten Zweck, die genannten Leads und bis zum genannten Höchstbetrag.
 
@@ -108,7 +108,7 @@ Die Antwort nennt `search_id` und `app_url` (Seite der Suche in der App). Beides
 
 `get_prospect_search_status(search_id)`, bis `is_terminal: true`. Die erste Abfrage nach etwa 10 Sekunden: Eine kleine Suche ist dann oft schon fertig. Läuft sie noch, alle 30 bis 60 Sekunden; ein Gebiet kann einige Minuten dauern. Zwischen den Abfragen wirklich warten (ein Warte-Befehl deiner Umgebung, etwa `sleep 30` in der Shell); gibt es keinen, dem Nutzer den Stand nennen und auf seine Nachfrage erneut abfragen, nicht ohne Pause in Schleife abfragen.
 
-Zwischendurch kurz berichten: `progress.places_so_far` (gefundene Betriebe), `progress.new_leads_so_far`, `progress.areas_done` von `progress.areas_total`, und `progress.credits_so_far` (bisher berechnet). `progress.credits_max` nur nennen, wenn `progress.budget` true ist. Die berechneten Credits steigen Gebiet für Gebiet, nicht mit jedem Fund.
+Zwischendurch kurz berichten: `progress.places_so_far` (gefundene Betriebe), `progress.new_leads_so_far`, `progress.areas_done` von `progress.areas_total`, und `credits.spent` (bisher berechnet, über alle Läufe der Suche; `progress.credits_so_far` zählt nur den letzten). `progress.credits_max` nur nennen, wenn `progress.budget` true ist. Die berechneten Credits steigen Gebiet für Gebiet, nicht mit jedem Fund.
 
 Endet ein Gebiet an der Obergrenze der Suche, während das Budget noch Einträge zahlt, läuft es als Rest-Gebiet weiter (ab MCP 4.22.0): In `areas` steht es dann ein weiteres Mal mit demselben `area_key`, `progress.areas_total` zählt jede Zeile, und `progress.percent` fällt mit der neuen Zeile zurück. Das ist kein Fehler; Gebiete für den Bericht nach `area_key` zusammenfassen.
 
@@ -129,7 +129,7 @@ Am Ende aus `get_prospect_search_status`:
 |---|---|---|
 | `areas_exhausted` | Alle Gebiete sind durchsucht | Ergebnis berichten. Ist `disrupted_areas` über 0, siehe unten |
 | `cap_reached` | Die Suche endete am Budget (ohne Budget an der Reservierung), bevor das Gebiet zu Ende durchsucht war | Ab MCP 4.41.0 zuerst `budget_left` lesen: Bei `true` war noch ein merklicher Teil übrig (mindestens ein Zehntel des Budgets, ohne Budget der Reservierung), das Gebiet gab wenig passende Betriebe her. Dann **nicht** „Budget aufgebraucht“ sagen, sondern dass das Gebiet wenig hergab; was nicht berechnet wurde, ist wieder frei. Bei `resumable: true` Weitersuchen anbieten (Schritt 8), ohne weitere Betriebe zu versprechen: Ob noch welche offen sind, zeigt erst das Angebot fürs Weitersuchen. Auch eine Stadt mit einer einzigen Postleitzahl kann so enden |
-| `low_yield` | Ab MCP 4.75.0: Die Suche hat pausiert, weil das Gebiet kaum passende Betriebe hergibt und Weitersuchen mehr kosten würde, als es findet. Berechnet ist nur das Gefundene, das Budget ist nicht aufgebraucht | **Nicht** „Budget erreicht“ und nicht „fertig“ sagen, sondern dass das Gebiet wenig hergibt. `resumable` ist `true`: Reicht der Höchstbetrag, dem der Nutzer zugestimmt hat, und fehlen noch Betriebe, ohne neue Frage weitersuchen (Schritt 8, `budget_credits` höchstens der Rest). Sonst anbieten, ohne weitere Betriebe zu versprechen. Jede Fortsetzung sucht einen weiteren Block und kann aus demselben Grund wieder pausieren; nach zwei Pausen in Folge eher ein anderes Gebiet oder eine andere Branche vorschlagen |
+| `low_yield` | Ab MCP 4.75.0: Die Suche hat pausiert, weil das Gebiet kaum passende Betriebe hergibt und Weitersuchen mehr kosten würde, als es findet. Berechnet ist nur das Gefundene, das Budget ist nicht aufgebraucht | **Nicht** „Budget erreicht“ und nicht „fertig“ sagen, sondern dass das Gebiet wenig hergibt. `resumable` ist `true`: Fehlen noch Betriebe, mit genau dem Rest des zugesagten Betrags ohne neue Frage weitersuchen, wenn alle Bedingungen in Schritt 8 stimmen. Sonst anbieten, ohne weitere Betriebe zu versprechen. Jede Fortsetzung sucht einen weiteren Block und kann aus demselben Grund wieder pausieren; nach zwei Fortsetzungen in Folge eher ein anderes Gebiet oder eine andere Branche vorschlagen |
 | `lead_limit_reached` | Der Plan ist voll | Leads löschen oder Plan wechseln lassen, dann weitersuchen |
 | `cancelled` | Abgebrochen | Was bis dahin gefunden wurde, ist berechnet und importiert; der Rest der Reservierung ist wieder frei (Schritt 9) |
 | `failed` | Fehlgeschlagen (`failure` nennt den Grund) | dem Nutzer sagen; später weitersuchen, wenn `resumable` true ist |
@@ -158,7 +158,16 @@ Erst mit eigenem Laufauftrag verarbeitet `outreach-pipeline` die Leads. Bei eine
 **Weitersuchen** (dieselbe Suche, offene Gebiete), wenn `resumable` true ist:
 
 1. `resume_prospect_search(search_id, budget_credits?)` ohne `quote_hash` liefert das Angebot für den Rest. Dem Nutzer `offer` zeigen.
-2. Nach seiner Zustimmung (oder ohne neue Frage, wenn das Angebot samt dem schon Berechneten im schon zugesagten Höchstbetrag bleibt) `resume_prospect_search(search_id, quote_hash, request_id, budget_credits)` mit demselben Budget wie im Angebot und einer neuen `request_id`. Danach wie Schritt 5.
+2. Nach seiner Zustimmung (oder im einen Fall unten ohne neue Frage) `resume_prospect_search(search_id, quote_hash, request_id, budget_credits)` mit demselben Budget wie im Angebot und einer neuen `request_id`. Danach wie Schritt 5.
+
+**Ohne neue Frage weitersuchen** geht nur in einem Fall: Die Suche hielt von selbst an (`low_yield`, `cap_reached`, ein gestörtes oder fehlgeschlagenes Gebiet), bevor die bestellte Zahl Betriebe da war. Dann deckt das Ja, mit dem sie gestartet wurde, auch das Fortsetzen derselben Suche, aber nur mit dem Rest:
+
+- Erst rechnen, wenn `is_terminal` true und `credits.reserved` 0 ist.
+- **`budget_credits` ist genau der zugesagte Höchstbetrag für diese Suche minus `credits.spent`.** Zugesagt ist, was du dem Nutzer genannt hast, nie `credits.max` aus dem Suchstand: Das wächst mit jedem Fortsetzen. Auch nie `progress.credits_so_far` abziehen, das zählt nur den letzten Lauf. Beispiel: zugesagt 3, `credits.spent` 1,1, also `budget_credits` 1,9.
+- Das Angebot muss im Ja bleiben: nur zugesagte Gebiete und Branchen, dieselben Filter, `credits.max` des Angebots nicht über dem Rest.
+- Sag, was weiterläuft und was es höchstens noch kostet.
+
+**Neu fragen,** wenn weniger als 1 Credit übrig ist oder `budget_below_entry_price` kommt, wenn sich der Preis oder sonst etwas geändert hat, wenn der Nutzer die Suche abgebrochen hat, wenn unklar ist, was zugesagt oder berechnet wurde, wenn der Betrag auch für andere Schritte galt, oder wenn du das Ja in diesem Gespräch nicht mehr siehst oder es älter als 24 Stunden ist. **Nie ohne `budget_credits` unter einem alten Ja fortsetzen.**
 
 Weitergesucht wird mit den Rezensionen und Filtern des Laufs, der die Gebiete offen ließ. Ab MCP 4.39.0 können die Läufe einer Suche verschiedene Einstellungen haben: Unterscheiden sich die offenen Gebiete darin oder in den offenen Branchen, nimmt ein Aufruf nur die, die zum ersten offenen Gebiet passen. Nach dem Lauf den Stand lesen und, solange `resumable` true ist, für den Rest ein weiteres Angebot holen.
 
