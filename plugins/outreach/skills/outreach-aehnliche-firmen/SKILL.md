@@ -31,7 +31,7 @@ DealSupply sucht zu guten Leads Firmen, die ihnen ähneln, in Deutschland, Öste
 
 **Preis zuerst:** `find_similar_companies` immer erst ohne `max_credits` aufrufen. Antwortet es mit `confirm_price`, wurde nichts gesucht: Preis nennen, auch dass er ohne Treffer gilt, Ja abwarten, dann mit `max_credits` in dieser Höhe wiederholen. Den Wert nie von dir aus setzen.
 
-**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
+**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck, die genannten Leads und bis zum genannten Höchstbetrag.
 
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Ein Ja von früher im Gespräch gilt nicht für ein neues Angebot.
 - Ändert sich etwas (Quelle, Auswahl der Firmen, Ziel, Kürzung auf freie Plätze), gibt es ein neues Angebot und eine neue Zustimmung.

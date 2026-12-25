@@ -21,7 +21,7 @@ DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutsc
 
 **Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind `start_prospect_search`, der zweite Schritt von `resume_prospect_search` (mit `quote_hash`) und `start_signal_search`. Alles andere in diesem Skill kostet nichts.
 
-**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
+**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck, die genannten Leads und bis zum genannten Höchstbetrag.
 
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Ein Ja von früher im Gespräch gilt nicht für ein neues Angebot.
 - Ändert sich etwas (Branche, Gebiet, Budget, Rezensionen, Filter), gibt es ein neues Angebot und eine neue Zustimmung.

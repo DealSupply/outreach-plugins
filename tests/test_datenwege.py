@@ -290,7 +290,7 @@ class Telefonieren(unittest.TestCase):
         text = skill('outreach-data')
         self.assertIn('**Erst prüfen, dann empfehlen.**', text.split('## Schritt 0')[0])
         kosten = text.split('## Schritt 4:')[1].split('## Schritt 5:')[0]
-        for wort in ('**Ein Ja für alles:**', 'auch den Auftrag fürs Lesen', 'ohne noch einmal zu fragen', 'nur, wenn etwas dazukommt oder teurer wird', 'nennst du mit einem Höchstbetrag dazu'):
+        for wort in ('**Ein Ja für alles:**', 'auch den Auftrag fürs Lesen', 'ohne noch einmal zu fragen', 'nur, wenn etwas dazukommt oder teurer wird', 'nennst du dazu: Zweck, höchstens wie viele Leads, Höchstbetrag'):
             self.assertIn(wort, kosten)
 
     def test_pausierte_suche_heisst_nicht_fertig(self):

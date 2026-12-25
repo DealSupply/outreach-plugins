@@ -26,7 +26,7 @@ Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch kei
 
 **Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Schritt.** Neben `import_people` und `start_people_email_search` kann schon die Trefferzählung kosten. Die Katalogsuche, das Anlegen und Ändern eines Entwurfs und das Stoppen kosten nichts.
 
-**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
+**Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck, die genannten Leads und bis zum genannten Höchstbetrag.
 
 - Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Die Zustimmung zur Übernahme gilt nicht für die E-Mail-Suche: Das sind zwei Angebote und zwei Zustimmungen.
 - Ändert sich etwas (Filter, Anzahl, Ziel), gibt es ein neues Angebot und eine neue Zustimmung.

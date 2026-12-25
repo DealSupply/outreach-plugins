@@ -23,7 +23,7 @@ Gibt es die Liste schon, prüfst du sie (Schritt 3) und füllst Lücken (Schritt
 **Fünf Regeln gelten immer:**
 
 - **Keine Quelle, keine Liste.** Findet keine Quelle diese Art Firma, sag das zuerst, biete einen Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
-- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau, was du mit Zweck und Höchstbetrag genannt hast. „Mach mal“ ohne Betrag ist keines.
+- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau, was du mit Zweck, Leads und Höchstbetrag genannt hast. „Mach mal“ ohne Betrag ist keines.
 - **Erst proben, dann die Menge.** „Wenn es passt, mach weiter“ gilt bis zum genannten Höchstbetrag.
 - **Erst prüfen, dann empfehlen.** Vor dem Blick auf die Website ist eine Firma nur ein Fund: keine Empfehlung, keine Auswahl „zum Anfangen“, keine Datei ohne „nicht geprüft“ dabei.
 - **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“. Lücken bleiben leer.
@@ -42,7 +42,7 @@ Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen
 | `quote_signal_search`: wirbt oder stellt ein | Datenkatalog |
 | `search_data_tools`: Datenkatalog (`references/datenkatalog.md`) | sagen, was ohne ihn nicht geht |
 
-`billing_mode: byok` heißt: keine Credits, also keine Suche. Dann `references/grenzen.md`. `account.free_slots`: freie Plätze für neue Leads.
+`billing_mode: byok`: keine Credits, keine Suche (`references/grenzen.md`). `account.free_slots`: freie Plätze für neue Leads.
 
 ## Schritt 1: Zielgruppe in Suchmerkmale übersetzen
 
@@ -82,7 +82,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 ## Schritt 3: Proben und vergleichen
 
 - Mit fünf Zeilen anfangen, bei offenem Weg zwei vergleichen.
-- **Je Firma an der Website entscheiden:** passt, passt nicht, nicht prüfbar. „Websites prüfen“ der Tabelle ist kostenlos, findet aber nur tote Websites. Tätigkeit, Ort, Schließung und bei Shops Warenkorb und Betreiber zeigen Startseite und Impressum. Lies beide im Katalog (`search_data_tools`: „read a web page“), bis zu 25 Seiten je Aufruf.
+- **Je Firma an der Website entscheiden:** passt, passt nicht, nicht prüfbar. „Websites prüfen“ der Tabelle ist kostenlos, findet aber nur tote Websites. Tätigkeit, Ort, Schließung und bei Shops Warenkorb und Betreiber zeigen Startseite und Impressum. Lies beide im Katalog („read a web page“), bis zu 25 Seiten je Aufruf.
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Nachbarort, wenn kein Umkreis gilt. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
 - **Nie mit Unpassenden auffüllen.** Weitersuchen oder weniger liefern und es sagen.
 - **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma in der Liste, auch wenn genug andere passen. Der Wert heißt „unbekannt“.
@@ -99,7 +99,7 @@ Ab drei Wegen: `scripts/vergleich.py` (`scripts/README.md`).
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, das schon geht, auch den Auftrag fürs Lesen von Startseite und Impressum (Telefon, Inhaber). Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du mit einem Höchstbetrag dazu. Nenne jeden Betrag und die Summe. Nach dem Ja startest du alle, ohne noch einmal zu fragen, auch ein späteres Angebot für genau diese Suche bis zu diesem Betrag. Neu fragen nur, wenn etwas dazukommt oder teurer wird.
+- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, das schon geht, auch den Auftrag fürs Lesen von Startseite und Impressum. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu: Zweck, höchstens wie viele Leads, Höchstbetrag. Nenne jeden Betrag und die Summe. Nach dem Ja startest du alle, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Neu fragen nur, wenn etwas dazukommt oder teurer wird, auch mehr Leads.
 - **Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter, bis die Zahl erreicht oder das Gebiet durch ist.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck. Eine Personensuche dazu ist ein neuer Schritt.
 - Zahlen nur aus dem Angebot.

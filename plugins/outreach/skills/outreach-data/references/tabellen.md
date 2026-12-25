@@ -20,8 +20,8 @@ Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, 
 
 - `columns` zeigt jede Spalte mit Füllstand, `rows` die Werte, `fills` laufende Suchen, `person_changes` die letzten Änderungen des Nutzers.
 - `states` nennt den Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
-- Mit `details: true` siehst du, von wem und von welcher Seite ein Wert stammt.
-- Vorhandene Spalten benutzen, keine zweite anlegen.
+- `details: true` zeigt, von wem und von welcher Seite ein Wert stammt.
+- Vorhandene Spalten benutzen.
 
 ## Lücken füllen: ein Angebot, ein Ja
 
@@ -55,10 +55,10 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 ```
 
 - `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag dieses Angebots, bei Probe oder Teil deren.
-- **Ein Ja reicht:** Deckt ein früheres Ja genau diese Suche und diesen Betrag, startest du ohne neue Frage. Liegt es darüber oder enthält es eine andere Suche, nennst du es und wartest.
+- **Ein Ja reicht,** wenn du vorher Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt hast und das Angebot in allen dreien darin liegt. Mehrere Suchen nur, wenn jede genannt war, zusammen nie über dem Betrag. Mehr Leads, mehr Geld, andere Suche: neues Ja.
 - Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, sobald ein Ja den ganzen Betrag deckt.
 - Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt. Das Angebot nennt beide Zeilen.
-- Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot aus der Antwort gilt dieselbe Regel. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen, alles andere geht sofort.
+- Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen, alles andere geht sofort.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Bezahlte Antworten des Datenkatalogs kommen eine Zeit lang kostenlos zurück. Von Hand geleerte Zellen sucht das Angebot nur auf Wunsch (`lead_ids`, dann `options`).
 
 **Stand, Pause, Ende:** `control_table_fill` mit `fill_id`. Ohne `action` liest es nur. `pause` lässt sich fortsetzen, `end` ist endgültig. `on_their_way` kann in beiden Fällen noch kosten, nenne den Betrag vorher. Mit `outcome: "not_found"` bekommst du die Leads hinter einer Zahl.
@@ -88,7 +88,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 {"tool": "import_leads", "arguments": {"list_id": 12, "leads": [{"website": "duftgarten.example", "company": "Duftgarten", "city": "Hamburg"}]}}
 ```
 
-- Kostenlos. Jede Zeile braucht die eigene Website, eine E-Mail oder die Google-Place-ID. Vorher `check_leads_exist` mit den Domains.
+- Kostenlos. Jede Zeile braucht eine eigene Website, eine E-Mail oder die Google-Place-ID. Vorher `check_leads_exist` mit den Domains.
 - Danach `get_job_status` lesen, bis er fertig ist. Er nennt abgewiesene und gesperrte Zeilen und was der Nutzer herausgenommen hat (`removed_by_person`).
 - Website und Name genau so übernehmen, wie sie in der Antwort der Quelle stehen.
 - Eine neue Spalte legt `edit_table` an: `changes: [{"add": {"name": "Zimmer", "format": "number"}}]`.

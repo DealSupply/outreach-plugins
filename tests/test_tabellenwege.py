@@ -73,9 +73,11 @@ class Vertrag(unittest.TestCase):
         self.assertEqual(ja['approved_max_credits'], vorschlag['max_credits'])
 
     def test_ein_ja_deckt_ein_spaeteres_angebot_nur_bis_zum_genannten_betrag(self):
-        self.assertIn('auch ein späteres Angebot für genau diese Suche bis zu diesem Betrag', skill('outreach-data'))
+        for wort in ('Zweck, höchstens wie viele Leads, Höchstbetrag', 'in allen drei Punkten darin liegt', 'oder teurer wird, auch mehr Leads'):
+            self.assertIn(wort, skill('outreach-data'))
         tabelle = (REF / 'tabellen.md').read_text(encoding='utf-8')
-        self.assertIn('Liegt es darüber oder enthält es eine andere Suche, nennst du es und wartest', tabelle)
+        for wort in ('in allen dreien darin liegt', 'zusammen nie über dem Betrag', 'Für das neue Angebot gilt dieselbe Prüfung'):
+            self.assertIn(wort, tabelle)
 
     def test_suche_nach_aehnlichen_firmen_nennt_zuerst_den_preis(self):
         text = skill('outreach-aehnliche-firmen')
