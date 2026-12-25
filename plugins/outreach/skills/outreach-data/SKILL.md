@@ -29,7 +29,7 @@ Gibt es die Liste schon, füllst du Lücken (Schritt 6). Eine Datei holst du mit
 
 ## Schritt 0: Was dieses Konto kann
 
-Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen `ping` und alle anderen DealSupply-Werkzeuge,** fehlt nur die Verbindung: `outreach-setup` anbieten. Was sonst fehlt, ist für das Konto nicht freigeschaltet: Ersatz nehmen, nichts versprechen. Ein Feld, das ein Werkzeug nicht kennt, weglassen.
+Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen `ping` und alle anderen DealSupply-Werkzeuge,** fehlt nur die Verbindung: `outreach-setup` anbieten. Was sonst fehlt, ist für das Konto nicht freigeschaltet: Ersatz nehmen, nichts versprechen. Unbekannte Felder weglassen.
 
 | Fehlt … | dann |
 |---|---|
@@ -74,7 +74,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz | „Shop-System“ in `references/rezepte.md` |
 | Aussteller, Verbandsmitglieder | Verzeichnis auslesen | mitgebrachte Datei |
 
-- **Je Zielgruppe:** `references/rezepte.md`. Lücken: `references/grenzen.md`.
+- Je Zielgruppe `references/rezepte.md`, Lücken `references/grenzen.md`.
 - **Heutiger Stand:** `get_data_catalog_guide`, mit `audience` (etwa „Dachdecker“) der ganze Weg. Es gilt die App.
 - `find_companies`: Satz ändern, nie blättern.
 
@@ -99,7 +99,7 @@ Ab drei Wegen: `scripts/vergleich.py` (`scripts/README.md`).
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, das schon geht, bei bestellter Prüfung auch den Auftrag fürs Lesen der Websites. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu: Zweck, höchstens wie viele Leads, Höchstbetrag. Nenne jeden Betrag und die Summe, Zahlen nur aus dem Angebot. Nach dem Ja startest du alle, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Neu fragen nur, wenn etwas dazukommt oder teurer wird, auch mehr Leads.
+- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, das schon geht, bei bestellter Prüfung auch den Auftrag fürs Lesen der Websites. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu: Zweck, höchstens wie viele Leads samt Ersatz, Höchstbetrag. Nenne jeden Betrag und die Summe, Zahlen aus dem Angebot. Nach dem Ja startest du alle, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Neu fragen nur, wenn etwas dazukommt oder teurer wird, auch mehr Leads oder ein nicht genannter Ersatz.
 - **Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter, bis die Zahl erreicht oder das Gebiet durch ist.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck. Eine Personensuche dazu ist ein neuer Schritt.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
@@ -157,7 +157,7 @@ Eine Person je Firma, zuletzt.
 
 **Bericht:** Liste mit Link und Weg. Wie viele Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf „Bitte prüfen“. Kosten insgesamt.
 
-**Anbieten, nicht selbst starten:** Kampagne (`add_leads_to_campaign`, `outreach-campaign`), Verarbeitung (`outreach-pipeline`). Du startest keinen Lauf und keinen Versand.
+**Anbieten, nicht selbst starten:** Kampagne (`add_leads_to_campaign`, `outreach-campaign`), Verarbeitung (`outreach-pipeline`). Kein Lauf, kein Versand.
 
 ## Grenzen deiner Aufgabe
 

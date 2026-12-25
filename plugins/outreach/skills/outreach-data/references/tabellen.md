@@ -21,7 +21,6 @@ Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, 
 - `columns` zeigt jede Spalte mit Füllstand, `rows` die Werte, `fills` laufende Suchen, `person_changes` die letzten Änderungen des Nutzers.
 - `states` nennt den Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
 - `details: true` zeigt Herkunft und Seite eines Werts.
-- Vorhandene Spalten benutzen.
 
 ## Lücken füllen: ein Angebot, ein Ja
 
@@ -55,7 +54,7 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 ```
 
 - `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag dieses Angebots, bei Probe oder Teil deren.
-- **Ein Ja reicht,** wenn du vorher Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt hast und das Angebot in allen dreien darin liegt. Mehrere Suchen nur, wenn jede genannt war, zusammen nie über dem Betrag. Mehr Leads, mehr Geld, andere Suche: neues Ja.
+- **Ein Ja reicht,** wenn du vorher Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt hast und das Angebot in allen dreien darin liegt. Mehrere Suchen nur, wenn jede genannt war, zusammen nie über dem Betrag. Mehr Leads, mehr Geld, andere Suche: neues Ja. Ebenso ein anderer Lead, auch zum gleichen Preis. Nenn deshalb „bis zu 10, auch Ersatz“.
 - Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, sobald ein Ja den ganzen Betrag deckt.
 - Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt. Das Angebot nennt beide Zeilen.
 - Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen, alles andere geht sofort.
@@ -101,11 +100,10 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
 ## Was dem Nutzer gehört
 
-- **Von Hand Eingetragenes bleibt stehen,** auch wenn du etwas anderes gefunden hast. Dein Wert wartet dann als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche Zellen warten (`left`).
+- **Von Hand Eingetragenes bleibt stehen,** auch wenn du etwas anderes gefunden hast. Dein Wert wartet dann als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche (`left`).
 - **`paused_by_person`:** Der Nutzer hat deine Änderungen angehalten. Hör auf, sag es ihm und such keinen anderen Weg.
 - **Eigene Fehler** nimmst du mit `undo_table_change` und der `change_id` zurück. Credits und versendete Mails kommen nicht zurück.
 - **Unpassende Firmen:** Mit `remove_table_rows` aus der Liste nehmen, der Lead bleibt im Konto. Fehlt es: Urteil in die Spalte „Passt“, Datei und Kampagne nur mit den passenden (`lead_ids`, über 200 ein Filter). `delete_leads` ist kein Ersatz.
-- Ausblenden: `edit_table` mit `hide`.
 - Eine Spalte löschen oder als Telefon oder E-Mail übernehmen geht in zwei Schritten: erst ohne `confirm` die Folgen zeigen, nach dem Ja mit `"confirm": true` in derselben Änderung: `{"delete": {"column": "Notiz alt", "confirm": true}}`.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes, eindeutig benennen.
 
@@ -115,7 +113,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 {"tool": "export_table", "arguments": {"table": "list:12", "selection": {"all": true}, "purpose": "calling"}}
 ```
 
-- **Namen für den Nutzer:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. „Anrufliste“ meint den ersten.
+- **So heißen sie:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. „Anrufliste“ meint den ersten.
 - Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
 - `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
 - Er kommt als Excel mit führenden Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
