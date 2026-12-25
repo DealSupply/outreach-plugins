@@ -34,6 +34,7 @@ Das Angebot ist kostenlos und gilt 24 Stunden, je Suche eine Zeile.
 |---|---|---|
 | Websites prüfen | Shop-System, Website-System, Karriereseite, Profile | nichts |
 | Telefon | Telefonnummer der Firma | je gesuchtem Lead, auch ohne Treffer |
+| Direkte Nummer | Handy, Durchwahl der Person | je Treffer |
 | Ansprechpartner und Position | wer die Firma führt, oder die Rolle aus `contact_role` | je gefundener Person |
 | E-Mail des Ansprechpartners | bestätigte Adresse genau dieser Person | je bestätigter Adresse |
 | Firmendaten | Mitarbeiterzahl, Branche, LinkedIn-Seite in einem Abruf | je Lead mit neuer Angabe |
@@ -116,7 +117,6 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
 - `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
 - Er kommt als Excel mit führenden Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
-- Zentrale oder Durchwahl sagt die Spalte „Art der Nummer“.
 - Mailtexte: `outreach-export`.
 
 ## Weiter in die Kampagne

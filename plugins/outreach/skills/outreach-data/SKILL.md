@@ -121,7 +121,7 @@ Erst `references/tabellen.md` lesen.
 
 - **Datei mit Ansprechpartner oder E-Mail?** Prüfung vorher anbieten (Schritt 8), dann nur die passenden. Nur Name und Ort, Werte schützen: `references/listenqualitaet.md`.
 - **Nicht doppelt zahlen:** Aus einem gelesenen Impressum Telefon und Inhaber eintragen, Rest mit `quote_table_fill`.
-- **Telefon ist die Nummer der Firma.** Handynummern von Personen gibt es noch nicht, vorher sagen.
+- **Telefon ist die Nummer der Firma.** Die einer Person nur laut Angebot: `references/listenqualitaet.md`.
 - **Andere Angabe:** `search_data_tools`, zwei Schritte (Schritt 4). **`path` nie raten,** auch nicht für einen Lead.
 - **Gelesenes:** `write_table_cells`, je Wert die Seite.
 - **Angeschriebene Leads dürfen ergänzt werden.** Kontaktstatus und Versandadresse bleiben.

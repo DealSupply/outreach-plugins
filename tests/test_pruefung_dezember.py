@@ -60,8 +60,12 @@ class GrossePruefung(unittest.TestCase):
         self.assertIn('**Zuerst die Liste, vor dem ersten Kauf:**', lies('outreach-data/SKILL.md'))
 
     def test_handynummern_werden_nicht_versprochen(self):
-        self.assertRegex(lies('outreach-data/SKILL.md'), r'Handynummern? von Personen gibt es (hier )?noch nicht')
+        self.assertIn('**Telefon ist die Nummer der Firma.** Die einer Person nur laut Angebot', lies('outreach-data/SKILL.md'))
         self.assertIn('Handynummer', lies('outreach-data/references/grenzen.md'))
+        teil = lies('outreach-data/references/listenqualitaet.md').split('### Direkte Nummer des Ansprechpartners')[1].split('\n## ')[0]
+        for wort in ('in diesem Konto nicht gibt', '`max_credits`', 'LinkedIn', 'Im Zweifel keine Nummer', 'noch vergeben', 'Nie versprechen'):
+            self.assertIn(wort, teil)
+        self.assertNotRegex(teil, r'\d+([.,]\d+)? Credits?')
 
     def test_pruefkampagne_fragt_vor_dem_einzigen_platz(self):
         teil = lies('outreach-data/references/listenqualitaet.md').split('## Prüfen lassen')[1].split('\n## ')[0]
