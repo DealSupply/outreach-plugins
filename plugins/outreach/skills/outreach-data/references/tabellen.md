@@ -35,7 +35,7 @@ Das Angebot ist kostenlos und gilt 24 Stunden, je Suche eine Zeile.
 | Websites prüfen | Shop-System, Website-System, Karriereseite, Profile | nichts |
 | Telefon | Telefonnummer der Firma | je gesuchtem Lead, auch ohne Treffer |
 | Ansprechpartner und Position | wer die Firma führt, oder die Rolle aus `contact_role` | je gefundener Person |
-| E-Mail des Ansprechpartners | bestätigte Adresse genau dieser Person | je gefundener Adresse |
+| E-Mail des Ansprechpartners | bestätigte Adresse genau dieser Person | je bestätigter Adresse |
 | Firmendaten | Mitarbeiterzahl, Branche, LinkedIn-Seite in einem Abruf | je Lead mit neuer Angabe |
 | Google-Bewertung | Note und Zahl der Bewertungen | je gefundener Bewertung |
 | Wirbt gerade | Werbung bei Google und Meta | je Firma, auch ohne Anzeigen |
@@ -56,13 +56,13 @@ Das Angebot ist kostenlos und gilt 24 Stunden, je Suche eine Zeile.
 - `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag dieses Angebots, bei Probe oder Teil deren.
 - **Ein Ja deckt genau einen Start.** Ein früheres reicht, solange du es hier noch siehst, höchstens 24 Stunden danach, und nur, wenn Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt waren und das Angebot in allen dreien darin liegt. Nennst du vorab mehrere Schritte mit je eigenem Höchstbetrag, darf jeder einmal starten. Probe und Rest eines Angebots sind ein Start, nachgelegter Ersatz ist ein eigener. Mehr Leads, mehr Geld, zweiter Versuch: neues Ja. Ebenso ein anderer Lead, auch zum gleichen Preis.
 - Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, wenn das Ja den Gesamtbetrag deckt.
-- Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt.
+- Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt. Regeln: `listenqualitaet.md`.
 - Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Von Hand geleerte Zellen nur auf Wunsch (`lead_ids`, dann `options`).
 
 **Stand, Pause, Ende:** `control_table_fill` mit `fill_id`. Ohne `action` liest es nur. `pause` lässt sich fortsetzen, `end` ist endgültig. `on_their_way` kann in beiden Fällen noch kosten, nenne den Betrag vorher. Mit `outcome: "not_found"` bekommst du die Leads hinter einer Zahl.
 
-**Ergebnis ehrlich zählen:** `written` steht in der Tabelle. `proposed` wartet auf die Entscheidung des Nutzers. `not_found` heißt gesucht, nichts gefunden, das ruht meist 30 Tage. `unreachable` heißt, die Quelle war gestört, das kostet nichts und lässt sich gleich wiederholen.
+**Ergebnis ehrlich zählen:** `written` steht in der Tabelle. `proposed` wartet auf die Entscheidung des Nutzers. `not_found`: gesucht, nichts gefunden, ruht meist 30 Tage. `unreachable`: Die Quelle war gestört, kostet nichts, gleich wiederholbar.
 
 ## Eine Angabe, für die es keine Suche gibt
 

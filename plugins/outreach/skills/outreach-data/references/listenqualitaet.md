@@ -84,6 +84,17 @@ Eine Kampagne braucht Nachschub. Die nächste Liste entsteht, während die laufe
 - **Ziel im Versand:** Bounce unter 3 Prozent, besser unter 1. Über 5 Prozent wertet ein Postfachanbieter als Spam-Signal.
 - **Keine alten Listen.** Was älter als sechs Monate ist, frisch beschaffen oder alle Adressen neu prüfen. Personen wechseln, Firmen schließen, Adressen verfallen.
 
+### Persönliche Adresse finden
+
+Der Weg ist die Suche „E-Mail des Ansprechpartners“ der Tabelle (`quote_table_fill`), dieselbe wie in der App. Eine einzelne Quelle aus dem Datenkatalog ersetzt sie nicht: Sie fragt nicht weiter und trägt nichts in die Spalte ein.
+
+- **Vorher:** Vor- und Nachname der Person und die richtige Website der Firma. Fehlt die Person, bietet das Angebot die Suche nach ihr mit an.
+- **Vor dem Ja nennst du zwei Angaben aus dem Angebot:** was ein Fund kostet (`pays.text`) und den Höchstbetrag (`max_credits`). Nie einen Preis aus dem Gedächtnis, er kann sich ändern.
+- **Ohne Fund kostet es nichts.** Ein Fund ist nur eine bestätigte Adresse dieser Person bei dieser Firma. Unsichere Adressen, allgemeine wie info@ und solche auf fremder Domain sind keiner.
+- **Unsichere Adressen zeigt die App nicht.** Biete sie nicht an und kündige sie nicht an.
+- **Nichts gefunden** heißt: keine bestätigte Adresse. Sag nicht, die Person habe keine. Bilde keine aus dem Namen.
+- **Wie gesucht wird,** erklärst du nur so weit, wie es das Angebot tut. Anbieter nennst du nicht.
+
 ## Website und Firmenname
 
 - Eine eigene Website ist ein erreichbarer Auftritt des Betriebs, etwa `praxis.baukasten.example` (fiktiv). Terminlinks, Buchungsportale, Netzwerke und Kurzlinks sind keine eigene Website. Profil separat mitführen. Die Regeln für Place-ID und E-Mail richten sich nach `outreach-import` und der Serverversion.
