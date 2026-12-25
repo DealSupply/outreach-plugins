@@ -129,6 +129,15 @@ class Skill(unittest.TestCase):
             self.assertRegex(weg, r'Messung', name)
         self.assertIn('90 Tage', wege['Firmen mit offener Stelle, über Bewerberportale'])
 
+    def test_mehrere_gewerke_und_fremder_firmensitz_stehen_vor_dem_preis(self):
+        text = skill('outreach-leads-finden')
+        fragen = text.split('### 2. Branche und Gebiet')[0]
+        for satz in ('Mehrere Gewerke teilen sich ein Budget, und es wird nicht gleich verteilt', 'je Gewerk eine eigene Suche mit eigenem Budget', 'nacheinander'):
+            self.assertIn(satz, fragen)
+        signale = text.split('### 11. Signal-Suchen')[1]
+        self.assertLess(signale.index('Die Stadt muss nur in der Anzeige stehen'), signale.index('**Start:**'))
+        self.assertIn('Als Beleg für den Sitz taugt nur `address`', signale)
+
     def test_onlineshops_zuerst_ueber_filter_ohne_satz(self):
         zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Onlineshops'))
         erster, ersatz = zeile.strip('| ').split(' | ')[1:]
