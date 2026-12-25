@@ -50,6 +50,8 @@
 - **Websites lesen:** erlaubt, um die richtige Firma zu finden oder eine bestellte Angabe zu holen, nicht um zu beurteilen, ob sie passt.
 - **Datenkatalog:** Der Hauptskill verlangt keinen Eintrag in `ping.features` mehr, den es nicht gibt. Ein Test vergleicht alle genannten Einträge mit dem Server.
 - **E-Mail-Adressen zu einer Liste** führen zu `outreach-data`, nicht zur Personensuche.
+- **Prüfen in der Testphase:** Erlaubt das Konto nur eine Kampagne, fragt Claude, bevor die Prüfung den Platz belegt.
+- **Handynummern:** Claude sagt vor dem Preis, dass es nur die Nummer der Firma gibt.
 - **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
 - **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.181.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
 

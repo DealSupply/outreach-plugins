@@ -19,23 +19,24 @@ Die Liste muss nicht perfekt sein. Jede Stufe filtert für die nächste: Die Suc
 Das macht eine Kampagne, die nur prüft. Du liest dafür keine Websites, auch nicht kostenlos. **Sag dem Nutzer zuerst: Es wird nichts verschickt, die Kampagne hat keine Mails.** Für eine Liste zum Anrufen braucht er mehr nicht.
 
 1. **Kriterien in einem Satz bestätigen lassen:** wer passt, wer nicht. Daraus wird `target_customer_profile`.
-2. **Kampagne anlegen,** mit `blueprint`. Nur mit `name` startet kein Lauf.
+2. **Freien Platz prüfen:** `campaigns` und `campaign_limit` aus `get_credit_balance`. Erlaubt das Konto nur eine Kampagne, sag, dass die Prüfung diesen Platz belegt, und frag vorher. Gibt es sie schon, frag, ob die Leads dort hinein sollen. Später bekommt dieselbe Kampagne die Mails.
+3. **Kampagne anlegen,** mit `blueprint`. Nur mit `name` startet kein Lauf.
 
 ```json
-{"tool": "create_campaign", "arguments": {"blueprint": {"schemaVersion": 1, "campaign": {"name": "Prüfung: Dachdecker Dortmund", "language": "de", "qualificationSettings": {"target_customer_profile": "Dachdeckerbetriebe in Dortmund, die selbst arbeiten. Kein Großhandel, keine Kette, nicht geschlossen."}}}}}
+{"tool": "create_campaign", "arguments": {"blueprint": {"schemaVersion": 1, "campaign": {"name": "Dachdecker Dortmund", "language": "de", "qualificationSettings": {"target_customer_profile": "Dachdeckerbetriebe in Dortmund, die selbst arbeiten. Kein Großhandel, keine Kette, nicht geschlossen."}}}}}
 ```
 
-3. **Leads hinein:** `add_leads_to_campaign` mit `campaign_id` und `list_id`. Bestandskunden vorher herausnehmen.
-4. **Nichts Bezahltes mitlaufen lassen:** `list_power_ups` lesen. Steht bei einem bezahlten `stages.qualification` auf `true`, mit `set_power_up` ausschalten.
-5. **Schon angeschriebene Firmen prüft der Lauf nicht.** Nenne ihre Zahl vor dem Lauf (`count_leads` mit `place: campaign` und Filter auf `contact.status`) und in der Datei als „nicht geprüft“, statt sie wegzulassen.
-6. **Preis nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben und `quote_hash`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
+4. **Leads hinein:** `add_leads_to_campaign` mit `campaign_id` und `list_id`. Bestandskunden vorher herausnehmen.
+5. **Nichts Bezahltes mitlaufen lassen:** `list_power_ups` lesen. Steht bei einem bezahlten `stages.qualification` auf `true`, mit `set_power_up` ausschalten.
+6. **Schon angeschriebene Firmen prüft der Lauf nicht.** Nenne ihre Zahl vor dem Lauf (`count_leads` mit `place: campaign` und Filter auf `contact.status`) und in der Datei als „nicht geprüft“, statt sie wegzulassen.
+7. **Preis nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben und `quote_hash`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
 
 ```json
 {"tool": "quote_lead_run", "arguments": {"campaign_id": 7, "stages": ["qualification"], "select_by_filter": true, "fit_level": "", "research_status": ""}}
 ```
 
-7. **Warten:** `get_lead_run_status`, bis der Lauf fertig ist.
-8. **Nur die passenden ausgeben:**
+8. **Warten:** `get_lead_run_status`, bis der Lauf fertig ist.
+9. **Nur die passenden ausgeben:**
 
 ```json
 {"tool": "export_table", "arguments": {"table": "campaign:7", "purpose": "calling", "selection": {"filter": {"v": 1, "where": [{"field": "campaign.qualification", "op": "in", "values": ["highly_qualified", "qualified", "mid_qualified"]}]}}}}

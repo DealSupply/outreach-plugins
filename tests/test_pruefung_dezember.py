@@ -59,6 +59,15 @@ class GrossePruefung(unittest.TestCase):
         # Echter Lauf vom 25.12.2026: Die Liste kam erst nach dem Kauf.
         self.assertIn('**Zuerst die Liste, vor dem ersten Kauf:**', lies('outreach-data/SKILL.md'))
 
+    def test_handynummern_werden_nicht_versprochen(self):
+        self.assertRegex(lies('outreach-data/SKILL.md'), r'Handynummern? von Personen gibt es (hier )?noch nicht')
+        self.assertIn('Handynummer', lies('outreach-data/references/grenzen.md'))
+
+    def test_pruefkampagne_fragt_vor_dem_einzigen_platz(self):
+        teil = lies('outreach-data/references/listenqualitaet.md').split('## Prüfen lassen')[1].split('\n## ')[0]
+        self.assertIn('campaign_limit', teil.split('create_campaign')[0])
+        self.assertIn('dieselbe Kampagne', teil)
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')
