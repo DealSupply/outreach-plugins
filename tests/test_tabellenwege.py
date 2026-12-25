@@ -83,7 +83,7 @@ class Vertrag(unittest.TestCase):
         for wort in ('eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag', 'ein nicht genannter Ersatz', 'in allen drei Punkten darin liegt', 'zweiter Versuch, mehr Leads'):
             self.assertIn(wort, skill('outreach-data'))
         tabelle = (REF / 'tabellen.md').read_text(encoding='utf-8')
-        for wort in ('in allen dreien darin liegt', 'ein anderer Lead, auch zum gleichen Preis', 'Probe und Rest sind zwei Schritte', 'Für das neue Angebot gilt dieselbe Prüfung'):
+        for wort in ('in allen dreien darin liegt', 'ein anderer Lead, auch zum gleichen Preis', 'Probe und Rest eines Angebots sind ein Start', 'Für das neue Angebot gilt dieselbe Prüfung'):
             self.assertIn(wort, tabelle)
 
     def test_suche_nach_aehnlichen_firmen_nennt_zuerst_den_preis(self):

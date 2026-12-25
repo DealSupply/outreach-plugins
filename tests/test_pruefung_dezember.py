@@ -109,9 +109,12 @@ class GrossePruefung(unittest.TestCase):
         for datei in ('SKILL.md', 'references/tabellen.md', 'references/datenkatalog.md'):
             text = lies(f'outreach-data/{datei}')
             self.assertIn('**Ein Ja deckt genau einen Start.**', text, datei)
-            self.assertRegex(text, r'solange du es (in diesem Gespräch|hier) noch siehst.{0,20}höchstens 24 Stunden', datei)
+            self.assertRegex(text, r'solange du es (in diesem Gespräch|hier) noch siehst.{0,20}höchstens 24 Stunden(,? nachdem| danach)', datei)
+            self.assertNotIn('sind zwei Schritte', text, datei)
             self.assertNotRegex(text, r'verbraucht vom Ja|verbraucht davon|noch nicht verbraucht', datei)
         self.assertIn('Ein Gesamtbetrag allein reicht nur für den ersten', lies('outreach-data/SKILL.md'))
+        # Echter Lauf vom 25.12.2026: Ersatzfirmen waren nötig, sie brauchen vorab einen eigenen Betrag.
+        self.assertRegex(lies('outreach-data/SKILL.md').split('## Schritt 0')[0], r'Preis nennen:.{0,80}bis zu 3 Ersatzfirmen 1,5')
         self.assertIn('`vor_dem_ja_sagen` schon kennt', lies('outreach-data/references/datenkatalog.md'))
         for name in ('outreach-personensuche', 'outreach-leads-finden', 'outreach-aehnliche-firmen'):
             self.assertIn('gilt das Ja von dort auch hier, für genau einen Start', lies(f'{name}/SKILL.md'))

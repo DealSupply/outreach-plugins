@@ -10,7 +10,7 @@ description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste i
 1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie, wer soll nicht darauf?
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle passt.
 3. **Probe mit fünf.** Kostet sie: Preis und Ja.
-4. **Preis nennen:** „Suche höchstens 2 Credits, Ansprechpartner 5, E-Mail 10, zusammen 17“.
+4. **Preis nennen:** „Suche höchstens 2 Credits, Ansprechpartner 5, bis zu 3 Ersatzfirmen 1,5, zusammen 8,5“.
 5. **Ein Ja im Chat,** dann startet jeder Schritt einmal.
 6. **Ergänzen:** Telefon, Ansprechpartner.
 7. **Übergeben:** Kampagne oder Datei, geprüft oder „nicht geprüft“.
@@ -21,8 +21,8 @@ Liste schon da: Schritt 6. Eine Datei holst du mit `outreach-import`, ihre Werte
 
 - **Keine Quelle, keine Liste.** Findet keine Quelle diese Art Firma, sag das zuerst, biete einen Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
 - **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau einen Start (Schritt 4). „Mach mal“ ohne Betrag ist keines.
-- **Erst proben, dann die Menge.** Zwei Schritte, nenn beide mit Höchstbetrag.
-- **Ungeprüft bleibt ungeprüft.** Eine gefundene Firma ist nur ein Fund: keine Empfehlung, keine Auswahl „zum Anfangen“, keine Datei ohne „nicht geprüft“ dabei.
+- **Erst proben, dann die Menge.** Probe und Rest eines Angebots: ein Start bis zum genannten Betrag.
+- **Ungeprüft bleibt ungeprüft.** Eine Firma ist nur ein Fund: keine Empfehlung, keine Auswahl „zum Anfangen“, keine Datei ohne „nicht geprüft“ dabei.
 - **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“. Lücken bleiben leer.
 
 ## Schritt 0: Was dieses Konto kann
@@ -96,7 +96,7 @@ Ab drei Wegen: `scripts/vergleich.py`.
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja deckt genau einen Start.** Hol zuerst jedes Angebot, das schon geht. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu. **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** dann die Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Ein Ja zählt, solange du es hier noch siehst, höchstens 24 Stunden. Sag, was läuft.
+- **Ein Ja deckt genau einen Start.** Hol zuerst jedes mögliche Angebot. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu. **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** und Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Es zählt, solange du es hier noch siehst, höchstens 24 Stunden danach. Sag, was läuft.
 - **Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter, bis die Zahl erreicht ist.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
@@ -104,7 +104,7 @@ Ab drei Wegen: `scripts/vergleich.py`.
 
 ## Schritt 5: Die Liste bauen
 
-1. **Zuerst die Liste, vor dem ersten Kauf:** `create_list` mit Namen und, wenn es das Feld gibt, `goal` (gewünschte Zahl), dann den Link geben.
+1. **Zuerst die Liste, vor dem ersten Kauf:** `create_list` mit Namen und, wenn es das Feld gibt, `goal` (Zahl), dann Link geben.
 2. **In kleinen Schritten füllen:**
 
 | Woher | Weg in die Liste |

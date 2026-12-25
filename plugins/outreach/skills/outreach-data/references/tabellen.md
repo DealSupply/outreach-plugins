@@ -54,8 +54,8 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 ```
 
 - `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag dieses Angebots, bei Probe oder Teil deren.
-- **Ein Ja deckt genau einen Start.** Ein früheres reicht, solange du es in diesem Gespräch noch siehst, höchstens 24 Stunden, und nur, wenn Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt waren und das Angebot in allen dreien darin liegt. Nennst du vorab mehrere Schritte mit je eigenem Höchstbetrag, darf jeder einmal starten. Probe und Rest sind zwei Schritte, nachgelegter Ersatz auch. Mehr Leads, mehr Geld, zweiter Versuch: neues Ja. Ebenso ein anderer Lead, auch zum gleichen Preis.
-- Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, wenn das Ja den Rest als eigenen Schritt nannte.
+- **Ein Ja deckt genau einen Start.** Ein früheres reicht, solange du es hier noch siehst, höchstens 24 Stunden danach, und nur, wenn Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt waren und das Angebot in allen dreien darin liegt. Nennst du vorab mehrere Schritte mit je eigenem Höchstbetrag, darf jeder einmal starten. Probe und Rest eines Angebots sind ein Start, nachgelegter Ersatz ist ein eigener. Mehr Leads, mehr Geld, zweiter Versuch: neues Ja. Ebenso ein anderer Lead, auch zum gleichen Preis.
+- Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, wenn das Ja den Gesamtbetrag deckt.
 - Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt.
 - Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Von Hand geleerte Zellen nur auf Wunsch (`lead_ids`, dann `options`).
