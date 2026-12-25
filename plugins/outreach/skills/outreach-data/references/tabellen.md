@@ -54,9 +54,9 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 ```
 
 - `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag dieses Angebots, bei Probe oder Teil deren.
-- **Ein Ja reicht,** wenn du vorher Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt hast und das Angebot in allen dreien darin liegt. Mehrere Suchen nur, wenn jede genannt war, zusammen nie über dem Betrag. Mehr Leads, mehr Geld, andere Suche: neues Ja. Ebenso ein anderer Lead, auch zum gleichen Preis. Nenn deshalb „bis zu 10, auch Ersatz“.
+- **Ein Ja reicht,** wenn du vorher Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt hast und das Angebot in allen dreien darin liegt. Jeder Start verbraucht davon. Mehrere Suchen nur, wenn jede genannt war, zusammen nie über dem Betrag. Mehr Leads, mehr Geld, andere Suche: neues Ja, auch ein anderer Lead, auch zum gleichen Preis. Nenn deshalb „bis zu 10, auch Ersatz“.
 - Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, sobald ein Ja den ganzen Betrag deckt.
-- Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt. Das Angebot nennt beide Zeilen.
+- Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt.
 - Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen, alles andere geht sofort.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Bezahlte Antworten des Datenkatalogs kommen eine Zeit lang kostenlos zurück. Von Hand geleerte Zellen sucht das Angebot nur auf Wunsch (`lead_ids`, dann `options`).
 

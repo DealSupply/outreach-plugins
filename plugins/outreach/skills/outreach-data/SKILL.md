@@ -1,6 +1,6 @@
 ---
 name: outreach-data
-description: 'Findet Firmen und Ansprechpartner und baut daraus eine fertige Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „welche Firmen …?“, „wer hat … gekauft“, „Liste anreichern“, „ich hab Firmen als CSV oder Excel, ergänze Telefon und Geschäftsführer“, „Telefonnummern ergänzen“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Wählt den Weg, nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Nur eine einzelne Suche bedienen: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import, um eine Datei nur zu laden.'
+description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „welche Firmen …?“, „wer hat … gekauft“, „Liste anreichern“, „ich hab Firmen als CSV oder Excel, ergänze Telefon und Geschäftsführer“, „Telefonnummern ergänzen“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Wählt den Weg, nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Nur eine einzelne Suche: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import, um eine Datei nur zu laden.'
 ---
 
 # Von der Zielgruppe zur fertigen Liste
@@ -96,7 +96,7 @@ Ab drei Wegen: `scripts/vergleich.py`.
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja für alles:** Hol vor der Frage jedes Angebot, das schon geht. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu: Zweck, höchstens wie viele Leads samt Ersatz, Höchstbetrag. Nenne jeden Betrag und die Summe, Zahlen aus dem Angebot. Nach dem Ja startest du alle, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Neu fragen nur, wenn etwas dazukommt oder teurer wird, auch mehr Leads oder ein nicht genannter Ersatz.
+- **Ein Ja für alles:** Hol zuerst jedes Angebot, das schon geht. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu: Zweck, höchstens wie viele Leads samt Ersatz, Höchstbetrag. Nenne jeden Betrag und die Summe, Zahlen aus dem Angebot. Nach dem Ja startest du alle, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Neu fragen nur, wenn etwas dazukommt oder teurer wird, auch mehr Leads oder ein nicht genannter Ersatz. Jeder Start verbraucht vom Ja. Sag, was läuft.
 - **Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter, bis die Zahl erreicht ist.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck. Eine Personensuche dazu ist ein neuer Schritt.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
@@ -156,7 +156,7 @@ Eine Person je Firma, zuletzt.
 
 **Will der Nutzer anrufen,** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
 
-**Bericht:** Liste mit Link und Weg. Wie viele Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf „Bitte prüfen“. Kosten insgesamt.
+**Bericht:** Link und Weg. Wie viele Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf „Bitte prüfen“. Kosten.
 
 **Anbieten, nicht selbst starten:** Kampagne (`add_leads_to_campaign`, `outreach-campaign`), Verarbeitung (`outreach-pipeline`). Kein Lauf, kein Versand.
 

@@ -104,6 +104,15 @@ class GrossePruefung(unittest.TestCase):
         teil = lies('outreach-data/references/rezepte.md')
         self.assertRegex(teil, r'OMR Reviews.{0,400}nur die ersten rund 50')
 
+    def test_jeder_start_verbraucht_vom_ja_auch_im_datenkatalog(self):
+        # Gleicher Wortlaut wie open_data_order und start_table_fill auf dem Server.
+        schritt4 = lies('outreach-data/SKILL.md').split('## Schritt 4')[1].split('## Schritt 5')[0]
+        self.assertRegex(schritt4, r'Jeder Start verbraucht vom Ja.{0,80}Sag, was läuft')
+        katalog = lies('outreach-data/references/datenkatalog.md')
+        self.assertRegex(katalog, r'früheres Ja.{0,200}noch nicht verbraucht.{0,200}`vor_dem_ja_sagen`')
+        self.assertNotIn('Das Ja gilt für diesen Zweck und diesen Betrag.', katalog)
+        self.assertIn('verbraucht', lies('outreach-data/references/tabellen.md').split('**Ein Ja reicht,**')[1].split('\n')[0])
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')

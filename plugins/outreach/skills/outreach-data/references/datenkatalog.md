@@ -42,8 +42,10 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 {"tool": "open_data_order", "arguments": {"order_id": "<aus der ersten Antwort>", "approved_max_credits": 25}}
 ```
 
-- Das Ja gilt für diesen Zweck und diesen Betrag. Innerhalb des Auftrags fragst du nicht noch einmal.
-- Beide Aufrufe nie in derselben Antwort. Wer lieber klickt, kann auch über `freigabe_link` in der App zustimmen.
+- **Ohne neue Frage startest du nur,** wenn ein früheres Ja diesen Zweck, diese Leads und mindestens diesen Betrag genannt hat, noch nicht verbraucht ist und der Nutzer die Sätze aus `vor_dem_ja_sagen` schon kennt. Sie sind immer gleich: Die Zahl der Treffer ist nicht zugesagt, und auch eine Suche ohne Treffer kann etwas kosten. Kommt der Katalog vielleicht später dazu, sag sie schon beim ersten Preis. Sag dann, was läuft.
+- Verbraucht ist, was gestartete Suchen und offene Aufträge zusammen höchstens kosten, bei beendeten Aufträgen das Berechnete.
+- `approved_max_credits` ist genau `obergrenze_credits` dieses Auftrags, nicht der höhere Betrag aus dem Ja. Innerhalb des Auftrags fragst du nicht noch einmal.
+- Braucht es ein neues Ja, dann nie beide Aufrufe in derselben Antwort. Wer lieber klickt, kann auch über `freigabe_link` in der App zustimmen.
 - Der Höchstbetrag ist kein Ziel. Billigste taugliche Quelle zuerst.
 
 **4. Abrufen, mehrere Fragen in einem Aufruf.**

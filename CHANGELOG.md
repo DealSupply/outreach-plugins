@@ -52,6 +52,7 @@
 - **E-Mail-Adressen zu einer Liste** führen zu `outreach-data`, nicht zur Personensuche.
 - **Prüfen in der Testphase:** Erlaubt das Konto nur eine Kampagne, fragt Claude, bevor die Prüfung den Platz belegt.
 - **Handynummern:** Claude sagt vor dem Preis, dass es nur die Nummer der Firma gibt.
+- **Ein Ja, überall gleich:** Ein früheres Ja gilt auch für einen Auftrag im Datenkatalog, wenn Zweck, Leads und Höchstbetrag genannt waren und es noch nicht verbraucht ist. Claude sagt dann, was läuft.
 - **Dranbleiben:** Claude nennt die übliche Dauer und fragt den Stand ab, bis das Ergebnis da ist, statt den Nutzer „weiter“ schreiben zu lassen.
 - **Software nach Produktart:** OMR Reviews als Weg, je Kategorie die ersten rund 50 Produkte.
 - **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
