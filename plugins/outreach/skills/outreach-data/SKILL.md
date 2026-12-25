@@ -7,17 +7,17 @@ description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem
 
 > Es gelten die Workspace-Regel und die Melde-Regel aus dem Skill `outreach`.
 
-**So läuft es ab:**
+**Ablauf:**
 
-1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie, wer soll nicht darauf (Bestandskunden)?
-2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle die Gesuchten findet.
-3. **Probe mit fünf:** ansehen, was die Suche liefert. Kostet das, erst Preis und Ja.
+1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie, wer soll nicht darauf?
+2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle passt.
+3. **Probe mit fünf.** Kostet sie: Preis und Ja.
 4. **Preis nennen:** Suchen und Ergänzen in einem Angebot, je mit Höchstbetrag.
 5. **Ein Ja im Chat,** dann läuft alles Genannte ohne neue Frage.
-6. **Ergänzen,** was fehlt: Telefon, Ansprechpartner, weitere Angaben.
-7. **Übergeben:** Kampagne oder Datei, mit dem Hinweis, ob die Firmen geprüft sind.
+6. **Ergänzen:** Telefon, Ansprechpartner, weitere Angaben.
+7. **Übergeben:** Kampagne oder Datei, geprüft oder „nicht geprüft“.
 
-Gibt es die Liste schon: Schritt 6. Eine Datei holst du mit `outreach-import`, ihre Werte bleiben. Will der Nutzer nur einen Preis, starte nichts. Telefonieren braucht keine E-Mail.
+Gibt es die Liste schon: Schritt 6. Eine Datei holst du mit `outreach-import`, ihre Werte bleiben. **Unlesbare Umlaute nie raten:** als Windows-1252 neu lesen. Nur nach dem Preis gefragt: nichts starten. Telefonieren braucht keine E-Mail.
 
 **Immer gilt:**
 
@@ -45,7 +45,7 @@ Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen
 
 ## Schritt 1: Zielgruppe in Suchmerkmale übersetzen
 
-Übernimm, was `Kundengespräch v1` und `Offer-Briefing v1` festlegen. Frag nur Fehlendes, eine Frage je Runde mit Empfehlung. **Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,** spätestens zusammen mit dem ersten Preis. Abgleich: „Ausschließen“ in `references/listenqualitaet.md`. Ordne jedes Merkmal ein:
+Übernimm, was `Kundengespräch v1` und `Offer-Briefing v1` festlegen. Frag nur Fehlendes, eine Frage je Runde mit Empfehlung. **Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,** spätestens zusammen mit dem ersten Preis. Kundendatei: „Ausschließen“ in `references/listenqualitaet.md` lesen, Kunden ohne Website als Zahl nennen. Ordne jedes Merkmal ein:
 
 | Merkmal ist … | Beispiel | Folge |
 |---|---|---|

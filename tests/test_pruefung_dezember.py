@@ -68,6 +68,13 @@ class GrossePruefung(unittest.TestCase):
         self.assertIn('campaign_limit', teil.split('create_campaign')[0])
         self.assertIn('dieselbe Kampagne', teil)
 
+    def test_unlesbare_umlaute_werden_nie_geraten(self):
+        # Simuliertes Gespräch vom 25.12.2026: Claude ergänzte Umlaute „sinngemäß“ und nannte Kunden ohne Website nicht.
+        kopf = lies('outreach-data/SKILL.md').split('## Schritt 2')[0]
+        self.assertRegex(kopf, r'Unlesbare Umlaute nie raten.{0,60}Windows-1252')
+        self.assertRegex(kopf, r'Kunden ohne Website.{0,60}(Zahl|nennen)')
+        self.assertIn('Windows-1252', lies('outreach-import/SKILL.md'))
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')
