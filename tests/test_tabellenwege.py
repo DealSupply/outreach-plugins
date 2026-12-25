@@ -80,10 +80,10 @@ class Vertrag(unittest.TestCase):
         self.assertEqual(ja['approved_max_credits'], vorschlag['max_credits'])
 
     def test_ein_ja_deckt_ein_spaeteres_angebot_nur_bis_zum_genannten_betrag(self):
-        for wort in ('Zweck, höchstens wie viele Leads samt Ersatz, Höchstbetrag', 'ein nicht genannter Ersatz', 'in allen drei Punkten darin liegt', 'oder teurer wird, auch mehr Leads'):
+        for wort in ('eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag', 'ein nicht genannter Ersatz', 'in allen drei Punkten darin liegt', 'zweiter Versuch, mehr Leads'):
             self.assertIn(wort, skill('outreach-data'))
         tabelle = (REF / 'tabellen.md').read_text(encoding='utf-8')
-        for wort in ('in allen dreien darin liegt', 'ein anderer Lead, auch zum gleichen Preis', 'zusammen nie über dem Betrag', 'Für das neue Angebot gilt dieselbe Prüfung'):
+        for wort in ('in allen dreien darin liegt', 'ein anderer Lead, auch zum gleichen Preis', 'Probe und Rest sind zwei Schritte', 'Für das neue Angebot gilt dieselbe Prüfung'):
             self.assertIn(wort, tabelle)
 
     def test_suche_nach_aehnlichen_firmen_nennt_zuerst_den_preis(self):

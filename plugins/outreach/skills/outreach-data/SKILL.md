@@ -11,7 +11,7 @@ description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste i
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle passt.
 3. **Probe mit fünf.** Kostet sie: Preis und Ja.
 4. **Preis nennen:** Suchen und Ergänzen in einem Angebot, je mit Höchstbetrag.
-5. **Ein Ja im Chat,** dann läuft alles ohne neue Frage.
+5. **Ein Ja im Chat,** dann startet jeder genannte Schritt einmal.
 6. **Ergänzen:** Telefon, Ansprechpartner, mehr.
 7. **Übergeben:** Kampagne oder Datei, geprüft oder „nicht geprüft“.
 
@@ -20,8 +20,8 @@ Liste schon da: Schritt 6. Eine Datei holst du mit `outreach-import`, ihre Werte
 **Immer gilt:**
 
 - **Keine Quelle, keine Liste.** Findet keine Quelle diese Art Firma, sag das zuerst, biete einen Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
-- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau, was du mit Zweck, Leads und Höchstbetrag genannt hast. „Mach mal“ ohne Betrag ist keines.
-- **Erst proben, dann die Menge.** „Wenn es passt, mach weiter“ gilt bis zum genannten Höchstbetrag.
+- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau einen Start (Schritt 4). „Mach mal“ ohne Betrag ist keines.
+- **Erst proben, dann die Menge.** Das sind zwei Schritte, nenn beide mit Höchstbetrag.
 - **Ungeprüft bleibt ungeprüft.** Eine gefundene Firma ist nur ein Fund: keine Empfehlung, keine Auswahl „zum Anfangen“, keine Datei ohne „nicht geprüft“ dabei.
 - **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“. Lücken bleiben leer.
 
@@ -96,7 +96,7 @@ Ab drei Wegen: `scripts/vergleich.py`.
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
-- **Ein Ja für alles:** Hol zuerst jedes Angebot, das schon geht. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu: Zweck, höchstens wie viele Leads samt Ersatz, Höchstbetrag. Nenne jeden Betrag und die Summe, Zahlen aus dem Angebot. Nach dem Ja startest du alle, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Neu fragen nur, wenn etwas dazukommt oder teurer wird, auch mehr Leads oder ein nicht genannter Ersatz. Jeder Start verbraucht vom Ja. Sag, was läuft.
+- **Ein Ja deckt genau einen Start.** Hol zuerst jedes Angebot, das schon geht. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu. **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** dann die Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Sag, was läuft.
 - **Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter, bis die Zahl erreicht ist.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck. Eine Personensuche dazu ist ein neuer Schritt.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
