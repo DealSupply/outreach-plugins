@@ -55,6 +55,10 @@ class GrossePruefung(unittest.TestCase):
             self.assertNotRegex(datei.read_text(encoding='utf-8'), r'jede Website ansehen|DealSupply-Belegen prüfen', datei.name)
         self.assertIn('die richtige Website einer Firma', lies('outreach-data/SKILL.md'))
 
+    def test_liste_steht_vor_dem_ersten_kauf(self):
+        # Echter Lauf vom 25.12.2026: Die Liste kam erst nach dem Kauf.
+        self.assertIn('**Zuerst die Liste, vor dem ersten Kauf:**', lies('outreach-data/SKILL.md'))
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')
