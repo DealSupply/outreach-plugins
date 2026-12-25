@@ -42,7 +42,7 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 {"tool": "open_data_order", "arguments": {"order_id": "<aus der ersten Antwort>", "approved_max_credits": 25}}
 ```
 
-- **Ein Ja deckt genau einen Start.** Ohne neue Frage startest du nur, wenn ein früheres Ja diesen Auftrag als eigenen Schritt genannt hat (Zweck, Leads, mindestens dieser Betrag), er noch nicht gestartet wurde und der Nutzer die Sätze aus `vor_dem_ja_sagen` schon kennt. Sie sind immer gleich: Die Zahl der Treffer ist nicht zugesagt, und auch eine Suche ohne Treffer kann etwas kosten. Kommt der Katalog vielleicht später dazu, sag sie schon beim ersten Preis. Sag dann, was läuft.
+- **Ein Ja deckt genau einen Start.** Ohne neue Frage startest du nur, wenn ein früheres Ja diesen Auftrag als eigenen Schritt genannt hat (Zweck, Leads, mindestens dieser Betrag), er noch nicht gestartet wurde und der Nutzer die Sätze aus `vor_dem_ja_sagen` schon kennt. Sie sind immer gleich: Die Zahl der Treffer ist nicht zugesagt, und auch eine Suche ohne Treffer kann etwas kosten. Kommt der Katalog vielleicht später dazu, sag sie schon beim ersten Preis. Ein früheres Ja zählt nur, solange du es in diesem Gespräch noch siehst, höchstens 24 Stunden. Sonst frag erneut. Sag dann, was läuft.
 - Eine Tabellensuche neben einem Auftrag ist ein eigener Schritt, ein zweiter Auftrag auch.
 - `approved_max_credits` ist genau `obergrenze_credits` dieses Auftrags, nicht der höhere Betrag aus dem Ja. Innerhalb des Auftrags fragst du nicht noch einmal.
 - Braucht es ein neues Ja, dann nie beide Aufrufe in derselben Antwort. Wer lieber klickt, kann auch über `freigabe_link` in der App zustimmen.

@@ -109,6 +109,7 @@ class GrossePruefung(unittest.TestCase):
         for datei in ('SKILL.md', 'references/tabellen.md', 'references/datenkatalog.md'):
             text = lies(f'outreach-data/{datei}')
             self.assertIn('**Ein Ja deckt genau einen Start.**', text, datei)
+            self.assertRegex(text, r'solange du es (in diesem Gespräch|hier) noch siehst.{0,20}höchstens 24 Stunden', datei)
             self.assertNotRegex(text, r'verbraucht vom Ja|verbraucht davon|noch nicht verbraucht', datei)
         self.assertIn('Ein Gesamtbetrag allein reicht nur für den ersten', lies('outreach-data/SKILL.md'))
         self.assertIn('`vor_dem_ja_sagen` schon kennt', lies('outreach-data/references/datenkatalog.md'))
