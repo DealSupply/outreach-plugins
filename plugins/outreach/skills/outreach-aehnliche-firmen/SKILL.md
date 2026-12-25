@@ -20,13 +20,16 @@ DealSupply sucht zu guten Leads Firmen, die ihnen ähneln, in Deutschland, Öste
 
 | Teil | Werkzeuge | Kosten |
 |---|---|---|
-| Ansehen | `list_similar_companies`, `find_similar_companies` | nichts |
+| Ansehen | `list_similar_companies` | nichts |
+| Zu Beispiel-Websites suchen | `find_similar_companies` | eine neue Suche kostet, auch ohne Treffer. Gespeichertes ist kostenlos |
 | Angebot | `quote_similar_companies_import` | nichts |
 | Übernehmen | `import_similar_companies` | Credits je Firma, die ein neuer Lead wird |
 
 ## Die eine Regel
 
-**Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig ist nur `import_similar_companies`. Alles andere in diesem Skill kostet nichts.
+**Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind eine neue Suche mit `find_similar_companies` und `import_similar_companies`. Alles andere in diesem Skill kostet nichts.
+
+**Preis zuerst:** `find_similar_companies` immer erst ohne `max_credits` aufrufen. Antwortet es mit `confirm_price`, wurde nichts gesucht: Preis nennen, auch dass er ohne Treffer gilt, Ja abwarten, dann mit `max_credits` in dieser Höhe wiederholen. Den Wert nie von dir aus setzen.
 
 **Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck und bis zum genannten Höchstbetrag.
 

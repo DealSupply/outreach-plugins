@@ -67,11 +67,11 @@ class Skill(unittest.TestCase):
         self.assertLess(wahl.index('Zuerst die Wege von „Leads finden“'), wahl.index('Der Datenkatalog kommt dazu'))
         for weg in ('Kartensuche', 'Personensuche', 'ähnliche Firmen', '`find_companies`', 'Signal-Suche', '`get_data_catalog_guide`'):
             self.assertIn(weg, wahl)
-        self.assertIn('gilt die App', wahl)
+        self.assertIn('Es gilt die App', wahl)
 
     def test_liste_und_link_kommen_vor_der_suche(self):
         bau = skill('outreach-data').split('## Schritt 5:')[1].split('## Schritt 6:')[0]
-        self.assertLess(bau.index('`create_list`'), bau.index('`add_table_rows`'))
+        self.assertLess(bau.index('`create_list`'), bau.index('`import_leads` mit `list_id`'))
         self.assertIn('Link geben', bau)
 
     def test_angeschriebene_werden_ergaenzt_gesperrte_nicht(self):
@@ -263,7 +263,8 @@ class Telefonieren(unittest.TestCase):
 
     def test_jede_firma_wird_vorher_an_ihrer_website_geprueft(self):
         text = skill('outreach-data').split('## Schritt 8:')[1]
-        for wort in ('**Vor jeder Übergabe prüfen**', 'zum Telefonieren und bis 50 Firmen jede', '`remove_table_rows`',
+        for wort in ('**Vor jeder Übergabe prüfen**', 'zum Telefonieren und bis 50 Firmen jede', 'Spalte „Passt“',
+                     'Datei und Kampagne bekommen nur die passenden', 'nie `delete_leads`',
                      'Ein Verdacht steht nie unter den Passenden', 'nach dem Prüfen den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`'):
             self.assertIn(wort, text)
         weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]

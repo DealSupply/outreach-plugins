@@ -5,7 +5,7 @@ description: Use when user says "outreach:lists", "Listen anzeigen", "Liste anle
 
 # Outreach Lists — Listen verwalten über den MCP
 
-**Spalten, Werte und Lücken einer Liste:** Steht `get_table` in der Werkzeugliste, lies und bearbeite die Liste als Tabelle, wie der Nutzer sie sieht (`../outreach-data/references/tabellen.md`). Einen Teil der Leads machst du mit `create_list`, `table` und `selection` zu einer neuen Liste, `remove_table_rows` nimmt Leads heraus, ohne sie zu löschen.
+**Spalten, Werte und Lücken einer Liste:** Steht `get_table` in der Werkzeugliste, lies und bearbeite die Liste als Tabelle, wie der Nutzer sie sieht (`../outreach-data/references/tabellen.md`). Leads aus einer Liste nehmen, ohne sie zu löschen, kann nur der Nutzer in der App.
 
 > **Live-Ansicht (Claude Code mit Plugin `outreach`):** Ergebnisse von `list_leads`, `import_leads`/`get_job_status` und Lead-Runs erscheinen dort als Karte bzw. im Band über dem Prompt. Dann die Liste **nicht noch einmal als Tabelle** wiederholen – nur kurz zusammenfassen, was der Nutzer wissen oder entscheiden muss. In anderen Umgebungen (Claude-Chat, ChatGPT, Codex) wie gewohnt als kurze Liste ausgeben.
 

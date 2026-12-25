@@ -54,10 +54,11 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 {"tool": "start_table_fill", "arguments": {"offer_id": "<id aus dem Angebot>", "approved_max_credits": 2.5, "mode": "test"}}
 ```
 
-- `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag aus dem Ja.
-- Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, Ja abwarten, dann `rest.id` mit `rest.max_credits` starten.
+- `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag dieses Angebots, bei Probe oder Teil deren.
+- **Ein Ja reicht:** Deckt ein früheres Ja genau diese Suche und diesen Betrag, startest du ohne neue Frage. Liegt es darüber oder enthält es eine andere Suche, nennst du es und wartest.
+- Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, sobald ein Ja den ganzen Betrag deckt.
 - Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt. Das Angebot nennt beide Zeilen.
-- Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Das neue Angebot aus der Antwort braucht ein neues Ja. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen, alles andere geht sofort.
+- Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot aus der Antwort gilt dieselbe Regel. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen, alles andere geht sofort.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Bezahlte Antworten des Datenkatalogs kommen eine Zeit lang kostenlos zurück. Von Hand geleerte Zellen sucht das Angebot nur auf Wunsch (`lead_ids`, dann `options`).
 
 **Stand, Pause, Ende:** `control_table_fill` mit `fill_id`. Ohne `action` liest es nur. `pause` lässt sich fortsetzen, `end` ist endgültig. `on_their_way` kann in beiden Fällen noch kosten, nenne den Betrag vorher. Mit `outcome: "not_found"` bekommst du die Leads hinter einer Zahl.
@@ -81,16 +82,15 @@ Etwa Follower oder verlinkende Websites.
 
 Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
-**Schon bezahlt?** `get_table_changes` nennt unter `stored`, was frühere Antworten noch hergeben, und unter `not_entered` Funde, die in keine Zelle kamen. `write_table_cells` mit `from` trägt es kostenlos ein. Sag dazu, von wann die Antwort ist.
-
 ## Selbst eintragen
 
 ```json
-{"tool": "add_table_rows", "arguments": {"table": "list:12", "rows": [{"website": "duftgarten.example", "company": "Duftgarten", "city": "Hamburg", "source": "https://duftgarten.example/impressum"}]}}
+{"tool": "import_leads", "arguments": {"list_id": 12, "leads": [{"website": "duftgarten.example", "company": "Duftgarten", "city": "Hamburg"}]}}
 ```
 
-- Bis zu 200 Zeilen je Aufruf, besser in kleinen Schritten. Jede braucht die eigene Website, eine E-Mail oder die Google-Place-ID.
-- Treffer einer Websuche mit mehreren Eingaben gehen per Nummer hinein: `hits: {"batch": "<stapel>", "pick": [1001, 3007]}`, dazu `values` mit dem Firmennamen. Du schreibst keine Adresse ab.
+- Kostenlos. Jede Zeile braucht die eigene Website, eine E-Mail oder die Google-Place-ID. Vorher `check_leads_exist` mit den Domains.
+- Danach `get_job_status` lesen, bis er fertig ist. Er nennt abgewiesene und gesperrte Zeilen und was der Nutzer herausgenommen hat (`removed_by_person`).
+- Website und Name genau so übernehmen, wie sie in der Antwort der Quelle stehen.
 - Eine neue Spalte legt `edit_table` an: `changes: [{"add": {"name": "Zimmer", "format": "number"}}]`.
 
 ```json
@@ -104,7 +104,8 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - **Von Hand Eingetragenes bleibt stehen,** auch wenn du etwas anderes gefunden hast. Dein Wert wartet dann als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche Zellen warten (`left`).
 - **`paused_by_person`:** Der Nutzer hat deine Änderungen angehalten. Hör auf, sag es ihm und such keinen anderen Weg.
 - **Eigene Fehler** nimmst du mit `undo_table_change` und der `change_id` zurück. Credits und versendete Mails kommen nicht zurück.
-- **Drei verschiedene Dinge:** Spalte ausblenden (`edit_table` mit `hide`), Lead aus der Liste nehmen (`remove_table_rows`, er bleibt erhalten) und Lead löschen (`delete_leads`, endgültig, nur nach eigenem Ja).
+- **Unpassende Firmen** nimmt nur der Nutzer in der App aus der Liste. Trag das Urteil in eine Spalte „Passt“ ein, Datei und Kampagne bekommen nur die passenden (`lead_ids`, über 200 ein Filter auf die Spalte). `delete_leads` ist kein Ersatz.
+- Spalte ausblenden: `edit_table` mit `hide`.
 - Eine Spalte löschen oder als Telefon oder E-Mail übernehmen geht in zwei Schritten: erst ohne `confirm` die Folgen zeigen, nach dem Ja mit `"confirm": true` in derselben Änderung: `{"delete": {"column": "Notiz alt", "confirm": true}}`.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes („Stand“), einen eindeutigen Namen nehmen.
 
@@ -123,6 +124,6 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
 ## Weiter in die Kampagne
 
-`add_leads_to_campaign` mit den bestätigten Leads. Alle Spalten sind dort schon da. Ein Teil der Tabelle als neue Liste: `create_list` mit `table` und `selection`. Beides startet weder Verarbeitung noch Versand.
+`add_leads_to_campaign` mit den bestätigten Leads. Alle Spalten sind dort schon da. Es startet weder Verarbeitung noch Versand.
 
 Steht `set_agent_source` in deiner Werkzeugliste, kann ein Agent der Kampagne eine Quelle des Katalogs selbst je Lead fragen. Das Zuweisen kostet nichts, was die Quelle höchstens kostet, steht im Angebot des Laufs (`outreach-pipeline`).

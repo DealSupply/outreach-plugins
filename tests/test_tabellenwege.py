@@ -50,7 +50,7 @@ class Vertrag(unittest.TestCase):
                 self.assertLessEqual(set(aufruf['arguments']), set(WERKZEUGE[aufruf['tool']]['eingaben']))
                 self.assertLessEqual(set(WERKZEUGE[aufruf['tool']]['pflicht']), set(aufruf['arguments']))
                 gesehen.add(aufruf['tool'])
-        self.assertLessEqual({'get_table', 'quote_table_fill', 'start_table_fill', 'add_table_rows', 'write_table_cells',
+        self.assertLessEqual({'get_table', 'quote_table_fill', 'start_table_fill', 'import_leads', 'write_table_cells',
                               'export_table', 'open_data_order', 'run_data_tool', 'import_data_rows', 'apply_data_tool'}, gesehen)
 
     def test_keine_werkzeuge_frueherer_fassungen(self):
@@ -71,6 +71,17 @@ class Vertrag(unittest.TestCase):
         self.assertLessEqual({'purpose', 'max_credits'}, set(vorschlag))
         self.assertEqual(set(ja), {'order_id', 'approved_max_credits'})
         self.assertEqual(ja['approved_max_credits'], vorschlag['max_credits'])
+
+    def test_ein_ja_deckt_ein_spaeteres_angebot_nur_bis_zum_genannten_betrag(self):
+        self.assertIn('auch ein späteres Angebot für genau diese Suche bis zu diesem Betrag', skill('outreach-data'))
+        tabelle = (REF / 'tabellen.md').read_text(encoding='utf-8')
+        self.assertIn('Liegt es darüber oder enthält es eine andere Suche, nennst du es und wartest', tabelle)
+
+    def test_suche_nach_aehnlichen_firmen_nennt_zuerst_den_preis(self):
+        text = skill('outreach-aehnliche-firmen')
+        self.assertIn('max_credits', WERKZEUGE['find_similar_companies']['eingaben'])
+        for wort in ('eine neue Suche kostet, auch ohne Treffer', '`confirm_price`', 'immer erst ohne `max_credits`'):
+            self.assertIn(wort, text)
 
     def test_vertragsdatei_nennt_nichts_internes(self):
         text = (ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8')
