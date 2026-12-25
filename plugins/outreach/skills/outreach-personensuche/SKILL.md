@@ -1,6 +1,6 @@
 ---
 name: outreach-personensuche
-description: Use when user says "Personensuche", "Entscheider finden", "Ansprechpartner finden", "Geschäftsführer finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Personen als Leads übernehmen", "E-Mail-Adressen suchen", "E-Mail-Suche", "Adressen für die Personen finden", "Übernahme stoppen", or wants decision makers in companies as leads. Sucht der Nutzer erst passende Firmen und will dazu eine Person („20 Agenturen mit Geschäftsführer“): zuerst outreach-data. Findet Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
+description: Use when user says "Personensuche", "Entscheider finden", "Personen nach Rolle suchen", "Marketingleiter in Software-Firmen", "Personen als Leads übernehmen", "E-Mail-Adressen suchen", "E-Mail-Suche", "Adressen für die Personen finden", "Übernahme stoppen", or wants decision makers in companies as leads. Sucht der Nutzer erst passende Firmen und will dazu eine Person („20 Agenturen mit Geschäftsführer“): zuerst outreach-data. Findet Entscheider in Firmen direkt in DealSupply (create_people_search, list_people_results), übernimmt sie nach Zustimmung zum Angebot als Leads (quote_people_import, import_people) und sucht ihre E-Mail-Adressen (quote_people_email_search, start_people_email_search).
 ---
 
 # Personensuche: Entscheider in Firmen finden

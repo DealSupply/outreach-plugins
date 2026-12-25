@@ -1,6 +1,6 @@
 # Listenqualität: Faustregeln
 
-Die Liste entscheidet über die Obergrenze der Kampagne, die Mail nur über die Ausschöpfung. Wer Anwälte anschreibt und für Agenturen verkauft, rettet das mit keinem Betreff. Deshalb steht die Auswahl vor der Menge, und 3.000 saubere Kontakte schlagen 20.000 ungeprüfte Zeilen.
+Die Liste entscheidet über die Obergrenze der Kampagne, die Mail nur über die Ausschöpfung. Wer Anwälte anschreibt und für Agenturen verkauft, rettet das mit keinem Betreff. Deshalb kommt der richtige Suchweg vor der Menge.
 
 ## Die Zielgruppe prüfbar machen
 
@@ -16,7 +16,7 @@ Die Liste muss nicht perfekt sein. Jede Stufe filtert für die nächste: Die Suc
 
 ## Die Stichprobe
 
-Vor der Übergabe 20 zufällige Leads von Hand prüfen, bei kleinen Listen alle. Je Lead eine Frage: Ist das plausibel ein möglicher Kunde nach dem Satz oben? Website und Fundstelle ansehen, nicht nach dem Namen raten.
+Nur, wenn der Nutzer eine Prüfung will: 20 zufällige Leads, bei kleinen Listen alle. Je Lead eine Frage: Ist das plausibel ein möglicher Kunde nach dem Satz oben? Website und Fundstelle ansehen, nicht nach dem Namen raten.
 
 - **16 von 20 oder mehr passen:** Als Richtwert ist die Liste gut.
 - **Weniger als 16 von 20:** nicht nachpolieren, sondern die Ursache beheben. Suchmerkmal schärfen, anderen Weg proben, dann neu. Der Richtwert ersetzt nicht das Urteil des Nutzers: Bei einer schwer zu findenden Zielgruppe kann auch eine niedrigere Quote die beste erreichbare sein, dann sagst du das.
@@ -28,20 +28,29 @@ Die Schwelle gilt für die fertige Liste. Im Vergleich zweier Wege zählt, welch
 
 ## Firmen an der Website prüfen
 
-Zum Telefonieren alle Firmen, sonst die Stichprobe. Ein Eintrag bei Google sagt nicht, ob der Betrieb noch offen ist.
+Nur auf Bestellung. Für eine Kampagne sortiert sie selbst aus, dort liest du keine Website bezahlt. Ein Eintrag bei Google sagt nicht, ob der Betrieb noch offen ist, deshalb bietest du das Prüfen beim Export an.
 
 1. **Kostenlos zuerst:** „Websites prüfen“ im Angebot der Tabelle. Es zeigt, welche Website nicht erreichbar ist. Vom Text der Seite sagt es nichts.
 2. **Startseite lesen:** Quelle mit `search_data_tools` suchen („read a web page“), Preis je Seite lesen. Vor dem Ja das Angebot der Suche holen und mit `open_data_order` den Auftrag fürs Lesen vorschlagen, beides kostenlos. Dann beide Höchstbeträge zusammen nennen: „Die Suche kostet höchstens …, das Prüfen der Websites höchstens …“. Nach dem Ja genau diese beiden starten. Je Aufruf bis zu 25 Seiten.
 3. **Entscheiden:** offen, richtige Tätigkeit, richtiger Ort, kein Großhändler, keine Filiale, wenn der Nutzer Betriebe sucht. Fehlt eine Telefonnummer oder der Inhaber, dieselbe Quelle für das Impressum nehmen.
-4. **Aussortieren:** nur, was belegt ist. Aus der Liste nehmen, wenn ein Werkzeug das kann, ohne den Lead zu löschen. Sonst Urteil in die Spalte „Passt“, in Datei und Kampagne nur die passenden, dem Nutzer Name und Grund nennen. Was er selbst eingetragen hat, nur nach Frage.
+4. **Aussortieren:** nur, was belegt ist. Ein Verdacht steht nie unter den Passenden. Aus der Liste nehmen, wenn ein Werkzeug das kann, ohne den Lead zu löschen. Sonst Urteil in die Spalte „Passt“, in Datei und Kampagne nur die passenden, dem Nutzer Name und Grund nennen. Was er selbst eingetragen hat, nur nach Frage.
 5. **Nicht prüfbar:** Ist die Website nicht erreichbar oder lesbar oder fehlt dem Konto der Datenkatalog, sag „nicht geprüft“ und stell die Firma getrennt von den geprüften dar. Eine tote Website belegt keine Schließung.
-6. **Der Nutzer will das Prüfen nicht bezahlen:** Er bekommt die Datei trotzdem, mit dem Hinweis „nicht geprüft“.
+6. **Der Nutzer will nicht prüfen lassen:** Er bekommt die Datei mit dem Hinweis „nicht geprüft“.
 
 ## Was von einer Rohliste übrig bleibt
 
 Plane mit der eigenen Probe. Zeige getrennt: Rohzeilen, eindeutige Betreiber, neue Firmen, belegte Pflichtmerkmale, bestätigte persönliche Adressen und tatsächlich gesetzte Versandadressen. Bei kleinen oder verzerrten Proben keine feste Ausbeute zusagen.
 
 Eine Kampagne braucht Nachschub. Die nächste Liste entsteht, während die laufende versendet wird.
+
+## Ausschließen: Bestandskunden und andere Firmen
+
+`check_leads_exist` kennt nur Firmen, die schon Leads im Workspace sind. Kunden aus dem CRM kennt es nicht.
+
+1. **Einmal fragen,** wenn der Nutzer nichts gesagt hat: „Gibt es Kunden oder andere Firmen, die nicht auf die Liste sollen? Eine Datei oder ein paar Websites reichen.“ Sagt er nein, geht es weiter.
+2. **Abgleichen** nach Domain, nicht nach Namen: `python3 -I scripts/ausschluss.py --kunden kunden.csv --leads leads.csv`. Ohne Skript selbst vergleichen. Private Postfächer (gmail.com, gmx.de) sperren nur diese Adresse. Zeilen ohne Website oder E-Mail kann niemand abgleichen: Zahl nennen.
+3. **Vor dem Import** weglassen. Landen Funde von selbst in der Liste (Kartensuche), danach wie unpassende Firmen behandeln, bevor du Lücken füllst. Sag vorher, dass die Suche sie trotzdem finden und berechnen kann.
+4. **Nicht ungefragt sperren.** Will der Nutzer sie dauerhaft nie anschreiben, ist das eine Kontaktsperre im ganzen Workspace (`outreach-launch`), ein eigener Schritt.
 
 ## Bestand, Dubletten und Sperren
 

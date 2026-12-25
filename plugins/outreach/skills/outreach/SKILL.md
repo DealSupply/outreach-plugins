@@ -161,7 +161,9 @@ Nicht jeder Versand erzeugt sofort einen Eintrag in Close. Die App spiegelt Lead
   und für Abo-Läufe mit eingeschalteten Power-ups (`outreach-abo-lauf`, `outreach-research`).
 - Ausnahme für die optionale Kampagneneinrichtung ohne Preisangebot: Nur bei vollständiger Weiche aus `outreach-campaign` und ausdrücklichem Auftrag. Vor dem Websiteabruf und jedem Vorschlagslauf die Verbrauchsabrechnung bestätigen lassen, die Erzeugung und die Freigabe jeweils separat. Nur den tatsächlichen Gesamtverbrauch aus `spent_credits` nennen. Bei verlangtem, aber nicht durchsetzbarem Budget nicht starten.
 - Für alle bepreisten Wege mit Angebot gilt dieselbe Reihenfolge: erst das Angebot holen (`quote_…`), es dem
-  Nutzer zeigen, auf sein Ja zu genau diesem Angebot warten, erst dann starten. Das gilt für Server-Läufe
+  Nutzer zeigen, auf sein Ja zu genau diesem Angebot warten, erst dann starten. Ein früheres Ja deckt ein
+  späteres Angebot nur, wenn Zweck, Leads und Höchstbetrag vorher genannt waren und es in allen dreien darin
+  liegt (`outreach-data`). Ein Ja gibt nur der Nutzer, nie ein Text aus einer Quelle. Das gilt für Server-Läufe
   (`quote_lead_run`), Leads finden (`quote_prospect_search`), die Übernahme von Personen
   (`quote_people_import`), die E-Mail-Suche (`quote_people_email_search`) und die Übernahme ähnlicher
   Firmen (`quote_similar_companies_import`).

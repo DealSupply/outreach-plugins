@@ -64,7 +64,7 @@ Je Probe 5 eindeutige Domains, 5 Treffer für die gesuchte Technik und 5 mit Lä
 
 Je Probe 5 eindeutige Domains, deutlich teurer als die DataForSEO-Probe; den heutigen Preis nennt `get_data_tool`. Die Technik über die verknüpften Einträge in `included` je Treffer zuordnen, nicht nach Reihenfolge. In beiden Proben passte sie jeweils bei allen 5 Domains. Kein DE-Filter und kein Länderbeleg: 7 von 10 Domains endeten auf `.de`. Das belegt keinen Firmensitz.
 
-**Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Prüfe mit zugeordneten DealSupply-Belegen Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
+**Vor der Übergabe:** Keine der Proben prüfte, ob die Shops aktiv waren. Sag das. Will der Nutzer eine Prüfung, prüfe mit zugeordneten DealSupply-Belegen Warenkorb, bestellbare Produkte, Impressum und Betreiber. Ein Technologietreffer belegt weder Identität noch Umsatz. Für einen Systemwechsel brauchst du datierte Belege für das alte und das neue System. `last_visited` ist kein Wechseldatum.
 
 ## Vom Signal zur Firma
 

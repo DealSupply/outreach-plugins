@@ -33,7 +33,7 @@ DealSupply sucht zu guten Leads Firmen, die ihnen ähneln, in Deutschland, Öste
 
 **Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für den genannten Zweck, die genannten Leads und bis zum genannten Höchstbetrag.
 
-- Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Ein Ja von früher im Gespräch gilt nicht für ein neues Angebot.
+- Erst das Angebot holen, dann dem Nutzer zeigen, dann auf sein Ja warten. Ein Ja von früher im Gespräch gilt für ein neues Angebot nur unter dieser Regel aus `outreach-data`.
 - Ändert sich etwas (Quelle, Auswahl der Firmen, Ziel, Kürzung auf freie Plätze), gibt es ein neues Angebot und eine neue Zustimmung.
 - Preise nie aus dem Gedächtnis nennen. Die Zahlen kommen aus dem Angebot.
 - Die Übernahme startet keinen Lauf. Qualifizierung, Recherche und Mails sind eigene Schritte mit eigenem Angebot (`outreach-pipeline`).

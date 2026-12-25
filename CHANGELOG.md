@@ -39,6 +39,9 @@
 - Im KI-Abo darf die Hauptsitzung öffentliche Belege für bestehende Kampagnenleads im Rahmen der Recherche-Stufe lesen, aber keine neuen Listen im Web beschaffen.
 - Geschenklisten nur aus bereitgestellten Informationen oder über Wege, die keine Leads anlegen.
 - Die übrigen Skills verweisen für Beschaffung, Proben, Anreicherung und Telefonlisten auf `outreach-data`.
+- **Keine bezahlte Prüfung von sich aus:** Aussortiert wird in der Kampagne. Beim Export sagt die KI, dass die Firmen nicht geprüft sind, und bietet das Prüfen mit Preis an.
+- **Bestandskunden ausschließen:** Die KI fragt einmal danach und gleicht eine Kundendatei nach Domain ab (`ausschluss.py`).
+- **Klare Zuständigkeit:** „E-Mail-Adressen prüfen“ führt zu `outreach-data`, `outreach-verify` prüft nur Mailtexte.
 - **Unpassende Firmen** kommen aus der Liste, sobald der Server das kann. Bis dahin steht das Urteil in der Spalte „Passt“. Datei und Kampagne enthalten nur die passenden.
 - **Ähnliche Firmen:** `outreach-aehnliche-firmen` nennt jetzt den Preis einer neuen Suche und wartet auf das Ja.
 - **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.179.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.

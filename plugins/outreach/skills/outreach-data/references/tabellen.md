@@ -20,7 +20,7 @@ Listen, Kampagnen und „Alle Leads“ sind dieselbe Tabelle. Was du schreibst, 
 
 - `columns` zeigt jede Spalte mit Füllstand, `rows` die Werte, `fills` laufende Suchen, `person_changes` die letzten Änderungen des Nutzers.
 - `states` nennt den Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
-- `details: true` zeigt, von wem und von welcher Seite ein Wert stammt.
+- `details: true` zeigt Herkunft und Seite eines Werts.
 - Vorhandene Spalten benutzen.
 
 ## Lücken füllen: ein Angebot, ein Ja
@@ -41,7 +41,7 @@ Das Angebot ist kostenlos und gilt 24 Stunden. Es hat eine Zeile je Suche mit Le
 | Google-Bewertung | Note und Zahl der Bewertungen | je gefundener Bewertung |
 | Wirbt gerade | Werbung bei Google und Meta | je Firma, auch ohne Anzeigen |
 
-**Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, hat das Konto sie nicht: den Ersatz nennen (Impressum, Personensuche, Recherche der Kampagne). Preise nie aus dieser Tabelle ableiten.
+**Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, zuerst `unavailable` lesen: Manche braucht ein eigenes Angebot (`searches`). Steht sie nirgends, hat das Konto sie nicht: Ersatz nennen. Preise nie aus dieser Tabelle ableiten.
 
 1. **Nur bestimmte Spalten:** `columns` mit Adressen aus `get_table`, etwa `["lead:phone"]`. Bestimmte Suchen: `searches` mit Schlüsseln aus einem früheren Angebot.
 2. **Bestimmte Rolle:** Kennt `quote_table_fill` das Feld `contact_role`, nimm den passenden Wert daraus. Es füllt nur Leads ohne Ansprechpartner.
@@ -105,7 +105,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - **`paused_by_person`:** Der Nutzer hat deine Änderungen angehalten. Hör auf, sag es ihm und such keinen anderen Weg.
 - **Eigene Fehler** nimmst du mit `undo_table_change` und der `change_id` zurück. Credits und versendete Mails kommen nicht zurück.
 - **Unpassende Firmen:** Aus der Liste nehmen, wenn ein Werkzeug das kann. Sonst Urteil in die Spalte „Passt“, Datei und Kampagne nur mit den passenden (`lead_ids`, über 200 ein Filter). `delete_leads` ist kein Ersatz.
-- Spalte ausblenden: `edit_table` mit `hide`.
+- Ausblenden: `edit_table` mit `hide`.
 - Eine Spalte löschen oder als Telefon oder E-Mail übernehmen geht in zwei Schritten: erst ohne `confirm` die Folgen zeigen, nach dem Ja mit `"confirm": true` in derselben Änderung: `{"delete": {"column": "Notiz alt", "confirm": true}}`.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes („Stand“), einen eindeutigen Namen nehmen.
 

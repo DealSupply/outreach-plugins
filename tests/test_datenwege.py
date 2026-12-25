@@ -57,7 +57,7 @@ class Skill(unittest.TestCase):
     def test_erste_seite_ist_ohne_vorwissen_lesbar(self):
         seite = skill('outreach-data').split('# Von der Zielgruppe')[1].split('## Schritt 0')[0]
         stellen = [seite.index(f'{n}. **{wort}') for n, wort in enumerate(
-            ('Ziel klären', 'Liste anlegen und Link geben', 'Probe mit fünf', 'Preis nennen', 'Ein Ja im Chat', 'Prüfen', 'Ergänzen', 'Übergeben'), 1)]
+            ('Ziel klären', 'Liste anlegen und Link geben', 'Probe mit fünf', 'Preis nennen', 'Ein Ja im Chat', 'Ergänzen', 'Übergeben'), 1)]
         self.assertEqual(stellen, sorted(stellen))
         # Kein Werkzeug und kein Feldname, nur Verweise auf andere Skills.
         self.assertEqual(re.findall(r'`([^`]+)`', seite), ['outreach', 'outreach-import'])
@@ -261,14 +261,34 @@ class Telefonieren(unittest.TestCase):
         self.assertIn('**Nicht doppelt zahlen:**', luecken)
         self.assertLess(luecken.index('Impressum'), luecken.index('`quote_table_fill`'))
 
-    def test_jede_firma_wird_vorher_an_ihrer_website_geprueft(self):
+    def test_geprueft_wird_nur_auf_bestellung_und_ungeprueft_steht_dabei(self):
+        # Decided on 2026-12-24: the campaign sorts out. What holds for an export stands in one paragraph of its own.
+        self.assertIn('**Websites nie von dir aus bezahlt lesen,**', skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0])
         text = skill('outreach-data').split('## Schritt 8:')[1]
-        for wort in ('**Vor jeder Übergabe prüfen**', 'zum Telefonieren und bis 50 Firmen jede', 'Spalte „Passt“',
+        for wort in ('**In eine Kampagne:** nicht prüfen', 'noch nicht geprüft', '**Als Export oder Datei:**', 'biete das Prüfen mit Preis an und warte',
+                     '**Prüfung bestellt:**', 'bis 50 Firmen jede', 'Spalte „Passt“',
                      'Datei und Kampagne bekommen nur die passenden', 'nie `delete_leads`', 'wenn ein Werkzeug das kann, ohne zu löschen',
-                     'Ein Verdacht steht nie unter den Passenden', 'nach dem Prüfen den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`'):
+                     'gib ihm den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`'):
             self.assertIn(wort, text)
         weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]
         self.assertLess(weg.index('Kostenlos zuerst'), weg.index('Startseite lesen'))
+        self.assertIn('Nur auf Bestellung', weg)
+        self.assertIn('Ein Verdacht steht nie unter den Passenden', weg)
+
+    def test_bestandskunden_werden_einmal_erfragt_und_abgeglichen(self):
+        self.assertIn('**Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,**', skill('outreach-data'))
+        teil = ref('listenqualitaet.md').split('## Ausschließen')[1].split('\n## ')[0]
+        for wort in ('Kunden aus dem CRM kennt es nicht', 'ausschluss.py', '**Nicht ungefragt sperren.**', 'bevor du Lücken füllst'):
+            self.assertIn(wort, teil)
+
+    def test_adressen_pruefen_laedt_nicht_die_pruefung_der_mailtexte(self):
+        kopf = lambda name: skill(name).split('---')[1]
+        self.assertNotIn('verify emails', kopf('outreach-verify'))
+        self.assertIn('Nicht für E-Mail-Adressen', kopf('outreach-verify'))
+        self.assertIn('„E-Mail-Adressen prüfen“', kopf('outreach-data'))
+        for ausloeser in ('Ansprechpartner finden', 'Geschäftsführer finden'):
+            self.assertIn(ausloeser, kopf('outreach-data'))
+            self.assertNotIn(ausloeser, kopf('outreach-personensuche'))
 
     def test_der_bericht_nennt_was_herausfiel(self):
         # In two test talks the report kept quiet about profiles without a website.
@@ -290,7 +310,7 @@ class Telefonieren(unittest.TestCase):
         text = skill('outreach-data')
         self.assertIn('**Erst prüfen, dann empfehlen.**', text.split('## Schritt 0')[0])
         kosten = text.split('## Schritt 4:')[1].split('## Schritt 5:')[0]
-        for wort in ('**Ein Ja für alles:**', 'auch den Auftrag fürs Lesen', 'ohne noch einmal zu fragen', 'nur, wenn etwas dazukommt oder teurer wird', 'nennst du dazu: Zweck, höchstens wie viele Leads, Höchstbetrag'):
+        for wort in ('**Ein Ja für alles:**', 'bei bestellter Prüfung auch den Auftrag fürs Lesen', 'ohne noch einmal zu fragen', 'nur, wenn etwas dazukommt oder teurer wird', 'nennst du dazu: Zweck, höchstens wie viele Leads, Höchstbetrag'):
             self.assertIn(wort, kosten)
 
     def test_pausierte_suche_heisst_nicht_fertig(self):

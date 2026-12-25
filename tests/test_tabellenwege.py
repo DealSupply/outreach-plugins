@@ -104,7 +104,7 @@ class Verfuegbarkeit(unittest.TestCase):
             if 'Suche „' in zeile:
                 self.assertIn('wenn das Angebot sie nennt', zeile)
         tabelle = (REF / 'tabellen.md').read_text(encoding='utf-8')
-        self.assertIn('Fehlt dort eine Suche, hat das Konto sie nicht', tabelle)
+        self.assertIn('Fehlt dort eine Suche, zuerst `unavailable` lesen', tabelle)
         for zeile in [z for t in ERZEUGER.texte().values() for z in t.splitlines() if 'set_agent_source' in z]:
             self.assertIn('in deiner Werkzeugliste', zeile)
 

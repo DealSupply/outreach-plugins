@@ -185,6 +185,10 @@
    "eingaben": ["campaign_id", "power_up", "enabled", "stage"],
    "pflicht": ["campaign_id", "power_up", "enabled"]
   },
+  "start_phone_search": {
+   "eingaben": ["campaign_id", "quote_hash", "lead_ids"],
+   "pflicht": ["campaign_id", "quote_hash"]
+  },
   "start_table_fill": {
    "eingaben": ["offer_id", "approved_max_credits", "mode"],
    "pflicht": ["offer_id", "approved_max_credits"]
