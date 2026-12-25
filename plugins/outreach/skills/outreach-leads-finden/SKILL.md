@@ -160,12 +160,11 @@ Erst mit eigenem Laufauftrag verarbeitet `outreach-pipeline` die Leads. Bei eine
 1. `resume_prospect_search(search_id, budget_credits?)` ohne `quote_hash` liefert das Angebot für den Rest. Dem Nutzer `offer` zeigen.
 2. Erst nach seiner Zustimmung `resume_prospect_search(search_id, quote_hash, request_id, budget_credits)` mit demselben Budget wie im Angebot und einer neuen `request_id`. Danach wie Schritt 5.
 
-**Hielt die Suche von selbst an** (`low_yield`, `cap_reached`, ein gestörtes oder fehlgeschlagenes Gebiet), bevor die bestellte Zahl Betriebe da war, frag jedes Mal in einem Satz nach, auch wenn vom zugesagten Betrag noch etwas übrig ist: „Die Suche hat angehalten, 1,2 von 3 Credits sind verbraucht. Mit höchstens 1,8 weitermachen?“ Ohne Ja startet nichts.
+**Hielt die Suche von selbst an** (`low_yield`, `cap_reached`, ein gestörtes oder fehlgeschlagenes Gebiet), bevor die bestellte Zahl Betriebe da war, bleib nicht stehen: Hol sofort das Angebot fürs Weitersuchen (Punkt 1, es startet und kostet nichts) und frag in einem Satz nach, jedes Mal: „Die Suche hat angehalten, 1,2 von 3 Credits sind verbraucht. Mit höchstens 1,8 weitermachen?“ Ohne Ja startet nichts.
 
-- Erst rechnen, wenn `is_terminal` true und `credits.reserved` 0 ist.
-- **Verbraucht ist `credits.spent`,** das zählt alle Läufe der Suche. Nie `progress.credits_so_far` nehmen, das zählt nur den letzten Lauf.
-- **Zugesagt ist der Betrag, den du dem Nutzer im Gespräch genannt hast,** nie `credits.max` aus dem Suchstand: Das wächst mit jedem Fortsetzen.
-- Der Rest ist zugesagt minus verbraucht. Hol das Angebot mit diesem Rest als `budget_credits` und nenn die Zahl aus dem Angebot. Ist der Rest zu klein (`budget_below_entry_price`), nenn den kleinsten Betrag, der geht, und sag, dass er über der Zusage liegt.
+- **Der Höchstbetrag in der Frage ist `credits.max` aus diesem Angebot.** Rechne ihn nicht selbst aus. Ohne `budget_credits` gilt das Angebot für alle offenen Gebiete und kann mehr sein, als vom ersten Betrag übrig ist: Dann sag das dazu. Will der Nutzer weniger ausgeben, hol es mit `budget_credits` noch einmal.
+- **Verbraucht ist `credits.spent` aus dem Suchstand,** sobald `is_terminal` true und `credits.reserved` 0 ist. Nie `progress.credits_so_far` nehmen, das zählt nur den letzten Lauf.
+- **Zugesagt war der Betrag, den du dem Nutzer im Gespräch genannt hast,** nie `credits.max` aus dem Suchstand: Das wächst mit jedem Fortsetzen.
 
 Weitergesucht wird mit den Rezensionen und Filtern des Laufs, der die Gebiete offen ließ. Ab MCP 4.39.0 können die Läufe einer Suche verschiedene Einstellungen haben: Unterscheiden sich die offenen Gebiete darin oder in den offenen Branchen, nimmt ein Aufruf nur die, die zum ersten offenen Gebiet passen. Nach dem Lauf den Stand lesen und, solange `resumable` true ist, für den Rest ein weiteres Angebot holen.
 

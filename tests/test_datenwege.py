@@ -251,11 +251,11 @@ class Telefonieren(unittest.TestCase):
     def test_haelt_die_suche_an_wird_mit_den_richtigen_zahlen_gefragt(self):
         # Decided on 2026-12-25: credits.max of the status grows with every run, so nothing goes on without a new yes.
         kosten = skill('outreach-data').split('## Schritt 4:')[1].split('## Schritt 5:')[0]
-        for wort in ('**Hält die Kartensuche an,** Rest nennen und neu fragen', '**Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck', 'E-Mail samt Prüfung'):
+        for wort in ('**Hält die Kartensuche an,** sofort Angebot holen und neu fragen', '**Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck', 'E-Mail samt Prüfung'):
             self.assertIn(wort, kosten)
         text = skill('outreach-leads-finden')
         schritt = text.split('### 8. Weitersuchen')[1].split('### 9.')[0]
-        for wort in ('1,2 von 3 Credits sind verbraucht. Mit höchstens 1,8 weitermachen?', 'Ohne Ja startet nichts', '**Verbraucht ist `credits.spent`,**', 'Nie `progress.credits_so_far` nehmen',
+        for wort in ('1,2 von 3 Credits sind verbraucht. Mit höchstens 1,8 weitermachen?', 'Ohne Ja startet nichts', '**Verbraucht ist `credits.spent` aus dem Suchstand,**', '**Der Höchstbetrag in der Frage ist `credits.max` aus diesem Angebot.** Rechne ihn nicht selbst aus', 'Hol sofort das Angebot', 'Nie `progress.credits_so_far` nehmen',
                      'nie `credits.max` aus dem Suchstand', '`credits.reserved` 0', '2. Erst nach seiner Zustimmung'):
             self.assertIn(wort, schritt)
         self.assertNotRegex(text, r'(?i)ohne neue Frage')

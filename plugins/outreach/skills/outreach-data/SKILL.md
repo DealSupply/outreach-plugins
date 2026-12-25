@@ -97,7 +97,7 @@ Ab drei Wegen: `scripts/vergleich.py`.
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 
 - **Ein Ja deckt genau einen Start.** Hol zuerst jedes mögliche Angebot. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu. **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** und Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Es zählt, solange du es hier noch siehst, höchstens 24 Stunden danach. Sag, was läuft.
-- **Hält die Kartensuche an,** Rest nennen und neu fragen: `outreach-leads-finden`, Schritt 8.
+- **Hält die Kartensuche an,** sofort Angebot holen und neu fragen: `outreach-leads-finden`, Schritt 8.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird.
