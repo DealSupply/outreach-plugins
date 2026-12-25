@@ -1,13 +1,11 @@
 ---
 name: outreach-data
-description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem Nutzer eine fertige Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „Liste anreichern“, „Fehlendes ergänzen“, „Spalte ergänzen“, „Telefonnummern ergänzen“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Datenkatalog“, „Shops finden“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Nur eine einzelne Suche bedienen: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import für eine fertige Datei.'
+description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem Nutzer eine fertige Leadliste in DealSupply. Für „Leads beschaffen“, „Liste bauen“, „ich brauche 100 Hotels“, „Liste anreichern“, „ich hab Firmen als CSV oder Excel, ergänze Telefon und Geschäftsführer“, „Spalte ergänzen“, „Telefonnummern ergänzen“, „E-Mail-Adressen zu meiner Liste“, „Ansprechpartner finden“, „Geschäftsführer finden“, „Anrufliste“, „finde mir …, ich will sie anrufen“, „20 Agenturen mit Geschäftsführer“, „den Einkaufsleiter bei 30 Firmen“, „Datenkatalog“, „Shops finden“, „Amazon-Händler“, „E-Mail-Adressen prüfen“. Wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, füllt Lücken in der Tabelle und prüft Firmen auf Wunsch. Nur eine einzelne Suche bedienen: outreach-leads-finden für Karten und Signale, outreach-personensuche für Entscheider, outreach-aehnliche-firmen für ähnliche Firmen, outreach-import, um eine Datei nur zu laden.'
 ---
 
 # Von der Zielgruppe zur fertigen Liste
 
 > Es gelten die Workspace-Regel und die Melde-Regel aus dem Skill `outreach`.
-
-**Ablauf:**
 
 1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie, wer soll nicht darauf?
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle passt.
@@ -17,7 +15,7 @@ description: 'Findet passende Firmen und Ansprechpartner und baut daraus mit dem
 6. **Ergänzen:** Telefon, Ansprechpartner, weitere Angaben.
 7. **Übergeben:** Kampagne oder Datei, geprüft oder „nicht geprüft“.
 
-Gibt es die Liste schon: Schritt 6. Eine Datei holst du mit `outreach-import`, ihre Werte bleiben. **Unlesbare Umlaute nie raten:** als Windows-1252 neu lesen. Nur nach dem Preis gefragt: nichts starten. Telefonieren braucht keine E-Mail.
+Gibt es die Liste schon: Schritt 6. Eine Datei holst du mit `outreach-import`, ihre Werte bleiben. **Unlesbare Umlaute nie raten:** Windows-1252, neu lesen. Nur Preis gefragt: nichts starten. Telefonieren braucht keine E-Mail.
 
 **Immer gilt:**
 
@@ -45,7 +43,7 @@ Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen
 
 ## Schritt 1: Zielgruppe in Suchmerkmale übersetzen
 
-Übernimm, was `Kundengespräch v1` und `Offer-Briefing v1` festlegen. Frag nur Fehlendes, eine Frage je Runde mit Empfehlung. **Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,** spätestens zusammen mit dem ersten Preis. Kundendatei: „Ausschließen“ in `references/listenqualitaet.md` lesen, Kunden ohne Website als Zahl nennen. Ordne jedes Merkmal ein:
+Übernimm, was `Kundengespräch v1` und `Offer-Briefing v1` festlegen. Frag nur Fehlendes, eine Frage je Runde mit Empfehlung. **Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,** spätestens zusammen mit dem ersten Preis. Kundendatei: „Ausschließen“ in `references/listenqualitaet.md`, Kunden ohne Website mit Zahl nennen. Ordne jedes Merkmal ein:
 
 | Merkmal ist … | Beispiel | Folge |
 |---|---|---|
@@ -80,7 +78,6 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 ## Schritt 3: Proben und vergleichen
 
-- Mit fünf Zeilen anfangen.
 - **Ansehen, was der Fund schon zeigt:** Name, Branche, Ort, geschlossen.
 - **Keine Websites lesen, um zu beurteilen, ob eine Firma passt,** auch nicht kostenlos. Das macht die Kampagne (Schritt 8). Erlaubt: die richtige Website einer Firma finden und eine Angabe holen, die der Nutzer von dort haben will.
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Nachbarort, wenn kein Umkreis gilt. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.

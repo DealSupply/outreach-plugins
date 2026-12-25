@@ -75,6 +75,13 @@ class GrossePruefung(unittest.TestCase):
         self.assertRegex(kopf, r'Kunden ohne Website.{0,60}(Zahl|nennen)')
         self.assertIn('Windows-1252', lies('outreach-import/SKILL.md'))
 
+    def test_datei_zum_ergaenzen_loest_den_skill_aus(self):
+        # Simuliertes Gespräch vom 25.12.2026: „Ich hab hier 12 Firmen als CSV. Ergänze Telefon …“ lud den Skill nicht.
+        text = beschreibung('outreach-data')
+        self.assertRegex(text, r'CSV.{0,40}ergänze')
+        self.assertNotIn('outreach-import für eine fertige Datei', text)
+        self.assertLessEqual(len(text), 1024)
+
     def test_excel_datei_mit_umlauten(self):
         with tempfile.TemporaryDirectory() as ordner:
             k, l = Path(ordner, 'k.csv'), Path(ordner, 'l.csv')
