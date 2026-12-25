@@ -129,6 +129,19 @@ class Skill(unittest.TestCase):
             self.assertRegex(weg, r'Messung', name)
         self.assertIn('90 Tage', wege['Firmen mit offener Stelle, über Bewerberportale'])
 
+    def test_onlineshops_zuerst_ueber_filter_ohne_satz(self):
+        zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Onlineshops'))
+        erster, ersatz = zeile.strip('| ').split(' | ')[1:]
+        for wort in ('`find_companies`', '`industries`', '`technologies`', '`countries`', 'ohne Satz'):
+            self.assertIn(wort, erster)
+        self.assertIn('Google-Suche', ersatz)
+        rezept = ref('rezepte.md').split('## Shop-System')[1].split('\n## ')[0]
+        self.assertLess(rezept.index('`find_companies`'), rezept.index('DataForSEO'))
+        for wort in ('11 mit Shopware', 'industries=["Furniture"]', 'ein Hinweis'):
+            self.assertIn(wort, rezept)
+        for text in (rezept, ref('grenzen.md')):
+            self.assertNotIn('Für Shopware liegt keine Probe vor', text)
+
     def test_shop_import_nutzt_den_domainpfad_in_beiden_schritten(self):
         rezept = ref('rezepte.md').split('## Shop-System:')[1].split('**PredictLeads')[0]
         for wort in ('fünf Domains', 'zeilen: 5', 'ohne `mapping`', 'denselben `path`', 'kein neuer Kauf'):

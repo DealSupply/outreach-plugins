@@ -32,6 +32,7 @@ Große Städte zum Planen:
 
 - **Land, Größe und zwei, drei konkrete Leistungs- oder Produktwörter.** „Sondermaschinen und Anlagen“ trifft besser als „Maschinenbau“, „Systemhaus, Managed Services, Support“ besser als „IT“.
 - **Die Branche des Kunden, nicht des Produkts.**
+- **Onlineshops ohne Satz suchen,** nur mit Filtern: „Shop-System“ in `rezepte.md`.
 - **Den Satz ändern statt blättern.** Die ersten Treffer zeigen, wohin der Satz zieht. Portale, Verbände und Verlage stehen oft vorn.
 - **Größe danach prüfen.** Das Band der Suche stimmt oft nicht mit dem Firmenprofil überein.
 

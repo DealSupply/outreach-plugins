@@ -66,13 +66,12 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | mit Anlass: wirbt, stellt ein | Signal-Suche je Stadt (`outreach-leads-finden`) | Werbebibliothek und Stellensuche des Katalogs |
 | Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` eine Quelle für diesen Marktplatz nennt. Sonst absagen und fragen | Händlername über Websuche und Impressum zur Firma |
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
-| Onlineshops nach Sortiment | Google-Suche mit kurzen Produktbegriffen | `find_companies` |
-| Onlineshops nach Shop-System | `find_companies` mit `technologies` und `countries`, ohne Satz | „Shop-System“ in `references/rezepte.md` |
+| Onlineshops nach Sortiment oder Shop-System | `find_companies` mit `industries`, `technologies`, `countries`, ohne Satz (`references/rezepte.md`) | Google-Suche mit Produktbegriffen |
 | Aussteller, Verbandsmitglieder | Verzeichnis auslesen | mitgebrachte Datei |
 
 - Je Zielgruppe `references/rezepte.md`, Lücken `references/grenzen.md`, Fehltreffer `references/suchbegriffe.md`.
 - **Heutiger Stand:** `get_data_catalog_guide`, mit `audience` der ganze Weg. Es gilt die App.
-- `find_companies`: Satz ändern, nie blättern.
+- `find_companies` mit Satz: ändern, nie blättern.
 
 ## Schritt 3: Proben und vergleichen
 

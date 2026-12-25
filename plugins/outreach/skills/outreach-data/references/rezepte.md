@@ -30,11 +30,19 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 | Softwarefirmen mit offener Vertriebsstelle | Stellensuche über den Katalog | 21 | gut die Hälfte der deutschen Firmen | 4 / 3 / 0 / 1 | 36 | Titelvarianten kombinieren. Vier Stellen auf Karriereseiten bestätigt. Keine Vermittler als Arbeitgeber zählen. |
 | Marken auf einem Marktplatz mit Firma dahinter | Produktsuche des Marktplatzes über den Katalog | 11 | rund ein Drittel der Marken | 6 / 2 / 0 / 0 | 98 | Produkt, Marke, Verkäufer und Betreiber getrennt belegen. Ein Beleg zeigte eine fremde Marke. |
 
-## Shop-System: Domains für Shopify oder WooCommerce finden
+## Shop-System: Onlineshops nach Sortiment und System finden
 
-**Für Deutschland zuerst DataForSEO prüfen.** Vier Direktproben vom 19.12.2026 belegen eine begrenzte Kandidatensuche, keine vollständige Shop-Datenbank. Sie gehören nicht zur Gegenprüfung der 21 Listen und sind keine bezahlte Abnahme über die App. Für Shopware liegt keine Probe vor.
+**Zuerst `find_companies` mit Filtern und ohne Satz.** Das ist kostenlos und legt keinen Lead an. Beispiel: `find_companies(industries=["Furniture"], technologies=["shopware"], countries=["DE"], headcounts=["1-10", "11-50", "51-200"])`.
 
-Nutze beide Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_tool` Verfügbarkeit, Eingaben und heutigen Preis lesen und Umfang und Höchstbetrag nennen. Auch die Probe startet erst nach dem Ja. Jedes Beispiel zeigt `params` für **einen** Abruf als einzelnes Objekt, ohne äußere Liste.
+- `industries` ist der englische Branchenname der Quelle, `technologies` das Kürzel des Systems, je System ein Aufruf. Ohne `technologies` bleibt offen, ob die Firma einen Shop hat.
+- **Kein freier Satz:** „Onlineshops für Möbel in Deutschland“ brachte Hochschulen, Verlage und einen Tourismusverband.
+- **Blättern mit `offset`** geht hier, weil kein Satz dabei ist.
+- **Messung vom 25.12.2026:** 50 Möbelshops in Deutschland, 39 mit Shopify und 11 mit Shopware, nach Augenschein alle passend. Eine Branche, ein Land: ein Hinweis, keine feste Quote. Eine Stichprobe vom 24.12.2026 mit dem Filter Shopware: Bei 17 von 20 Firmen war das System auf der Website zu sehen, ob der Shop aktiv ist, blieb ungeprüft.
+- Hat das Sortiment keinen eigenen Branchennamen (etwa Kaffee mit eigener Marke), weiter mit der Google-Suche und kurzen Produktbegriffen.
+
+**Reicht das nicht, für Deutschland DataForSEO prüfen.** Vier Direktproben vom 19.12.2026 belegen eine begrenzte Kandidatensuche, keine vollständige Shop-Datenbank. Sie gehören nicht zur Gegenprüfung der 21 Listen und sind keine bezahlte Abnahme über die App. Diese vier Proben betrafen Shopify und WooCommerce.
+
+Nutze diese beiden Wege ausschließlich über DealSupply. Vor jedem Kauf in `get_data_tool` Verfügbarkeit, Eingaben und heutigen Preis lesen und Umfang und Höchstbetrag nennen. Auch die Probe startet erst nach dem Ja. Jedes Beispiel zeigt `params` für **einen** Abruf als einzelnes Objekt, ohne äußere Liste.
 
 Die Kennungen unten sind der Stand der Proben vom 19.12.2026. Vor dem Gebrauch mit `search_data_tools` (etwa „domains by technology“ oder „technology users“) die heutige Kennung bestätigen, nie aus diesem Text übernehmen.
 
