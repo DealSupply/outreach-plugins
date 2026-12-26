@@ -1,6 +1,6 @@
 # Listenqualität: Faustregeln
 
-Die Liste entscheidet über die Obergrenze der Kampagne, die Mail nur über die Ausschöpfung. Wer Anwälte anschreibt und für Agenturen verkauft, rettet das mit keinem Betreff. Deshalb steht die Auswahl vor der Menge, und 3.000 saubere Kontakte schlagen 20.000 ungeprüfte Zeilen.
+Die Liste entscheidet über die Obergrenze der Kampagne, die Mail nur über die Ausschöpfung. Wer Anwälte anschreibt und für Agenturen verkauft, rettet das mit keinem Betreff. Deshalb kommt der richtige Suchweg vor der Menge.
 
 ## Die Zielgruppe prüfbar machen
 
@@ -14,34 +14,55 @@ Die Liste entscheidet über die Obergrenze der Kampagne, die Mail nur über die 
 
 Die Liste muss nicht perfekt sein. Jede Stufe filtert für die nächste: Die Suche darf Beifang enthalten, die Qualifizierung der Kampagne sortiert aus, streng sind erst Stichprobe und Freigabe. Investiert wird in gute Suchmerkmale, nicht in stundenlanges Polieren einer schiefen Liste. Die einzige harte Grenze gilt auf jeder Stufe: Gesperrte Kontakte werden nie angefasst.
 
-## Die Stichprobe
+## Prüfen lassen: passt die Firma?
 
-Vor der Übergabe 20 zufällige Leads von Hand prüfen, bei kleinen Listen alle. Je Lead eine Frage: Ist das plausibel ein möglicher Kunde nach dem Satz oben? Website und Fundstelle ansehen, nicht nach dem Namen raten.
+Das macht eine Kampagne, die nur prüft. Du liest dafür keine Websites, auch nicht kostenlos. Ausnahme ist eine ausdrücklich verlangte, nachprüfbare Angabe, etwa der Sitz im Impressum: Preis nennen, je Firma nachlesen, was abweicht oder offen bleibt, mit Zahl sagen. Ob die Firma sonst passt, beurteilst du dabei nicht. **Sag dem Nutzer zuerst: Es wird nichts verschickt, die Kampagne hat keine Mails.** Für eine Liste zum Anrufen braucht er mehr nicht.
 
-- **16 von 20 oder mehr passen:** Als Richtwert ist die Liste gut.
-- **Weniger als 16 von 20:** nicht nachpolieren, sondern die Ursache beheben. Suchmerkmal schärfen, anderen Weg proben, dann neu. Der Richtwert ersetzt nicht das Urteil des Nutzers: Bei einer schwer zu findenden Zielgruppe kann auch eine niedrigere Quote die beste erreichbare sein, dann sagst du das.
-- Zeig dem Nutzer die Stichprobe: Firma, Website, passt oder passt nicht mit einem Halbsatz. Das Urteil gehört ihm.
-- Keine Quote vortäuschen: Bei 12 geprüften Zeilen heißt es „9 von 12“, nicht „75 Prozent“.
-- Zufällig heißt zufällig. Handverlesene Spitzentreffer sagen nichts über die Liste.
+1. **Kriterien in einem Satz bestätigen lassen:** wer passt, wer nicht. Daraus wird `target_customer_profile`.
+2. **Freien Platz prüfen:** `campaigns` und `campaign_limit` aus `get_credit_balance`. Erlaubt das Konto nur eine Kampagne, sag, dass die Prüfung diesen Platz belegt, und frag vorher. Gibt es sie schon, frag, ob die Leads dort hinein sollen. Später bekommt dieselbe Kampagne die Mails.
+3. **Kampagne anlegen,** mit `blueprint`. Nur mit `name` startet kein Lauf.
 
-Die Schwelle gilt für die fertige Liste. Im Vergleich zweier Wege zählt, welcher mehr passende neue Firmen je Credit bringt.
+```json
+{"tool": "create_campaign", "arguments": {"blueprint": {"schemaVersion": 1, "campaign": {"name": "Dachdecker Dortmund", "language": "de", "qualificationSettings": {"target_customer_profile": "Dachdeckerbetriebe in Dortmund, die selbst arbeiten. Kein Großhandel, keine Kette, nicht geschlossen."}}}}}
+```
 
-## Firmen an der Website prüfen
+4. **Leads hinein:** `add_leads_to_campaign` mit `campaign_id` und `list_id`. Bestandskunden vorher herausnehmen.
+5. **Nichts Bezahltes mitlaufen lassen:** `list_power_ups` lesen. Steht bei einem bezahlten `stages.qualification` auf `true`, mit `set_power_up` ausschalten.
+6. **Schon angeschriebene Firmen prüft der Lauf nicht.** Nenne ihre Zahl vor dem Lauf (`count_leads` mit `place: campaign` und Filter auf `contact.status`) und in der Datei als „nicht geprüft“, statt sie wegzulassen.
+7. **Preis nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben und `quote_hash`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
 
-Zum Telefonieren alle Firmen, sonst die Stichprobe. Ein Eintrag bei Google sagt nicht, ob der Betrieb noch offen ist.
+```json
+{"tool": "quote_lead_run", "arguments": {"campaign_id": 7, "stages": ["qualification"], "select_by_filter": true, "fit_level": "", "research_status": ""}}
+```
 
-1. **Kostenlos zuerst:** „Websites prüfen“ im Angebot der Tabelle. Es zeigt, welche Website nicht erreichbar ist. Vom Text der Seite sagt es nichts.
-2. **Startseite lesen:** Quelle mit `search_data_tools` suchen („read a web page“), Preis je Seite lesen. Vor dem Ja das Angebot der Suche holen und mit `open_data_order` den Auftrag fürs Lesen vorschlagen, beides kostenlos. Dann beide Höchstbeträge zusammen nennen: „Die Suche kostet höchstens …, das Prüfen der Websites höchstens …“. Nach dem Ja genau diese beiden starten. Je Aufruf bis zu 25 Seiten.
-3. **Entscheiden:** offen, richtige Tätigkeit, richtiger Ort, kein Großhändler, keine Filiale, wenn der Nutzer Betriebe sucht. Fehlt eine Telefonnummer oder der Inhaber, dieselbe Quelle für das Impressum nehmen.
-4. **Aussortieren:** nur, was belegt ist, aus der Liste nehmen (der Lead bleibt im Konto) und dem Nutzer Name und Grund nennen. Was er selbst eingetragen hat, nur nach Frage.
-5. **Nicht prüfbar:** Ist die Website nicht erreichbar oder lesbar oder fehlt dem Konto der Datenkatalog, sag „nicht geprüft“ und stell die Firma getrennt von den geprüften dar. Eine tote Website belegt keine Schließung.
-6. **Der Nutzer will das Prüfen nicht bezahlen:** Er bekommt die Datei trotzdem, mit dem Hinweis „nicht geprüft“.
+8. **Warten:** `get_lead_run_status`, bis der Lauf fertig ist.
+9. **Nur die passenden ausgeben:**
+
+```json
+{"tool": "export_table", "arguments": {"table": "campaign:7", "purpose": "calling", "selection": {"filter": {"v": 1, "where": [{"field": "campaign.qualification", "op": "in", "values": ["highly_qualified", "qualified", "mid_qualified"]}]}}}}
+```
+
+- **Ungeprüfte mitgeben,** etwa angeschriebene: `not_started` und `failed` in den Filter dazunehmen und ihre Namen als „nicht geprüft“ nennen.
+- **Kommen Ansprechpartner oder E-Mail dazu,** ergänze sie erst jetzt: `quote_table_fill` auf `campaign:7` mit demselben Filter.
+- **Viele Firmen?** Lass zuerst zehn prüfen (`lead_ids`). Passt weniger als die Hälfte, erst den Suchweg ändern.
+- **Bericht:** wie viele passen, wie viele nicht und warum, wie viele ohne Nummer. „9 von 12“, nicht „75 Prozent“.
+- **Nicht lesbare Website:** „nicht prüfbar“, getrennt nennen. Sie belegt keine Schließung.
+- Mails, Recherche oder Versand sind eigene Schritte, nur auf Wunsch.
 
 ## Was von einer Rohliste übrig bleibt
 
 Plane mit der eigenen Probe. Zeige getrennt: Rohzeilen, eindeutige Betreiber, neue Firmen, belegte Pflichtmerkmale, bestätigte persönliche Adressen und tatsächlich gesetzte Versandadressen. Bei kleinen oder verzerrten Proben keine feste Ausbeute zusagen.
 
 Eine Kampagne braucht Nachschub. Die nächste Liste entsteht, während die laufende versendet wird.
+
+## Ausschließen: Bestandskunden und andere Firmen
+
+`check_leads_exist` kennt nur Firmen, die schon Leads im Workspace sind. Kunden aus dem CRM kennt es nicht.
+
+1. **Einmal fragen,** wenn der Nutzer nichts gesagt hat: „Gibt es Kunden oder andere Firmen, die nicht auf die Liste sollen? Eine Datei oder ein paar Websites reichen.“ Sagt er nein, geht es weiter.
+2. **Abgleichen** nach Domain, nicht nach Namen: `python3 -I scripts/ausschluss.py --kunden kunden.csv --leads leads.csv`. `leads.csv` ist der Export der Liste (`export_leads` mit `list_id`). Ohne Skript selbst vergleichen. Private Postfächer (gmail.com, gmx.de) sperren nur diese Adresse. Zeilen ohne Website oder E-Mail kann niemand abgleichen: Zahl nennen.
+3. **Vor dem Import** weglassen. Landen Funde von selbst in der Liste (Kartensuche), danach mit `remove_table_rows` herausnehmen, bevor du Lücken füllst. Sag vorher, dass die Suche sie trotzdem finden und berechnen kann.
+4. **Nicht ungefragt sperren.** Will der Nutzer sie dauerhaft nie anschreiben, ist das eine Kontaktsperre im ganzen Workspace (`outreach-launch`), ein eigener Schritt.
 
 ## Bestand, Dubletten und Sperren
 
@@ -62,6 +83,30 @@ Eine Kampagne braucht Nachschub. Die nächste Liste entsteht, während die laufe
 - **Das Urteil der Prüfung:** Nur `adresse_urteil: bestaetigt` zählt, für genau die geprüfte Adresse. Es sagt, dass das Postfach Mails annimmt, nicht, wem es gehört. Als persönliche Adresse gilt sie erst, wenn eine Quelle sie dieser Person bei dieser Firma zuordnet. `andere_domain`, `ungueltig`, `unbestaetigt` und `ungeprueft` nie als bestätigt melden. Eine Sammeladresse bleibt eine Sammeladresse.
 - **Ziel im Versand:** Bounce unter 3 Prozent, besser unter 1. Über 5 Prozent wertet ein Postfachanbieter als Spam-Signal.
 - **Keine alten Listen.** Was älter als sechs Monate ist, frisch beschaffen oder alle Adressen neu prüfen. Personen wechseln, Firmen schließen, Adressen verfallen.
+
+### Persönliche Adresse finden
+
+Der Weg ist die Suche „E-Mail des Ansprechpartners“ der Tabelle (`quote_table_fill`), dieselbe wie in der App. Eine einzelne Quelle aus dem Datenkatalog ersetzt sie nicht: Sie fragt nicht weiter und trägt nichts in die Spalte ein.
+
+- **Vorher:** Vor- und Nachname der Person und die richtige Website der Firma. Fehlt die Person, bietet das Angebot die Suche nach ihr mit an.
+- **Vor dem Ja nennst du zwei Angaben aus dem Angebot:** was ein Fund kostet (`pays.text`) und den Höchstbetrag (`max_credits`). Nie einen Preis aus dem Gedächtnis, er kann sich ändern.
+- **Ohne Fund kostet es nichts.** Ein Fund ist nur eine bestätigte Adresse dieser Person bei dieser Firma. Unsichere Adressen, allgemeine wie info@ und solche auf fremder Domain sind keiner.
+- **Unsichere Adressen zeigt die App nicht.** Biete sie nicht an und kündige sie nicht an.
+- **Nichts gefunden** heißt: keine bestätigte Adresse. Sag nicht, die Person habe keine. Bilde keine aus dem Namen.
+- **Wie gesucht wird,** erklärst du nur so weit, wie es das Angebot tut. Anbieter nennst du nicht.
+
+### Direkte Nummer des Ansprechpartners
+
+Handynummer oder Durchwahl der Person, in der eigenen Spalte „Direkte Nummer“ („contact:direct_phone“). „Telefon“ bleibt die Nummer der Firma.
+
+- **Gibt es die Suche hier?** Nur, wenn `get_table` die Spalte zeigt und das Angebot von `quote_table_fill` sie nennt. Sonst sagst du vor dem Preis, dass es sie in diesem Konto nicht gibt und „Telefon“ nur die Nummer der Firma sucht.
+- **Vor dem Ja sagst du:**
+  - den Preis (`pays.text`) und den Höchstbetrag (`max_credits`) aus dem Angebot. Eine Nummer von der Website kostet weniger als eine eingekaufte, der Höchstbetrag rechnet mit eingekauften. Ohne Treffer kostet es nichts.
+  - dass ohne LinkedIn-Profil der Person kaum etwas eingekauft werden kann. Viele Zellen bleiben also leer.
+- **Nötig sind Vor- und Nachname.** Fehlt der Ansprechpartner, zuerst ihn suchen.
+- **Im Zweifel keine Nummer.** Eine leere Zelle heißt nur, dass keine sicher genug war. Nichts anderes dafür eintragen, auch nicht die Zentrale.
+- **„Nicht bestätigt“** heißt: Wir wissen nicht, ob die Nummer noch vergeben ist. „Festnetznummer“ heißt: Dort kann jeder abnehmen.
+- **Nie versprechen,** dass eine Nummer sicher zur Person gehört, auch nicht ohne Hinweis an der Zelle.
 
 ## Website und Firmenname
 
@@ -90,3 +135,24 @@ Bringt der Nutzer eine eigene Datei mit (alter Export, gekaufte Liste, Messeverz
 9. **Bestand prüfen** (`check_leads_exist`), Ausschlüsse, freie Plätze und Mapping zeigen, erst nach Importauftrag übertragen. Bei CSV Trennzeichen prüfen, Umlaute bewahren, mehrzeilige Werte korrekt quotieren. Firmenname, Domain, Herkunft, Fundstelle und Datum nachvollziehbar halten.
 
 Schätzwerte einer Quelle (Umsatz, Besucher, Mitarbeiter) nie als Tatsache in eine Mail schreiben.
+
+### Nur Name und Ort in der Datei
+
+Ein Lead braucht eine E-Mail, eine eigene Website oder eine Google-Place-ID. Zeilen nur mit Name und Ort lehnt der Import ab. Sag vorher, wie viele das sind, und such sie zuerst auf der Karte:
+
+1. **Zeilen mit E-Mail oder Website** gleich importieren. Den Rest einzeln nachschlagen.
+2. **Quelle und Preis:** `search_data_tools` mit „google maps place“, eine Firma je Abruf, `get_data_tool` lesen. Preis nennen und Ja abwarten (`open_data_order`). Reserviert wird je Abruf deutlich mehr, als gebucht wird: `max_credits` nach der Beschreibung setzen, nacheinander abrufen.
+3. **Eingaben,** wenn die Quelle sie so nennt: „query“ der Firmenname aus der Datei, „location“ als „Ort, Deutschland“, „language“ „de“. Betriebe ohne Website nicht herausfiltern („website“ auf „allPlaces“).
+4. **Abgleichen, jede Firma.** `found: true` heißt nur, dass irgendein Eintrag kam. Übernimm ihn, wenn Name **und** Ort passen, dazu Telefon oder Straße, falls die Datei sie nennt. Der Nachbarort zählt nur mit gleichem Namen und gleicher Branche. Eine Ladesäule, ein Wohnhaus oder eine andere Firma im selben Ort ist kein Treffer.
+5. **Passende übernehmen** mit `import_leads`: Name aus der Datei, „place_id“, Telefon und die eigene Website. Steht als Website nur „/url“, weglassen.
+6. **Unsicheres bleibt offen.** Zeig dem Nutzer diese Zeilen mit dem gefundenen Eintrag und frag. Für Lücken hilft eine Google-Suche „Name Ort Impressum“, mit eigenem Preis.
+
+Live-Test vom 25.12.2026 an einer Datei: 37 von 40 Firmen richtig, die drei falschen kamen ebenfalls mit `found: true`. Gebucht wurden 0,028 Credits je Firma, reserviert 0,35. Ein Hinweis, keine feste Quote.
+
+### Wem die Werte aus der Datei gehören
+
+Importierst du die Datei, gelten in der App als deine Werte, was in Wahrheit vom Nutzer kommt. Versprich deshalb keinen Schutz:
+
+- **Suchen der Tabelle** füllen Lücken und lassen seine Werte stehen.
+- **Du selbst** kannst sie mit `write_table_cells`, `bulk_set_lead_attributes` oder `apply_data_tool` ersetzen, ohne dass die App nachfragt. Tu das nur nach einem Ja, mit altem und neuem Wert.
+- **Fest geschützt** sind sie, wenn der Nutzer die Datei selbst in der App hochlädt (mit der gemeinsamen Tabelle wartet dein anderer Wert dann als „Bitte prüfen“) oder einen Wert dort von Hand einträgt. Sind ihm die Werte wichtig, biete ihm das vor dem Import an.

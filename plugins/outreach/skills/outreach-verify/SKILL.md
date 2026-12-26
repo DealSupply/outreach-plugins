@@ -1,6 +1,6 @@
 ---
 name: outreach-verify
-description: Use when user says "outreach:verify", "mcp:verify", "verify emails", "email verification", "prüfe emails", "email review", "emails prüfen", or triggers /mcp:verify.
+description: Prüft die geschriebenen Mailtexte einer Kampagne. Use when user says "outreach:verify", "mcp:verify", "Mailtexte prüfen", "prüfe die Mails", "Mails gegenlesen", "email review", or triggers /mcp:verify. Nicht für E-Mail-Adressen: „Adressen prüfen“ gehört zu outreach-data.
 ---
 
 # MCP Verify — AI-Variablen-Review

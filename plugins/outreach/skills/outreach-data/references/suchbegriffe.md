@@ -4,10 +4,10 @@ Erfahrungswerte dazu, wie eine Zielgruppe sich suchen lässt. Sie gelten für di
 
 ## Kartensuche: Branchen
 
-- **Drei bis fünf verwandte Branchen** liefern bessere Listen als eine oder zwanzig. Betriebe derselben Art tragen sich unter verschiedenen Branchen ein.
+- **Drei bis fünf verwandte Branchen** liefern bessere Listen als eine oder zwanzig. Betriebe derselben Art tragen sich unter verschiedenen Branchen ein. **Verschiedene Arten getrennt:** je Gewerk oder Fachrichtung eine eigene Suche. Gemeinsam gesucht kamen auf 20 Einträge 14 Elektriker, 6 Sanitärbetriebe und kein Dachdecker, bei Ärzten 6 von 8 aus einer Fachrichtung.
 - **Der Übersetzung nicht trauen.** Eine englische Branche kann eine andere Gruppe treffen als das deutsche Wort. In einer Messung traf eine englische Dach-Branche zu 12 Prozent, das deutsche Suchwort zu 57 Prozent. Im Angebot prüfen, welche Branchen der Katalog wirklich führt, und an einer kleinen Suche messen.
 - **Unbekannte Branche?** Bei einem bekannten Betrieb der Zielgruppe nachsehen, unter welcher Branche er steht, statt zu raten.
-- **Der Kettenfilter fängt nicht alles.** Franchise-Standorte mit eigener Seite rutschen durch. Bei „keine Ketten“ jede Website ansehen.
+- **Der Kettenfilter fängt nicht alles.** Franchise-Standorte mit eigener Seite rutschen durch. Bei „keine Ketten“ Name und Mehrfachtreffer im Fund ansehen. Was offen bleibt, prüft die Kampagne.
 - **Zu breite Branchen** (Arzt, Restaurant, Berater) nur eng gefasst oder mit einem zweiten Merkmal.
 - **Keine passende Branche:** drei bis fünf verwandte nehmen und aussortieren, oder die Google-Suche des Datenkatalogs mit Begriff und Ort, zum Beispiel „Kfz-Gutachter Leipzig“.
 - **Industrie steht in den Karten.** Hersteller und Maschinenbauer sind dort gut vertreten, aber ohne Größe.
@@ -32,6 +32,7 @@ Große Städte zum Planen:
 
 - **Land, Größe und zwei, drei konkrete Leistungs- oder Produktwörter.** „Sondermaschinen und Anlagen“ trifft besser als „Maschinenbau“, „Systemhaus, Managed Services, Support“ besser als „IT“.
 - **Die Branche des Kunden, nicht des Produkts.**
+- **Onlineshops ohne Satz suchen,** nur mit Filtern: „Shop-System“ in `rezepte.md`.
 - **Den Satz ändern statt blättern.** Die ersten Treffer zeigen, wohin der Satz zieht. Portale, Verbände und Verlage stehen oft vorn.
 - **Größe danach prüfen.** Das Band der Suche stimmt oft nicht mit dem Firmenprofil überein.
 
@@ -56,7 +57,7 @@ Große Städte zum Planen:
 
 ## Typische Treffer, die keine Leads sind
 
-Prüfe vor der bezahlten Ergänzung, wen die gefundene Website tatsächlich vertritt. Ein Branchenverzeichnis, Jobportal, Verband, Stadtportal oder Herstellerverzeichnis ist meist nur ein Hinweis auf einen gelisteten Betrieb. Das gilt nicht, wenn diese Betreiber selbst die Zielgruppe sind. Profil, Produkt und Anzeige nicht mit dem Unternehmen gleichsetzen. Prüfe die erreichbare Website, das Impressum und den Ort. Unterscheide den Sitz von einem Verkaufsgebiet, Serverstandort oder einer Niederlassung. Führe Filialen für den Firmenvergleich nach Betreiber zusammen. Bei anderen Ländern erst testen, ob die Quelle Ort und Sprache einhält.
+Prüfe vor der bezahlten Ergänzung, wen die gefundene Website tatsächlich vertritt. Ein Branchenverzeichnis, Jobportal, Verband, Stadtportal oder Herstellerverzeichnis ist meist nur ein Hinweis auf einen gelisteten Betrieb. Das gilt nicht, wenn diese Betreiber selbst die Zielgruppe sind. Profil, Produkt und Anzeige nicht mit dem Unternehmen gleichsetzen. Nur um die richtige Firma zu finden, darfst du Website und Impressum lesen. Ob sie passt, prüft die Kampagne. Unterscheide den Sitz von einem Verkaufsgebiet, Serverstandort oder einer Niederlassung. Führe Filialen für den Firmenvergleich nach Betreiber zusammen. Bei anderen Ländern erst testen, ob die Quelle Ort und Sprache einhält.
 
 ## Außerhalb von Deutschland, Österreich und der Schweiz
 

@@ -24,7 +24,7 @@
 
 - **Gemeinsame Tabelle:** Nutzer und KI arbeiten in derselben Tabelle, in einer Liste oder direkt in der Kampagne. Die Liste entsteht zuerst, der Nutzer bekommt den Link und sieht zu. Was er von Hand einträgt, bleibt stehen.
 - **Lücken mit einem Angebot:** Telefon, Ansprechpartner, E-Mail, Mitarbeiterzahl und Branche, Google-Bewertung, „Wirbt gerade“ und eine kostenlose Prüfung der Websites kommen aus einem Angebot (`quote_table_fill`). Ein Ja startet es, auf Wunsch zuerst mit fünf Leads. Welche Suchen es gibt, hängt vom Konto ab.
-- **Ein Ja im Chat genügt,** auch für Aufträge des Datenkatalogs. Ein einzelner Abruf kostet ohne andere Angabe höchstens 2 Credits. Mehrere Suchen laufen in einem Aufruf, passende Treffer kommen per Nummer in die Liste.
+- **Ein Ja im Chat genügt,** auch für Aufträge des Datenkatalogs. Es gilt auch für ein späteres Angebot, wenn Zweck, Leads und Höchstbetrag vorher genannt waren und das Angebot in allen dreien darin liegt. Ein einzelner Abruf kostet ohne andere Angabe höchstens 2 Credits. Mehrere Suchen laufen in einem Aufruf.
 - **Jede weitere Angabe** aus dem Datenkatalog lässt sich als Spalte füllen, etwa Follower. Eine schon bezahlte Antwort gilt 7 oder 30 Tage weiter. Noch einmal suchen kostet wieder, wenn dafür neu eingekauft wird.
 - **Funktioniert auch ohne die neue Tabelle:** Der Skill sieht zuerst nach, was das Konto kann. Fehlen Tabelle oder Datenkatalog, arbeitet er mit den Wegen von „Leads finden“ und sagt, was dann nicht geht.
 - **Export zum Telefonieren** mit einem Aufruf (`export_table`), ohne Kampagne und ohne E-Mail.
@@ -39,7 +39,24 @@
 - Im KI-Abo darf die Hauptsitzung öffentliche Belege für bestehende Kampagnenleads im Rahmen der Recherche-Stufe lesen, aber keine neuen Listen im Web beschaffen.
 - Geschenklisten nur aus bereitgestellten Informationen oder über Wege, die keine Leads anlegen.
 - Die übrigen Skills verweisen für Beschaffung, Proben, Anreicherung und Telefonlisten auf `outreach-data`.
-- **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.115.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
+- **Prüfen über eine Kampagne:** Die KI liest keine Websites, um auszusortieren. Will der Nutzer eine Liste geprüft haben, etwa zum Anrufen, legt sie eine Kampagne ohne Mails an und lässt nur die Prüfung laufen. Verschickt wird nichts.
+- **Ungefragt keine Rechtshinweise.**
+- **Bestandskunden ausschließen:** Die KI fragt einmal danach und gleicht eine Kundendatei nach Domain ab (`ausschluss.py`).
+- **Klare Zuständigkeit:** „E-Mail-Adressen prüfen“ führt zu `outreach-data`, `outreach-verify` prüft nur Mailtexte.
+- **Aus der Liste nehmen,** einen Teil als neue Liste anlegen und Listen umbenennen geht im Gespräch. Der Lead bleibt im Konto.
+- **Ähnliche Firmen:** `outreach-aehnliche-firmen` nennt jetzt den Preis einer neuen Suche und wartet auf das Ja.
+- **Prüfung vor dem Ergänzen:** Will der Nutzer eine Datei mit Ansprechpartner oder E-Mail, kommt das Angebot zur Prüfung zuerst. Ergänzt werden danach nur die passenden Firmen. Schon angeschriebene Firmen prüft der Lauf nicht, Zahl und Namen stehen als „nicht geprüft“ dabei.
+- **Ansprechpartner:** `contact_role` wird immer gesetzt, sonst sucht der Server die zuletzt gesuchte Rolle.
+- **Websites lesen:** erlaubt, um die richtige Firma zu finden oder eine bestellte Angabe zu holen, nicht um zu beurteilen, ob sie passt.
+- **Datenkatalog:** Der Hauptskill verlangt keinen Eintrag in `ping.features` mehr, den es nicht gibt. Ein Test vergleicht alle genannten Einträge mit dem Server.
+- **E-Mail-Adressen zu einer Liste** führen zu `outreach-data`, nicht zur Personensuche.
+- **Prüfen in der Testphase:** Erlaubt das Konto nur eine Kampagne, fragt Claude, bevor die Prüfung den Platz belegt.
+- **Handynummern:** Claude sagt vor dem Preis, dass es nur die Nummer der Firma gibt.
+- **Ein Ja deckt genau einen Start,** in der Tabelle und im Datenkatalog. Claude nennt vorab jeden Schritt mit eigenem Zweck, eigenen Leads und eigenem Höchstbetrag, dann darf jeder einmal starten.
+- **Dranbleiben:** Claude nennt die übliche Dauer und fragt den Stand ab, bis das Ergebnis da ist, statt den Nutzer „weiter“ schreiben zu lassen.
+- **Software nach Produktart:** OMR Reviews als Weg, je Kategorie die ersten rund 50 Produkte.
+- **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
+- **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.181.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
 
 Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
 
