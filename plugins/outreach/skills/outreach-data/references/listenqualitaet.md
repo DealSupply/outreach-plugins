@@ -138,16 +138,17 @@ Schätzwerte einer Quelle (Umsatz, Besucher, Mitarbeiter) nie als Tatsache in ei
 
 ### Nur Name und Ort in der Datei
 
-Ein Lead braucht eine E-Mail, eine eigene Website oder eine Google-Place-ID. Zeilen nur mit Name und Ort lehnt der Import ab. Sag vorher, wie viele das sind, und such sie zuerst auf der Karte:
+Ein Lead braucht eine E-Mail, eine eigene Website oder eine Google-Place-ID. Zeilen nur mit Name und Ort lehnt der Import ab. Wirf sie nicht weg: Sag vorher, wie viele das sind, und such ihre Website. Mit deiner eigenen Websuche kostet das nichts, für die Lücken gibt es die Karte.
 
-1. **Zeilen mit E-Mail oder Website** gleich importieren. Den Rest einzeln nachschlagen.
-2. **Quelle und Preis:** `search_data_tools` mit „google maps place“, eine Firma je Abruf, `get_data_tool` lesen. Preis nennen und Ja abwarten (`open_data_order`). Reserviert wird je Abruf deutlich mehr, als gebucht wird: `max_credits` nach der Beschreibung setzen, nacheinander abrufen.
-3. **Eingaben,** wenn die Quelle sie so nennt: „query“ der Firmenname aus der Datei, „location“ als „Ort, Deutschland“, „language“ „de“. Betriebe ohne Website nicht herausfiltern („website“ auf „allPlaces“).
-4. **Abgleichen, jede Firma.** `found: true` heißt nur, dass irgendein Eintrag kam. Übernimm ihn, wenn Name **und** Ort passen, dazu Telefon oder Straße, falls die Datei sie nennt. Der Nachbarort zählt nur mit gleichem Namen und gleicher Branche. Eine Ladesäule, ein Wohnhaus oder eine andere Firma im selben Ort ist kein Treffer.
-5. **Passende übernehmen** mit `import_leads`: Name aus der Datei, „place_id“, Telefon und die eigene Website. Steht als Website nur „/url“, weglassen.
-6. **Unsicheres bleibt offen.** Zeig dem Nutzer diese Zeilen mit dem gefundenen Eintrag und frag. Für Lücken hilft eine Google-Suche „Name Ort Impressum“, mit eigenem Preis.
+1. **Zeilen mit E-Mail oder Website** gleich importieren. Vom Rest erst 5 Firmen probieren, das Ergebnis zeigen, dann die übrigen.
+2. **Eigene Websuche** mit Firma und Ort, bei Lücken noch einmal mit „Impressum“. Sicher ist ein Treffer nur, wenn Firma und Ort im Impressum stehen, am besten mit einer Telefonnummer aus der Datei. Nie Verzeichnisse, Profile in Netzwerken oder gleichnamige Firmen in einem anderen Ort nehmen, nie eine Domain raten.
+3. **Lücken auf der Karte,** oder wenn du keine Websuche hast: `search_data_tools` mit „google maps place“, eine Firma je Abruf, `get_data_tool` lesen. Preis nennen und Ja abwarten (`open_data_order`). Reserviert wird je Abruf deutlich mehr, als gebucht wird: `max_credits` nach der Beschreibung setzen, nacheinander abrufen.
+4. **Eingaben,** wenn die Quelle sie so nennt: „query“ der Firmenname aus der Datei, „location“ als „Ort, Deutschland“, „language“ „de“. Betriebe ohne Website nicht herausfiltern („website“ auf „allPlaces“).
+5. **Abgleichen, jede Firma.** `found: true` heißt nur, dass irgendein Eintrag kam. Übernimm ihn, wenn Name **und** Ort passen, dazu Telefon oder Straße, falls die Datei sie nennt. Der Nachbarort zählt nur mit gleichem Namen und gleicher Branche. Eine Ladesäule, ein Wohnhaus oder eine andere Firma im selben Ort ist kein Treffer.
+6. **Passende übernehmen** mit `import_leads`: Name aus der Datei, „place_id“, Telefon und die eigene Website. Steht als Website nur „/url“, weglassen.
+7. **Unsicheres bleibt offen.** Zeig es als kurze Tabelle: Firma und Ort aus der Datei, gefundene Website oder Eintrag, was nicht passt. Der Nutzer entscheidet.
 
-Live-Test vom 25.12.2026 an einer Datei: 37 von 40 Firmen richtig, die drei falschen kamen ebenfalls mit `found: true`. Gebucht wurden 0,028 Credits je Firma, reserviert 0,35. Ein Hinweis, keine feste Quote.
+Zwei Proben vom 25.12.2026, je eine Datei. Websuche: Bei 29 von 36 Firmen stand die richtige Website unter den ersten Treffern, mit „Impressum“ kamen 3 von 4 Nachzüglern dazu. Karte: 37 von 40 Firmen richtig, die drei falschen kamen ebenfalls mit `found: true`. Gebucht wurden 0,028 Credits je Firma, reserviert 0,35. Ein Hinweis, keine feste Quote.
 
 ### Wem die Werte aus der Datei gehören
 
