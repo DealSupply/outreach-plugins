@@ -9,7 +9,7 @@ description: Use when user says "Personensuche", "Entscheider finden", "Personen
 >
 > **Fehler und Wünsche:** Es gilt die Melde-Regel aus dem Skill `outreach`: Nach einem Fehler, den du nicht selbst lösen kannst, fragen, ob du ihn an DealSupply melden sollst, und erst nach einem Ja `report_feedback` mit `attach_last_failure=true` aufrufen. Einen Wunsch, den DealSupply nicht kann, als Wunsch melden anbieten.
 
-**Wer führt:** Dieser Skill bedient die Personensuche. Sucht der Nutzer passende Firmen samt Ansprechpartner (eine Zahl Firmen einer Art, eines Orts oder einer Größe), lade zuerst `outreach-data`: Es findet und prüft die Firmen und nimmt diesen Skill nur für die Personen darin. Auch **Adressen zu einer Liste aus Kartensuche oder Datei** gehören dorthin (`quote_table_fill`): Die E-Mail-Suche hier braucht die Nummer einer Personensuche.
+**Wer führt:** Dieser Skill bedient die Personensuche. Sucht der Nutzer passende Firmen samt Ansprechpartner (eine Zahl Firmen einer Art, eines Orts oder einer Größe), lade zuerst `outreach-data`: Es findet die Firmen und nimmt diesen Skill nur für die Personen darin. Auch **Adressen zu einer Liste aus Kartensuche oder Datei** gehören dorthin (`quote_table_fill`): Die E-Mail-Suche hier braucht die Nummer einer Personensuche.
 
 Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröße und Ort. Sie hat drei Teile, davor optional die Firmensuche nach Beschreibung:
 

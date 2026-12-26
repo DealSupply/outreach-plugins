@@ -13,9 +13,9 @@ DealSupply sucht lokale Betriebe auf Google Maps nach Branche und Gebiet (Deutsc
 
 `search_leads` durchsucht nur den Bestand. Für neue lokale Firmen Branche, Ausschlüsse und Gebiet aus „Kundengespräch v1“ und „Offer-Briefing v1“ übernehmen. Geht es um Ansprechpartner bei schon feststehenden Firmen, stattdessen `outreach-personensuche` mit deren Domains anbieten.
 
-**Wer führt:** Dieser Skill bedient die Suche. Braucht der Nutzer am Ende eine geprüfte Liste (er will anrufen, nennt eine Zahl passender Firmen, will sie anreichern) oder ist der Weg offen, lade zuerst `outreach-data` und nimm diesen Skill nur für die Kartensuche darin. Einträge der Suche sind Funde: Ob ein Betrieb passt und noch offen ist, prüft `outreach-data`, Schritt 3 und 8.
+**Wer führt:** Dieser Skill bedient die Suche. Braucht der Nutzer am Ende eine geprüfte Liste (er will anrufen, nennt eine Zahl passender Firmen, will sie anreichern) oder ist der Weg offen, lade zuerst `outreach-data` und nimm diesen Skill nur für die Kartensuche darin. „Leads finden“ holt nur Daten: Ob ein Betrieb passt, beurteilt danach die Kampagne (`outreach-data`, Schritt 8). Lies dafür keine Websites, auch nicht kostenlos.
 
-**Kleiner Suchtest:** Für eine Probe (`outreach-data`, Schritt 3) ein enges Gebiet, passende Kategorien, Credit-Grenze und Prüfkriterien festlegen. Vor dem Ja die automatische Ablage der Treffer in der konkreten Liste nennen. Ist nur eine Vorschau ohne Anlage gewollt, beim Angebot stoppen. Sonst nach Schritt 6 einige Treffer anhand der vereinbarten Kriterien beurteilen, Standorte von neuen Firmen unterscheiden und stoppen. Keine Gebietserweiterung, Kampagnenübergabe oder Verarbeitung aus der Pilotfreigabe ableiten.
+**Kleiner Suchtest:** Für eine Probe (`outreach-data`, Schritt 3) ein enges Gebiet, passende Kategorien und Credit-Grenze festlegen. Vor dem Ja die automatische Ablage der Treffer in der konkreten Liste nennen. Ist nur eine Vorschau ohne Anlage gewollt, beim Angebot stoppen. Sonst nach Schritt 6 einige Treffer an Name, Branche, Ort und „geschlossen“ ansehen, ohne Websites zu lesen, Standorte von neuen Firmen unterscheiden und stoppen. Keine Gebietserweiterung, Kampagnenübergabe oder Verarbeitung aus der Pilotfreigabe ableiten.
 
 ## Die eine Regel
 

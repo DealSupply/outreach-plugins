@@ -454,5 +454,25 @@ class Abloesung(unittest.TestCase):
             self.assertIn(abschnitt, text)
 
 
+
+class FindenHoltNurDaten(unittest.TestCase):
+    """Entscheidung vom 24.12.2026: Ob eine Firma passt, beurteilt die Kampagne, nie ein Blick auf die Website beim Finden."""
+
+    def test_kein_skill_verlangt_websites_fuer_die_passung(self):
+        for name in ('outreach-data', 'outreach-leads-finden', 'outreach-aehnliche-firmen', 'outreach'):
+            self.assertRegex(skill(name), r'(?i)keine Websites( zu)? lesen|lies dafür keine Websites', name)
+        for datei in SKILLS.rglob('*.md'):
+            self.assertNotRegex(datei.read_text(encoding='utf-8'),
+                                r'(?i)an der Website entscheiden|jede Firma auf ihrer Website|findet und prüft die Firmen', str(datei))
+
+    def test_nennt_keine_felder_die_der_server_nicht_kennt(self):
+        for name in ('datenkatalog.md', 'tabellen.md'):
+            text = ref(name)
+            self.assertNotRegex(text, r'`(stored|not_entered|from)`', name)
+            for zeile in text.splitlines():
+                if '"tool": "open_data_order"' in zeile:
+                    self.assertNotIn('"table"', zeile, name)
+
+
 if __name__ == '__main__':
     unittest.main()
