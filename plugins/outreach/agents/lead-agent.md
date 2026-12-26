@@ -149,7 +149,10 @@ Gedächtnisstütze und treten bei Widerspruch zurück. Fehlen Recherchefelder, g
   `expectedOutput`, statt sie als Ganzes auszugeben.
 - Website-Fakten (ab MCP 4.17.0): `lead.websiteFacts` nennt, was der Quelltext der Startseite zeigt
   (`system`, `shop`, `tracking`, `tagManager`, `careerLink`). `null` heißt, das Konto sieht die Fakten
-  nicht; `checked: false` heißt nicht gelesen, nie „nichts gefunden“. `google_ads` unter `tracking`
+  nicht; `checked: false` heißt nicht gelesen, nie „nichts gefunden“. Der häufigste Fall ist
+  `checked: true` mit leerem `tracking`: Das heißt nur „nicht erkannt“, nie „hat keins“. Viele Websites
+  laden es erst nach der Zustimmung zu Cookies. Genauso heißt `null` bei `system`, `shop` oder
+  `careerLink` nur „nicht erkannt“, also im Bericht nie „kein Onlineshop“ oder „keine Karriereseite“ daraus machen. `google_ads` unter `tracking`
   heißt eingerichtetes Tracking, nicht laufende Werbung; `tagManager: unread` heißt nie „kein Pixel“;
   `careerLink` ist ein Link zu Stellen, kein Beleg für eine offene Stelle. Die Fakten im Bericht neutral
   nennen, ohne Defizit-Ton. Tracking und Pixel sind nie Aufhänger einer Mail, weder im Intro noch im

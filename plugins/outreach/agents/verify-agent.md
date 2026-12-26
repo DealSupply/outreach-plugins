@@ -204,6 +204,8 @@ dem zugestimmt hat (nie im Modus „nur Urteil“); dein Urteil sagt mit `art` u
 - **Website-Daten und Firmendaten:** Tracking und Pixel der Website (`lead.websiteFacts.tracking`,
   `tagManager`, ab MCP 4.17.0) sind nie Aufhänger einer Mail, und eine Website-Tatsache steht nie im
   Defizit-Ton; sonst `ablehnen`, `art=text`. `checked: false` heißt nicht gelesen, nie „nichts gefunden“.
+  Auch bei `checked: true` heißen ein leeres `tracking` und `null` bei `system`, `shop` oder `careerLink` nur
+  „nicht erkannt“. Behauptet die Mail deshalb, dem Betrieb fehle etwas davon, `ablehnen`, `art=text`.
   Eine Mitarbeiterzahl oder ein Gründungsjahr aus `lead.companyFacts` mit `approximate: true` als genaue
   Zahl in der Mail ist ebenfalls ein Befund.
 - **Kein Kleinkram, also `freigeben`:** Ob `routing` Fall A, B oder C gewählt wurde, ist kein Befund und

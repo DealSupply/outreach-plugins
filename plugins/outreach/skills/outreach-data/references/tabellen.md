@@ -28,17 +28,17 @@ Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table`, nimm „Ohne gemei
 {"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"all": true}}}
 ```
 
-Das Angebot ist kostenlos und gilt 24 Stunden, je Suche eine Zeile.
+Das Angebot ist kostenlos, gilt 24 Stunden, je Suche eine Zeile.
 
 | Suche | Füllt | Bezahlt wird |
 |---|---|---|
-| Websites prüfen | Shop-System, Website-System, Karriereseite, Profile | nichts |
+| Websites prüfen | Shop- und Website-System, Karriereseite, Profile. Leer = „nicht erkannt“ | nichts |
 | Telefon | Telefonnummer der Firma | je gesuchtem Lead, auch ohne Treffer |
 | Direkte Nummer | Handy, Durchwahl der Person | je Treffer |
 | Ansprechpartner und Position | wer die Firma führt, oder die Rolle aus `contact_role` | je gefundener Person |
 | E-Mail des Ansprechpartners | bestätigte Adresse genau dieser Person | je bestätigter Adresse |
-| Firmendaten | Mitarbeiterzahl, Branche, LinkedIn-Seite in einem Abruf | je Lead mit neuer Angabe |
-| Google-Bewertung | Note und Zahl der Bewertungen | je gefundener Bewertung |
+| Firmendaten | Mitarbeiterzahl, Branche, LinkedIn-Seite | je Lead mit neuer Angabe |
+| Google-Bewertung | Note, Zahl der Bewertungen | je gefundener Bewertung |
 | Wirbt gerade | Werbung bei Google und Meta | je Firma, auch ohne Anzeigen |
 
 **Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, zuerst `unavailable` lesen: Manche braucht ein eigenes Angebot (`searches`). Steht sie nirgends, hat das Konto sie nicht: Ersatz nennen. Preise nie aus dieser Tabelle ableiten.

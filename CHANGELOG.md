@@ -71,6 +71,7 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 
 ## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
+- Website-Fakten: Wurde eine Website gelesen und fehlen Tracking, Shop, System oder Karriereseite, heißt das in allen Skills nur „nicht erkannt“, nie „hat die Firma nicht“. Der Agent je Lead schreibt es nicht als fehlend in den Bericht, die Prüfung lehnt Texte ab, die es behaupten.
 **outreach 0.24.2, fulfillment 0.2.4, datenbeschaffung entfällt**
 
 Baut auf outreach 0.23.1 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
