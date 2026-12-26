@@ -32,7 +32,7 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 
 ## Shop-System: Onlineshops nach Sortiment und System finden
 
-**Zuerst `find_companies` mit Filtern und ohne Satz.** Das ist kostenlos und legt keinen Lead an. Beispiel: `find_companies(industries=["Furniture"], technologies=["shopware"], countries=["DE"], headcounts=["1-10", "11-50", "51-200"])`.
+**Zuerst die Firmensuche mit Filtern und ohne Satz.** Welche von beiden gilt, steht in Schritt 2 des Skills. `quote_company_search` nimmt dieselben Filter und nennt den Preis. `find_companies` ist kostenlos und legt keinen Lead an. Beispiel: `find_companies(industries=["Furniture"], technologies=["shopware"], countries=["DE"], headcounts=["1-10", "11-50", "51-200"])`.
 
 - `industries` ist der englische Branchenname der Quelle, `technologies` das Kürzel des Systems, je System ein Aufruf. Ohne `technologies` bleibt offen, ob die Firma einen Shop hat.
 - **Kein freier Satz:** „Onlineshops für Möbel in Deutschland“ brachte Hochschulen, Verlage und einen Tourismusverband.

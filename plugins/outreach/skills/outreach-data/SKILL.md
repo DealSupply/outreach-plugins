@@ -53,20 +53,22 @@ Einmal je Gespräch: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen
 
 ## Schritt 2: Den Weg wählen
 
-Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt dazu, wo sie fehlen.
+Zuerst die fertigen Suchen von „Leads finden“: feste Preise. Einzelne Quellen des Datenkatalogs sind für besondere Wünsche, die eine fertige Suche nicht erfüllt.
+
+**Firmensuche** heißt unten: Steht `quote_company_search` in deiner Werkzeugliste, nimm sie für Deutschland, Österreich und die Schweiz, Preis nennen, nach dem Ja `start_company_search`. Für andere Länder, oder wenn sie fehlt, `find_companies`.
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
 | örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche |
-| Software, Agenturen, Industrie | `find_companies` mit Land, Größe und Leistung im Satz | Firmensuche des Katalogs |
+| Software, Agenturen, Industrie | Firmensuche mit Land, Größe und Leistung (bei `find_companies` im Satz) | Firmensuche des Katalogs |
 | eine Rolle in bestimmten Firmen | erst die Firmen finden, dann die Rolle (Schritt 7) | Personensuche |
 | Berater und andere Einzelpersonen | Personensuche (`outreach-personensuche`) | Google-Suche und Impressum |
-| wie gute Kunden | ähnliche Firmen (`outreach-aehnliche-firmen`) | `find_companies` |
+| wie gute Kunden | ähnliche Firmen (`outreach-aehnliche-firmen`) | Firmensuche |
 | mit Anlass: wirbt, stellt ein | Signal-Suche je Stadt (`outreach-leads-finden`) | Werbung und Stellen: `references/rezepte.md` |
 | Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` eine Quelle für diesen Marktplatz nennt. Sonst absagen und fragen | Händlername über Websuche und Impressum zur Firma |
 | Profile in Netzwerken: Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
-| Onlineshops nach Sortiment oder Shop-System | `find_companies` mit `industries`, `technologies`, `countries`, ohne Satz (`references/rezepte.md`) | Werbebibliothek, Google-Suche |
+| Onlineshops nach Sortiment oder Shop-System | Firmensuche mit `industries`, `technologies`, `countries`, ohne Satz (`references/rezepte.md`) | Werbebibliothek, Google-Suche |
 | Aussteller, Verbandsmitglieder | Verzeichnis auslesen | mitgebrachte Datei |
 
 - Je Zielgruppe `references/rezepte.md`, Lücken `references/grenzen.md`, Fehltreffer `references/suchbegriffe.md`.
@@ -80,7 +82,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Nachbarort, wenn kein Umkreis gilt. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
 - **Nie mit Unpassenden auffüllen.** Weitersuchen oder weniger liefern.
 - **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma in der Liste, auch wenn genug andere passen. Der Wert heißt „unbekannt“.
-- `find_companies` und das Angebot der Kartensuche sind kostenlos. Neue ähnliche Firmen kosten je Suche, eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.max_per_search` aus `get_people_search` nennen, Ja abwarten.
+- `find_companies` und jedes Angebot sind kostenlos, eine Suche mit `start_company_search` kostet den Preis aus ihrem Angebot. Neue ähnliche Firmen kosten je Suche, eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.max_per_search` aus `get_people_search` nennen, Ja abwarten.
 - Passt weniger als die Hälfte: Weg ändern. Ab drei Wegen: `scripts/vergleich.py`.
 
 ## Schritt 4: Kosten nennen und Ja abwarten
@@ -107,6 +109,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 |---|---|
 | Kartensuche, Signale | landen von selbst dort |
 | Personensuche, ähnliche Firmen | `import_people`, `import_similar_companies` |
+| Firmensuche mit `start_company_search` | `quote_company_search_import`, dann `import_company_search_results` |
 | `find_companies`, Websuche, selbst Recherchiertes | `add_table_rows` mit Website, Firma und `source`. Websuche: `hits` mit den Nummern der passenden Treffer |
 | Firmen- und Personenzeilen des Katalogs | `import_data_rows`, erst Vorschau, dann übernehmen |
 
