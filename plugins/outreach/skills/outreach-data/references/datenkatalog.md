@@ -129,7 +129,7 @@ Firmen und Personen aus einer bezahlten Suche übernimmt der Server. Du trägst 
 - `bestaetigt`: Das Postfach nimmt Mails an. Wem es gehört, sagt das nicht.
 - `andere_domain`, `unbestaetigt`, `ungeprueft`, `ungueltig`: nicht als bestätigt melden.
 
-Eine bestätigte Adresse aus einer eigenen Spalte übernimmt `edit_table` mit `use_as` und `contact:email` in leere Felder, nach Vorschau und Ja.
+Eine bestätigte Adresse aus einer Spalte übernimmt `edit_table` mit `use_as` und `contact:email`, nach Vorschau und Ja. „Bestätigt“ heißt: Das Postfach nimmt Mails an. Nur nehmen, wenn sie belegt der Person gehört.
 
 ## Wenn etwas nicht geht
 

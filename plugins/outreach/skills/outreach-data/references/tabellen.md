@@ -41,10 +41,10 @@ Das Angebot ist kostenlos, gilt 24 Stunden, je Suche eine Zeile.
 | Google-Bewertung | Note, Zahl der Bewertungen | je gefundener Bewertung |
 | Wirbt gerade | Werbung bei Google und Meta | je Firma, auch ohne Anzeigen |
 
-**Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, zuerst `unavailable` lesen: Manche braucht ein eigenes Angebot (`searches`). Steht sie nirgends, hat das Konto sie nicht: Ersatz nennen. Preise nie aus dieser Tabelle ableiten.
+**Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, zuerst `unavailable` lesen: Manche braucht ein eigenes Angebot (`searches`). Steht sie nirgends, fehlt sie dem Konto: Ersatz nennen. Preise nie aus dieser Tabelle ableiten.
 
-1. **Nur bestimmte Spalten:** `columns` mit Adressen aus `get_table`, etwa `["lead:phone"]`. Bestimmte Suchen: `searches` mit Schlüsseln aus einem früheren Angebot.
-2. **Rolle immer angeben:** `contact_role`, für Inhaber und Geschäftsführung `management`. Sonst gilt die letzte. Es füllt nur Leads ohne Ansprechpartner.
+1. **Nur bestimmte Spalten:** `columns` mit Adressen aus `get_table`, etwa `["lead:phone"]`. Bestimmte Suchen: `searches` mit Schlüsseln aus einem Angebot.
+2. **Rolle immer angeben:** `contact_role`, für Inhaber und Geschäftsführung `management`. Sonst gilt die letzte. Füllt nur Leads ohne Ansprechpartner.
 3. **Dem Nutzer sagen:** Zahl der Leads, die ersten Namen, jede Zeile mit dem Satz aus `pays.text`, die Summe `max_credits`. Nennt das Angebot `spending`, auch was die Liste bisher gekostet hat.
 4. **Weitergeben, was das Angebot dazu sagt:** `options` nennt Leads, die der Nutzer dazunehmen kann, etwa mit nur einer allgemeinen Adresse. Nur wenn er will, neu fragen mit `options` und dem `key`. `mails` sagt, was mit fertigen Mails passiert.
 5. **Probe anbieten,** wenn `test` da ist: fünf Leads zu `test.max_credits`. Bei `trial_only` geht zuerst nur die Probe.
@@ -74,8 +74,8 @@ Das Angebot ist kostenlos, gilt 24 Stunden, je Suche eine Zeile.
 {"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"lead_ids": [259, 260], "count": 2}, "source": {"tool_id": "<Kennung aus search_data_tools>", "inputs": {"domain": "{{lead.domain}}"}, "columns": [{"path": "<Weg aus der Antwort>", "name": "Follower"}], "max_credits_per_lead": 1}}}
 ```
 
-- Platzhalter: `{{lead.domain}}`, für eine volle Adresse `{{lead.website}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.linkedin}}` und jede eigene Spalte mit `{{lead.attr.<Spalte>}}`.
-- `max_credits_per_lead` klein halten, ohne Zustimmung höchstens 2.
+- Platzhalter: `{{lead.domain}}`, volle Adresse `{{lead.website}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.instagram_name}}` (Profilname), `{{lead.linkedin}}`, eigene Spalte `{{lead.attr.<Spalte>}}`.
+- `max_credits_per_lead` klein halten, ohne Ja höchstens 2.
 - **`path` nie raten,** sonst zahlt er für leere Zellen. Erst einen Lead mit `run_data_tool` abrufen (eigener Schritt im Plan) und den vollen Weg aus der Antwort nehmen, etwa `tasks.0.result.0.rank`. In der Tabelle kostet sie nicht noch einmal. Dann fünf testen.
 - Alle Zellen leer: nicht weiterkaufen, Antwort kostenlos nachlesen, Weg berichtigen.
 

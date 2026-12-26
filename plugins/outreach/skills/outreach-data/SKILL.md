@@ -148,11 +148,11 @@ Eine Person je Firma, zuletzt.
 
 **In eine Kampagne:** noch nicht geprüft, die Kampagne sortiert aus.
 
-**Als Export oder Datei:** Sag, dass nicht geprüft ist, und biete die Prüfung an: Eine Kampagne prüft, ob die Firmen passen. Verschickt wird nichts („Prüfen lassen“ in `references/listenqualitaet.md`).
+**Als Export oder Datei:** Sag, dass nicht geprüft ist, biete die Prüfung an: Eine Kampagne prüft, ob die Firmen passen. Verschickt wird nichts („Prüfen lassen“ in `references/listenqualitaet.md`).
 
-**Unpassende und Bestandskunden** nimmst du mit `remove_table_rows` heraus. Der Lead bleibt im Konto, nie `delete_leads`.
+**Unpassende und Bestandskunden** nimm mit `remove_table_rows` heraus. Der Lead bleibt im Konto, nie `delete_leads`.
 
-**Zum Anrufen** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Listenname): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact`.
+**Zum Anrufen** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“, auch nicht als Name): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact` (`grenzen.md`).
 
 **Bericht:** Link und Weg. Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Was offen ist, auch eine pausierte Suche. Je Spalte: gefüllt, nichts gefunden, wartet auf Prüfung. Kosten.
 
