@@ -23,6 +23,26 @@ Stand der Messungen vom Dezember 2026. Den Stand von heute nennt `get_data_catal
 | **Name des Chefs bei jedem Handwerksbetrieb** | Bei örtlichen Betrieben steht seltener ein Name bereit als bei Agenturen oder Softwarefirmen | Die Suche „Ansprechpartner“ liest zuerst das Impressum und kostet nur bei einem Fund. Vorher sagen, dass Lücken bleiben |
 | **Ziele außerhalb des deutschsprachigen Raums** | Die Abdeckung hängt von der Suche ab | Länderfilter des Standardwegs prüfen. Sonst Katalog, kleine Probe, Kontaktseite statt Impressum (`suchbegriffe.md`) |
 
+## Quellen, die antworten, aber selten zu einer deutschen Firmenliste führen
+
+Test vom 26.12.2026 mit kleinen Stichproben. Diese Quellen sind nutzbar. Sag den Satz, bevor du den Preis nennst, und biete den besseren Weg an. Will der Nutzer die Quelle trotzdem, nimm sie.
+
+| Quelle | Was du dem Nutzer sagst | Was du anbietest |
+|---|---|---|
+| **TikTok Shop** | „Ich finde dort Produkte und Shopnamen, aber oft nicht die Firma dahinter. In unserem Test ließ sich nur einer von fünf Shops einer deutschen Firma zuordnen.“ | Händler auf Amazon (`rezepte.md`) oder Marken mit eigenem Onlineshop |
+| **Etsy** | „Ich finde dort Angebote und Shopnamen, aber kein Land. In unserem Test wirkten 12 von 93 Shops deutschsprachig, und bei keinem der fünf geprüften fanden wir die Firma.“ | Werkstätten und Läden über die Kartensuche, wenn es nicht Etsy sein muss |
+| **Glassdoor** | „Das hilft bei Firmen, die du schon hast, nicht beim Finden neuer. In unserem Test kam bei 6 von 20 deutschen Firmen eine Bewertung aus den letzten zwei Jahren.“ | Offene Stellen als Anlass. Keine gelieferte Bewertung heißt „unbekannt“, nicht „keine vorhanden“ |
+| **Creator-Suche** | „Ich kann nach Thema, Land und Followern suchen, aber der Sitz ist damit nicht belegt. In unserem Test passten 6 von 14 Profilen, sicher war der Sitz bei keinem.“ | Profilsuche auf Instagram, danach Website und Impressum. Zuerst wenige Profile holen, jedes kostet |
+| **G2** | „Damit finde ich Softwareanbieter, mit deutschen Suchwörtern auch viele deutschsprachige. Texte von Nutzern gibt es nur bei einem Teil der Programme.“ | Mit deutschen Wörtern suchen („Zeiterfassung“). Die Kategorien zeigten fast nur Anbieter aus den USA. Sitz am Impressum prüfen |
+
+**Shopname zu Firma nie ohne zweiten Beleg übernehmen.** Das gilt für jeden Marktplatz, für Programmnamen und Profile. Ein gleicher oder ähnlicher Name reicht nicht: Im Test stimmten bei 20 Shops und Programmen nur 8 Zuordnungen, 6 führten zu einer fremden Firma. Als zweiter Beleg zählt eines davon:
+
+- Anschrift oder Ort aus dem Profil steht auch im Impressum.
+- Dasselbe Produkt oder dieselbe Marke steht auf der Website.
+- Das Profil verlinkt die Website, oder die Website verlinkt das Profil.
+
+Fehlt er, heißt die Firma „offen“: Namen und Link getrennt nennen, keine Website eintragen, nichts ergänzen lassen.
+
 ## Konto mit eigenem KI-Schlüssel
 
 Ein Konto mit `billing_mode: byok` zahlt die KI mit eigenem Schlüssel und hat keine Credits. Dort gehen weder „Leads finden“ noch der Datenkatalog (`byok_account`). Den Wegweiser `get_data_catalog_guide` kann es lesen, aber nichts abrufen.

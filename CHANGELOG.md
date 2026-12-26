@@ -33,6 +33,7 @@
 - **Eine Zuständigkeit:** Wer eine fertige Liste will oder anrufen möchte, landet bei `outreach-data`. `outreach-leads-finden` bedient die Kartensuche darin und nennt eine pausierte Suche nicht mehr „fertig“.
 - **Bestimmte Rolle:** Kennt das Konto die Suche nach Rolle, füllt die Tabelle auch Einkauf, Marketing oder Vertrieb als Ansprechpartner.
 - **Marktplätze:** Händler auf Amazon, eBay oder Etsy bietet der Skill nur an, wenn der Datenkatalog dafür heute eine Quelle nennt.
+- **Klare Grenzen je Quelle:** Bei TikTok Shop, Etsy, Glassdoor, der Creator-Suche und G2 sagt die KI vor dem Preis, was die Quelle für deutsche Firmenlisten taugt. Ein Shopname wird nie ohne zweiten Beleg zur Firma.
 - **Plugin datenbeschaffung 0.7.1:** Der Einstieg weist auf `outreach-data` hin und gibt dorthin ab, wenn der Skill installiert ist und das Konto Credits hat. Alle bisherigen Wege bleiben.
 - **Angeschriebene Leads** dürfen ergänzt werden, etwa mit einer Telefonnummer. Kontaktstatus und Versandadresse bleiben unverändert, gesperrte Leads bleiben außen vor.
 - **Rezepte mit Messwerten** für 21 Zielgruppen, dazu Wege für Hotels, Amazon-Händler, Messeaussteller und Firmen mit offener Stelle, je an einer Liste gemessen. Für Shopify und WooCommerce gibt es eine Suche nach Kandidaten, keine vollständige Shop-Datenbank.
