@@ -30,6 +30,12 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 | Softwarefirmen mit offener Vertriebsstelle | Stellensuche über den Katalog | 21 | gut die Hälfte der deutschen Firmen | 4 / 3 / 0 / 1 | 36 | Titelvarianten kombinieren. Vier Stellen auf Karriereseiten bestätigt. Keine Vermittler als Arbeitgeber zählen. |
 | Marken auf einem Marktplatz mit Firma dahinter | Produktsuche des Marktplatzes über den Katalog | 11 | rund ein Drittel der Marken | 6 / 2 / 0 / 0 | 98 | Produkt, Marke, Verkäufer und Betreiber getrennt belegen. Ein Beleg zeigte eine fremde Marke. |
 
+## Firmensuche: welche zuerst
+
+- **Deutschland, Österreich, Schweiz:** `quote_company_search`, wenn es in deiner Werkzeugliste steht. Dieselbe Suche wie in der App, ein fester Preis je Suche. Preis nennen, nach dem Ja `start_company_search` mit den `start_arguments` aus dem Angebot. Firmen holen mit `quote_company_search_import`, dann `import_company_search_results`.
+- **Andere Länder, oder wenn das Werkzeug fehlt:** `find_companies`. Mit einem Satz stehen Land, Größe und Leistung darin.
+- **Besondere Wünsche,** die keine von beiden erfüllt: eine einzelne Quelle des Datenkatalogs.
+
 ## Shop-System: Onlineshops nach Sortiment und System finden
 
 **Zuerst die Firmensuche mit Filtern und ohne Satz.** Welche von beiden gilt, steht in Schritt 2 des Skills. `quote_company_search` nimmt dieselben Filter und nennt den Preis. `find_companies` ist kostenlos und legt keinen Lead an. Beispiel: `find_companies(industries=["Furniture"], technologies=["shopware"], countries=["DE"], headcounts=["1-10", "11-50", "51-200"])`.
