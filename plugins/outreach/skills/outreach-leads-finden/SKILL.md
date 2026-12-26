@@ -44,7 +44,7 @@ Fragen, was fehlt, und nichts erfinden:
 - **Gebiet:** Bundesland (in der Schweiz Kanton), Stadt oder Postleitzahl in Deutschland, Österreich oder der Schweiz, bei Stadt und PLZ auf Wunsch mit Umkreis (2 bis 50 km, ab MCP 4.39.0 bis 100 km). Das Land gehört dazu: Viele Ortsnamen gibt es in mehreren Ländern. Bis zu 50 Gebiete je Suche. Ein großer Umkreis schneidet sehr viele Postleitzahlen an (100 km um eine Großstadt rund 900), und jede wird ganz durchsucht: Angebot und Reservierung wachsen entsprechend. Dort immer ein Budget vorschlagen.
 - **Budget:** Wie viele Credits höchstens? Für die erste Suche ein kleines Budget vorschlagen. Ohne Budget werden die ganzen Gebiete durchsucht.
 - **Mehrere Gewerke?** Mehrere Gewerke teilen sich ein Budget, und es wird nicht gleich verteilt: Eines kann fast leer ausgehen. Das vor dem Preis sagen. Soll jedes Gewerk in der Liste stehen, je Gewerk eine eigene Suche mit eigenem Budget anbieten. Je Workspace läuft nur eine Suche zur Zeit, sie laufen also nacheinander. Verschiedene Namen desselben Gewerks gehören zusammen in eine Suche.
-- **Nur auf Wunsch:** Rezensionstexte je Betrieb (`reviews_per_place`, kosten extra und landen am Lead), Sterne (`min_rating`, ab MCP 4.91.0 `max_rating`), Zahl der Bewertungen (`min_reviews`, ab MCP 4.91.0 `max_reviews`), Ketten weglassen (`exclude_chains`). Sterne und Zahl sortieren vor dem Berechnen aus: Was nicht passt, kostet nichts (vor MCP 4.91.0 kostete es). Ketten werden erst danach aussortiert und trotzdem bezahlt. „Sterne oder Anzahl“ geht nicht in einer Suche, dafür zwei anbieten. Ab MCP 4.76.0 außerdem nur Betriebe ohne eigene Website (`only_without_website`, Abschnitt „Betriebe ohne eigene Website“).
+- **Nur auf Wunsch:** Rezensionstexte je Betrieb (`reviews_per_place`, kosten extra und landen am Lead), Sterne (`min_rating`, ab MCP 4.91.0 `max_rating`), Zahl der Bewertungen (`min_reviews`, ab MCP 4.91.0 `max_reviews`), vor MCP 4.223.0 auch Ketten weglassen (`exclude_chains`). Sterne und Zahl sortieren vor dem Berechnen aus: Was nicht passt, kostet nichts (vor MCP 4.91.0 kostete es). Ketten werden vor 4.223.0 erst danach aussortiert und trotzdem bezahlt. **Ab 4.223.0** lässt die Suche keine Kette weg und `exclude_chains` wirkt nicht mehr: Mögliche Ketten tragen am Lead die Felder „Kette“ und „Standorte (mindestens)“. Will jemand keine Ketten, gehört das in die Kriterien der Kampagne (`disqualifiers`). „Sterne oder Anzahl“ geht nicht in einer Suche, dafür zwei anbieten. Ab MCP 4.76.0 außerdem nur Betriebe ohne eigene Website (`only_without_website`, Abschnitt „Betriebe ohne eigene Website“).
 
 ### 2. Branche und Gebiet aus dem Katalog holen
 
@@ -56,7 +56,7 @@ Eine Suche nimmt nur Schlüssel aus dem Katalog, keinen Freitext.
 
 ### 3. Angebot holen
 
-`quote_prospect_search(category_keys, areas=[{area_key, radius_km?}], budget_credits?, …)`. Der Aufruf startet nichts und bucht nichts. Was der Nutzer nicht will, bleibt im Angebot weg: ohne Filter und ohne Rezensionen die Parameter `min_rating`, `min_reviews`, `exclude_chains` und `reviews_per_place` nicht setzen. Das gilt nur für diesen Aufruf. Die `start_arguments` der Antwort tragen die Standardwerte trotzdem (`reviews_per_place` 0, `exclude_chains` false, `rescan_covered` false) und gehen unverändert in den Start; `rescan_covered: false` mitzusenden ist richtig, verboten ist nur `true` ohne ausdrücklichen Wunsch.
+`quote_prospect_search(category_keys, areas=[{area_key, radius_km?}], budget_credits?, …)`. Der Aufruf startet nichts und bucht nichts. Was der Nutzer nicht will, bleibt im Angebot weg: ohne Filter und ohne Rezensionen die Parameter `min_rating`, `min_reviews`, `exclude_chains` und `reviews_per_place` nicht setzen. Das gilt nur für diesen Aufruf. Die `start_arguments` der Antwort tragen die Standardwerte trotzdem (`reviews_per_place` 0, `rescan_covered` false, vor 4.223.0 `exclude_chains` false) und gehen unverändert in den Start; `rescan_covered: false` mitzusenden ist richtig, verboten ist nur `true` ohne ausdrücklichen Wunsch.
 
 Dem Nutzer zeigen:
 
@@ -72,7 +72,7 @@ Dem Nutzer zeigen:
 - Mit Budget endet die Spanne am Budget. Was die ganzen Gebiete hergeben würden, steht daneben in `estimate.range.area_low` und `area_high`; `offer` nennt diese Schätzung dann mit. Sie als das weitergeben, was sie ist: die Schätzung für die ganzen Gebiete, nicht das, was diese Suche bringt.
 - **`estimate.range.or_more: true`** (ein Budget kann die Suche begrenzen und Rezensionstexte sind bestellt): `high` und `limits.max_entries` sind dann die vorsichtige Zahl, gerechnet mit Rezensionen für jeden Betrieb. Betriebe ganz ohne Rezensionen kosten weniger, dann werden es mehr Einträge, nie mehr Credits. Diese Zahl **nie „höchstens“, „maximal“ oder „Maximum“ nennen**, sondern: „etwa X bis Y Betriebe oder mehr, abgebucht werden höchstens Z Credits“. Sind `low` und `high` gleich (das Budget reicht nur bis zum unteren Ende der Schätzung für die Gebiete): „Y Betriebe oder mehr, wenn das Gebiet sie hergibt“. Eine Obergrenze gibt es dann nur für die Credits.
 - Eine Höchstzahl an Betrieben nur nennen, wenn `or_more` false ist und `offer` selbst „up to N entries“ sagt. Das ist der Fall, wenn das Budget höchstens bis `estimate.range.area_low` reicht; `low` und `high` sind dann gleich. Dann: „bis zu N Betriebe, je nachdem, wie viele die Suche findet“.
-- Ist `estimate.range.new_lead_share` gesetzt (Ketten sind ausgeschlossen oder es gibt schon Leads), nennt `offer` den Anteil der Einträge, der erfahrungsgemäß neue Leads wird. Diesen Satz mitgeben. Ist das Feld `null`, keinen Anteil nennen.
+- Ist `estimate.range.new_lead_share` gesetzt (es gibt schon Leads, vor 4.223.0 auch bei ausgeschlossenen Ketten), nennt `offer` den Anteil der Einträge, der erfahrungsgemäß neue Leads wird. Diesen Satz mitgeben. Ist das Feld `null`, keinen Anteil nennen.
 - Bei `estimate.rough: true` dazusagen, dass die Spanne eine grobe Schätzung ist.
 - Auf älteren Servern fehlt `estimate.range`. Dann die Zahl aus `offer` als „ungefähr“ nennen und dazusagen, dass das Ergebnis deutlich darunter oder darüber liegen kann.
 
@@ -87,7 +87,7 @@ Vor der Frage nach der Zustimmung prüfen:
 | Hinweis `areas_covered`, `postal_codes_covered` | Ein Teil ist schon durchsucht und wird übersprungen | dem Nutzer sagen, der Rest wird gesucht |
 | Hinweis `cap_limits_result` | Das Budget reicht nicht für die ganzen Gebiete (ab MCP 4.41.0 kommt der Hinweis erst, wenn das Budget unter `estimate.range.area_low` liegt, dem unteren Ende der Schätzung für die ganzen Gebiete) | sagen, dass danach weitergesucht werden kann |
 | Hinweis `budget_below_entry_price` | Das Budget bezahlt keinen einzigen Eintrag | Budget erhöhen oder Rezensionen weglassen und neu kalkulieren |
-| Hinweis `filters_reduce_leads` | Filter verringern die Leads. Ab MCP 4.91.0 kosten nur weggelassene Ketten trotzdem | dem Nutzer sagen |
+| Hinweis `filters_reduce_leads` | Filter verringern die Leads. Von MCP 4.91.0 bis vor 4.223.0 kosten nur weggelassene Ketten trotzdem | dem Nutzer sagen |
 | Hinweis `estimate_from_start_values` | Die Schätzung stammt aus Ausgangswerten der Branche, nicht aus gemessenen Suchen | sagen, dass die Zahl nur ein Richtwert ist; der Höchstbetrag hält |
 | `estimate.rough: true` | Für die Branche gibt es keine belastbare Schätzung | sagen, dass die Zahl deutlich abweichen kann; ein Budget empfehlen |
 | Hinweis `without_website_needs_address_search` | Die Suche bringt Betriebe ohne eigene Website; sie kommen ohne E-Mail-Adresse | sagen, dass diese Leads erst nach der Adresssuche im Server-Lauf anschreibbar sind (Abschnitt „Betriebe ohne eigene Website“) |
@@ -171,7 +171,7 @@ Weitergesucht wird mit den Rezensionen und Filtern des Laufs, der die Gebiete of
 
 **Weitere Gebiete** in dieselbe Liste: `quote_prospect_search` mit nur den neuen Gebieten, nach Zustimmung `start_prospect_search` mit den `start_arguments`, einer neuen `request_id` und `search_id` der bestehenden Suche (dann ohne `list_id` und `list_name`).
 
-- Ab MCP 4.39.0 darf der neue Lauf eigene Rezensionen und Filter haben (`reviews_per_place`, `min_rating`, `min_reviews`, `exclude_chains`), etwa im Umland ohne Rezensionstexte. Den Nutzer fragen, statt die Einstellungen des ersten Laufs stillschweigend zu übernehmen. Im Status nennt `options` dann die Einstellungen des letzten Laufs, jeder Eintrag in `runs[]` seine eigenen.
+- Ab MCP 4.39.0 darf der neue Lauf eigene Rezensionen und Filter haben (`reviews_per_place`, `min_rating`, `min_reviews`, vor 4.223.0 `exclude_chains`), etwa im Umland ohne Rezensionstexte. Den Nutzer fragen, statt die Einstellungen des ersten Laufs stillschweigend zu übernehmen. Im Status nennt `options` dann die Einstellungen des letzten Laufs, jeder Eintrag in `runs[]` seine eigenen.
 - Vor MCP 4.39.0 müssen Rezensionen und Filter dieselben sein wie bei der Suche, sonst lehnt der Start mit `search_settings_differ` ab.
 
 ### 9. Abbrechen

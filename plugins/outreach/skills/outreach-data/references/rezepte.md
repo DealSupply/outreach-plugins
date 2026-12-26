@@ -11,7 +11,7 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 | Elektroinstallateure, Region | Kartensuche („Leads finden“) | 50 | 34 belegt, 13 unklar | 6 / 1 / 0 / 1 | 23 | Gewerk auf der Leistungsseite prüfen, nicht aus „Haustechnik“ ableiten. |
 | Kfz-Gutachter, Stadt | Kartensuche („Leads finden“) mit verwandten Branchen | 28 | 22 | 5 / 1 / 2 / 0 | 25 | Es gibt keine eigene Branche. Fehlen Betriebe, mit der Google-Suche des Katalogs („Kfz-Gutachter“ plus Ort) ergänzen. |
 | Inhabergeführte Hotels, 20 bis 100 Zimmer | Kartensuche („Leads finden“) | 40 | 37, Zimmerzahl nicht belegbar | 3 / 1 / 3 / 1 | 22 | Schwach. Zuerst den Weg „Hotels“ weiter unten proben. |
-| Fitnessstudios ohne Ketten, Stadt | Kartensuche („Leads finden“) | 31 | 23 | 5 / 1 / 1 / 1 | 28 | Franchise und mehrere Standorte trotz Kettenfilter abgleichen. |
+| Fitnessstudios ohne Ketten, Stadt | Kartensuche („Leads finden“) | 31 | 23 | 5 / 1 / 1 / 1 | 28 | Franchise und mehrere Standorte selbst abgleichen, die Suche erkennt nicht alle. |
 | Kosmetikstudios, Stadt | Kartensuche („Leads finden“) | 35 | 26 | 8 / 0 / 0 / 0 | 24 | Buchungsportal von eigener Website unterscheiden. |
 | Physio-Praxen ab fünf Mitarbeitern | Kartensuche („Leads finden“) | 31 | 24, Größe nicht belegbar | 5 / 1 / 1 / 1 | 25 | Teamseite prüfen. Bewertungen beweisen keine Teamgröße. |
 | Maschinenbauer, Bundesland, 50 bis 500 Mitarbeiter | Firmen nach Beschreibung („Leads finden“) | 38 | 13 von 33 im Größenband | 8 / 0 / 0 / 0 | 31 | Branche stimmt, aber die gekaufte Größe war in drei von vier prüfbaren Fällen zu klein. Vertriebsleitung eigens belegen. |
