@@ -248,7 +248,7 @@ class Skill(unittest.TestCase):
 
     def test_personensuche_nennt_kosten_vor_dem_zaehlen(self):
         self.assertIn('auch `quote_people_import`', skill('outreach-data'))
-        for feld in ('get_people_search', 'search_cost.per_call', 'max_per_search', 'account.free_slots'):
+        for feld in ('get_people_search', 'search_cost.max_per_search', 'account.free_slots'):
             self.assertIn(feld, skill('outreach-data'))
         for name in ('outreach', 'outreach-personensuche'):
             self.assertIn('vor der kostenpflichtigen Zählung', skill(name))

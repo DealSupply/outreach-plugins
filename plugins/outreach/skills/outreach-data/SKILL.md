@@ -80,7 +80,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, auch der Nachbarort, wenn kein Umkreis gilt. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
 - **Nie mit Unpassenden auffüllen.** Weitersuchen oder weniger liefern.
 - **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma in der Liste, auch wenn genug andere passen. Der Wert heißt „unbekannt“.
-- `find_companies` und das Angebot der Kartensuche sind kostenlos. Neue ähnliche Firmen kosten je Suche, eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.per_call` und `max_per_search` aus `get_people_search` nennen, Ja abwarten.
+- `find_companies` und das Angebot der Kartensuche sind kostenlos. Neue ähnliche Firmen kosten je Suche, eine Personensuche kann schon beim Zählen kosten, auch `quote_people_import`: vorher `search_cost.max_per_search` aus `get_people_search` nennen, Ja abwarten.
 - Passt weniger als die Hälfte: Weg ändern. Ab drei Wegen: `scripts/vergleich.py`.
 
 ## Schritt 4: Kosten nennen und Ja abwarten

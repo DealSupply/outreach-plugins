@@ -42,6 +42,13 @@ class LiveFunde(unittest.TestCase):
         self.assertIn(regel, skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0])
         self.assertIn(regel, ref('listenqualitaet.md'))
 
+    def test_personensuche_stimmt_mit_altem_und_neuem_server(self):
+        text = skill('outreach-personensuche')
+        for wort in ('Fehlt `loosened`', 'Schließ daraus nichts', '`has_more: true`', '„mehr als 1.000“', 'Steht `per_call` dabei (ältere Server)'):
+            self.assertIn(wort, text)
+        self.assertNotIn('`loosened` zuerst lesen', text)
+        self.assertNotIn('`count` (alle Treffer)', text)
+
 
 if __name__ == '__main__':
     unittest.main()
