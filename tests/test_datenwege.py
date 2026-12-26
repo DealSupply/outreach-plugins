@@ -465,6 +465,12 @@ class FindenHoltNurDaten(unittest.TestCase):
             self.assertNotRegex(datei.read_text(encoding='utf-8'),
                                 r'(?i)an der Website entscheiden|jede Firma auf ihrer Website|findet und prüft die Firmen', str(datei))
 
+    def test_gesperrte_nummern_gelten_im_ganzen_workspace(self):
+        zeile = next(z for z in ref('grenzen.md').splitlines() if z.startswith('| Datei, auch zum Telefonieren'))
+        for teil in ('ohne `list_id`', '`do_not_contact`', 'irgendeine Nummer gleich', 'gib keine Datei zum Telefonieren heraus'):
+            self.assertIn(teil, zeile)
+        self.assertIn('gesperrte Nummern des ganzen Workspace', skill('outreach-export'))
+
     def test_nennt_keine_felder_die_der_server_nicht_kennt(self):
         for name in ('datenkatalog.md', 'tabellen.md'):
             text = ref(name)

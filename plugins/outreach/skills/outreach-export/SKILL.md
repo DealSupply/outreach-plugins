@@ -81,7 +81,8 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
 - Ab MCP 4.46.0 trägt die Datei zur Telefonnummer ihre internationale Form und die Art der Leitung: Spalten
   `phone_number_e164` und `phone_type` (`mobile`, `landline`, `service`, `unchecked` = nicht geprüft), dazu
   `profile_phone_types` zu den Nummern aus `profile_phones`. Für das Nachtelefonieren hilft das beim Sortieren;
-  gesucht wird dabei keine Nummer.
+  gesucht wird dabei keine Nummer. Vorher gesperrte Nummern des ganzen Workspace abgleichen, wie in der Zeile „Datei, auch zum
+  Telefonieren“ in `../outreach-data/references/grenzen.md`: Eine Nummer kann bei einem anderen Lead gesperrt sein.
 - Höchstens 25.000 Leads je Datei (`too_large`): Umfang eingrenzen oder in Auswahlen teilen.
 - Wie viele Leads in welchem Review-Reiter stehen (offen, freigegeben, exportiert, abgelehnt), nennt ab MCP 4.32.0
   `list_lead_views(place="review", campaign_id, with_counts=true)` in einem Aufruf; `dry_run` bleibt die Zahl, die

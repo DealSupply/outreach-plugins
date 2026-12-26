@@ -71,7 +71,7 @@ Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit die
 | Ansprechpartner | Personensuche mit den Domains der Firmen (`outreach-personensuche`), oder die Recherche der Kampagne |
 | E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
 | Unpassende Firma herausnehmen | Geht hier nicht. Im Bericht mit Grund nennen, nie dafür `delete_leads` nehmen |
-| Datei, auch zum Telefonieren | `export_leads` mit `list_id`. Zum Telefonieren ruf es ein zweites Mal ab, ohne `list_id` und mit `contact_status` `do_not_contact`: So siehst du auch Gesperrte aus anderen Listen. Nimm diese Leads heraus und jeden anderen mit derselben Nummer. 040 1234567 und +49 40 1234567 sind dieselbe |
+| Datei, auch zum Telefonieren | `export_leads` mit `list_id`. Zum Telefonieren ruf es ein zweites Mal ab, im selben Workspace, ohne `list_id` und mit `contact_status` `do_not_contact`, alle Seiten: So siehst du auch Gesperrte aus anderen Listen. Nimm diese Leads heraus und jeden anderen, bei dem irgendeine Nummer gleich ist, auch die von Ansprechpartnern. 040 1234567 und +49 40 1234567 sind dieselbe. Geht dieser Abgleich nicht, gib keine Datei zum Telefonieren heraus und sag warum |
 
 Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst. Mit Datenkatalog geht mehr: nächster Abschnitt.
 
