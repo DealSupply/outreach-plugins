@@ -29,7 +29,7 @@ DealSupply sucht zu guten Leads Firmen, die ihnen ähneln, in Deutschland, Öste
 
 **Kein kostenpflichtiger Aufruf ohne Zustimmung des Nutzers zu genau diesem Angebot.** Kostenpflichtig sind eine neue Suche mit `find_similar_companies` und `import_similar_companies`. Alles andere in diesem Skill kostet nichts.
 
-**Preis zuerst:** `find_similar_companies` immer erst ohne `max_credits` aufrufen. Antwortet es mit `confirm_price`, wurde nichts gesucht: Preis nennen, auch dass er ohne Treffer gilt, Ja abwarten, dann mit `max_credits` in dieser Höhe wiederholen. Den Wert nie von dir aus setzen.
+**Preis zuerst:** `find_similar_companies` immer erst ohne `max_credits` aufrufen. Antwortet es mit `confirm_price`, wurde nichts gesucht: Preis nennen, auch dass er ohne Treffer gilt, Ja abwarten, dann mit denselben Beispielen und demselben `workspace` wiederholen, dazu `max_credits` in dieser Höhe und, wenn `confirm_price` ihn nennt (ab MCP 4.247.0), der `quote_hash` von dort. Fehlt er, kommt nur der Preis noch einmal. Beide Werte nie von dir aus setzen. Das Ja gilt nur für diese Beispiele in diesem Workspace.
 
 **Führt `outreach-data` durch den Auftrag,** gilt das Ja von dort auch hier, für genau einen Start: den genannten Zweck, die genannten Leads und bis zum genannten Höchstbetrag.
 
@@ -186,7 +186,7 @@ Der Server antwortet mit `<code>: <Meldung>`.
 | `invalid_domain` | Ein Beispiel ist keine Firmen-Website (die Meldung nennt den Wert) | den Nutzer nach der Website der Firma fragen |
 | `examples_not_stored` | Zu diesen Beispielen hält der Workspace keinen Satz | erst `find_similar_companies` mit denselben Beispielen; lehnt auch das ab, aufhören und nicht auf anderem Weg nachholen |
 | `order_required` | Der Server liest für dieses Konto nur noch Sätze, die schon bestellt sind, und startet über MCP keinen neuen Abruf (die Beschreibung von `find_similar_companies` sagt dann „Never starts a new search“) | aufhören. Dem Nutzer sagen, dass er die Beispiele in der App unter Kampagne → Leads mit „Ähnliche Leads finden“ auswählt und dort den Preis bestätigt; danach liest `find_similar_companies` den Satz. Nicht wiederholen, nicht von Hand importieren und kein anderes Werkzeug nehmen, um die Bestätigung zu umgehen |
-| `quote_changed` | Das Angebot gilt nicht mehr | siehe Schritt 5 |
+| `quote_changed` | Bei der Übernahme: Das Angebot gilt nicht mehr. Bei `find_similar_companies` (ab MCP 4.247.0): Der `quote_hash` gehört zu einem anderen Workspace oder zu anderen Beispielen, gesucht und berechnet wurde nichts | Übernahme: siehe Schritt 5. Suche: War es die Wiederholung eines Aufrufs, dessen Antwort verloren ging, genau dieselben Angaben samt `workspace` nehmen, eine schon bezahlte Suche kommt dann kostenlos. Sonst ohne `max_credits` und `quote_hash` neu fragen und das Ja für diesen Preis abwarten |
 | `nothing_to_import` | Alle Firmen sind schon Lead oder gesperrt | andere Quelle |
 | `request_id_conflict` | Die `request_id` gehört zu einer anderen Übernahme (die Meldung nennt deren `import_id`) | neue UUID nehmen |
 | `limit_reached` | Lead-Limit, Kampagnen-Limit oder kein aktives Abo (die Meldung sagt, welches) | Lead-Limit: Plan erweitern oder neues Angebot mit `fit_to_free_slots=true` (hilft nicht bei 0 freien Plätzen). Kampagnen-Limit: statt einer neuen Kampagne eine bestehende als Ziel nehmen, also `target_campaign_id` (nicht `campaign_id`, das ist die Quelle), oder eine Liste. Kein Abo: Plan wählen lassen |

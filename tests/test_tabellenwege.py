@@ -89,7 +89,9 @@ class Vertrag(unittest.TestCase):
     def test_suche_nach_aehnlichen_firmen_nennt_zuerst_den_preis(self):
         text = skill('outreach-aehnliche-firmen')
         self.assertIn('max_credits', WERKZEUGE['find_similar_companies']['eingaben'])
-        for wort in ('eine neue Suche kostet, auch ohne Treffer', '`confirm_price`', 'immer erst ohne `max_credits`'):
+        self.assertIn('quote_hash', WERKZEUGE['find_similar_companies']['eingaben'])
+        for wort in ('eine neue Suche kostet, auch ohne Treffer', '`confirm_price`', 'immer erst ohne `max_credits`',
+                     'der `quote_hash` von dort', 'Das Ja gilt nur für diese Beispiele in diesem Workspace'):
             self.assertIn(wort, text)
 
     def test_vertragsdatei_nennt_nichts_internes(self):

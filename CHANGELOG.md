@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: DS-1270 (Ähnliche Firmen: ein Ja gilt nur im selben Workspace)
+
+- **outreach:** `outreach-aehnliche-firmen` schickt nach dem Ja zum Preis auch den `quote_hash` aus `confirm_price` mit und behandelt `quote_changed` bei der Suche. Zusammen mit dem Server ab MCP 4.247.0 veröffentlichen. Ältere Server nennen keinen `quote_hash`, dort bleibt es beim bisherigen Ablauf.
+
 ## In Vorbereitung: DS-1262 (Firmen aus der Vorschau holen)
 
 - **outreach:** Ab MCP 4.246.0 sieht `outreach-data` Firmen in Deutschland, Österreich und der Schweiz erst kostenlos an und holt sie nach einem Ja im Chat. Berechnet wird nur, was ankommt. Erst veröffentlichen, wenn der Server mit 4.246.0 läuft.

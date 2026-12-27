@@ -67,7 +67,7 @@
    "pflicht": []
   },
   "find_similar_companies": {
-   "eingaben": ["example_domains", "max_credits", "workspace"],
+   "eingaben": ["example_domains", "max_credits", "quote_hash", "workspace"],
    "pflicht": ["example_domains"]
   },
   "get_credit_balance": {
