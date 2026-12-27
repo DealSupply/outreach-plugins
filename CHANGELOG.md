@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: DS-1094 (eigene Spalte mit dem Namen einer festen)
+
+- **outreach:** Heißt ein neues Attribut wie eine feste Spalte der Leads-Tabelle, legt der Server es daneben an, etwa als „Instagram (eigene Spalte)“. Schlüssel und Platzhalter immer aus der Antwort nehmen. Erst veröffentlichen, wenn der Server es kann; ältere Server verhalten sich wie bisher, der Hinweis schadet dort nicht. Versionen beim Veröffentlichen anheben.
+
 ## 2026-12-20 · outreach 0.22.1, fulfillment 0.2.2 · DS-557 (freiwillige Vorlagen nach dem Kampagnenabschluss)
 
 - Einen persönlichen Skill für die Leistung erst einmalig anbieten, wenn die Kampagne in DealSupply vollständig eingerichtet, geprüft und bereit zur Freigabe ist. Ein lokaler Plan genügt nicht. Die Freigabe selbst und der Versand müssen noch nicht erfolgt sein.

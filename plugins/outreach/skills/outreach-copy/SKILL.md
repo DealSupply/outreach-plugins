@@ -468,7 +468,9 @@ Aufgelöst werden nur diese Platzhalter (abschließende Liste für Betreff und B
 - `{{ai.hallo}}`, `{{ai.intro}}`, `{{ai.<name>}}` (die Variablen der Kampagne)
 - `{{lead.company}}`, `{{lead.website}}`, `{{lead.city}}` (der Server löst zusätzlich
   `lead.email` und `lead.phoneNumber` auf; in Copy nicht verwenden)
-- `{{custom.<schlüssel>}}` (Custom-Attribute aus dem Import; leer, wenn der Lead keinen Wert hat)
+- `{{custom.<schlüssel>}}` (Custom-Attribute aus dem Import; leer, wenn der Lead keinen Wert hat). Den
+  Schlüssel aus der Antwort des Servers nehmen, nicht aus dem Namen ableiten: Ein Attribut namens
+  „Instagram“ heißt dort `instagram-eigene-spalte`, weil `instagram` die feste Spalte ist
 - `{{accountSignature}}` nur im Body, in jeder Mail direkt unter der Grußformel
 
 Alles andere (`{{firstName}}`, `{{companyName}}`, `{{sender.*}}`, If-Blöcke, Default-Syntax)
