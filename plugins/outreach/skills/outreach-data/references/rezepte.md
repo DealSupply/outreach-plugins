@@ -23,7 +23,7 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 | IT-Dienstleister, Bundesland, 20 bis 200 Mitarbeiter | Firmen nach Beschreibung („Leads finden“) | 25 | 23, Größe bei 9 sicher | 8 / 0 / 0 / 0 | 18 | Mit Leistungswörtern suchen. Ort stimmte achtmal, Größe blieb offen. |
 | Selbstständige Business-Coaches, Region | Personensuche („Leads finden“) | 25 | 22 | 4 / 3 / 0 / 1 | 21 | Selbstständigkeit über den eigenen Auftritt prüfen. Ein Terminlink ist keine Firmenwebsite. |
 | Onlineshops einer Nische mit eigener Marke | Google-Suche des Katalogs | 25 | 19 | 5 / 1 / 0 / 2 | 14 | Kurze Produkt- und Zertifikatsbegriffe, dann eigene Marke und Warenkorb prüfen. |
-| Inhabergeführte Fahrradläden, zwei Städte | Kartensuche mit freiem Begriff (im Katalog nicht mehr offen, heute Kartensuche von „Leads finden“) | 51 | 38 | 2 / 3 / 3 / 0 | 14 | Pro Stadt suchen, Filialen zusammenführen, Betreiber prüfen. Ketten und Dubletten drückten die Quote. |
+| Inhabergeführte Fahrradläden, zwei Städte | Kartensuche mit freiem Begriff (heute zuerst „Leads finden“) | 51 | 38 | 2 / 3 / 3 / 0 | 14 | Pro Stadt suchen, Filialen zusammenführen, Betreiber prüfen. Ketten und Dubletten drückten die Quote. |
 | Veranstalter, Stadt | Kartensuche („Leads finden“) und Firmen nach Beschreibung | 37 | 28 | 3 / 1 / 1 / 3 | 19 | Veranstalter von Veranstaltungsort unterscheiden. Drei Websites waren nicht erreichbar. |
 | Ernährungs-Coaches mit Instagram, Followerband | Instagram-Suche des Katalogs | 8 | rund ein Viertel der geprüften Profile | 7 / 1 / 0 / 0 | 100 | Bio-Link zur Website verfolgen. Followerband war unabhängig nicht prüfbar. |
 | Firmen, die zu einem Thema bei Meta werben | Werbebibliothek über den Katalog | 30 | knapp die Hälfte | 5 / 0 / 2 / 1 | 26 | Werber statt Anzeigen zählen. Zielseite abgleichen, Portale ausschließen. Laufzeit nicht überall belegbar. |
@@ -36,7 +36,7 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 
 ## Firmensuche: welche zuerst
 
-- **Deutschland, Österreich, Schweiz:** `quote_company_search`, wenn es in deiner Werkzeugliste steht. Dieselbe Suche wie in der App, ein fester Preis je Suche. Preis nennen, nach dem Ja `start_company_search` mit den `start_arguments` aus dem Angebot. Firmen holen mit `quote_company_search_import`, dann `import_company_search_results`.
+- **Deutschland, Österreich, Schweiz:** `quote_company_search`, wenn es in deiner Werkzeugliste steht. Dieselbe Suche wie in der App, ein fester Preis je Suche. Preis nennen, nach dem Ja `start_company_search` mit den `start_arguments` aus dem Angebot. Firmen holen mit `quote_company_search_import`, dann `import_company_search_results`. **Nennt das Angebot 0 Credits, deckt das Ja zur Suche die Übernahme, bis zur bestellten Menge:** nicht noch einmal fragen. Findet die Suche mehr, kommen nur die bestellten in die Liste. Weitere Firmen und alles Kostenpflichtige brauchen ein eigenes Ja.
 - **Andere Länder, oder wenn das Werkzeug fehlt:** `find_companies`. Mit einem Satz stehen Land, Größe und Leistung darin.
 - **Besondere Wünsche,** die keine von beiden erfüllt: eine einzelne Quelle des Datenkatalogs.
 

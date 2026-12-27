@@ -96,7 +96,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 {"tool": "write_table_cells", "arguments": {"table": "list:12", "cells": [{"lead_id": 259, "column": "Zimmer", "value": 42, "source": "https://hotel.example/ueber-uns"}]}}
 ```
 
-- Nenne je Wert in `source` seine Seite. Ohne Seite bleibt die Zelle leer. Falsches leerst du mit `null`.
+- Nenne je Wert in `source` seine Seite. Gelesenes ohne Seite bleibt leer. Falsches leerst du mit `null`.
 - **Gesuchtes gleich eintragen:** „Eintragen und zeigen“ in `listenqualitaet.md`.
 
 ## Was dem Nutzer gehört
@@ -105,7 +105,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - **`paused_by_person`:** Der Nutzer hat dich angehalten. Hör auf, sag es und such keinen anderen Weg.
 - **Eigene Fehler:** `undo_table_change` mit der `change_id`. Credits und versendete Mails kommen nicht zurück.
 - **Aus der Liste nehmen:** `remove_table_rows`. Der Lead bleibt, zurück mit `undo_table_change`. `delete_leads` ist kein Ersatz. Hat der Nutzer dort selbst etwas eingetragen, vorher fragen. **Umbenennen:** `edit_table` mit `name`.
-- **Eine Spalte löschst du nur nach einem Ja des Nutzers zu genau ihr.** Ohne `confirm` aufrufen, sagen, dass sie in allen Tabellen verschwindet und wie viele Werte sie hat, warten. Dann `{"delete": {"column": "Notiz alt", "confirm": true}}`. `use_as` ebenso.
+- **`delete` und `use_as` nur nach ausdrücklichem Ja zu genau dieser Spalte,** auch bei eigenen: erst ohne `confirm`, alle Folgen nennen, warten. „Räum auf“ genügt nie, sonst `hide`. Dann `{"delete": {"column": "Notiz alt", "confirm": true}}`.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes, eindeutig benennen.
 
 ## Export zum Telefonieren und andere Dateien

@@ -10,7 +10,7 @@ description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste i
 1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie, wer soll nicht darauf?
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle passt.
 3. **Probe mit fünf.** Kostet sie: Preis und Ja.
-4. **Preis nennen:** „Suche höchstens 2 Credits, Ansprechpartner 5, bis zu 3 Ersatzfirmen 1,5, zusammen 8,5“.
+4. **Preis nennen:** „Suche höchstens 2 Credits, Ansprechpartner 0,5 je Fund, höchstens 5, bis zu 3 Ersatzfirmen 1,5, zusammen 8,5“.
 5. **Ein Ja im Chat,** dann startet jeder Schritt einmal.
 6. **Ergänzen:** Telefon, Namen.
 7. **Übergeben:** Kampagne oder Datei, geprüft oder „nicht geprüft“.
@@ -59,7 +59,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
-| nur einige, die bestbewerteten, oder ein Angebot ist zu teuer | Festpreis: `quote_company_search`, wenn du es hast („Nur einige“ in `references/rezepte.md`) | Kartensuche mit kleinem Budget |
+| nur einige, bestbewertete, Angebot zu teuer | Festpreis: `quote_company_search`, falls da (`references/rezepte.md`) | Kartensuche mit kleinem Budget |
 | örtlich, alle Betriebe im Gebiet: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche |
 | Software, Agenturen, Industrie | Firmensuche | Katalog |
@@ -83,8 +83,8 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 - **Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle. Was nachweislich abweicht, passt nicht, ohne Umkreis auch der Nachbarort. Nie ein Lead: Geschlossene, Verzeichnisse, Portale, Marktplätze, Verbände, Großhändler, Filialen von Ketten, außer sie sind gesucht.
 - **Nie mit Unpassenden auffüllen.** Weitersuchen oder weniger liefern.
 - **Fehlt nur der Beleg,** etwa zur Größe, bleibt die Firma in der Liste, auch wenn genug andere passen. Der Wert heißt „unbekannt“.
-- `find_companies` und Angebote: kostenlos. Ähnliche Firmen kosten je neuer Suche, eine Personensuche oft schon beim Zählen, auch `quote_people_import`: vorher `search_cost.max_per_search` aus `get_people_search` nennen, Ja abwarten.
-- Passt weniger als die Hälfte: Weg ändern (`scripts/vergleich.py`).
+- `find_companies` und Angebote: kostenlos. Ähnliche Firmen kosten je neuer Suche, eine Personensuche schon beim Zählen, alt auch `quote_people_import`: zuerst `search_cost.max_per_search` aus `get_people_search` nennen, Ja abwarten.
+- Passt weniger als die Hälfte: Weg ändern. Ab drei Wegen: `scripts/vergleich.py`.
 
 ## Schritt 4: Kosten nennen und Ja abwarten
 
@@ -97,7 +97,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 - **Ein Ja deckt genau einen Start.** Hol zuerst jedes mögliche Angebot und nenn dazu, was erst später eines bekommt (Ansprechpartner, E-Mail samt Prüfung). **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** und Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Es zählt, solange du es hier noch siehst, höchstens 24 Stunden danach.
 - **Hält die Kartensuche an,** sofort Angebot holen und neu fragen, jedes Mal, auch ohne Fund: `outreach-leads-finden`, Schritt 8. Namen und E-Mails erst danach, ihr Ja gilt für einen Start.
-- **Auch den Preis je Treffer oder Abruf nennen,** nicht nur den Höchstbetrag, und ob es ohne Treffer kostet.
+- **Vor jedem Kauf den Preis je Treffer oder Abruf nennen,** auch bei altem Ja, und ob es ohne Treffer kostet.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird.

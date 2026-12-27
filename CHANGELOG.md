@@ -79,7 +79,8 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 - Eine Spalte wird nur nach einem ausdrücklichen Ja des Nutzers zu genau dieser Spalte gelöscht, vorher mit den Folgen.
 - Vor jedem Kauf steht der Preis je Treffer oder je Abruf dabei, nicht nur der Höchstbetrag.
 - Die Liste zeigt die Spalten des Auftrags, zur passenden Reihenfolge gibt es einen Hinweis oder auf Wunsch eine gespeicherte Ansicht.
-- Berichtigt: Eine Kartensuche mit freiem Begriff gibt es im Katalog doch, meist teurer als „Leads finden“. Eine neue Suche nach ähnlichen Firmen kostet, auch ohne Treffer.
+- Ein Ja genügt für die Firmensuche zum Festpreis und die kostenlose Übernahme bis zur bestellten Menge. Weitere Firmen und alles Kostenpflichtige brauchen ein eigenes Ja (DS-1187).
+- Berichtigt: Eine Kartensuche mit freiem Begriff gibt es im Katalog doch, meist teurer als „Leads finden“. Eine neue Suche nach ähnlichen Firmen kostet, auch ohne Treffer. Das Übernahme-Angebot der Personensuche (`quote_people_import`) ist kostenlos.
 
 ## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
