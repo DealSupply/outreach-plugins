@@ -30,6 +30,10 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 | Softwarefirmen mit offener Vertriebsstelle | Stellensuche über den Katalog | 21 | gut die Hälfte der deutschen Firmen | 4 / 3 / 0 / 1 | 36 | Titelvarianten kombinieren. Vier Stellen auf Karriereseiten bestätigt. Keine Vermittler als Arbeitgeber zählen. |
 | Marken auf einem Marktplatz mit Firma dahinter | Produktsuche des Marktplatzes über den Katalog | 11 | rund ein Drittel der Marken | 6 / 2 / 0 / 0 | 98 | Produkt, Marke, Verkäufer und Betreiber getrennt belegen. Ein Beleg zeigte eine fremde Marke. |
 
+## Nur einige Firmen, die bestbewerteten, oder ein Angebot ist zu teuer
+
+**Will der Nutzer nur einen Teil** („15 Firmen“, „die bestbewerteten“, „erst mal reinschauen“) **oder ist ihm ein Angebot zu teuer:** zuerst `quote_company_search` anbieten, wenn es in deiner Werkzeugliste steht. Fester Preis je Suche, Google-Note und Zahl der Bewertungen kommen mit, wo Google sie nennt. Für die bestbewerteten alle Seiten des Ergebnisses lesen und nach der Note sortieren. Die Grenze in einem Satz dazusagen: Es sind die besten der gefundenen Firmen, nicht die besten im ganzen Gebiet. Die Kartensuche lohnt sich, wenn wirklich alle Betriebe im Gebiet gebraucht werden. Das gilt für jede Branche in Deutschland, Österreich und der Schweiz. Außerhalb davon, für Texte von Rezensionen und für Betriebe ohne oder mit veralteter Website gilt es nicht.
+
 ## Firmensuche: welche zuerst
 
 - **Deutschland, Österreich, Schweiz:** `quote_company_search`, wenn es in deiner Werkzeugliste steht. Dieselbe Suche wie in der App, ein fester Preis je Suche. Preis nennen, nach dem Ja `start_company_search` mit den `start_arguments` aus dem Angebot. Firmen holen mit `quote_company_search_import`, dann `import_company_search_results`.

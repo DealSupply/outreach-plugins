@@ -61,7 +61,7 @@ Das Angebot ist kostenlos, gilt 24 Stunden, je Suche eine Zeile.
 - Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Von Hand geleerte Zellen nur auf Wunsch (`lead_ids`, dann `options`).
 
-**Stand, Pause, Ende:** `control_table_fill` mit `fill_id`. Ohne `action` liest es nur. `pause` lässt sich fortsetzen, `end` ist endgültig. `on_their_way` kann in beiden Fällen noch kosten, nenne den Betrag vorher. Mit `outcome: "not_found"` bekommst du die Leads hinter einer Zahl.
+**Stand, Pause, Ende:** `control_table_fill` mit `fill_id`. Ohne `action` liest es nur. `pause` lässt sich fortsetzen, `end` ist endgültig. `on_their_way` kann in beiden Fällen noch kosten, nenne den Betrag vorher. `outcome: "not_found"` nennt die Leads dazu.
 
 **Ergebnis ehrlich zählen:** `written` steht in der Tabelle. `proposed` wartet auf die Entscheidung des Nutzers. `not_found`: gesucht, nichts gefunden, ruht meist 30 Tage. `unreachable`: Die Quelle war gestört, kostet nichts, gleich wiederholbar.
 
@@ -77,7 +77,7 @@ Das Angebot ist kostenlos, gilt 24 Stunden, je Suche eine Zeile.
 - Platzhalter: `{{lead.domain}}`, volle Adresse `{{lead.website}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.instagram_name}}` (Profilname), `{{lead.linkedin}}`, eigene Spalte `{{lead.attr.<Spalte>}}`.
 - `max_credits_per_lead` klein halten, ohne Ja höchstens 2.
 - **`path` nie raten,** sonst zahlt er für leere Zellen. Erst einen Lead mit `run_data_tool` abrufen (eigener Schritt im Plan) und den vollen Weg aus der Antwort nehmen, etwa `tasks.0.result.0.rank`. In der Tabelle kostet sie nicht noch einmal. Dann fünf testen.
-- Alle Zellen leer: nicht weiterkaufen, Antwort kostenlos nachlesen, Weg berichtigen.
+- Alles leer: nicht weiterkaufen, Antwort kostenlos nachlesen, Weg berichtigen.
 
 Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
@@ -87,34 +87,25 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 {"tool": "add_table_rows", "arguments": {"table": "list:12", "rows": [{"website": "duftgarten.example", "company": "Duftgarten", "city": "Hamburg", "source": "https://duftgarten.example/impressum"}]}}
 ```
 
-- Kostenlos, bis 200 Zeilen. Je Zeile Website, E-Mail oder Google-Place-ID, genau aus der Quelle.
+- Kostenlos, bis 200, je Zeile Website, E-Mail oder Google-Place-ID, genau aus der Quelle.
 - Treffer einer Websuche per Nummer: `hits: {"batch": "<stapel>", "pick": [1001, 3007]}`, dazu `values` mit dem Firmennamen.
-- Sag dem Nutzer, was gesperrt ist (`blocked`) und was er selbst herausgenommen hatte (`removed_by_person`).
+- Sag, was gesperrt ist (`blocked`) und was der Nutzer selbst herausgenommen hatte (`removed_by_person`).
 - Eine neue Spalte legt `edit_table` an: `changes: [{"add": {"name": "Zimmer", "format": "number"}}]`.
 
 ```json
 {"tool": "write_table_cells", "arguments": {"table": "list:12", "cells": [{"lead_id": 259, "column": "Zimmer", "value": 42, "source": "https://hotel.example/ueber-uns"}]}}
 ```
 
-- Nenne je Wert in `source` die Seite, auf der er steht. Ohne Seite bleibt die Zelle leer. Falsches leerst du mit `null`.
-- **Was du für eine Liste gesucht hast, steht danach in der Liste,** nicht nur im Gespräch. Das gilt vor allem für Bezahltes, etwa Follower oder Bewertungsnoten: in derselben Runde eintragen, ohne auf eine Nachfrage zu warten, und sagen, in welcher Spalte es steht. Wollte der Nutzer nur eine Auskunft, biete das Eintragen an.
-- **Vor „unbekannt“ die naheliegende Unterseite lesen:** bei offenen Stellen die Karriereseite, bei Rechtsform und Inhaber das Impressum, beim Gründungsjahr „Über uns“. Kostet das Lesen, gilt das Ja zum Preis. Danach „unbekannt“, nie „hat keine“.
-- **Ein Jahr ist nur dann das Gründungsjahr, wenn die Seite die Gründung der Firma nennt.** „Seit 2009 leitet Frau Muster die Praxis“ oder „20 Jahre Erfahrung“ nennt eine Person, keine Gründung: leer lassen.
-
-## Die Liste zeigt, worum es geht
-
-Bevor du den Link gibst, sieh die Tabelle so an wie der Nutzer (`get_table`):
-
-- **Die Spalten des Auftrags sind sichtbar.** Fehlt eine, blende sie ein: `edit_table` mit `changes: [{"show": "<Spalte aus get_table>"}]`, bei Bedarf mit `move` nach vorn. Das gilt für alle, die die Tabelle sehen. Fremde Spalten blendest du dafür nicht ungefragt aus.
-- **Die Reihenfolge passt zum Auftrag.** Bei „die 15 bestbewerteten“ stehen die besten oben. Deine Sortierung in `get_table` sieht der Nutzer nicht. Biete ihm eine gespeicherte Ansicht an (`save_lead_view` mit `sort_by` und `sort_direction`), oder sag ihm, nach welcher Spalte er sortieren soll.
+- Nenne je Wert in `source` seine Seite. Ohne Seite bleibt die Zelle leer. Falsches leerst du mit `null`.
+- **Gesuchtes gleich eintragen:** „Eintragen und zeigen“ in `listenqualitaet.md`.
 
 ## Was dem Nutzer gehört
 
 - **Von Hand Eingetragenes bleibt stehen,** deiner wartet als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche (`left`). **Werte aus seiner Datei,** von dir geladen, sind ungeschützt: nur nach Ja ersetzen.
 - **`paused_by_person`:** Der Nutzer hat dich angehalten. Hör auf, sag es und such keinen anderen Weg.
-- **Eigene Fehler** nimmst du mit `undo_table_change` und der `change_id` zurück. Credits und versendete Mails kommen nicht zurück.
-- **Aus der Liste nehmen:** `remove_table_rows`. Der Lead bleibt im Konto, zurück mit `undo_table_change`. `delete_leads` ist kein Ersatz. Hat der Nutzer dort selbst etwas eingetragen, vorher fragen. **Umbenennen:** `edit_table` mit `name`.
-- **Eine Spalte löschst du nur nach einem ausdrücklichen Ja des Nutzers zu genau dieser Spalte.** Erst ohne `confirm` aufrufen, dann sagen, dass sie in allen Tabellen verschwindet und wie viele Werte sie hat, und auf die Antwort warten. Nie beide Aufrufe in derselben Antwort, auch nicht bei einer Spalte, die du selbst angelegt hast. „Räum auf“ ist kein Ja. Stört sie nur, blende sie aus (`hide`). Nach dem Ja: `{"delete": {"column": "Notiz alt", "confirm": true}}`. Genauso, wenn eine Spalte als Telefon oder E-Mail übernommen wird (`use_as`).
+- **Eigene Fehler:** `undo_table_change` mit der `change_id`. Credits und versendete Mails kommen nicht zurück.
+- **Aus der Liste nehmen:** `remove_table_rows`. Der Lead bleibt, zurück mit `undo_table_change`. `delete_leads` ist kein Ersatz. Hat der Nutzer dort selbst etwas eingetragen, vorher fragen. **Umbenennen:** `edit_table` mit `name`.
+- **Eine Spalte löschst du nur nach einem Ja des Nutzers zu genau ihr.** Ohne `confirm` aufrufen, sagen, dass sie in allen Tabellen verschwindet und wie viele Werte sie hat, warten. Dann `{"delete": {"column": "Notiz alt", "confirm": true}}`. `use_as` ebenso.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes, eindeutig benennen.
 
 ## Export zum Telefonieren und andere Dateien
@@ -126,7 +117,7 @@ Bevor du den Link gibst, sieh die Tabelle so an wie der Nutzer (`get_table`):
 - **So heißen sie:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. „Anrufliste“ meint den ersten.
 - Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
 - `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
-- Er kommt als Excel mit führenden Nullen, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
+- Er kommt als Excel, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
 - Mailtexte: `outreach-export`.
 
 ## Weiter in die Kampagne
