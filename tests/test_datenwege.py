@@ -253,6 +253,15 @@ class Skill(unittest.TestCase):
         for name in ('outreach', 'outreach-personensuche'):
             self.assertIn('vor der kostenpflichtigen Zählung', skill(name))
 
+    def test_wer_die_firma_fuehrt_zaehlt_auch_ohne_titel(self):
+        # Vier von 15 Shops blieben ohne E-Mail, weil im Impressum nur „Vertreten durch“ stand.
+        self.assertIn('Wer die Firma führt, zählt auch ohne Titel', skill('outreach-data'))
+        self.assertIn('Fachrolle nicht gefunden:** sagen, keine andere Person dafür ausgeben', skill('outreach-data'))
+        regeln = ref('listenqualitaet.md')
+        self.assertIn('wer eine GmbH, UG oder GbR laut Impressum vertritt', regeln)
+        self.assertIn('Nicht gemeint sind Datenschutzbeauftragte, Prokura', regeln)
+        self.assertNotIn('Nur die ausdrücklich belegte Funktion nennen', regeln)
+
     def test_grenzen_nennen_einen_ausweg(self):
         text = ref('grenzen.md')
         for luecke in ('Shop-System', 'eBay', 'Etsy', 'Amazon', 'vollständig', 'Mitarbeiterzahl kleiner Betriebe', 'freiem Suchbegriff',

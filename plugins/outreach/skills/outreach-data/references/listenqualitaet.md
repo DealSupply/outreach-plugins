@@ -114,7 +114,8 @@ Handynummer oder Durchwahl der Person, in der eigenen Spalte „Direkte Nummer�
 - **Händlerseiten auf Marktplätzen** sind kein Website-Feld. Erst die eigene Website der Firma suchen.
 - **Firmenname:** Original bewahren. Rechtsform nur als eigenes Wort aus einer gesonderten Kurzfassung entfernen. Ein Suchtreffer-Titel ist kein Firmenname.
 - **Vornamen nie raten.** Leer lassen, wenn die Quelle ihn nicht eindeutig liefert. Ein Inhaber wird nur dann zu Vor- und Nachname, wenn er eindeutig aus zwei Wörtern besteht. „und“, „&“, Komma oder Rechtsform im Feld: leer lassen.
-- **Rolle belegen:** Inhaber, Geschäftsführung, Gesellschafter und redaktionell Verantwortliche sind nicht austauschbar. Nur die ausdrücklich belegte Funktion nennen.
+- **Wer die Firma führt:** Das kann auch ohne Berufsbezeichnung klar sein: wer eine GmbH, UG oder GbR laut Impressum vertritt, oder beim Einzelunternehmen der Name im Betreiberblock. Lies dafür das ganze Impressum. Nicht gemeint sind Datenschutzbeauftragte, Prokura, die Agentur der Website und wer nur für den Inhalt verantwortlich ist, wenn die Firma jemand anderen nennt. Schreib die Position so, wie sie dort steht, und such die E-Mail wie bei jeder anderen Person.
+- **Rolle belegen:** Inhaber, Geschäftsführung, Gesellschafter und redaktionell Verantwortliche sind nicht austauschbar. Keinen Titel dazuerfinden: Steht dort „Vertreten durch“, bleibt es dabei. Eine gesuchte Fachrolle, etwa Einkaufsleitung, muss ausdrücklich belegt sein.
 
 ## Was kein Lead ist
 

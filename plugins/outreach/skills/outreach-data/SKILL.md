@@ -19,8 +19,8 @@ Liste da: Schritt 6. Datei: `outreach-import`. **Unlesbare Umlaute nie raten:** 
 
 **Immer gilt:**
 
-- **Keine Quelle, keine Liste.** Findet keine Quelle diese Art Firma, sag das zuerst, biete einen Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
-- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau einen Start (Schritt 4). „Mach mal“ ohne Betrag ist keines.
+- **Keine Quelle, keine Liste.** Findet keine Quelle diese Art Firma, sag das zuerst, biete Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
+- **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau einen Start (Schritt 4), „Mach mal“ ohne Betrag keinen.
 - **Erst proben, dann die Menge.** Probe und Rest eines Angebots: ein Start bis zum genannten Betrag.
 - **Ungeprüft bleibt ungeprüft.** Keine Empfehlung, keine Auswahl „zum Anfangen“, keine Datei ohne „nicht geprüft“.
 - **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“, Lücken bleiben leer.
@@ -59,7 +59,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
-| nur einige, bestbewertete, Angebot zu teuer | Festpreis: `quote_company_search`, falls da (`references/rezepte.md`) | Kartensuche mit kleinem Budget |
+| nur einige, bestbewertete, Angebot zu teuer | Festpreis: `quote_company_search`, falls da | Kartensuche mit kleinem Budget |
 | örtlich, alle Betriebe im Gebiet: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche |
 | Software, Agenturen, Industrie | Firmensuche | Katalog |
@@ -67,10 +67,10 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 | Berater, Einzelpersonen | Personensuche (`outreach-personensuche`) | Google, Impressum |
 | wie gute Kunden | ähnliche Firmen (`outreach-aehnliche-firmen`) | Firmensuche |
 | mit Anlass: wirbt, stellt ein | Signal-Suche je Stadt (`outreach-leads-finden`) | Werbung und Stellen: `references/rezepte.md` |
-| Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` eine Quelle für diesen Marktplatz nennt. Sonst absagen und fragen | Händlername über Websuche und Impressum zur Firma |
+| Händler und Marken auf Marktplätzen | Produktsuche des Katalogs, nur wenn `search_data_tools` dafür eine Quelle nennt. Sonst absagen und fragen | Händlername, dann Websuche und Impressum |
 | Coaches, Creator | Profilsuche des Katalogs | Hashtags, dann Profil und Website |
 | Onlineshops nach Sortiment oder Shop-System | Firmensuche (`find_companies`) mit `industries`, `technologies`, `countries`, ohne Satz | Werbebibliothek, Google-Suche |
-| Aussteller, Verbandsmitglieder | Verzeichnis auslesen | mitgebrachte Datei |
+| Aussteller, Verbandsmitglieder | Verzeichnis auslesen | Datei |
 
 - `references/rezepte.md`, Lücken `references/grenzen.md`, Fehltreffer `references/suchbegriffe.md`.
 - **Heutiger Stand:** `get_data_catalog_guide`, mit `audience` der ganze Weg. Es gilt die App.
@@ -111,7 +111,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 |---|---|
 | Kartensuche, Signale | landen von selbst dort |
 | Personensuche, ähnliche Firmen | `import_people`, `import_similar_companies` |
-| `find_companies`, Websuche, selbst Recherchiertes | `add_table_rows` mit Website, Firma und `source`. Websuche: `hits` mit den Nummern der passenden Treffer |
+| `find_companies`, Websuche, selbst Recherchiertes | `add_table_rows` mit Website, Firma und `source`. Websuche: `hits` mit den Nummern passender Treffer |
 | Firmen- und Personenzeilen des Katalogs | `import_data_rows`, erst Vorschau, dann übernehmen |
 
 - **Eine Firma braucht ihre eigene Website.** Marktplatz, Portal, Verzeichnis, Profil zählen nicht.
@@ -136,15 +136,16 @@ Zuletzt, eine Person je Firma.
 
 | Lage | Weg |
 |---|---|
-| Inhaber oder Geschäftsführung | Suche „Ansprechpartner“ der Tabelle mit `contact_role: management`, wenn das Angebot sie nennt. Sonst Impressum lesen |
-| bestimmte Rolle, etwa Einkauf | `contact_role` mit dieser Rolle. Sonst Personensuche mit den Domains der Firmen |
+| Inhaber oder Geschäftsführung | Suche „Ansprechpartner“ mit `contact_role: management`, wenn das Angebot sie nennt. Sonst Impressum lesen |
+| Fachrolle, etwa Einkauf | `contact_role` mit dieser Rolle. Sonst Personensuche mit den Domains der Firmen |
 | E-Mail zu dieser Person | Suche „E-Mail des Ansprechpartners“, wenn das Angebot sie nennt. Aus der Personensuche: `quote_people_email_search` |
 
 - **`contact_role` immer setzen.** Sonst gilt die letzte Rolle.
-- **Rolle nicht gefunden:** sagen, keine andere Person dafür ausgeben.
-- **Nie Adressen raten.** Geprüft heißt: Das Postfach nimmt Mails an und gehört dieser Person bei dieser Firma. info@ bleibt eine Sammeladresse.
+- **Wer die Firma führt, zählt auch ohne Titel** („Vertreten durch“), auch für die E-Mail: `references/listenqualitaet.md`.
+- **Fachrolle nicht gefunden:** sagen, keine andere Person dafür ausgeben.
+- **Nie Adressen raten.** Geprüft heißt: Das Postfach nimmt Mails an und gehört dieser Person bei dieser Firma. info@ bleibt Sammeladresse.
 - **Firma ohne gesuchte Person:** Eine geprüfte Adresse ihrer Website wird Versandadresse nur, wenn der Nutzer das ausdrücklich will. Nenne sie Geschäftsadresse.
-- Adressen prüfen: `quote_address_check` in der Kampagne, sonst `references/datenkatalog.md`. Versandadresse wechseln (`switch_primary_email`) nur auf Wunsch.
+- Adressen prüfen: `quote_address_check` in der Kampagne, sonst `references/datenkatalog.md`. `switch_primary_email` nur auf Wunsch.
 
 ## Schritt 8: Übergeben
 
