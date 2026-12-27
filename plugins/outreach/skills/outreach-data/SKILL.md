@@ -57,6 +57,8 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 **Firmensuche** (`references/rezepte.md`): für DACH `quote_company_search`, sonst `find_companies`.
 
+**Will der Nutzer nur einen Teil** („15 Firmen“, „die bestbewerteten“, „erst mal reinschauen“) **oder ist ihm ein Angebot zu teuer:** zuerst `quote_company_search` anbieten, wenn es in deiner Werkzeugliste steht. Fester Preis je Suche, Google-Note und Zahl der Bewertungen kommen mit. Die Grenze in einem Satz dazusagen: Es sind die besten der gefundenen Firmen, nicht die besten im ganzen Gebiet. Die Kartensuche lohnt sich, wenn wirklich alle Betriebe im Gebiet gebraucht werden. Das gilt für jede Branche und jedes Gebiet.
+
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
 | örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
