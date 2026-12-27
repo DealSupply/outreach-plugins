@@ -61,7 +61,8 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
-| örtlich: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
+| örtlich, nur einige Betriebe oder die bestbewerteten | Firmensuche mit Festpreis (`quote_company_search`), sonst Kartensuche mit kleinem Budget | Kartensuche |
+| örtlich, alle Betriebe im Gebiet: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche |
 | Software, Agenturen, Industrie | Firmensuche | Katalog |
 | eine Rolle in bestimmten Firmen | erst die Firmen finden, dann die Rolle (Schritt 7) | Personensuche |
