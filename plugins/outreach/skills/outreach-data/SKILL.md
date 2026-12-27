@@ -55,7 +55,7 @@ Einmal: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen `ping` und a
 
 Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt dazu, wo sie nicht reichen.
 
-**Firmensuche** (`references/rezepte.md`): für DACH `quote_company_search`, sonst `find_companies`.
+**Firmensuche** (`references/rezepte.md` lesen): DACH `quote_company_search`, sonst `find_companies`.
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|

@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: DS-1262 (Firmen aus der Vorschau holen)
+
+- **outreach:** Ab MCP 4.246.0 sieht `outreach-data` Firmen in Deutschland, Österreich und der Schweiz erst kostenlos an und holt sie nach einem Ja im Chat. Berechnet wird nur, was ankommt. Erst veröffentlichen, wenn der Server mit 4.246.0 läuft.
+
 ## In Vorbereitung: DS-1094 (eigene Spalte mit dem Namen einer festen)
 
 - **outreach:** Heißt ein neues Attribut wie eine feste Spalte der Leads-Tabelle, legt der Server es daneben an, etwa als „Instagram (eigene Spalte)“. Schlüssel und Platzhalter immer aus der Antwort nehmen. Erst veröffentlichen, wenn der Server es kann; ältere Server verhalten sich wie bisher, der Hinweis schadet dort nicht. Versionen beim Veröffentlichen anheben.
