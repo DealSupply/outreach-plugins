@@ -71,7 +71,7 @@ Hat eine Kampagne noch keine oder wenige Firmen: Die Sammlung läuft im Hintergr
 **Beispiel-Websites:** `find_similar_companies(example_domains)` mit einer bis fünf Domains oder Adressen (etwa `elektro-ehret.de`). Die Antwort trägt `companies` und `counts` (`new`, `known`, `blocked`).
 
 - Sagt die Beschreibung des Werkzeugs in der Tool-Liste, dass es nur gespeicherte Vorschläge liest („Read up to 25 previously saved suggestions“, „Never starts a new search“), holt der Aufruf nichts Neues: Er liefert nur Sätze, die der Workspace schon hat, und antwortet sonst mit `order_required` (Fehlertabelle). Neue Beispiele bestellt der Nutzer dann in der App.
-- Der Aufruf bucht nichts und legt keinen Lead an. Ein neuer Abruf zählt aber gegen ein Tageslimit der Person; Beispiele, die DealSupply schon kennt, zählen nicht. Deshalb nicht auf Verdacht mit wechselnden Beispielen probieren, sondern die Beispiele mit dem Nutzer abstimmen.
+- Der Aufruf legt keinen Lead an. Gespeichertes ist kostenlos, **eine neue Suche kostet, auch wenn sie nichts findet**: zuerst ohne `max_credits` aufrufen, den Preis nennen und das Ja abwarten. Ein neuer Abruf zählt außerdem gegen ein Tageslimit der Person; Beispiele, die DealSupply schon kennt, zählen nicht. Deshalb nicht auf Verdacht mit wechselnden Beispielen probieren, sondern die Beispiele mit dem Nutzer abstimmen.
 - Die Beispiele müssen Websites von Firmen sein. Ein Profil in einem sozialen Netzwerk lehnt der Server mit `invalid_domain` ab.
 - Reihenfolge und Schreibweise der Beispiele sind egal; dieselben Beispiele liefern dieselben Firmen.
 

@@ -69,6 +69,14 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 - **Kampagneneinrichtung:** Nur bei vollständiger Freischaltung und passenden Rechten die optionale Einrichtung verwenden. Angefangene Entwürfe mit derselben ID fortsetzen. Optionale Intro-Planfelder nicht als Mailvariablen behandeln und keinen festen Schluss voraussetzen.
 - **Kompatibilität:** Bestehende Kampagnen gezielt über `outreach-kampagne-aendern` ändern, neue Serverfunktionen nur bei passender Freischaltung. Vor automatischer Übertragung die gesamte wartende Auswahl prüfen. Adressvorschläge, Freigaben und kostenpflichtige Verarbeitung getrennt entscheiden. Der bisherige eigenständige Copy-Kern bleibt außerhalb der Plugins.
 
+## In Vorbereitung: DS-1167 (Gefundenes landet in der Liste)
+
+- `outreach-data`: Was für eine Liste gesucht wurde, trägt die KI in derselben Runde dort ein und sagt, in welcher Spalte. Vor „unbekannt“ liest sie die naheliegende Unterseite. Ein Jahr gilt nur als Gründungsjahr, wenn die Seite die Gründung der Firma nennt.
+- Eine Spalte wird nur nach einem ausdrücklichen Ja des Nutzers zu genau dieser Spalte gelöscht, vorher mit den Folgen.
+- Vor jedem Kauf steht der Preis je Treffer oder je Abruf dabei, nicht nur der Höchstbetrag.
+- Die Liste zeigt die Spalten des Auftrags, zur passenden Reihenfolge gibt es einen Hinweis oder auf Wunsch eine gespeicherte Ansicht.
+- Berichtigt: Eine Kartensuche mit freiem Begriff gibt es im Katalog doch, meist teurer als „Leads finden“. Eine neue Suche nach ähnlichen Firmen kostet, auch ohne Treffer.
+
 ## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
 - Website-Fakten: Wurde eine Website gelesen und fehlen Tracking, Shop, System oder Karriereseite, heißt das in allen Skills nur „nicht erkannt“, nie „hat die Firma nicht“. Der Agent je Lead schreibt es nicht als fehlend in den Bericht, die Prüfung lehnt Texte ab, die es behaupten.

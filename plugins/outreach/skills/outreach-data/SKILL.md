@@ -99,6 +99,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 - **Ein Ja deckt genau einen Start.** Hol zuerst jedes mögliche Angebot. Was erst mit den Firmen ein Angebot bekommt (Ansprechpartner, E-Mail samt Prüfung), nennst du dazu. **Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,** und Summe. Nach dem Ja startet jeder Schritt einmal, ohne noch einmal zu fragen, auch ein späteres Angebot, das in allen drei Punkten darin liegt. Ein Gesamtbetrag allein reicht nur für den ersten. Jeder weitere Start braucht ein eigenes Ja: zweiter Versuch, mehr Leads, ein nicht genannter Ersatz. Es zählt, solange du es hier noch siehst, höchstens 24 Stunden danach. Sag, was läuft.
 - **Hält die Kartensuche an,** sofort Angebot holen und neu fragen, jedes Mal, auch ohne Fund: `outreach-leads-finden`, Schritt 8. Namen und E-Mails erst danach, ihr Ja gilt für einen Start.
+- **Vor jedem Kauf den Preis je Treffer oder je Abruf nennen,** nicht nur den Höchstbetrag: „0,8 Credits je gefundener Nummer, bei 20 Firmen höchstens 16“. Sag dazu, ob auch ein Abruf ohne Treffer kostet.
 - **Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck.
 - **Ein einzelner Abruf im Datenkatalog kostet höchstens 2 Credits,** außer der Nutzer hat einem höheren Preis zugestimmt.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird.
