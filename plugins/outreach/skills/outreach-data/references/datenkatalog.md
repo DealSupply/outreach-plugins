@@ -1,8 +1,8 @@
 # Den Datenkatalog bedienen
 
-Der Datenkatalog holt aktuelle Daten von außen: Websuche, Seiten lesen, Firmen, Personen, Stellen, Werbung, Netzwerke, Bewertungen. Zugangsdaten braucht niemand. Bezahlt wird in Credits, in einem Auftrag mit Höchstbetrag.
+Externe Daten ohne eigene Zugangsdaten. Ein Auftrag, ein Ja, ein Höchstbetrag in Credits.
 
-Diese Anleitung gilt, wenn `search_data_tools` in deiner Werkzeugliste steht. Fehlt es, ist der Katalog für das Konto nicht freigeschaltet: dann die Wege von „Leads finden“ nehmen und sagen, was ohne Katalog nicht geht.
+Fehlt `search_data_tools`, nimm „Leads finden“ und sag, was ohne Katalog fehlt.
 
 **Für Spalten einer Tabelle zuerst `tabellen.md`.** Dort läuft auch eine Quelle des Katalogs mit einem Angebot und einem Ja, ohne eigenen Auftrag.
 
@@ -79,7 +79,7 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 - `warnung_firma`, `warnung_firma_zeilen`: Der Treffer gehört zu einer anderen Firma. Nicht übernehmen.
 - `warnung_kosten`: Die Rechnung der Quelle ist noch nicht geklärt. Nichts neu bestellen, den Auftrag so stehen lassen und es dem Nutzer sagen.
 - `warnung_filter`: Diesen Filter hat die Quelle nicht angewendet. Zeilen selbst prüfen.
-- Eine lange Antwort kommt gekürzt. `get_data_order` mit `call` und `path` liest den Rest kostenlos. Ein Stern liest ein Feld aller Zeilen: `ergebnis.posts.*.owner.username`.
+- **Ein Feld für alle:** `get_data_order` einmal mit `order_id`, `batch` aus `stapel` und `path` (z. B. `ergebnis.posts.*.owner.username`). Je Zeile Wert, Quelle und ursprüngliche Kosten. Lücken offenlassen. Bei überfälligem Stapel einmal den Status wie in Schritt 4 holen, ohne neue Eingaben. Bei Kürzung oder ohne Stapelfunktion einzeln mit `call` und `path` kostenlos nachlesen, nie neu bestellen.
 
 ## Geld
 

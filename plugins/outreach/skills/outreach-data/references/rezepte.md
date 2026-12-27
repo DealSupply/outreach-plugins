@@ -36,6 +36,8 @@ Beratung aus der ersten Messreihe im Dezember 2026, keine Vorschrift. Für einen
 
 ## Firmensuche: welche zuerst
 
+Den Stand mit `get_company_search_status` lesen. Unterstützt es `wait_seconds`, bis zu 40 Sekunden warten lassen. Solange Suche oder Übernahme läuft, frühestens nach fünf Sekunden wieder fragen, nie neu starten.
+
 - **Deutschland, Österreich, Schweiz:** `quote_company_search`, wenn es in deiner Werkzeugliste steht. Dieselbe Suche wie in der App, ein fester Preis je Suche. Preis nennen, nach dem Ja `start_company_search` mit den `start_arguments` aus dem Angebot. Firmen holen mit `quote_company_search_import`, dann `import_company_search_results`. **Nennt das Angebot 0 Credits, deckt das Ja zur Suche die Übernahme, bis zur bestellten Menge:** nicht noch einmal fragen. Findet die Suche mehr, kommen nur die bestellten in die Liste. Weitere Firmen und alles Kostenpflichtige brauchen ein eigenes Ja.
 - **Andere Länder, oder wenn das Werkzeug fehlt:** `find_companies`. Mit einem Satz stehen Land, Größe und Leistung darin.
 - **Besondere Wünsche,** die keine von beiden erfüllt: eine einzelne Quelle des Datenkatalogs.
