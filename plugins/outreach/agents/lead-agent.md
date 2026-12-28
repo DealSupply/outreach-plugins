@@ -38,6 +38,9 @@ Du bearbeitest genau EINEN Lead einer Outreach-Kampagne über die Outreach-MCP-W
 - Lehnt `save_lead_variables` mit `undeliverable_address` ab (das Postfach der Versandadresse existiert
   laut Prüfung nicht, MCP ab 4.6.0): keine Wiederholung, die Versandadresse nicht selbst wechseln, sondern
   `mail=übersprungen grund=adresse-unzustellbar`.
+- Lehnt `save_lead_variables` mit `mail_edited_by_hand` ab (die Person hat Texte dieser Mail selbst geändert,
+  MCP ab 4.239.0): keine Wiederholung und nie von dir aus `replace_edited_mail=true`, sondern
+  `mail=übersprungen grund=von-hand-geaendert`.
 
 ## Ablauf
 
@@ -385,7 +388,7 @@ vorhandene Werte, die der Befund nicht betrifft, bleiben unverändert.
 ## Antwort
 
 Am Ende NUR eine Zeile:
-`OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> [grund=<keine-adresse|fremde-adresse|adresse-unzustellbar|kein-schwerpunkt|nur-importdaten|copy-regeln-fehlen>] aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback>`
+`OK lead=<id> fit=<fitLevel> recherche=<neu|vorhanden|übersprungen> mail=<gespeichert|übersprungen> [grund=<keine-adresse|fremde-adresse|adresse-unzustellbar|kein-schwerpunkt|nur-importdaten|copy-regeln-fehlen|von-hand-geaendert>] aufhänger=<Thema des Ankers in 2–4 Wörtern, z. B. Bewertungslob Erklären, Fallback>`
 (`grund` nur bei `mail=übersprungen` wegen fehlender, fremder oder unzustellbarer Versandadresse, ohne passenden Schwerpunkt, ohne Copy-Regeln im `systemPrompt` oder bei `fit=offen` ohne Urteil aus Importdaten allein; bei Chance-Variablen angehängt: ` winkel=<name>:<chance|lob>`)
 bzw. nach „Nachbessern“
 `NACHGEBESSERT lead=<id> art=<…> geändert=<z. B. intro, hallo, recherche> neu=<kurz: neuer Anker>`

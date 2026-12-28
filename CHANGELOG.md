@@ -1,5 +1,11 @@
 # Changelog
 
+## In Vorbereitung: DS-630 (Listen im Chat, Angebote und Freigaben)
+
+- **outreach:** Die Firmensuche zeigt nach Möglichkeit erst eine kostenlose Vorschau. Vor dem Holen stehen Ziel, Menge, ungeprüfte Filter und Paketpreis fest. Eine Wiederholung mit derselben Kennung bestellt nicht noch einmal.
+- Bei Kampagnenläufen und Tabellensuchen gilt der bestätigte Höchstbetrag. Wer einen pausierten Lauf fortsetzt, bestätigt den Rest neu. Eigene Mailtexte bleiben ohne gesonderte Zustimmung erhalten.
+- Die Anleitungen unterscheiden Treffer, bezahlte Prüfungen und reservierte Credits. Preise und verfügbare Werkzeuge richten sich nach dem Konto und dem aktuellen Angebot.
+
 ## In Vorbereitung: DS-1270 (Ähnliche Firmen: ein Ja gilt nur im selben Workspace)
 
 - **outreach:** `outreach-aehnliche-firmen` schickt nach dem Ja zum Preis auch den `quote_hash` aus `confirm_price` mit und behandelt `quote_changed` bei der Suche. Zusammen mit dem Server ab MCP 4.247.0 veröffentlichen. Ältere Server nennen keinen `quote_hash`, dort bleibt es beim bisherigen Ablauf.

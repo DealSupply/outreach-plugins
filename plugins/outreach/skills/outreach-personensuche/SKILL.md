@@ -18,7 +18,7 @@ Die Personensuche findet Entscheider in Firmen nach Rolle, Branche, Firmengröß
 | Firmen nach Beschreibung vorab (optional, ab MCP 4.51.0) | `find_companies` | nichts |
 | Suchen und blättern | `search_people_filter_values`, `create_people_search`, `list_people_results`, `update_prospect_search` | Blättern nichts; eine neue Suche kann kosten, höchstens `search_cost.max_per_search` (siehe unten) |
 | Personen als Leads übernehmen | `quote_people_import`, dann `import_people` | Credits je Person, die ein neuer Lead wird |
-| E-Mail-Adressen suchen | `quote_people_email_search`, dann `start_people_email_search` | Credits je bestätigter persönlicher Adresse |
+| E-Mail-Adressen suchen | `quote_people_email_search`, dann `start_people_email_search` | Credits je berechneter persönlicher Adresse laut Angebot |
 
 Ein übernommener Personen-Lead hat Name, Rolle und Firmen-Domain, aber noch keine E-Mail-Adresse. Anschreiben lässt er sich erst mit Adresse.
 
@@ -85,6 +85,8 @@ Freitext ohne Katalog: `job_titles`, `keywords`, `company_names`, `domains`, `bu
 
 **Begonnene Suche weiterführen (ab MCP 4.44.0).** Sagt der Nutzer, er habe schon eine Personensuche begonnen (auch in der App), oder soll eine frühere weitergehen: `list_prospect_searches(kind="people")` zeigt die Personensuchen des Workspace samt der in der App begonnenen Entwürfe, dann mit `get_people_search(search_id)` lesen und dort weitermachen, statt eine neue anzulegen. Ohne `kind` kommen nur die Suchen über Google Maps. Auf älteren Servern gibt es die Liste nicht; dann nach der `search_id` oder dem Link aus der App fragen.
 
+Ab MCP 4.238.0: Bei `ambiguous_places` den Ort klären, nicht die größte Stadt nehmen. In `filters.places` je `company_locations` oder `person_locations` den gewählten `key` auf den zugehörigen `include`-Wert abbilden. `dropped_exclusions` nennen: Diese Ausschlüsse greifen nicht. Bei `DACH` darf `country` leer sein.
+
 `create_people_search(filters)` legt die Suche als Entwurf an und liefert `search_id` und `revision`. Aufbau der Filter:
 
 ```json
@@ -98,6 +100,8 @@ Freitext ohne Katalog: `job_titles`, `keywords`, `company_names`, `domains`, `bu
 ```
 
 Listenfelder: `job_titles`, `keywords`, `company_names`, `domains`, `business_models`, `seniorities`, `departments`, `industries`, `company_types`, `funding_rounds`, `person_locations`, `company_locations`. Daneben `employees` (`min`, `max`), `founded_year`, `revenue_ranges`, `technologies_any`, `technologies_all`, `exact_job_titles`, `all_keywords`, `max_per_company` (1 bis 10) und ab MCP 4.29.0 `keywords_off` (Stichworte, die der Nutzer in der App abgeschaltet hat; sie suchen nichts, siehe Schritt 4). Höchstens 50 Werte je Liste. `exclude` ist nie Pflicht. Das Beispiel ist der Start: Ort und das Gewerbe, hier eine Nische mit Branche und Stichworten (gekürzt). Dazu kommt, was der Nutzer nennt: `seniorities`, wenn er eine Leitungsrolle nennt (alle fünf Werte, oben Punkt 4); `employees`, wenn er eine Größe nennt; `max_per_company`, wenn er eine Höchstzahl je Firma nennt. Einen unbekannten Schlüssel lehnt der Server mit `invalid_filter` ab und nennt ihn.
+
+`employees` ist eine Größenklasse oder unbekannt, keine Kopfzahl. `blocked` ist nicht übernommen, `people.summary.other_company` bedeutet Firmenwechsel ohne Änderung am Lead.
 
 `list_people_results(search_id, start?, limit?)` zeigt `count` und eine Seite der Personen mit Name, Rolle, Firmen-Domain, Mitarbeiterzahl, Branche und Ort. Dem Nutzer nennen:
 
@@ -161,7 +165,7 @@ Ab MCP 4.60.0 kann eine laufende Übernahme auf die Personendatenbank warten: `s
 
 Ohne Adresse lässt sich niemand anschreiben. Zwei Wege, den Nutzer wählen lassen:
 
-- **E-Mail-Suche hier:** `quote_people_email_search(search_id, count?)` liefert das Angebot. Nur eine bestätigte persönliche Adresse kostet; keine Adresse, eine nicht prüfbare Sammeladresse und eine Adresse, die schon ein anderer Lead hat, kosten nichts. Dem Nutzer `offer`, `people.open` (übernommen, ohne Adresse) und `credits.max` zeigen. Steht ab MCP 4.44.0 `subscription_required: true` im Angebot, hat das Konto kein aktives Abo, und der Start würde mit `limit_reached` ablehnen: das zusammen mit dem Angebot sagen, nicht um Zustimmung bitten und nicht starten, sondern zuerst einen Plan wählen lassen (in der App). Das ist nicht dasselbe wie `purchase.blocker: no_subscription` in `get_credit_balance`, das den Nachkauf von Credits betrifft. Nach seinem Ja `start_people_email_search` mit den `start_arguments` und einer neuen `request_id`. Stand wieder über `get_people_search`: `searched` zählt die gesuchten Personen, `people.created` die gefundenen Adressen, `credits.charged` das Berechnete.
+- **E-Mail-Suche hier:** `quote_people_email_search(search_id, count?)` liefert das Angebot. Vor dem Ja beide Preise aus `credits.per_address` und, falls vorhanden, `credits.per_second_stage_address` nennen. Auch eine unbestätigte persönliche Adresse aus der zusätzlichen Quelle kann kosten. Nicht als zustellbar melden. Ohne Fund nichts. Bei `replaced` wurde die Person kostenlos ausgelassen. Dem Nutzer `offer`, `people.open` (übernommen, ohne Adresse) und `credits.max` zeigen. Steht ab MCP 4.44.0 `subscription_required: true` im Angebot, hat das Konto kein aktives Abo, und der Start würde mit `limit_reached` ablehnen: das zusammen mit dem Angebot sagen, nicht um Zustimmung bitten und nicht starten, sondern zuerst einen Plan wählen lassen (in der App). Das ist nicht dasselbe wie `purchase.blocker: no_subscription` in `get_credit_balance`, das den Nachkauf von Credits betrifft. Nach seinem Ja `start_people_email_search` mit den `start_arguments` und einer neuen `request_id`. Stand wieder über `get_people_search`: `searched` zählt die gesuchten Personen, `people.created` die gefundenen Adressen, `credits.charged` das Berechnete.
 - **Im Server-Lauf der Kampagne:** Mit eingeschaltetem E-Mail-Power-up sucht die Recherche die Adresse zuerst. `quote_lead_run` nennt dafür `people_without_address_count`. Weiter mit `outreach-pipeline`.
 
 Je Konto läuft eine E-Mail-Suche zur Zeit, über alle Suchen hinweg.

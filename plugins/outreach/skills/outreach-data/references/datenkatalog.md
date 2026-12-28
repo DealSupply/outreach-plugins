@@ -1,29 +1,29 @@
 # Den Datenkatalog bedienen
 
-Externe Daten ohne eigene Zugangsdaten. Ein Auftrag, ein Ja, ein Höchstbetrag in Credits.
+Ein Auftrag, ein Ja, ein Höchstbetrag.
 
 Fehlt `search_data_tools`, nimm „Leads finden“ und sag, was ohne Katalog fehlt.
 
-**Für Spalten einer Tabelle zuerst `tabellen.md`.** Dort läuft auch eine Quelle des Katalogs mit einem Angebot und einem Ja, ohne eigenen Auftrag.
+**Für Spalten einer Tabelle zuerst `tabellen.md`.** Ein Angebot, ein Ja, kein eigener Auftrag.
 
 ## Die Werkzeuge
 
 | Werkzeug | Wofür | Kostet |
 |---|---|---|
 | `get_data_catalog_guide` | Wege je Zielgruppe, bewährte Spalten, Lücken. Mit `platform` die Aufgaben einer Plattform | nichts |
-| `search_data_tools` | Quelle zu einer Aufgabe finden | nichts |
+| `search_data_tools` | Quelle finden | nichts |
 | `get_data_tool` | Eingaben, Preisregel und Antwortfelder einer Quelle | nichts |
 | `open_data_order` | Auftrag mit Zweck und Höchstbetrag | nichts |
 | `run_data_tool` | abrufen, eine Eingabe oder bis zu 25 auf einmal | Credits |
 | `import_data_rows` | Zeilen einer bezahlten Suche als Leads übernehmen | nichts |
 | `apply_data_tool` | je Lead abrufen, wenn das Angebot der Tabelle nicht geht | Credits |
-| `get_data_order` | Stand, Kosten, gespeicherte Antworten, Auftrag beenden | nichts |
+| `get_data_order` | Stand, Kosten, Antworten, Ende | nichts |
 
 ## In fünf Schritten
 
 **1. Quelle suchen.** Frag nach der Aufgabe in kurzen englischen Wörtern mit dem Namen der Plattform: „read a web page“, „instagram profile“, „job postings of a company“. Eine Aufgabe je Suche.
 
-- `verdict: strong` passt, `closest` erst mit `get_data_tool` prüfen, `none` anders fragen.
+- `verdict: strong` passt, `closest` ist kein genauer Treffer: `hinweis_nur_aehnliches` erklären und vor einem Ersatz warten, `none` anders fragen.
 - Kennungen mit `ds.` am Anfang sind Sammelwege: Sie fragen die passende Quelle und bei einem Fehltreffer die nächste. Für gängige Aufgaben zuerst nehmen.
 - Eine Einzelquelle nimmst du, wenn nur sie das nötige Feld oder den Filter hat.
 - Kennungen nie aus dem Gedächtnis nehmen. Sie ändern sich, und manches ist für das Konto nicht offen.
@@ -61,7 +61,7 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 - Bei einer Websuche steht jede Website einmal in `treffer`, mit Nummer und dem Hinweis, ob sie schon bekannt oder gesperrt ist. Die passenden Nummern gehen mit `add_table_rows` und `hits` in die Liste, ohne Tabelle die Firmen mit `import_leads` und `list_id`.
 - Land und Sprache immer setzen. Viele Quellen nehmen sonst die USA.
 
-**5. Beenden.** `get_data_order(order_id, close: true)` gibt den Rest frei und nennt die Kosten.
+**5. Beenden.** `get_data_order(order_id, close: true)`. Bei `schliessend` ist noch Geld reserviert: `verarbeitung.md` lesen.
 
 ## Die Antwort lesen: zuerst `ausgang`
 
@@ -106,7 +106,7 @@ Firmen und Personen aus einer bezahlten Suche übernimmt der Server. Du trägst 
 - Eine E-Mail aus einem Verzeichnis kommt nur als eigene Spalte mit, nie als Versandadresse.
 - `columns` nimmt bis zu zwölf weitere Felder als Textspalten mit.
 - `ohne_betreiberbeleg` zählt Funde, bei denen nicht belegt ist, welche Firma dahintersteht. Das heißt nicht „nichts gefunden“.
-- Es werden alle Zeilen übernommen. Willst du nur einige, nimm `add_table_rows`, ohne Tabelle `import_leads`.
+- Teilzahlen nie addieren, dieselben Leads können mehrfach vorkommen. Für einzelne Zeilen `add_table_rows`, ohne Tabelle `import_leads`.
 - **Mehr Seiten derselben Suche:** `collect_until` nennt, wie viele Zeilen es insgesamt werden sollen, einschließlich Dubletten. Die erste Seite wird sofort übernommen, die weiteren kosten. Dafür Betrag nennen, Ja abwarten, dann `apply_data_tool` nur mit `order_id` und `run_id`. Geht nur bei Quellen mit Folgeseiten.
 
 ## Je Lead abrufen, wenn das Angebot der Tabelle nicht geht
@@ -140,7 +140,7 @@ Eine bestätigte Adresse aus einer Spalte übernimmt `edit_table` mit `use_as` u
 | `request_rejected` | nichts gekauft. Den Grund lesen, die Eingabe berichtigen, nicht zu einer anderen Quelle wechseln |
 | `tool_paused`, `voruebergehend_gestoert` | Quelle ist gerade außer Betrieb. Andere nehmen und sagen |
 | `call_cap_exceeded` | nichts gekauft. Weniger Zeilen oder höherer Deckel nach Rückfrage |
-| `question_open` | dieselbe Frage läuft gerade. Nach der genannten Zeit noch einmal, dann kostenlos |
+| `question_open` | Frage läuft, Stand lesen, nicht neu bestellen |
 | `outcome_unclear`, `call_running` | `get_data_order` lesen, nicht neu bestellen |
 | `order_exhausted` | Betrag verbraucht. Sagen, was gefunden wurde, neuen Auftrag nur auf Wunsch |
 | `daily_limit_reached`, `catalog_daily_cap`, `monthly_limit_reached` | Grenze und Zeitpunkt aus der Meldung vorlesen. Keine andere Quelle hilft |

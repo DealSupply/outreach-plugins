@@ -67,7 +67,7 @@ Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit die
 | Firmen eintragen | `import_leads` mit `list_id`, kostenlos. Jede Zeile braucht die eigene Website, eine E-Mail oder die Google-Place-ID. Weitere Spalten brauchen `attribute_mappings` (`outreach-import`) |
 | Liste lesen | `get_list` blättert durch die Leads, `export_leads` mit `list_id` bringt auch Telefon und Name |
 | Werte nachtragen | Am besten gleich beim Import als Spalte. Danach `bulk_set_lead_attributes` mit den `lead_ids`, die denselben Wert bekommen. Es kann vorhandene Werte ersetzen: vorher lesen. `write_lead_details` geht nur für Leads einer Kampagne. In Mails den Schlüssel nehmen, den die Antwort nennt, nie einen erratenen |
-| Telefon | Die Kartensuche bringt es meist mit. In einer Kampagne `quote_phone_search`, nach dem Ja `start_phone_search`, wenn beide in deiner Werkzeugliste stehen |
+| Telefon | Die Kartensuche bringt es meist mit. Wenn beide Werkzeuge da sind: In einer Kampagne `quote_phone_search` für die Firmennummer, nicht die Durchwahl. Beim neuen Tarif kostet nur eine neue Nummer von Google, nicht Website, Bestand oder Fehlversuch. Preis und Höchstbetrag nennen, nach dem Ja `start_phone_search` mit `quote_hash` und derselben Auswahl. Bei `quote_changed` neu fragen |
 | Ansprechpartner | Personensuche mit den Domains der Firmen (`outreach-personensuche`), oder die Recherche der Kampagne |
 | E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
 | Unpassende Firma herausnehmen | Geht hier nicht. Im Bericht mit Grund nennen, nie dafür `delete_leads` nehmen |

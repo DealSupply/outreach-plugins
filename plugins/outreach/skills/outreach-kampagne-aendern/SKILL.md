@@ -221,12 +221,16 @@ Dem Nutzer die Zahlen nennen und fragen: „N Leads haben Mails nach dem alten S
 werden? Das kostet erneut; den Preis hole ich vorher.“ Nur nach einem Ja weiter mit `outreach-pipeline`
 (Angebot, Ja, Start), mit den Argumenten aus `rewrite` (Stufe `email`, `regenerate_emails=true`):
 
+- Mails, die der Nutzer von Hand geändert hat, bleiben ab MCP 4.239.0 stehen (`edited_mails_count` im Angebot),
+  auch wenn sie den alten Stand tragen. Zahl nennen; ersetzt werden sie nur nach einem eigenen Ja mit
+  `regenerate_edited_emails=true` (Ablauf in `outreach-pipeline`).
 - Freigegebene Leads nimmt der Lauf nicht; sie brauchen vorher `reject_lead_variables`, und das nur nach einem
   eigenen Ja, weil es ihre Freigabe zurücknimmt. Versendete Leads bleiben, wie sie rausgingen.
 - Nennt das Angebot `without_research` (ab MCP 4.54.0), haben Leads der Auswahl keine Recherche: die Wahl des
-  Angebots zeigen (`research_first` oder `write_anyway`) und mit `without_research` an `start_lead_run` geben,
-  bei `research_first` mit `research_first.quote_hash`, bei `write_anyway` mit `without_research_leads`
-  (Ablauf in `outreach-pipeline`).
+  Angebots zeigen (`research_first` oder `write_anyway`). Bei `research_first` das Angebot mit
+  `without_research="research_first"` neu holen. Nach dem Ja gehen `without_research`, `quote_hash` und, wenn
+  genannt, `approved_max_credits` von der obersten Ebene des Angebots an `start_lead_run`, bei `write_anyway`
+  dazu `without_research_leads` (Ablauf in `outreach-pipeline`).
 - Ohne `stale_leads` (ältere Server) `leads_with_mails` und `leads_sent` aus dem Stand nennen und genauso fragen.
 
 Sagt der Nutzer nein, bleibt es dabei: Neue Leads schreibt jeder spätere Lauf mit dem neuen Stand.

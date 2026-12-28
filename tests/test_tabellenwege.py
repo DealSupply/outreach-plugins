@@ -180,8 +180,9 @@ class Tabelle(unittest.TestCase):
 
     def test_ausgaenge_werden_getrennt_berichtet(self):
         for wort in ('`written`', '`proposed`', '`not_found`', '`unreachable`', '`offer_changed`', '`on_their_way`',
-                     '`options`', '`campaign_writing`', '`trial_only`'):
+                     '`options`', '`campaign_writing`', '`test_leads`', '`miss_costs`', 'Keine Pflichtprobe'):
             self.assertIn(wort, self.text)
+        self.assertNotIn('`trial_only`', self.text)
 
     def test_verweise_aus_den_nachbarskills(self):
         for name in ('outreach', 'outreach-lists', 'outreach-export', 'outreach-campaign', 'outreach-pipeline'):

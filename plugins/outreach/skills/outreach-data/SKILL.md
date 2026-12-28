@@ -10,7 +10,7 @@ description: 'Findet Firmen und Ansprechpartner und baut daraus eine Leadliste i
 1. **Ziel klären:** Wen, wo, wie viele, woran erkennt man sie, wer soll nicht darauf?
 2. **Liste anlegen und Link geben,** sobald feststeht, dass eine Quelle passt.
 3. **Probe mit fünf.** Kostet sie: Preis und Ja.
-4. **Preis nennen:** „Suche höchstens 2 Credits, Ansprechpartner 0,5 je Fund, höchstens 5, bis zu 3 Ersatzfirmen 1,5, zusammen 8,5“.
+4. **Preis nennen:** Beispiel: „Suche bis 2 Credits, 10 Kontakte zu 0,5, bis zu 3 Ersatzfirmen 1,5, zusammen höchstens 8,5“.
 5. **Ein Ja im Chat,** dann startet jeder Schritt einmal.
 6. **Ergänzen:** Telefon, Namen.
 7. **Übergeben:** Kampagne oder Datei, geprüft oder „nicht geprüft“.
@@ -21,7 +21,7 @@ Liste da: Schritt 6. Datei: `outreach-import`. **Unlesbare Umlaute nie raten:** 
 
 - **Keine Quelle, keine Liste.** Findet keine Quelle diese Art Firma, sag das zuerst, biete Ersatz an und warte auf die Antwort. Vorher keine Ersatzfirmen, keine Liste, kein Angebot.
 - **Kein bezahlter Schritt ohne Ja.** Ein Ja deckt genau einen Start (Schritt 4), „Mach mal“ ohne Betrag keinen.
-- **Erst proben, dann die Menge.** Probe und Rest eines Angebots: ein Start bis zum genannten Betrag.
+- **Erst proben, dann die Menge.** Probe und Rest nur im bestätigten Rahmen.
 - **Ungeprüft bleibt ungeprüft.** Keine Empfehlung, keine Auswahl „zum Anfangen“, keine Datei ohne „nicht geprüft“.
 - **Gefunden ist nicht bestätigt.** Was du nicht belegen kannst, heißt „unbekannt“, Lücken bleiben leer.
 
@@ -53,13 +53,13 @@ Einmal: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen `ping` und a
 
 ## Schritt 2: Den Weg wählen
 
-Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt dazu, wo sie nicht reichen.
+Zuerst die Wege von „Leads finden“. Der Datenkatalog kommt dazu, wo nötig.
 
-**Firmensuche** (`references/rezepte.md` lesen): DACH `quote_company_search`, sonst `find_companies`.
+**Firmensuche** (`references/rezepte.md`): DACH zuerst `preview_company_search`, ohne Vorschau `quote_company_search`, sonst `find_companies`.
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
-| nur einige, bestbewertete, Angebot zu teuer | Festpreis: `quote_company_search`, falls da | Kartensuche mit kleinem Budget |
+| nur einige, bestbewertete, Angebot zu teuer | Firmensuche | Kartensuche mit kleinem Budget |
 | örtlich, alle Betriebe im Gebiet: Handwerk, Praxen, Studios, Kanzleien, Läden | Kartensuche (`outreach-leads-finden`), drei bis fünf verwandte Branchen, je Gewerk eine Suche | Websuche mit Ort |
 | Hotels | Hotelsuche des Katalogs | Kartensuche |
 | Software, Agenturen, Industrie | Firmensuche | Katalog |
@@ -90,7 +90,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 
 | Weg | Angebot | Start nach dem Ja |
 |---|---|---|
-| Lücken in der Tabelle | `quote_table_fill` | `start_table_fill` |
+| Lücken | `quote_table_fill` | `start_table_fill` mit `approved_max_credits` |
 | Leads finden | `quote_…` im jeweiligen Skill | `start_…` oder `import_…` |
 | Datenkatalog, auch Websites lesen | `open_data_order` mit Zweck und Betrag | `open_data_order` mit `approved_max_credits` |
 | Spalte aus einer Datenquelle | **zwei Schritte:** eine Antwort ansehen (`open_data_order`), dann `quote_table_fill` | `run_data_tool` für einen Lead, daraus `path` |
@@ -105,7 +105,7 @@ Zuerst die Wege von „Leads finden“: feste Preise. Der Datenkatalog kommt daz
 ## Schritt 5: Die Liste bauen
 
 1. **Zuerst die Liste, vor dem ersten Kauf:** `create_list` mit Namen und, wenn es das Feld gibt, `goal`, dann Link geben.
-2. **In kleinen Schritten füllen:**
+2. **Schrittweise füllen:**
 
 | Woher | Weg in die Liste |
 |---|---|

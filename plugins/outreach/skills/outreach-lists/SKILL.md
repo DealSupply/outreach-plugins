@@ -250,7 +250,7 @@ Gleichstand beide nennen. Gezählt sind alle Leads der Kampagne, nicht nur die m
 **„Schieb Liste X in Kampagne Y“** → `get_list` seitenweise lesen, Workspace, Ziel und genaue Auswahl abgleichen. Zahlen, Kontaktstatus und Ausschlüsse zeigen. Bei unveränderter bestätigter Teilmenge nur die geprüften `lead_ids` verwenden. Nach letzter Abwahl nichts übernehmen. Bei Abweichung erneut klären.
 
 Bei einer konkreten Auswahl vor dem Ja die IDs pro Quelle festhalten. Neu hinzugekommene Zeilen nicht aufnehmen. `add_leads_to_campaign` nach Zustimmung mit `lead_ids` aus dem bestätigten Stand, nicht mit einer später neu gelesenen `list_id` oder einem verschobenen Filter. Über 1000 Leads die IDs paginiert lesen und die geprüfte Auswahl in Paketen bis 1000 verlinken. Erledigte, bekannte und gesperrte Zeilen getrennt zählen.
-Bei Teilfehlern erledigte Pakete und offene IDs trennen, unklare Mitgliedschaften mit `get_list` prüfen. Die Verknüpfung endet mit dem Report. Nur bei eigenem Laufauftrag zu `outreach-pipeline` wechseln, vor `start_lead_run` den Stand mit `list_lead_runs(active_only=true)` prüfen. `quote_lead_run` vorlegen und vor dem Start die Zustimmung zum konkreten Angebot abwarten.
+Bei Teilfehlern erledigte Pakete und offene IDs trennen, unklare Mitgliedschaften mit `get_list` prüfen. Die Verknüpfung endet mit dem Report. Nur bei eigenem Laufauftrag zu `outreach-pipeline` wechseln, vor `start_lead_run` den Stand mit `list_lead_runs(active_only=true)` prüfen. `quote_lead_run` vorlegen und vor dem Start die Zustimmung zum Höchstbetrag des konkreten Angebots abwarten.
 
 ## Grenzen (ehrlich benennen)
 

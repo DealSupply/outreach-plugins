@@ -1,10 +1,10 @@
 # Die gemeinsame Tabelle
 
-Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table`, nimm „Ohne gemeinsame Tabelle“ in `grenzen.md`.
+Fehlt `get_table`, siehe „Ohne gemeinsame Tabelle“ in `grenzen.md`.
 
-**Adresse der Tabelle** in jedem Aufruf: `"list:12"`, `"campaign:7"` oder `"all"`. In einer Kampagne brauchst du keine Hilfsliste. Nur `"all"` braucht zusätzlich `workspace`, wenn es nicht der Standard ist. Sonst triffst du falsche Leads.
+**Adresse:** `"list:12"`, `"campaign:7"` (keine Hilfsliste) oder `"all"` (außerhalb des Standards mit `workspace`).
 
-**Welche Leads gemeint sind,** sagst du immer ausdrücklich:
+**Auswahl immer ausdrücklich:**
 
 - einzelne: `{"lead_ids": [259, 260], "count": 2}`, höchstens 200
 - ein Filter: `{"filter": {…}}`, Felder vorher mit `describe_lead_filters` lesen
@@ -18,9 +18,9 @@ Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table`, nimm „Ohne gemei
 {"tool": "get_table", "arguments": {"table": "list:12"}}
 ```
 
-- `columns` zeigt jede Spalte mit Füllstand, `rows` die Werte, `fills` laufende Suchen, `person_changes` die letzten Änderungen des Nutzers.
+- `columns`: Spalten und Füllstand, `rows`: Werte, `fills`: Suchen, `person_changes`: letzte Änderungen des Nutzers.
 - `states`, Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
-- `details: true` zeigt Herkunft und Seite eines Werts.
+- `details: true`: Herkunft, Seite und mit `as_found` der Originalwortlaut.
 
 ## Lücken füllen: ein Angebot, ein Ja
 
@@ -28,12 +28,12 @@ Was du schreibst, sieht der Nutzer sofort. Fehlt `get_table`, nimm „Ohne gemei
 {"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"all": true}}}
 ```
 
-Das Angebot ist kostenlos, gilt 24 Stunden, je Suche eine Zeile.
+Angebot: kostenlos, 24 Stunden gültig. `present` zuerst: kostenlose Übernahme per `edit_table` und `use_as` anbieten, nach dem Ja übernehmen, neu kalkulieren.
 
 | Suche | Füllt | Bezahlt wird |
 |---|---|---|
 | Websites prüfen | Shop- und Website-System, Karriereseite, Profile. Leer = „nicht erkannt“ | nichts |
-| Telefon | Telefonnummer der Firma | je gesuchtem Lead, auch ohne Treffer |
+| Telefon | Telefonnummer der Firma | je Nummer, die Google nennt. Von der Website kostenlos, ohne Fund nichts |
 | Direkte Nummer | Handy, Durchwahl der Person | je Treffer |
 | Ansprechpartner und Position | wer die Firma führt, oder die Rolle aus `contact_role` | je gefundener Person |
 | E-Mail des Ansprechpartners | bestätigte Adresse genau dieser Person | je bestätigter Adresse |
@@ -41,27 +41,27 @@ Das Angebot ist kostenlos, gilt 24 Stunden, je Suche eine Zeile.
 | Google-Bewertung | Note, Zahl der Bewertungen | je gefundener Bewertung |
 | Wirbt gerade | Werbung bei Google und Meta | je Firma, auch ohne Anzeigen |
 
-**Es gilt das Angebot, nicht diese Tabelle.** Fehlt dort eine Suche, zuerst `unavailable` lesen: Manche braucht ein eigenes Angebot (`searches`). Steht sie nirgends, fehlt sie dem Konto: Ersatz nennen. Preise nie aus dieser Tabelle ableiten.
+Preise nie aus dieser Tabelle ableiten. Fehlt dort eine Suche, zuerst `unavailable` lesen. `suggested: false` ist nicht gewählt. `costly`: über 1 Credit pro Lead. `unsure`: Angaben wie die Firmengröße sind unzuverlässig. `unsearched`: Lücken ohne Suche. Nicht automatisch hinzunehmen. Auf Wunsch gezielt neu anbieten, auch bei `with_sorted_out` für Aussortierte oder `without_steps` zum Auslassen einzelner Schritte.
 
-1. **Nur bestimmte Spalten:** `columns` mit Adressen aus `get_table`, etwa `["lead:phone"]`. Bestimmte Suchen: `searches` mit Schlüsseln aus einem Angebot.
-2. **Rolle immer angeben:** `contact_role`, für Inhaber und Geschäftsführung `management`. Sonst gilt die letzte. Füllt nur Leads ohne Ansprechpartner.
-3. **Dem Nutzer sagen:** Zahl der Leads, die ersten Namen, jede Zeile mit dem Satz aus `pays.text`, die Summe `max_credits`. Nennt das Angebot `spending`, auch was die Liste bisher gekostet hat.
-4. **Weitergeben, was das Angebot dazu sagt:** `options` nennt Leads, die der Nutzer dazunehmen kann, etwa mit nur einer allgemeinen Adresse. Nur wenn er will, neu fragen mit `options` und dem `key`. `mails` sagt, was mit fertigen Mails passiert.
-5. **Probe anbieten,** wenn `test` da ist: fünf Leads zu `test.max_credits`. Bei `trial_only` geht zuerst nur die Probe.
+1. `columns`: Adressen aus `get_table` wie `["lead:phone"]`. `searches`: Schlüssel aus dem Angebot.
+2. `contact_role` immer setzen, sonst gilt die letzte Rolle. Für die Leitung `management`. Nur ohne Ansprechpartner.
+3. Leadzahl, erste Namen, je Suche `pays.text` und insgesamt `max_credits` nennen. `miss_costs`: auch ohne Fund Kosten. `spending`: bisherige Kosten.
+4. `options`: weitere Leads, etwa mit Sammeladresse, nur auf Wunsch mit `key` neu anbieten. `mails`: Folgen für fertige Mails.
+5. Probe anbieten, wenn `test` da ist: `test_leads` erklären, `test.max_credits` nennen. Keine Pflichtprobe. Ist nichts vorgeschlagen, erst die gewünschten Suchen neu anbieten.
 6. **Nach dem Ja starten:**
 
 ```json
 {"tool": "start_table_fill", "arguments": {"offer_id": "<id aus dem Angebot>", "approved_max_credits": 2.5, "mode": "test"}}
 ```
 
-- `mode`: `test` für die Probe, `all` für alles, `affordable`, wenn das Guthaben nur für einen Teil reicht. `approved_max_credits` ist genau der Betrag dieses Angebots, bei Probe oder Teil deren.
-- **Ein Ja deckt genau einen Start.** Ein früheres reicht, solange du es hier noch siehst, höchstens 24 Stunden danach, und nur, wenn Zweck, Leads (welche oder höchstens wie viele) und Höchstbetrag genannt waren und das Angebot in allen dreien darin liegt. Nennst du vorab mehrere Schritte mit je eigenem Höchstbetrag, darf jeder einmal starten. Probe und Rest eines Angebots sind ein Start, nachgelegter Ersatz ist ein eigener. Mehr Leads, mehr Geld, zweiter Versuch: neues Ja. Ebenso ein anderer Lead, auch zum gleichen Preis.
-- Nach Probe oder Teil steht der Rest als eigenes Angebot unter `rest`. Ergebnis zeigen, dann `rest.id` mit `rest.max_credits` starten, wenn das Ja den Gesamtbetrag deckt.
+- `mode`: `all`, `test` oder `affordable`. `approved_max_credits`: jeweilige `max_credits`, auch 0. Für `first` und `leads` zwingend „Unterbrechungen“ in `verarbeitung.md` lesen.
+- **Ein Ja deckt genau einen Start.** Ein früheres gilt nur, solange du es hier noch siehst, höchstens 24 Stunden danach, wenn es Zweck, Leads (Auswahl oder Höchstzahl) und Höchstbetrag nennt und das Angebot in allen dreien darin liegt. Je Schritt mit eigenem Betrag ein Start. Probe und Rest eines Angebots sind ein Start. Neues Ja für Ersatz, mehr Leads, mehr Geld, zweiten Versuch; ebenso ein anderer Lead, auch zum gleichen Preis.
+- Nach einem Teil Ergebnis und `rest` zeigen. `rest.id` mit `rest.max_credits` nur starten, wenn das Ja den Rest mit abdeckt.
 - Die E-Mail-Suche sucht den Ansprechpartner mit, wo er fehlt. Regeln: `listenqualitaet.md`.
-- Lehnt der Start mit `offer_changed`, `offer_expired` oder `insufficient_credits` ab, wurde nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` schreibt eine Kampagne gerade diese Mails: Ansprechpartner und E-Mail erst danach suchen.
+- `offer_changed`, `offer_expired`, `insufficient_credits`: nichts gekauft. Für das neue Angebot gilt dieselbe Prüfung. Bei `campaign_writing` vor Kontakt- und E-Mail-Suche das Schreiben abwarten.
 - **Noch einmal suchen kostet wieder,** wenn dafür neu eingekauft wird. Von Hand geleerte Zellen nur auf Wunsch (`lead_ids`, dann `options`).
 
-**Stand, Pause, Ende:** `control_table_fill` mit `fill_id`. Ohne `action` liest es nur. `pause` lässt sich fortsetzen, `end` ist endgültig. `on_their_way` kann in beiden Fällen noch kosten, nenne den Betrag vorher. `outcome: "not_found"` nennt die Leads dazu.
+**Stand:** `control_table_fill` mit `fill_id` ohne `action`. `pause` oder endgültig `end`: vorher Kosten für `on_their_way` nennen. `resume` nur mit neuem Ja und `approved_max_credits` laut `verarbeitung.md`. `amount_changed`: neuer Stand, neues Ja. `filing`: schon bezahlt, nicht erneut kaufen. `outcome: "not_found"` nennt die Leads.
 
 **Ergebnis ehrlich zählen:** `written` steht in der Tabelle. `proposed` wartet auf die Entscheidung des Nutzers. `not_found`: gesucht, nichts gefunden, ruht meist 30 Tage. `unreachable`: Die Quelle war gestört, kostet nichts, gleich wiederholbar.
 
@@ -89,7 +89,7 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 
 - Kostenlos, bis 200, je Zeile Website, E-Mail oder Google-Place-ID, genau aus der Quelle.
 - Treffer einer Websuche per Nummer: `hits: {"batch": "<stapel>", "pick": [1001, 3007]}`, dazu `values` mit dem Firmennamen.
-- Sag, was gesperrt ist (`blocked`) und was der Nutzer selbst herausgenommen hatte (`removed_by_person`).
+- `blocked`, `removed_by_person` und wartende Leads nennen, nie neu senden (`verarbeitung.md`).
 - Eine neue Spalte legt `edit_table` an: `changes: [{"add": {"name": "Zimmer", "format": "number"}}]`.
 
 ```json
@@ -118,10 +118,10 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 - Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
 - `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
 - Er kommt als Excel, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
-- Mailtexte: `outreach-export`.
+- Bei `writing` frühere Empfänger (`in_earlier_file`) nur auf Wunsch per `include_earlier` einschließen. Mailtexte: `outreach-export`.
 
 ## Weiter in die Kampagne
 
-`add_leads_to_campaign` mit den bestätigten Leads. Es startet nichts. Ein Teil als neue Liste: `create_list` mit `table` und `selection`.
+`add_leads_to_campaign` mit bestätigten Leads startet nichts. `create_list` nur bei passendem Schema mit `table` und `selection`.
 
-Steht `set_agent_source` in deiner Werkzeugliste, kann ein Agent der Kampagne eine Quelle des Katalogs selbst je Lead fragen. Das Zuweisen kostet nichts, was die Quelle höchstens kostet, steht im Angebot des Laufs (`outreach-pipeline`).
+Steht `set_agent_source` in deiner Werkzeugliste, kann ein Agent je Lead den Katalog fragen. Zuweisen ist gratis, Kosten laut Laufangebot (`outreach-pipeline`).

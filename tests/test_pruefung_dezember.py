@@ -32,8 +32,7 @@ class GrossePruefung(unittest.TestCase):
 
     def test_jede_genannte_faehigkeit_kennt_der_server(self):
         vertrag = json.loads((ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8'))
-        # campaign_setup ist angekündigt, der Skill nennt dort den Weg ohne sie.
-        kennt = set(vertrag['faehigkeiten']) | {'campaign_setup'}
+        kennt = set(vertrag['faehigkeiten'])
         fehlt = []
         for datei in SKILLS.rglob('*.md'):
             for zeile in datei.read_text(encoding='utf-8').splitlines():

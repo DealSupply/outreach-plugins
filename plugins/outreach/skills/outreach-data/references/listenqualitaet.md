@@ -27,9 +27,9 @@ Das macht eine Kampagne, die nur prüft. Du liest dafür keine Websites, auch ni
 ```
 
 4. **Leads hinein:** `add_leads_to_campaign` mit `campaign_id` und `list_id`. Bestandskunden vorher herausnehmen.
-5. **Nichts Bezahltes mitlaufen lassen:** `list_power_ups` lesen. Steht bei einem bezahlten `stages.qualification` auf `true`, mit `set_power_up` ausschalten.
+5. **Nichts Bezahltes mitlaufen lassen:** `list_power_ups` lesen. Steht `stages.qualification` für eine bezahlte Suche auf `true`, nur nach ausdrücklichem Ja mit `set_power_up` für genau diese Stufe ausschalten. Sonst nicht starten.
 6. **Schon angeschriebene Firmen prüft der Lauf nicht.** Nenne ihre Zahl vor dem Lauf (`count_leads` mit `place: campaign` und Filter auf `contact.status`) und in der Datei als „nicht geprüft“, statt sie wegzulassen.
-7. **Preis nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben und `quote_hash`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
+7. **Höchstbetrag und Zahl der Leads nennen,** Ja abwarten, dann `start_lead_run` mit denselben Angaben, `quote_hash` und, wenn das Angebot ihn nennt, `approved_max_credits`. `fit_level` und `research_status` leer lassen, sonst findet die Auswahl keine Leads.
 
 ```json
 {"tool": "quote_lead_run", "arguments": {"campaign_id": 7, "stages": ["qualification"], "select_by_filter": true, "fit_level": "", "research_status": ""}}

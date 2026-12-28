@@ -211,7 +211,7 @@ Erst nach der Startprüfung und nur im bestätigten Umfang fortfahren. Die folge
      (`list_power_ups`). Fehlt ein geeigneter DealSupply-Check, bleibt die Adresse ungeprüft. Nenne die betroffenen Leads und den Grund, etwa fehlenden Zugang oder eine ausstehende Kostenfreigabe. Keine externe Ersatzprüfung. Weder ein Prüfangebot noch ein fehlendes Werkzeug erlaubt die Übertragung.
    - Prüfen über den MCP (ab `address_check` in `ping.features`, MCP 4.74.0): `quote_address_check(campaign_id,
      lead_ids?)` (ohne `lead_ids` die freigegebenen Leads, die noch nicht in Instantly sind) nennt Zahl der
-     Adressen und Credits (typisch und höchstens). Das dem Nutzer zeigen; erst nach seinem Ja
+     Adressen und Credits (typisch und höchstens). Beim Festpreis zählt das erste Urteil je mitgebrachter Adresse im Workspace, auch bei unklarem oder ungültigem Ergebnis. Vor dem Ja `transfers_waiting` und `tell_before_the_yes` nennen: Die erste bestätigte Adresse kann die automatische Übertragung auslösen. Erst nach seinem Ja
      `start_address_check(campaign_id, quote_hash, lead_ids?)` mit denselben `lead_ids`. `quote_changed`: neu
      anbieten. Den Stand liest ein neuer Aufruf von `quote_address_check` (`running`, `last_result`).
      **Vor dem Ja `get_instantly_status` lesen:** Ist die automatische Übertragung an (`auto_push_enabled`), kann die nächste Prüfung alle wartenden geeigneten Leads übertragen. Mit „Nur zustellbare Adressen“ bleiben ungeprüfte oder unsichere Adressen zurück, ohne den Filter können auch ungeprüfte Adressen übertragen werden. Das
@@ -287,9 +287,11 @@ Sequenz-Übertragung ersetzt die Sequenz in Instantly samt dort angelegter Varia
   Wunsch und nie für gesperrte Leads.
 - Neue Ansprache versendeter Leads ohne Reaktion (etwa über eine neue Domain): In DealSupply fragt der
   KI-Lauf beim Start, ob sie neu bearbeitet werden sollen. Per MCP entweder direkt
-  `start_lead_run(reset_contacted=true)` (vorher `quote_lead_run(reset_contacted=true)` für den Preis)
-  oder erst `mark_leads_contacted(status="not_contacted", confirm_reset=true)`, dann `start_lead_run`;
-  beides nur nach ausdrücklicher Zustimmung des Nutzers. Der Server setzt auf beiden Wegen nur
+  `start_lead_run(reset_contacted=true)` (vorher `quote_lead_run(reset_contacted=true)`)
+  oder erst `mark_leads_contacted(status="not_contacted", confirm_reset=true)`, dann Angebot und `start_lead_run`.
+  Das Zurücksetzen braucht die ausdrückliche Zustimmung des Nutzers, der Start das Ja zum Höchstbetrag des Angebots.
+  Beim Start `quote_hash` und, wenn das Angebot ihn nennt, `approved_max_credits` mitgeben
+  (`outreach-pipeline`, Server-Lauf, Schritt 2). Der Server setzt auf beiden Wegen nur
   kontaktierte Leads ohne Reaktion und mit beendeter Instantly-Sequenz zurück; `mark_leads_contacted`
   meldet den Rest in `reset_blocked`. Neu generierte Mails brauchen eine neue Freigabe und gehen
   nur in eine andere Instantly-Kampagne als die bisherige; liegt der Lead noch in der verknüpften,

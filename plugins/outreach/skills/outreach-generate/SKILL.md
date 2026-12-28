@@ -340,6 +340,7 @@ Details: siehe `/outreach-verify` Skill.
 | Sub-Agent save_lead_variables Error | Fehler notieren, weitermachen mit nächstem Lead |
 | `no_contact_email` | Kein Fehler: der Lead hat keine Versandadresse und bekommt keine Mail. Als „ohne Adresse“ zählen, nicht wiederholen. Die Standard-Warteschlange (`list_leads`) enthält solche Leads ab MCP 4.0.0 nicht; tauchen sie trotzdem auf, greift der Schleifenschutz aus Phase 6 |
 | `undeliverable_address` | Ab MCP 4.6.0: Das Postfach der Versandadresse existiert laut Prüfung nicht; der Lead bekommt keine Mail. Als „Adresse unzustellbar“ zählen, nicht wiederholen. Eine andere Adresse wählt nur der Nutzer (`switch_primary_email`) |
+| `mail_edited_by_hand` | Ab MCP 4.239.0: Die Person hat Texte dieser Mail selbst geändert, nichts wurde gespeichert. Als „von Hand geändert“ zählen und am Ende nennen. Nur nach einem Ja zu genau dieser Mail mit `replace_edited_mail=true` wiederholen; für einen einzelnen Text `correct_lead_value` |
 | `lead_run_active` | Parallel läuft ein Server-Lauf mit E-Mail-Stufe — Batch pausieren, `get_lead_run_status` bis Terminal-Status, dann fortsetzen (Queue ist idempotent) |
 | `email_generation_active` | Die Mail dieses Leads wird gerade generiert — Lead überspringen, nach dem Job erneut prüfen |
 | Sub-Agent Timeout/Crash | Als Fehler zählen, im Report erwähnen |
