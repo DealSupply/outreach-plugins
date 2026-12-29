@@ -3,8 +3,7 @@
 Die verbindlichen Regeln für Cold-Mail-Copy im deutschsprachigen B2B: Entry Mail, individueller
 Bezug (Intro), Follow-ups, Betreff, Verbote und Selbstprüfung. Unabhängig vom Versandtool.
 
-Grundlage: Kurs Outbound 3.0 (Copywriting-Class, Marketing Offers, Master-Formel), abgenommene
-Kundenkampagnen und Antwortdaten echter Kampagnen bis 23.10.2026. Die Offer-Lehre steht in
+Die Offer-Lehre steht in
 `marketing-offer.md`, vollständige Beispiele in `beispiele.md`.
 
 ---
@@ -223,9 +222,7 @@ Standard bei Karte A und C (Stand 05.11.2026):
 „Wäre es in Ordnung, wenn ich es dir morgen zusende? Völlig unverbindlich natürlich.“
 Sie-Form: „Wäre es in Ordnung, wenn ich es Ihnen morgen zusende? Völlig unverbindlich natürlich.“
 
-Der Zusatz „Völlig unverbindlich natürlich.“ senkt die Hürde und ist kein zweiter CTA. Er ist an
-echten Kampagnen belegt: In der besten ausgewerteten Kampagne (20,5 % Antwortquote) reagierten
-84 % der positiven Antworten direkt auf diesen Erlaubnis-CTA. „unverbindlich“ gilt deshalb im Body
+Der Zusatz „Völlig unverbindlich natürlich.“ senkt die Hürde und ist kein zweiter CTA. „unverbindlich“ gilt im Body
 nicht als Spam-Wort, im Betreff hat es nichts zu suchen.
 
 Hat die Kampagne Schwerpunkte mit einem Wort für die Sache (etwa „den Entwurf“, „das Setup“),
@@ -449,24 +446,20 @@ nachbessern.
 
 ### Positiver Schluss
 
-Der Abschluss ist keine Pflicht. Rangfolge (Entscheidung 23.10.2026 nach Blindtest und
-Antwortdaten: Würdigungen gerieten in 18 von 77 Mails zum Gutachten oder wiederholten das Detail,
-Reaktionen kaum; in einer der stärksten Kampagnen kamen alle Interessenten aus Intros ohne
-Schluss):
+Der Abschluss ist keine Pflicht. Rangfolge:
 
 1. **Kein Schluss**, wenn das Detail schon selbst ein Lob ist (was Kunden in Bewertungen schreiben,
    eine Auszeichnung, ein Preis) oder der erste Satz des festen Texts selbst lobt. Nie zweimal
    loben.
 2. **Sonst eine kurze persönliche Reaktion** direkt hinter dem Detail, bei einem neutralen Faktum
    (Öffnungszeit, Verfahren, Spezialisierung, Projekt) oder einer Bewertungszahl. In der
-   Vergangenheit erzählt, wie unter Kollegen. Richtung und Tonlage aus den Antwortdaten (725
-   kontaktierte Intros, Antwortquote 13,0 bis 6,1 %): „das fand ich richtig schön“, „das hat
+   Vergangenheit erzählt, wie unter Kollegen. Beispiele: „das fand ich richtig schön“, „das hat
    mir gut gefallen“, „das fand ich richtig sympathisch“, „das
    hat mich angesprochen“. Passt eine eigene kurze Reaktion besser zum Detail, im selben Ton bilden
    (bei einer historischen Kegelbahn etwa „da musste ich direkt schmunzeln“), höchstens etwa sechs
    Wörter. „richtig“ ist erlaubt, Übertreibung („total begeistert“) nicht. Die Reaktion wechselt
    von Lead zu Lead, nie derselbe Satz in allen Mails. Hinter einer Bewertungszahl steht immer eine
-   Reaktion. Hinter Firmengeschichte, Gründung oder Alter des Betriebs heißt die Reaktion immer „das hab ich richtig gern gelesen“ (Sie-Form gleich, englisch „That was really nice to read.“), auch wenn der Vorschlag eine andere nennt; „das fand ich richtig sympathisch“ passt dort nicht (E54, 06.11.2026).
+   Reaktion. Hinter Firmengeschichte, Gründung oder Alter des Betriebs heißt die Reaktion immer „das hab ich richtig gern gelesen“ (Sie-Form gleich, englisch „That was really nice to read.“), auch wenn der Vorschlag eine andere nennt; „das fand ich richtig sympathisch“ passt dort nicht.
 3. **Eine Würdigung nur ausnahmsweise**, wenn sie etwas Neues und Konkretes sagt, das nicht schon im
    Detail steht: Anerkennung mit Inhalt („da steckt richtig viel Handarbeit drin“), Seltenheit als
    eigene Erfahrung („so eine Nachsorge ist mir noch nicht begegnet“), ein Superlativ am Detail nur
@@ -571,7 +564,7 @@ Lead („so gut bewertet“, „seit Jahren“, „viele zufriedene Kunden“).
 
 **Lieber Fallback als Floskel.** Ein generischer Opener („deine Website macht einen professionellen
 Eindruck“) verbrennt die einzige persönliche Stelle der Mail. Der Fallback ist trotzdem der
-schwächste Weg (Antwortdaten: 4,5 % gegen 7,4 % mit Reaktion). Größter Hebel ist deshalb eine
+schwächste Weg. Größter Hebel ist deshalb eine
 bessere Anker-Suche, nicht ein schönerer Fallback.
 
 Damit ein Intro entstehen kann, braucht jeder Lead eine Website oder Bewertungen. Ohne Grundlage
@@ -622,7 +615,7 @@ oder Recherche nachschärfen, dann neu schreiben.
 
 Standard sind vier Steps. Praxis-Belege: Eric Nowoslawski arbeitet mit zwei bis drei Mails, Jay
 mit vier Steps und Routing, ohne künstliche Knappheit; Step 3 im selben oder einem neuen Thread
-ist bei Jay ein Test. Seit 05.11.2026 laufen alle vier Mails in einem Thread (Giuliano): Step 3
+ist bei Jay ein Test. Seit 05.11.2026 laufen alle vier Mails in einem Thread: Step 3
 hat keinen eigenen Betreff mehr, Step 4 verabschiedet sich mit dem Routing-Hinweis.
 
 **Wortzahlen sind Obergrenzen, keine Ziele.** Gezählt wird der Body ohne Betreff und Signatur,

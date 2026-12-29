@@ -5,6 +5,10 @@ description: Use when user says "outreach:export", "Kampagne exportieren", "Lead
 
 # Outreach Export — Leads einer Kampagne als Excel oder CSV
 
+**Keine Kampagnendatei als Telefonfreigabe verwenden.** Eine gesperrte Nummer kann in der Datei stehen. Für einen einzelnen Anruf nur das aktuelle `dial` empfehlen. Ohne `dial` kein Anruf, `noCall` erklärt warum. `callNote` vorher nennen. Auf älteren Servern ohne diese Angaben nicht allein aus dem Fehlen auf eine Sperre schließen. Für Telefondateien gilt der Weg unten. Enthält die Antwort `private_in_file`, vor der Weitergabe auf die genannten privaten Spalten hinweisen.
+
+**Export zum Telefonieren („Anrufliste“) oder die Tabelle als Datei?** Steht `export_table` in der Werkzeugliste, nimm es: mit `purpose: "calling"` zum Telefonieren, sonst so, wie die Tabelle zu sehen ist. Das geht für Listen, Kampagnen und alle Leads, ohne E-Mail und ohne Freigabe (`../outreach-data/references/tabellen.md`). Fehlt `export_table`, steht der Ersatz in `../outreach-data/references/grenzen.md`. Die folgenden Schritte betreffen nur den Kampagnenexport mit Mails und Versandregeln.
+
 Liefert dieselbe Datei wie der Export-Dialog der App. Die Datei entsteht auf dem Server im Hintergrund; zurück
 kommt ein Download-Link, keine Zeilen im Chat. Den Bestand oder eine Liste als Zeilen (oder den Abgleichsindex)
 liefert `export_leads`, siehe `outreach-lists`.
@@ -51,11 +55,10 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
    exportiert, damit ein späterer `approved_new`-Export sie auslässt. Typisch beim Zweck `sending`, sonst nicht.
    Fragen, wenn unklar.
 6. **Starten:** Nur für den beauftragten Export im geprüften Workspace. Schon beim Probelauf dieselben `lead_ids`, Spalten, Format und Optionen verwenden. Bei Änderungen neu zählen, bei abweichendem Umfang erst klären. Dann derselbe Aufruf ohne `dry_run`. Die Antwort trägt `export_id` und `download_url`.
-7. **Warten:** `get_lead_export(export_id)` alle paar Sekunden, bis `status` = `ready`
-   (`failed`: `error` nennen; `expired`: neuen Export anbieten). Bei mehreren Dateien je Teil den Stand berichten, fertige Teile nicht erneut erstellen.
+7. **Warten:** `get_lead_export(export_id)` nur bei `pending` alle paar Sekunden erneut lesen. Nur bei `ready` ausliefern. Bei `failed` stoppen und `error` nennen, bei `expired` oder `export_not_found` stoppen und neuen Export anbieten. Bei mehreren Dateien je Teil den Stand berichten, fertige Teile nicht erneut erstellen.
 8. **Ausliefern:**
    - Mit Shell nur bei gewünschtem lokalem Download: `curl -fLo "<filename>" "<download_url>"` ins Arbeitsverzeichnis, Pfad nennen. Bei `mark_exported=true` löst bereits dieser Abruf die Markierung aus. Für einen reinen Linkauftrag auch zum Testen nicht abrufen.
-   - Ohne Shell (Claude Desktop, claude.ai): den Link zeigen.
+   - Ohne Shell: Bei `ready` den Link aus der Startantwort zeigen, nicht selbst öffnen.
    - Antwortet der Link trotz `ready` mit 404: Das war ein Fehler des Servers vor MCP 4.42.1 bei manchen Konten.
      Dann den Export in der App anbieten und nach der Melde-Regel fragen, ob das gemeldet werden soll.
 
@@ -78,8 +81,7 @@ liegen sollen: Sonst stehen sie doppelt, und die App kennt den Stand nicht.
   nicht `sending`); eine leere Zelle heißt „nicht bekannt“.
 - Ab MCP 4.46.0 trägt die Datei zur Telefonnummer ihre internationale Form und die Art der Leitung: Spalten
   `phone_number_e164` und `phone_type` (`mobile`, `landline`, `service`, `unchecked` = nicht geprüft), dazu
-  `profile_phone_types` zu den Nummern aus `profile_phones`. Für das Nachtelefonieren hilft das beim Sortieren;
-  gesucht wird dabei keine Nummer.
+  `profile_phone_types` zu den Nummern aus `profile_phones`. Das sind Bestandsdaten, kein Anrufvorschlag. Bei `export_leads` dagegen bleibt `phoneNumber` sichtbar, aber `phoneE164` bei Sperre leer. Die CSV hängt `dial`, `noCall`, `callNote` an. Ohne Telefonexport die Regeln für gesperrte Nummern des ganzen Workspace in `../outreach-data/references/grenzen.md` beachten.
 - Höchstens 25.000 Leads je Datei (`too_large`): Umfang eingrenzen oder in Auswahlen teilen.
 - Wie viele Leads in welchem Review-Reiter stehen (offen, freigegeben, exportiert, abgelehnt), nennt ab MCP 4.32.0
   `list_lead_views(place="review", campaign_id, with_counts=true)` in einem Aufruf; `dry_run` bleibt die Zahl, die

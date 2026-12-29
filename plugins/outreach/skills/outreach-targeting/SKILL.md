@@ -37,5 +37,5 @@ Aktualisiere denselben Stand im Chat. Erhalte frühere Entscheidungen und kennze
 ## Übergabe im Chat
 
 Für `outreach-offer` ergänze zum Stand einen konkreten Demoansatz, etwa eine anklickbare Zimmerauswahl mit einer Preisübersicht aus belegten Angaben statt eines Audits.
-Bei einem Suchauftrag formuliere stattdessen für `datenbeschaffung-pilot` einen Suchtext mit Region, Firmenmerkmalen, Rolle, Ausschlüssen und gewünschtem Umfang, soweit bekannt.
-Im selben Gespräch mit dem passenden Skill weiterarbeiten. Fehlt das Beschaffungsplugin, die verfügbaren internen Wege nach der Regel im Einstieg `outreach` vergleichen. Nur bei einem Chatwechsel als Text ausgeben. Kein automatischer Suchlauf.
+Bei einem Suchauftrag formuliere stattdessen für `outreach-data` einen Suchtext mit Region, Firmenmerkmalen, Rolle, Ausschlüssen und gewünschtem Umfang, soweit bekannt.
+Im selben Gespräch mit dem passenden Skill weiterarbeiten. Nur bei einem Chatwechsel als Text ausgeben. Kein automatischer Suchlauf.
