@@ -57,7 +57,7 @@ Der Berater bekommt nur die erste Kundenäußerung. Die weiteren Angaben einzeln
 
 ## 9. B2B-Software
 
-„Wir suchen Shops, die kürzlich das Shopsystem gewechselt haben.“ Zeitraum eingrenzen. Erst Firmen finden, dann nach datierten Belegen fragen, interne Signale nur wenn verfügbar. Ein aktueller Technologieeintrag genügt nicht. Nur den fehlenden historischen Wechsel extern ergänzen. Nach Angebot und Testbudget externe Fälle mit dem gleichen Ausgangsbestand abgleichen. Bei reinen Bestandsfirmen keinen Reichweitengewinn melden.
+„Wir suchen Shops, die kürzlich das Shopsystem gewechselt haben.“ Zeitraum und Zielsystem eingrenzen. Für Shopify oder WooCommerce über DealSupply eine begrenzte Kandidatensuche anbieten. Bei Deutschland den Länderfilter prüfen. Vor der Probe Preis und Freigabe klären. Ein aktueller Technologieeintrag genügt nicht. `last_visited` ist kein Wechseldatum. Ohne datierte Belege für das alte und das neue System bleibt der Wechsel offen. Bringt der Kunde eine eigene Liste mit, ist das ein Import. Nach Angebot und Testbudget mit dem gleichen Ausgangsbestand abgleichen. Bei reinen Bestandsfirmen keinen Reichweitengewinn melden.
 
 ## 10. Lokale Dienstleistung
 

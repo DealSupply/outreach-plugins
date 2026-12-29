@@ -5,6 +5,8 @@ description: Prüft über DealSupply den Kontaktstand in Close, etwa für „Hat
 
 # Kontaktstand in Close prüfen
 
+**Ein CRM-Eintrag ist keine Anruffreigabe.** Alte Nummern können in Close stehen bleiben. Für einen zugeordneten Lead den aktuellen Stand in DealSupply prüfen: nur `dial` empfehlen, ohne `dial` kein Anruf. `noCall` erklärt den Grund, `callNote` vorher nennen. Bei `blocked_number` keine andere Nummer aus dem Profil vorschlagen. Fehlt die Prüfung, nicht allein aus dem Eintrag in Close auf eine Sperre oder Freigabe schließen.
+
 ## Zugang und Abgrenzung
 
 Lies Close ausschließlich über `close_read` in DealSupply. Beide Leserechte `campaigns:read` und `leads:read` sind nötig. Kläre den `workspace`, bei Bedarf mit `list_workspaces`, und prüfe die erforderlichen Scopes. Halte den Arbeitsbereich über alle Quellen hinweg gleich. Bei `tunnel_off` oder fehlenden Rechten benenne die Sperre und stoppe die betroffene Prüfung. Nicht auf ein anderes Konto ausweichen und keine API-Schlüssel anfordern.

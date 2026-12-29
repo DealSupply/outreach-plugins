@@ -11,7 +11,7 @@ description: 'Für „Meine Kampagne läuft schlecht“, „Was ändere ich als 
 |---|---|---|
 | Beschwerden, Sperren oder deutliche Zustellprobleme | Ungeeignete Adressen, falsche Empfänger oder Versandproblem | Weitere Skalierung aussetzen, Prüfung bzw. Pause empfehlen. Absender und Adressquelle mit `outreach-launch` prüfen. Kein ungefragtes Pausieren. |
 | Unklare Zuordnung, unvollständige Daten, ungleiche Zeitfenster | Vergleich ist nicht belastbar | Eine eindeutig zugeordnete Gruppe mit gleicher Beobachtungsdauer bilden. Keine Copy-Empfehlung aus einer Datenlücke. |
-| Viele unpassende Betriebe oder falsche Rollen | Suchkategorie trifft Händler statt Dienstleister | Einen alternativen Filter mit `datenbeschaffung-pilot` im gleichen Gebiet gegenprüfen. |
+| Viele unpassende Betriebe oder falsche Rollen | Suchkategorie trifft Händler statt Dienstleister | Einen alternativen Filter oder Weg mit `outreach-data` im gleichen Gebiet an wenigen Zeilen gegenprüfen. |
 | Gute Passung, nur wenige menschliche Antworten | Anknüpfungspunkt oder konkreter Nutzen schwer erkennbar | Kleine Stichprobe mit `outreach-verify` auf einen konkreten Fehler prüfen. Erst danach genau ein Textelement oder eine Zusage vergleichen. |
 | Antworten, kaum Interesse | Geschenk nicht einsetzbar oder falsche Erwartung | Einen begrenzten alternativen Türöffner über `outreach-offer` zeigen. Keine automatische Umschaltung. |
 | Viel Interesse, kaum belegter Fortschritt | Lieferung fehlt, Frage unbeantwortet oder Termin zu früh verlangt | Erst `outreach-inbox` mit Übersicht. Nach Auswahl eine offene Zusage prüfen. |
