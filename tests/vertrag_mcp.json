@@ -1,5 +1,5 @@
 {
- "server": "4.248.0",
+ "server": "4.250.0",
  "faehigkeiten": ["address_check", "approval_reset", "campaign_manage", "campaign_part_edit", "campaign_setup", "change_preview", "edit_lock", "field_fallbacks", "instantly_create", "instantly_link", "instantly_status", "instantly_transfer", "instantly_workspace", "lead_delete", "lead_mails", "lead_value_edit", "offer_block_review", "offer_chosen", "offer_per_lead_edit", "offer_suggestions", "phone_search", "purchase_hint", "research_redo", "sequence_edit", "stale_leads", "variant_edit", "way_out"],
  "werkzeuge": {
   "add_leads_to_campaign": {
@@ -55,7 +55,7 @@
    "pflicht": []
   },
   "delete_leads": {
-   "eingaben": ["lead_ids", "confirm_delete"],
+   "eingaben": ["lead_ids", "confirm_delete", "confirmation_id"],
    "pflicht": ["lead_ids"]
   },
   "describe_lead_filters": {

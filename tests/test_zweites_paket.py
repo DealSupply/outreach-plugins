@@ -89,18 +89,33 @@ class ZweitesPaket(unittest.TestCase):
         self.assertIn('`remove_table_rows`', text)
         self.assertIn('`confirm_delete=true`', text)
 
+    def test_beide_einstiege_bestaetigen_nur_die_gezeigte_vorschau(self):
+        haupt = (SKILLS / 'outreach/SKILL.md').read_text(encoding='utf-8')
+        eintrag = next(z for z in haupt.splitlines() if 'delete_leads(lead_ids)' in z)
+        listen = skill('lists').split('**Endgültig aus dem Konto löschen:**')[1].split('**Beispiel:')[0]
+        for name, text in [('outreach', eintrag), ('outreach-lists', listen)]:
+            with self.subTest(name=name):
+                for feld in ('Warnung', 'deletable_ids', 'kept_do_not_contact_ids', 'kept_running_ids',
+                             'not_found', 'cancelled_jobs', 'dieselben IDs', '`confirmation_id`'):
+                    self.assertIn(feld, text)
+                self.assertLess(text.index('ohne `confirm_delete`'), text.index('ausdrücklichem Ja'))
+                self.assertLess(text.index('ausdrücklichem Ja'), text.index('`confirm_delete=true`'))
+                self.assertIn('neues Ja', text.split('`preview`')[1])
+                self.assertIn('`already_confirmed` nicht wiederholen', text)
+                self.assertIn('Fehlt die Kennung' if name == 'outreach' else 'Fehlt sie', text)
+                self.assertIn('App verweisen', text)
+                self.assertNotIn('bindet die Löschung nicht', text)
+        self.assertIn('confirmation_id', TOOLS['delete_leads']['eingaben'])
+        regel = skill('lists').split('## Löschregeln')[1].split('## Typische Abläufe')[0]
+        self.assertIn('`delete_leads=true`', regel)
+        self.assertNotIn('confirmation_id', regel)
+
     def test_ende_eines_jobs_erweitert_nicht_die_bestaetigte_loeschung(self):
         text = skill('lists').split('## Grenzen (ehrlich benennen)')[1]
-        self.assertIn('Momentaufnahme', text)
-        self.assertIn('keine Sammelbestätigung', text)
-        self.assertNotIn('wer gesperrt ist oder gerade verarbeitet wird', text)
-        for feld in ('kept_do_not_contact', 'kept_running', 'not_found', 'cancelled_jobs'):
-            self.assertIn(feld, text)
-        # Die erste Vorschau zählt einen laufenden Lead, nennt aber nicht dessen ID.
         beispiel = text.split('**Beispiel: B wird vor dem Ja fertig.**')[1].split('\n\n')[0]
         schritte = [json.loads(teil) for teil in beispiel.split('`')[1::2] if teil.startswith('{')]
         self.assertEqual(schritte, [{'lead_ids': [41, 42]}, {'lead_ids': [41]},
-                                    {'lead_ids': [41], 'confirm_delete': True}])
+                                    {'lead_ids': [41], 'confirm_delete': True, 'confirmation_id': 'del_nur_41'}])
         self.assertLess(beispiel.index('neue Vorschau'), beispiel.index('neues Ja'))
         self.assertLess(beispiel.index('neues Ja'), beispiel.index('confirm_delete'))
 

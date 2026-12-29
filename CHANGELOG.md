@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: outreach 0.24.3 · DS-1322 (Leads nur wie gezeigt löschen)
+
+- Ab MCP 4.250.0 bestätigen beide Anleitungen das endgültige Löschen von Leads nur mit der Kennung der gezeigten Vorschau. Bei jeder neuen Vorschau ist ein neues Ja erforderlich. Das Löschen einer Liste bleibt davon getrennt.
+
 ## In Vorbereitung: DS-1053 (Wiederholungen und Tabellen ab 4.248.0)
 
 - **outreach:** Abgelehnte Mails und erfolglose Suchen nur auf Wunsch erneut anbieten. Zum Anrufen zählt nur die freigegebene Nummer, nicht die Nummer in der Kampagnendatei. Spalten über die feste Adresse löschen, Positionen der richtigen Person zuordnen und private Werte nicht als Lücken behandeln.

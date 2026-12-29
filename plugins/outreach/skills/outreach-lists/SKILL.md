@@ -205,14 +205,9 @@ gelten die Wege aus der Tabelle oben: `search_leads` mit seinen eigenen Filtern,
 
 ## Löschregeln (dem Nutzer VOR dem Löschen erklären)
 
-- Ohne `delete_leads`: nur die Klammer verschwindet, jeder Lead bleibt.
-- Mit `delete_leads=true` (verlangt `confirm_delete=true`): gelöscht werden NUR Leads, die nie
-  kontaktiert wurden, in keiner Kampagne und in keiner anderen Liste sind — alles andere wird
-  entkoppelt. Der Report nennt beide Zahlen. Das ist das Undo für Test-Importe und gibt die Plätze
-  im Lead-Limit des Accounts sofort frei (`get_credit_balance.account.free_slots`); schon gebuchte
-  Credits für gelöschte Leads werden nicht erstattet.
-- Löschen ist endgültig — immer erst `get_list` zeigen, dann die ausdrückliche Bestätigung des
-  Nutzers einholen, dann löschen.
+- `delete_list` löscht die **Liste**. Erst `get_list` zeigen und ein ausdrückliches Ja einholen. Ohne `delete_leads` verschwindet die Liste sofort, alle Leads bleiben.
+- Bei `delete_list` mit `delete_leads=true` zuerst die Zahlen der Vorschau zeigen. Nur nach einem Ja mit `confirm_delete=true` bestätigen. Eine leere Liste wird schon beim ersten Aufruf gelöscht.
+- Mitgelöscht werden nur nie kontaktierte, nicht exportierte Leads ohne Kampagne oder andere Liste. Laufende Einzelaufträge und offene E-Mail-Suchen können weitere Leads schützen. Alle anderen Leads verlieren nur die Zugehörigkeit zu dieser Liste. Das Ergebnis melden. Gelöschte Leads geben Plätze frei (`get_credit_balance.account.free_slots`), gebuchte Credits werden nicht erstattet.
 - Fehler `lead_mutation_busy` (bei `delete_list` ab MCP 4.16.0, bei `add_leads_to_campaign` schon
   früher): Eine andere Änderung an den Leads läuft gerade (z. B. ein Import). Es wurde nichts gelöscht
   bzw. verlinkt; einmal kurz warten und denselben Aufruf wiederholen.
@@ -260,11 +255,11 @@ Bei Teilfehlern erledigte Pakete und offene IDs trennen, unklare Mitgliedschafte
 
 **Endgültig aus dem Konto löschen:** Nur bei ausdrücklichem Löschauftrag und verfügbarem `delete_leads`. Die Leads verschwinden aus allen Listen und Kampagnen, ohne Rückweg oder Erstattung.
 
-1. Bis zu 1.000 eindeutige `lead_ids` im richtigen Workspace ohne `confirm_delete` vorlegen. Die Vorschau ist eine **Momentaufnahme** und bindet die Löschung nicht. `found`, `deletable`, `kept_do_not_contact`, `kept_running` und `cancelled_jobs` sind Zahlen. Sie verraten weder, welche Leads gesperrt sind oder noch laufen, noch welche wartenden Aufträge abgebrochen würden. Nur `not_found` nennt fehlende IDs.
-2. Bei Ausnahmen **keine Sammelbestätigung** für die ursprüngliche Auswahl einholen oder verwenden. Wenn IDs fehlen, nicht alle löschbar sind oder Aufträge entfallen würden, erst die gewollten, eindeutig löschbaren Leads abgrenzen, nötigenfalls mit einzelnen Vorschauen. Keine Zuordnung aus der Reihenfolge raten. Bleiben Umfang oder Folgen unklar, anhalten.
-3. Für die abgegrenzten IDs eine neue Vorschau holen. Nur wenn alle ausgewählten IDs gefunden und löschbar sind und keine Ausnahme mehr besteht, die genaue Auswahl und Folgen zeigen. Erst nach einem neuen Ja zu genau diesen Leads ausschließlich diese IDs mit `confirm_delete=true` senden. Bei Änderungen neu vorlegen, nie automatisch nachlöschen. Das tatsächliche Ergebnis aus der Antwort melden.
+1. `delete_leads(lead_ids)` für 1 bis 1.000 IDs im selben Workspace ohne `confirm_delete` aufrufen. Die Vorschau zeigen: Warnung (`warning`), löschbare Leads (`deletable_ids`), gesperrte Leads (`kept_do_not_contact_ids`), Leads mit laufenden Aufträgen oder E-Mail-Suchen (`kept_running_ids`), nicht gefundene IDs (`not_found`) und Anzahl der Aufträge, die abgebrochen würden (`cancelled_jobs`).
+2. Nur nach ausdrücklichem Ja zu dieser Vorschau dieselben IDs mit `confirm_delete=true` und der `confirmation_id` **aus genau dieser Vorschau** senden. Die Kennung gilt ab MCP 4.250.0 einmalig für 15 Minuten. Fehlt sie oder lässt sie sich nicht mitsenden, nicht über das Werkzeug löschen. Stattdessen auf die App verweisen.
+3. Bei `preview` wurde nichts gelöscht. Die neue Vorschau zeigen und ein neues Ja abwarten, auch wenn die Summen gleich sind. Bei `already_confirmed` nicht wiederholen. Nie automatisch nachlöschen. Das tatsächliche Ergebnis melden.
 
-**Beispiel: B wird vor dem Ja fertig.** Die Vorschau für `{"lead_ids":[41,42]}` meldet einen löschbaren und einen laufenden Lead. Einzelvorschauen zeigen: A (41) ist löschbar, B (42) läuft. Gewünscht ist nur A. Auch wenn B inzwischen fertig ist: neue Vorschau für `{"lead_ids":[41]}`, neues Ja nur für A, dann `{"lead_ids":[41],"confirm_delete":true}`. B bleibt erhalten.
+**Beispiel: B wird vor dem Ja fertig.** Die Vorschau für `{"lead_ids":[41,42]}` zeigt: A (41) ist löschbar, B (42) läuft noch. Gewünscht ist nur A. Deshalb eine neue Vorschau für `{"lead_ids":[41]}` holen und zeigen. Sie liefert hier als Beispiel die Kennung `del_nur_41`. Ein neues Ja nur für A abwarten, dann mit genau dieser Kennung bestätigen: `{"lead_ids":[41],"confirm_delete":true,"confirmation_id":"del_nur_41"}`. B bleibt erhalten.
 
 Kein Zusammenführen von Listen in einem Schritt. Eine Liste ist eine
 feste Klammer; eine Auswahl nach Regeln, die sich mit dem Bestand ändert, ist ab MCP 4.32.0 eine
