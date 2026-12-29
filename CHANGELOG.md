@@ -20,15 +20,15 @@
 
 ## In Vorbereitung: DS-1270 (Ähnliche Firmen: ein Ja gilt nur im selben Workspace)
 
-- **outreach:** `outreach-aehnliche-firmen` schickt nach dem Ja zum Preis auch den `quote_hash` aus `confirm_price` mit und behandelt `quote_changed` bei der Suche. Zusammen mit dem Server ab MCP 4.247.0 veröffentlichen. Ältere Server nennen keinen `quote_hash`, dort bleibt es beim bisherigen Ablauf.
+- **outreach:** `outreach-aehnliche-firmen` schickt nach dem Ja zum Preis auch den `quote_hash` aus `confirm_price` mit und behandelt `quote_changed` bei der Suche. Ältere Server nennen keinen `quote_hash`, dort bleibt es beim bisherigen Ablauf.
 
 ## In Vorbereitung: DS-1262 (Firmen aus der Vorschau holen)
 
-- **outreach:** Ab MCP 4.246.0 sieht `outreach-data` Firmen in Deutschland, Österreich und der Schweiz erst kostenlos an und holt sie nach einem Ja im Chat. Berechnet wird nur, was ankommt. Erst veröffentlichen, wenn der Server mit 4.246.0 läuft.
+- **outreach:** Ab MCP 4.246.0 sieht `outreach-data` Firmen in Deutschland, Österreich und der Schweiz erst kostenlos an und holt sie nach einem Ja im Chat. Berechnet wird nur, was ankommt.
 
 ## In Vorbereitung: DS-1094 (eigene Spalte mit dem Namen einer festen)
 
-- **outreach:** Heißt ein neues Attribut wie eine feste Spalte der Leads-Tabelle, legt der Server es daneben an, etwa als „Instagram (eigene Spalte)“. Schlüssel und Platzhalter immer aus der Antwort nehmen. Erst veröffentlichen, wenn der Server es kann; ältere Server verhalten sich wie bisher, der Hinweis schadet dort nicht. Versionen beim Veröffentlichen anheben.
+- **outreach:** Heißt ein neues Attribut wie eine feste Spalte der Leads-Tabelle, legt der Server es daneben an, etwa als „Instagram (eigene Spalte)“. Schlüssel und Platzhalter immer aus der Antwort nehmen.
 
 ## 2026-12-20 · outreach 0.22.1, fulfillment 0.2.2 · DS-557 (freiwillige Vorlagen nach dem Kampagnenabschluss)
 
@@ -87,7 +87,7 @@
 - **Software nach Produktart:** OMR Reviews als Weg, je Kategorie die ersten rund 50 Produkte.
 - **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
 
-Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
+Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
 
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
