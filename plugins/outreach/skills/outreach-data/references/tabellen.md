@@ -18,8 +18,9 @@ Fehlt `get_table`, siehe „Ohne gemeinsame Tabelle“ in `grenzen.md`.
 {"tool": "get_table", "arguments": {"table": "list:12"}}
 ```
 
+- Vor Rücknahme `get_table_changes` prüfen: `cells_in_all` und `leads_in_all` zählen über diese Tabelle hinaus.
 - `columns`: Spalten und Füllstand, `rows`: Werte, `fills`: Suchen, `person_changes`: letzte Änderungen des Nutzers.
-- `states`, Grund einer leeren Zelle: nichts gefunden, nicht erreichbar, gesperrt. Ohne Grund: nie gesucht.
+- `states` und `columns_without_values` prüfen. Private, ungeprüfte und fehlende Werte: `grenzen.md` lesen, nicht als Lücke behandeln.
 - `details: true`: Herkunft, Seite und mit `as_found` der Originalwortlaut.
 
 ## Lücken füllen: ein Angebot, ein Ja
@@ -68,15 +69,15 @@ Preise nie aus dieser Tabelle ableiten. Fehlt dort eine Suche, zuerst `unavailab
 ## Eine Angabe, für die es keine Suche gibt
 
 1. `search_data_tools` in kurzen Aufgabenwörtern fragen, `get_data_tool` lesen.
-2. Als Spalte anbieten, immer allein in einem Angebot:
+2. Ein eigenes Angebot. Beispiel nach Ja zur Grenze je Lead:
 
 ```json
 {"tool": "quote_table_fill", "arguments": {"table": "list:12", "selection": {"lead_ids": [259, 260], "count": 2}, "source": {"tool_id": "<Kennung aus search_data_tools>", "inputs": {"domain": "{{lead.domain}}"}, "columns": [{"path": "<Weg aus der Antwort>", "name": "Follower"}], "max_credits_per_lead": 1}}}
 ```
 
 - Platzhalter: `{{lead.domain}}`, volle Adresse `{{lead.website}}`, `{{lead.company}}`, `{{lead.city}}`, `{{lead.email}}`, `{{lead.person_name}}`, `{{lead.instagram}}`, `{{lead.instagram_name}}` (Profilname), `{{lead.linkedin}}`, eigene Spalte `{{lead.attr.<Spalte>}}`.
-- `max_credits_per_lead` klein halten, ohne Ja höchstens 2.
-- **`path` nie raten,** sonst zahlt er für leere Zellen. Erst einen Lead mit `run_data_tool` abrufen (eigener Schritt im Plan) und den vollen Weg aus der Antwort nehmen, etwa `tasks.0.result.0.rank`. In der Tabelle kostet sie nicht noch einmal. Dann fünf testen.
+- `max_credits_per_lead` nur nach Ja zum Betrag setzen. Auch bis 2 Credits gilt vor dem Kauf: Preis nennen, Ja abwarten.
+- **`path` nie raten.** Erst nach Preis und Ja `run_data_tool` für einen Lead, vollen Weg aus der Antwort übernehmen. Nur nach Ja zur Spalte fünf testen.
 - Alles leer: nicht weiterkaufen, Antwort kostenlos nachlesen, Weg berichtigen.
 
 Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
@@ -96,29 +97,22 @@ Geht `source` nicht, bleibt `apply_data_tool` (`datenkatalog.md`).
 {"tool": "write_table_cells", "arguments": {"table": "list:12", "cells": [{"lead_id": 259, "column": "Zimmer", "value": 42, "source": "https://hotel.example/ueber-uns"}]}}
 ```
 
-- Nenne je Wert in `source` seine Seite. Gelesenes ohne Seite bleibt leer. Falsches leerst du mit `null`.
-- **Gesuchtes gleich eintragen:** „Eintragen und zeigen“ in `listenqualitaet.md`.
+- `contact:role` in `cells` mit `person` (genauer Name), außer derselbe Aufruf trägt die Person ein. Bei Wechsel nicht überschreiben. Mit `selection` nur leeren. Nur bekannte Felder. Bei `mails_affected` siehe `grenzen.md`.
+- Je Wert die Seite in `source` nennen. Ohne Beleg nichts eintragen. **Vor dem Leeren immer fragen.** `value: null` erst nach Ja zu genau diesen Zellen. Zum Ersetzen oder Leeren `cells` mit `expected` aus der aktuellen `rev` verwenden (`get_table` mit `details`). Hat sich der Wert geändert, neu fragen.
+- Gesuchtes gleich eintragen: `listenqualitaet.md`.
 
 ## Was dem Nutzer gehört
 
-- **Von Hand Eingetragenes bleibt stehen,** deiner wartet als „Bitte prüfen“ daneben. Entscheiden kann nur der Nutzer in der App. Sag ihm, welche (`left`). **Werte aus seiner Datei,** von dir geladen, sind ungeschützt: nur nach Ja ersetzen.
+- **Von Hand Eingetragenes bleibt stehen.** Vorschläge („Bitte prüfen“, `left`) nennen. Entscheiden kann nur der Nutzer. Werte aus seiner Datei, die du geladen hast, nur nach Ja ersetzen.
 - **`paused_by_person`:** Der Nutzer hat dich angehalten. Hör auf, sag es und such keinen anderen Weg.
-- **Eigene Fehler:** `undo_table_change` mit der `change_id`. Credits und versendete Mails kommen nicht zurück.
-- **Aus der Liste nehmen:** `remove_table_rows`. Der Lead bleibt, zurück mit `undo_table_change`. `delete_leads` ist kein Ersatz. Hat der Nutzer dort selbst etwas eingetragen, vorher fragen. **Umbenennen:** `edit_table` mit `name`.
-- **`delete` und `use_as` nur nach ausdrücklichem Ja zu genau dieser Spalte,** auch bei eigenen: erst ohne `confirm`, alle Folgen nennen, warten. „Räum auf“ genügt nie, sonst `hide`. Dann `{"delete": {"column": "Notiz alt", "confirm": true}}`.
+- **Rücknahme:** Umfang prüfen und Ja abwarten, bevor du `undo_table_change` mit `change_id` aufrufst. Das kann sofort wirken. Mit `cells` nur die bestätigten Zellen, sonst der ganze Eintrag. Gelöschte Spalten kommen ohne Vorschau als Ganzes zurück. Bei Vorschau `here`, `in_all`, `tables` nennen, erst nach erneutem Ja `confirm: true`. Kosten und Versand bleiben.
+- **Aus der Liste nehmen:** `remove_table_rows` nur auf Wunsch. Der Lead bleibt. Bei eigenen Einträgen der Person vorher fragen. Nie stattdessen `delete_leads`. Umbenennen: `edit_table` mit `name`.
+- **`delete` und `use_as` nur nach ausdrücklichem Ja zu genau dieser Spalte,** auch bei eigenen: in `edit_table` die feste Adresse aus `get_table` nehmen, nie den Namen. Löschen betrifft alle Tabellen. Erst ohne `confirm`, Folgen erklären, warten. „Räum auf“ genügt nie. Erst nach Ja dieselbe Adresse, Beispiel `{"delete": {"column": "field:43", "confirm": true}}`. Bei Handarbeit nicht löschen; nur auf Wunsch mit `hide` ausblenden. Bei Formatwechsel die Folgen aus `next` nennen.
 - **Spaltennamen:** Steht ein neuer Name unter `existed`, gibt es die Spalte schon. Bedeutet sie etwas anderes, eindeutig benennen.
 
 ## Export zum Telefonieren und andere Dateien
 
-```json
-{"tool": "export_table", "arguments": {"table": "list:12", "selection": {"all": true}, "purpose": "calling"}}
-```
-
-- **So heißen sie:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. „Anrufliste“ meint den ersten.
-- Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
-- `get_lead_export(export_id)` lesen, bis `ready`, dann `download_url` aus der Antwort von `export_table` geben. Er gilt 24 Stunden.
-- Er kommt als Excel, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
-- Bei `writing` frühere Empfänger (`in_earlier_file`) nur auf Wunsch per `include_earlier` einschließen. Mailtexte: `outreach-export`.
+Zum Anrufen zuerst `get_table` mit `details: true` lesen, besonders bei `dial_in_details`. Nur `dial` derselben Zelle vorschlagen. Bei `no_call` kein Anruf. `call_note` vorab sagen. Dateien: `grenzen.md`.
 
 ## Weiter in die Kampagne
 

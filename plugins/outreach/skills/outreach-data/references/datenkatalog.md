@@ -23,10 +23,11 @@ Fehlt `search_data_tools`, nimm „Leads finden“ und sag, was ohne Katalog feh
 
 **1. Quelle suchen.** Frag nach der Aufgabe in kurzen englischen Wörtern mit dem Namen der Plattform: „read a web page“, „instagram profile“, „job postings of a company“. Eine Aufgabe je Suche.
 
-- `verdict: strong` passt, `closest` ist kein genauer Treffer: `hinweis_nur_aehnliches` erklären und vor einem Ersatz warten, `none` anders fragen.
+- `verdict: strong` passt. Bei `closest` den `hinweis_nur_aehnliches` erklären, vor Ersatz warten. Bei `none` anders fragen. `hinweis_nicht_lieferbar` nennen.
+- `hinweis_zuordnung` **vor dem Ergebnis** sagen, auch beim Nachladen. Zahlen und Beiträge erst nach Bestätigung oder Beleg durch Website und Profil der Firma zuordnen.
 - Kennungen mit `ds.` am Anfang sind Sammelwege: Sie fragen die passende Quelle und bei einem Fehltreffer die nächste. Für gängige Aufgaben zuerst nehmen.
-- Eine Einzelquelle nimmst du, wenn nur sie das nötige Feld oder den Filter hat.
-- Kennungen nie aus dem Gedächtnis nehmen. Sie ändern sich, und manches ist für das Konto nicht offen.
+- Einzelquelle nur für ein sonst fehlendes Feld oder einen Filter.
+- Nur aktuell angebotene Kennungen verwenden.
 
 **2. Preis lesen.** `get_data_tool` sagt, ob je Abruf, je Treffer oder je Zeile bezahlt wird. Bei „je Zeile“ bestimmt `limit` den Preis: immer selbst setzen.
 

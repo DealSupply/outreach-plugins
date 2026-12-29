@@ -1,5 +1,9 @@
 # Changelog
 
+## In Vorbereitung: DS-1053 (Wiederholungen und Tabellen ab 4.248.0)
+
+- **outreach:** Abgelehnte Mails und erfolglose Suchen nur auf Wunsch erneut anbieten. Zum Anrufen zählt nur die freigegebene Nummer, nicht die Nummer in der Kampagnendatei. Spalten über die feste Adresse löschen, Positionen der richtigen Person zuordnen und private Werte nicht als Lücken behandeln.
+
 ## In Vorbereitung: DS-630 (Listen im Chat, Angebote und Freigaben)
 
 - **outreach:** Die Firmensuche zeigt nach Möglichkeit erst eine kostenlose Vorschau. Vor dem Holen stehen Ziel, Menge, ungeprüfte Filter und Paketpreis fest. Eine Wiederholung mit derselben Kennung bestellt nicht noch einmal.

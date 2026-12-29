@@ -55,7 +55,7 @@ Einmal: `ping`, `get_credit_balance`, deine Werkzeugliste. **Fehlen `ping` und a
 
 Zuerst die Wege von „Leads finden“. Der Datenkatalog kommt dazu, wo nötig.
 
-**Firmensuche** (`references/rezepte.md`): DACH zuerst `preview_company_search`, ohne Vorschau `quote_company_search`, sonst `find_companies`.
+**Firmensuche** (`references/rezepte.md`): DACH nur falls verfügbar: `preview_company_search`, sonst `quote_company_search`, sonst `find_companies`.
 
 | Die Zielgruppe ist … | Erster Weg | Wenn das nicht reicht |
 |---|---|---|
@@ -155,9 +155,9 @@ Zuletzt, eine Person je Firma.
 
 **Unpassende und Bestandskunden:** `remove_table_rows`, nie `delete_leads`.
 
-**Zum Anrufen** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact` (`grenzen.md`).
+**Zum Anrufen** gib ihm den „Export zum Telefonieren“ (nie „Anrufliste“): `export_table` mit `purpose: calling`, sonst `export_leads` ohne Leads mit `do_not_contact` (`grenzen.md`). Ohne `dial` kein Anruf aus Rohdaten.
 
-**Bericht:** Sind die Spalten des Auftrags sichtbar? Link und Weg. Firmen, neu und bekannt getrennt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Offenes, Pausiertes. Je Spalte: gefüllt, nichts gefunden, wartet auf Prüfung. Kosten.
+**Bericht:** Spalten sichtbar? Link und Weg. Firmen: neu, bekannt, geprüft oder nicht. Was herausfiel und warum, auch Funde, die nie in die Liste kamen. Offenes, Pausiertes. Je Spalte: gefüllt, nichts gefunden, wartet auf Prüfung. Kosten.
 
 **Anbieten, nicht selbst starten:** Kampagne (`add_leads_to_campaign`, `outreach-campaign`), Verarbeitung (`outreach-pipeline`). Kein Lauf, kein Versand.
 

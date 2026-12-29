@@ -51,7 +51,7 @@ Vor jedem Direktaufruf die ausgewählten Leads, Stufe, Werkzeug, Aufrufzahl und 
 
 ### Unterbrechungen und Preisgrenzen
 
-- Am Konto nur angebotene Schalter nutzen. Bei `reviews_trustpilot` zählt eine Firma mit Bewertungstext aus den letzten zwölf Monaten, bei `social_instagram` ein eigener Beitrag in den letzten 90 Tagen. Nur wenn angeboten, vor dem Einschalten Preis und Stufe nennen. `fixed_step` nicht von Hand aufrufen. Bei `free_search_limit` bis zum genannten Zeitpunkt warten, nichts erneut bestellen.
+- Am Konto nur angebotene Schalter nutzen. Bei `reviews_trustpilot` zählt eine Firma mit Bewertungstext aus den letzten zwölf Monaten, bei `social_instagram` oder `social_facebook` je Plattform ein eigener Beitrag in den letzten 90 Tagen. Nur wenn angeboten, vor dem Einschalten Preis und Stufe nennen. `fixed_step` nicht von Hand aufrufen. Erst eine neue Recherche fragt nach Beiträgen. Bei `free_search_limit` bis zum genannten Zeitpunkt warten, nichts erneut bestellen.
 
 - Keine automatische Fortsetzung. `control_table_fill` ohne Aktion lesen. Je pausierter Suche `left.max_credits` nennen, für alle gewählten zusammen das neue Ja einholen. Erst dann `action: resume` und diese Obergrenze als `approved_max_credits` (kostenlos: 0). Bei `nothing_found` nach 25 leeren bezahlten Antworten erst den Weg prüfen. Dasselbe gilt im Katalog bei `nur_leere_antworten`.
 - Eigene Teilmenge: `start_table_fill` mit `mode: first` und `leads` nur, wenn angeboten. Für `approved_max_credits` so viele Leads aus `price_steps` in Reihenfolge rechnen (Anzahl mal Preis je Lead, letzte Stufe nur anteilig nach Zahl der Leads). Bei genau `test.leads` gilt `test.max_credits`. Bei `mixed` stehen die Test-Leads schon vorn. Ohne gesicherten Betrag nicht starten.

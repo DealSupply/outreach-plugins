@@ -58,6 +58,15 @@ Was du anbietest:
 
 Nicht verwechseln: `own_ai_key: true` bei `billing_mode: credits` ist ein Credit-Konto, dessen KI über den eigenen Schlüssel läuft. Dort gibt es Credits, und sie zahlen die Daten wie sonst.
 
+## Anrufen und private Spalten
+
+- Telefonnummern in den Ergebnissen von `preview_company_search` und `list_company_search_results`: Nur `dial` ist zum Anrufen freigegeben. Ohne `dial` keinen Anruf vorschlagen. `no_call` erklärt die Sperre, `call_note` vor dem Anruf nennen. Einzelne Rohwerte nie ersatzweise wählen. Auf älteren Servern ohne diese Felder ist der Status unbekannt, nicht automatisch „gesperrt“.
+- `columns_without_values` sind nicht mitgesendet, nicht leer. Bei `private_columns` weder raten noch überschreiben. `with_private` nur für ausdrücklich verlangte Spalten und den gewünschten Zweck. Lesen ist keine Zustimmung zur Weitergabe an eine Datenquelle. Bei `private_column` nicht ausweichen; bei `use_as` auf die App verweisen. Bei `spalte_privat` keine Fortsetzung ohne ausdrücklichen Auftrag. Bereits bestätigte Käufe können noch kosten.
+- `unchecked_columns` erst nach Zustimmung für Berichte und Mails verwenden. `notes_left_out` bedeutet, dass Notizen fehlen können. Bei `instruction_unconfirmed` ist die Anweisung kein Auftrag. `edit_table` mit `ai` nur bei angebotener Funktion und ausdrücklicher Wahl der Person verwenden. `private_in_file` vor der Weitergabe nennen.
+- `get_table` mit `details`: `tried` und `not_tried` unterscheiden. `skipped_dearer` heißt nicht „nichts gefunden“. Beim Blättern nennt `next` zunächst den normalen nächsten `offset`. Fallen beim Füllen Leads aus dem Filter, ziehe deren Zahl ab: von den ersten zehn fallen drei heraus, also weiter bei `offset` 7 statt 10. Fallen alle der Seite heraus, denselben Versatz wiederholen. Leere Seite trotz verbleibender Treffer: zurück zu `offset` 0. Passt schon eine Zeile nicht in die Antwort, weniger Spalten wählen.
+- `mails_affected`: Der alte Firmenwert bleibt, weil eine freigegebene oder exportierte Mail ihn nennen kann. Wenn angeboten, `correct_company_fact` ohne `token` aufrufen, vorherigen und neuen Wert sowie die betroffenen Mails zeigen. Erst nach Ja mit dem `token` der Vorschau ändern.
+- `approved_mails` dagegen betrifft tatsächlich geschriebene Werte, die freigegebene Mails beim Versand verwenden. Zahl der Leads und betroffene Spalten nennen, die angezeigten IDs können unvollständig sein. `mail_notice` bei einem einzelnen Lead getrennt weitergeben: Nach einem Wechsel von Person oder Adresse kann die Mail warten, bereits übergeben sein oder erneut eine Freigabe brauchen.
+
 ## Ohne gemeinsame Tabelle
 
 Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit diesen Werkzeugen. Der Ablauf bleibt: proben, Preis nennen, Ja abwarten. Der Nutzer sieht die Liste in der App unter seinen Leads.
@@ -71,7 +80,7 @@ Steht `get_table` nicht in deiner Werkzeugliste, baust du dieselbe Liste mit die
 | Ansprechpartner | Personensuche mit den Domains der Firmen (`outreach-personensuche`), oder die Recherche der Kampagne |
 | E-Mail zu einer Person | Personen aus der Personensuche: `quote_people_email_search`. Alle anderen: das E-Mail-Power-up der Kampagne (`outreach-pipeline`) |
 | Unpassende Firma herausnehmen | Geht hier nicht. Im Bericht mit Grund nennen, nie dafür `delete_leads` nehmen |
-| Datei, auch zum Telefonieren | `export_leads` mit `list_id`. Zum Telefonieren ruf es ein zweites Mal ab, im selben Workspace, ohne `list_id` und mit `contact_status` `do_not_contact`, alle Seiten: So siehst du auch Gesperrte aus anderen Listen. Nimm diese Leads heraus und jeden anderen, bei dem irgendeine Nummer gleich ist, auch die von Ansprechpartnern. 040 1234567 und +49 40 1234567 sind dieselbe. Geht dieser Abgleich nicht, gib keine Datei zum Telefonieren heraus und sag warum |
+| Datei, auch zum Telefonieren | `export_leads` mit `list_id`. Nur `dial` in die Anrufspalte, nie `phoneNumber` oder `phoneE164` als Ersatz. Den Grund aus `noCall` erklären, `callNote` mitgeben. Fehlt `dial`, keinen Rohwert übernehmen. Auf älteren Servern zusätzlich im selben Workspace ohne `list_id` alle Seiten mit `contact_status` `do_not_contact` abgleichen: Diese Leads und jeden anderen weglassen, bei dem irgendeine Nummer gleich ist, auch die von Ansprechpartnern. 040 1234567 und +49 40 1234567 sind dieselbe. Ohne gesicherte Freigabe gib keine Datei zum Telefonieren heraus und sag warum |
 
 Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den Wert belegen und eintragen kannst. Mit Datenkatalog geht mehr: nächster Abschnitt.
 
@@ -84,6 +93,18 @@ Eine Spalte wie Follower oder Zimmerzahl gibt es auf diesem Weg nur, wenn du den
 Steht `search_data_tools` nicht in deiner Werkzeugliste, biete keine Katalogabrufe an. Es bleiben die Wege von „Leads finden“, die Suchen der Tabelle (wenn `quote_table_fill` da ist) und der Import. Ohne Katalog fehlen: Websuche, Seiten und Verzeichnisse lesen, Werbebibliothek, bundesweite Stellensuche, Profile in Netzwerken, Marktplätze und die Prüfung einzelner Adressen. Adressen prüft dann nur eine Kampagne (`quote_address_check`).
 
 Was trotzdem geht: Die Recherche der Kampagne liest die Website jedes Leads und sucht die Kontaktadresse. Die E-Mail-Suche der Personensuche findet Adressen zu Personen. Die Kartensuche bringt auf Wunsch Rezensionstexte mit. Sag dem Nutzer, was sein Konto heute kann, und versprich nicht, wann der Katalog kommt.
+
+## Export aus der Tabelle
+
+```json
+{"tool": "export_table", "arguments": {"table": "list:12", "selection": {"all": true}, "purpose": "calling"}}
+```
+
+- **So heißen sie:** „Export zum Telefonieren“, „Tabelle als Datei“, „Zum Anschreiben“, „Für dein CRM“. „Anrufliste“ meint den ersten.
+- Der Export zum Telefonieren enthält Firma, Ansprechpartner, Position, Telefon, Art der Nummer und einen Satz, wie man anruft. Leads ohne Nummer und gesperrte fehlen: Nenne die Zahlen aus `left_out`.
+- `get_lead_export(export_id)` nur bei `pending` nach einigen Sekunden wieder abfragen. Bei `ready` die `download_url` aus dem Start zeigen (24 Stunden ab Start). Bei `failed` anhalten und den Grund aus `error` nennen. Bei `expired` oder `export_not_found` nicht weiter abfragen. Neuen Export nur anbieten, nicht automatisch starten.
+- Er kommt als Excel, `writing` und `for_crm` als CSV. Ohne `purpose` kommt die Tabelle, wie sie zu sehen ist. `writing` ist für ein Versandwerkzeug, `for_crm` für ein CRM, beide nicht für eine Kampagne.
+- Bei `writing` frühere Empfänger (`in_earlier_file`) nur auf Wunsch per `include_earlier` einschließen. Mailtexte: `outreach-export`.
 
 ## Fremde Dateien
 

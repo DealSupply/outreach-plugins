@@ -1,5 +1,5 @@
 {
- "server": "4.247.0",
+ "server": "4.248.0",
  "faehigkeiten": ["address_check", "approval_reset", "campaign_manage", "campaign_part_edit", "campaign_setup", "change_preview", "edit_lock", "field_fallbacks", "instantly_create", "instantly_link", "instantly_status", "instantly_transfer", "instantly_workspace", "lead_delete", "lead_mails", "lead_value_edit", "offer_block_review", "offer_chosen", "offer_per_lead_edit", "offer_suggestions", "phone_search", "purchase_hint", "research_redo", "sequence_edit", "stale_leads", "variant_edit", "way_out"],
  "werkzeuge": {
   "add_leads_to_campaign": {
@@ -11,7 +11,7 @@
    "pflicht": ["table"]
   },
   "apply_data_tool": {
-   "eingaben": ["order_id", "tool_id", "list_id", "params", "column", "result_path", "options", "max_credits_per_row", "only_missing", "limit", "after_lead_id", "columns", "where", "paid_misses", "background", "run_id", "sending_address", "reuse_from_order", "confirm_overrun", "table", "selection"],
+   "eingaben": ["order_id", "tool_id", "list_id", "params", "column", "result_path", "options", "max_credits_per_row", "only_missing", "limit", "after_lead_id", "columns", "where", "paid_misses", "background", "run_id", "sending_address", "reuse_from_order", "confirm_overrun", "table", "selection", "with_private"],
    "pflicht": ["order_id"]
   },
   "bulk_set_lead_attributes": {
@@ -34,8 +34,12 @@
    "eingaben": ["fill_id", "action", "search", "approved_max_credits", "outcome"],
    "pflicht": ["fill_id"]
   },
+  "correct_company_fact": {
+   "eingaben": ["lead_id", "fact", "value", "take_back", "token", "keep_campaign_ids"],
+   "pflicht": ["lead_id", "fact"]
+  },
   "count_leads": {
-   "eingaben": ["place", "campaign_id", "filter", "view_id", "facets", "value_search", "workspace"],
+   "eingaben": ["place", "campaign_id", "filter", "view_id", "facets", "value_search", "with_private", "workspace"],
    "pflicht": []
   },
   "create_campaign": {
@@ -71,7 +75,7 @@
    "pflicht": ["table", "selection"]
   },
   "fetch_companies": {
-   "eingaben": ["quote_hash", "credits", "request_id", "trade", "category_keys", "keywords", "countries", "areas", "industries", "headcounts", "technologies", "roles", "titles", "more_filters", "more_trades", "companies", "list_id", "list_name", "target_campaign_id", "target_campaign_name", "workspace"],
+   "eingaben": ["quote_hash", "credits", "request_id", "trade", "category_keys", "keywords", "countries", "areas", "industries", "headcounts", "technologies", "roles", "titles", "more_filters", "more_trades", "companies", "list_id", "list_name", "target_campaign_id", "target_campaign_name", "workspace", "with_maps"],
    "pflicht": ["quote_hash", "credits", "request_id"]
   },
   "find_companies": {
@@ -107,7 +111,7 @@
    "pflicht": ["campaign_id"]
   },
   "get_lead_data": {
-   "eingaben": ["campaign_id", "lead_id", "stage"],
+   "eingaben": ["campaign_id", "lead_id", "stage", "with_private"],
    "pflicht": ["campaign_id", "lead_id"]
   },
   "get_lead_export": {
@@ -131,7 +135,11 @@
    "pflicht": ["search_id"]
   },
   "get_table": {
-   "eingaben": ["table", "selection", "columns", "for_writing", "details", "sort_by", "sort_direction", "offset", "limit", "workspace"],
+   "eingaben": ["table", "selection", "columns", "for_writing", "details", "sort_by", "sort_direction", "offset", "limit", "with_private", "workspace"],
+   "pflicht": ["table"]
+  },
+  "get_table_changes": {
+   "eingaben": ["table", "since", "by", "limit", "with_private", "workspace"],
    "pflicht": ["table"]
   },
   "import_company_search_results": {
@@ -183,7 +191,7 @@
    "pflicht": ["campaign_id"]
   },
   "quote_company_fetch": {
-   "eingaben": ["trade", "category_keys", "keywords", "countries", "areas", "industries", "headcounts", "technologies", "roles", "titles", "more_filters", "more_trades", "companies", "list_id", "list_name", "target_campaign_id", "target_campaign_name", "workspace"],
+   "eingaben": ["trade", "category_keys", "keywords", "countries", "areas", "industries", "headcounts", "technologies", "roles", "titles", "more_filters", "more_trades", "companies", "list_id", "list_name", "target_campaign_id", "target_campaign_name", "workspace", "with_maps"],
    "pflicht": []
   },
   "quote_company_search": {
@@ -195,7 +203,7 @@
    "pflicht": ["search_id"]
   },
   "quote_lead_run": {
-   "eingaben": ["campaign_id", "stages", "lead_ids", "select_by_filter", "fit_level", "research_status", "campaign_status", "qualification_status", "contact_status", "agent_key", "budget_percent", "research_tier", "reset_contacted", "regenerate_emails", "requalify_not_qualified", "budget_credits", "lead_run_id", "remove_budget", "filter", "view_id", "without_research", "redo_research", "without_agent_sources", "skip_searched", "regenerate_edited_emails"],
+   "eingaben": ["campaign_id", "stages", "lead_ids", "select_by_filter", "fit_level", "research_status", "campaign_status", "qualification_status", "contact_status", "agent_key", "budget_percent", "research_tier", "reset_contacted", "regenerate_emails", "requalify_not_qualified", "budget_credits", "lead_run_id", "remove_budget", "filter", "view_id", "without_research", "redo_research", "without_agent_sources", "skip_searched", "regenerate_edited_emails", "regenerate_rejected_emails", "retry_without_result"],
    "pflicht": []
   },
   "quote_people_email_search": {
@@ -219,7 +227,7 @@
    "pflicht": ["signal", "terms", "area_keys"]
   },
   "quote_table_fill": {
-   "eingaben": ["table", "selection", "columns", "searches", "workspace", "options", "contact_role", "sort_by", "sort_direction", "with_sorted_out", "source", "without_steps"],
+   "eingaben": ["table", "selection", "columns", "searches", "workspace", "options", "contact_role", "sort_by", "sort_direction", "with_sorted_out", "source", "without_steps", "with_private"],
    "pflicht": ["table", "selection"]
   },
   "remove_table_rows": {
@@ -243,7 +251,7 @@
    "pflicht": ["query"]
   },
   "set_agent_source": {
-   "eingaben": ["campaign_id", "stage", "tool_id", "params", "result_path", "column", "max_credits_per_lead", "paid_misses", "source_id", "enabled", "remove"],
+   "eingaben": ["campaign_id", "stage", "tool_id", "params", "result_path", "column", "max_credits_per_lead", "paid_misses", "source_id", "enabled", "remove", "with_private"],
    "pflicht": ["campaign_id"]
   },
   "set_power_up": {
@@ -255,7 +263,7 @@
    "pflicht": ["quote_hash", "request_id"]
   },
   "start_lead_run": {
-   "eingaben": ["campaign_id", "stages", "lead_ids", "select_by_filter", "fit_level", "research_status", "campaign_status", "qualification_status", "contact_status", "agent_key", "budget_percent", "research_tier", "regenerate_emails", "quote_hash", "budget_usd", "reset_contacted", "requalify_not_qualified", "budget_credits", "filter", "view_id", "without_research", "without_research_leads", "redo_research", "without_agent_sources", "approved_agent_sources_max_credits", "skip_searched", "ready_leads", "approved_max_credits", "regenerate_edited_emails"],
+   "eingaben": ["campaign_id", "stages", "lead_ids", "select_by_filter", "fit_level", "research_status", "campaign_status", "qualification_status", "contact_status", "agent_key", "budget_percent", "research_tier", "regenerate_emails", "quote_hash", "budget_usd", "reset_contacted", "requalify_not_qualified", "budget_credits", "filter", "view_id", "without_research", "without_research_leads", "redo_research", "without_agent_sources", "approved_agent_sources_max_credits", "skip_searched", "ready_leads", "approved_max_credits", "regenerate_edited_emails", "regenerate_rejected_emails", "retry_without_result"],
    "pflicht": ["campaign_id", "stages"]
   },
   "start_phone_search": {
@@ -271,7 +279,7 @@
    "pflicht": ["campaign_id", "lead_id", "email"]
   },
   "undo_table_change": {
-   "eingaben": ["table", "change_id", "cells", "workspace"],
+   "eingaben": ["table", "change_id", "cells", "confirm", "workspace"],
    "pflicht": ["table", "change_id"]
   },
   "write_lead_details": {
@@ -283,7 +291,7 @@
    "pflicht": ["table"]
   }
  },
- "felder": ["abgelehnt", "about", "abruf", "action", "adresse_urteil", "affordable", "agreed_credits_per_lead", "all", "alle_quellen_gefragt", "amount_changed", "andere_domain", "antwort", "approval_mismatch", "approval_required", "approved_max_credits", "attribute_mappings", "audience", "aufruf_vorlage", "ausgang", "available", "batch", "bestaetigt", "billed", "billing_mode", "blocked", "blueprint", "byok_account", "call", "call_cap_exceeded", "call_running", "calls_running", "campaign", "campaign_id", "campaign_limit", "campaign_writing", "campaigns", "can_fetch", "can_preview", "catalog_daily_cap", "catch_all_unconfirmed", "cells", "change_id", "checking", "city", "closest", "collect_until", "column", "columns", "companies", "company", "companyFacts", "company_blocked", "confirm", "contact_gate", "contact_role", "costly", "count", "countries", "country", "credit_wallet_blocked", "credits", "credits_held", "credits_per_hit", "cursor", "daily_limit_reached", "delete", "do_not_contact", "domain", "download_url", "eingaben", "email", "emailVerdicts", "enabled", "end", "ergebnis", "estimated_credits", "exclude_chains", "existed", "export_id", "failed", "failed_sources", "field", "fill_id", "fills", "filter", "filters", "find_person_email", "first", "first_name", "fit_level", "fixed_step", "for_crm", "free_preview_only", "free_slots", "freigabe_link", "gaps", "gedeckelt", "gehalten_credits", "gestoert", "goal", "googlePlaceId", "googleReviews", "hide", "hinweis_mehrere_quellen", "hits", "in_earlier_file", "include_earlier", "included", "industries", "input", "input_schema", "inputs", "insufficient_credits", "invalid", "is_at_most", "is_exact", "kein_treffer", "key", "laeuft", "language", "last_name", "lead_id", "lead_ids", "leads", "left", "left_out", "left_out_filters", "limit", "limit_reached", "list_changed", "list_id", "list_name", "mails", "management", "mapping", "max_credits", "max_credits_per_lead", "max_credits_per_row", "max_per_search", "max_provider_cost_credits_per_call", "miss_costs", "mixed", "mode", "monthly_limit_reached", "more_filters", "move", "naechste_quelle_ab_credits", "name", "nicht_uebernehmbar", "no_rows_taken", "none", "not_contacted", "not_found", "not_started", "nothing_found", "null", "obergrenze_credits", "offer", "offer_changed", "offer_expired", "offer_id", "offset", "on_their_way", "op", "options", "order_exhausted", "order_id", "other_branch", "other_company", "outcome_unclear", "over_amount_in", "own_ai_key", "pack", "paid_misses", "paid_misses_required", "params", "path", "pause", "person_changes", "person_name", "platform", "powerUps", "power_up_price_changed", "power_ups", "present", "price_steps", "proposed", "purpose", "question_open", "quote_changed", "quote_hash", "ready", "removed_by_person", "request_id", "request_rejected", "researchGeneration", "researchTier", "research_status", "researched", "rest", "result_path", "resume", "retry_after", "reviews_trustpilot", "revision", "rows", "run_id", "runs_as", "schliessend", "search_cost", "search_id", "searches", "select_by_filter", "selection", "social_instagram", "source", "spending", "stage", "stages", "stapel", "start_arguments", "states", "table", "target_customer_profile", "target_not_found", "technologies", "tell_the_user", "test", "tool", "tool_id", "tool_not_available", "tool_paused", "treffer", "true", "uebernehmbar", "unavailable", "unbestaetigt", "unchecked", "ungeprueft", "ungueltig", "unknown", "unlesbar", "unreachable", "unsearched", "unsicher", "unsure", "unvollstaendig", "usage_limit_exceeded", "use_as", "valid", "value", "values", "verify_email", "vor_dem_ja_sagen", "voruebergehend_gestoert", "wait_seconds", "waiting", "warnung_filter", "warnung_firma", "warnung_firma_zeilen", "warnung_kosten", "wartet_auf_entscheidung", "website", "websiteFacts", "where", "with_sorted_out", "without_steps", "word_only", "workspace", "writing", "written"],
- "nur_in_antworten": ["agent_tool", "as_found", "catch_all", "contact_status", "filing", "firma_gesperrt", "free_search_limit", "guidance", "hinweis_nur_aehnliches", "inputSchema", "instagram_name", "last_visited", "nur_leere_antworten", "ohne_betreiberbeleg", "paused_by_person", "pfad", "powerUpCalls", "role_type", "test_leads"],
+ "felder": ["abgelehnt", "about", "abruf", "action", "adresse_urteil", "affordable", "agreed_credits_per_lead", "all", "alle_quellen_gefragt", "amount_changed", "andere_domain", "antwort", "approval_mismatch", "approval_required", "approved_mails", "approved_max_credits", "attribute_mappings", "audience", "aufruf_vorlage", "ausgang", "available", "batch", "bestaetigt", "billed", "billing_mode", "blocked", "blueprint", "byok_account", "call", "callNote", "call_cap_exceeded", "call_running", "calls_running", "campaign", "campaign_id", "campaign_limit", "campaign_writing", "campaigns", "can_fetch", "can_preview", "catalog_daily_cap", "catch_all_unconfirmed", "cells", "cells_in_all", "change_id", "checking", "city", "closest", "collect_until", "column", "columns", "companies", "company", "companyFacts", "company_blocked", "confirm", "contact_gate", "contact_role", "costly", "count", "countries", "country", "credit_wallet_blocked", "credits", "credits_held", "credits_per_hit", "cursor", "daily_limit_reached", "delete", "details", "dial", "do_not_contact", "domain", "download_url", "eingaben", "email", "emailVerdicts", "empty_fields", "enabled", "end", "ergebnis", "error", "estimated_credits", "exclude_chains", "existed", "expected", "expired", "export_id", "export_not_found", "failed", "failed_sources", "field", "fill_id", "fills", "filter", "filters", "find_person_email", "first", "first_name", "fit_level", "fixed_step", "for_crm", "free_preview_only", "free_slots", "freigabe_link", "gaps", "gedeckelt", "gehalten_credits", "gestoert", "goal", "googlePlaceId", "googleReviews", "here", "hide", "hinweis_mehrere_quellen", "hits", "in_earlier_file", "include_earlier", "included", "industries", "input", "input_schema", "inputs", "insufficient_credits", "invalid", "is_at_most", "is_exact", "kein_treffer", "key", "laeuft", "language", "last_name", "lead_id", "lead_ids", "leads", "leads_in_all", "left", "left_out", "left_out_filters", "limit", "limit_reached", "list_changed", "list_id", "list_name", "looks_further", "mail_notice", "mails", "management", "mapping", "max_credits", "max_credits_per_lead", "max_credits_per_row", "max_per_search", "max_provider_cost_credits_per_call", "miss_costs", "mixed", "mode", "monthly_limit_reached", "more_filters", "move", "naechste_quelle_ab_credits", "name", "next", "nicht_uebernehmbar", "noCall", "no_rows_taken", "none", "not_contacted", "not_found", "not_started", "nothing_found", "null", "obergrenze_credits", "offer", "offer_changed", "offer_expired", "offer_id", "offset", "on_their_way", "op", "options", "order_exhausted", "order_id", "other_branch", "other_company", "outcome_unclear", "over_amount_in", "own_ai_key", "pack", "paid_misses", "paid_misses_required", "params", "path", "pause", "pending", "person", "person_changes", "person_name", "phoneNumber", "platform", "powerUps", "power_up_price_changed", "power_ups", "present", "price_steps", "private_column", "proposed", "purpose", "question_open", "quote_changed", "quote_hash", "ready", "removed_by_person", "request_id", "request_rejected", "researchGeneration", "researchTier", "research_status", "researched", "rest", "result_path", "resume", "retry_after", "rev", "reviews_trustpilot", "revision", "rows", "run_id", "runs_as", "say", "schliessend", "search_cost", "search_id", "searches", "select_by_filter", "selection", "social_facebook", "social_instagram", "source", "spending", "stage", "stages", "stapel", "start_arguments", "states", "table", "tables", "target_customer_profile", "target_not_found", "technologies", "tell_the_user", "test", "token", "tool", "tool_id", "tool_not_available", "tool_paused", "treffer", "tried", "true", "uebernehmbar", "unavailable", "unbestaetigt", "unchecked", "ungeprueft", "ungueltig", "unknown", "unlesbar", "unreachable", "unsearched", "unsicher", "unsure", "unvollstaendig", "url", "usage_limit_exceeded", "use_as", "valid", "value", "values", "verify_email", "vor_dem_ja_sagen", "voruebergehend_gestoert", "wait_seconds", "waiting", "warnung_filter", "warnung_firma", "warnung_firma_zeilen", "warnung_kosten", "wartet_auf_entscheidung", "website", "websiteFacts", "where", "with_maps", "with_private", "with_sorted_out", "without_steps", "word_only", "workspace", "writing", "written"],
+ "nur_in_antworten": ["agent_tool", "as_found", "at_the_end", "call_note", "catch_all", "columns_without_values", "contact_status", "dial_in_details", "filing", "firma_gesperrt", "free_places", "free_search_limit", "guidance", "hinweis_nicht_lieferbar", "hinweis_nur_aehnliches", "hinweis_zuordnung", "in_all", "inputSchema", "instagram_name", "instruction_unconfirmed", "last_visited", "mails_affected", "no_call", "not_tried", "notes_left_out", "nur_leere_antworten", "ohne_betreiberbeleg", "paused_by_person", "pfad", "powerUpCalls", "private_columns", "private_in_file", "role_type", "skipped_dearer", "spalte_privat", "test_leads", "too_many_at_once", "unchecked_columns"],
  "angekuendigt": []
 }
