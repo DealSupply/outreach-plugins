@@ -204,9 +204,9 @@ Nur bei bestätigter Serverversion ab 4.76.0 und ausdrücklichem Wunsch („Betr
 **Alte Websites (`website_filter`, ab MCP 4.93.0):** Für Nutzer, die Websites verkaufen (Webdesign, Agenturen). `outdated` bringt nur Betriebe, deren Website technisch veraltet wirkt, `both` dazu Betriebe ohne eigene Website, nicht zusammen mit `only_without_website`. Was der Filter aussortiert, kostet nichts.
 
 - **Vor dem Angebot ehrlich sagen: Der Filter ist sehr eng.** Er erkennt nur feste, breite Tabellen-Layouts. Eine fehlende Handy-Ansicht, Frames oder ein altes Datum zählen nicht, eine nicht lesbare Website fällt ohne Hinweis weg.
-- **Messung 25.12.2026:** 4 Firmen aus 6 Suchen über 37 Branchen, alle vier wirklich alt, zusammen 0,4 Credits. Die Suchen halten dabei oft mit `low_yield` an.
+- Die Suche kann mit `low_yield` anhalten, bevor das Budget ausgeschöpft ist.
 - Das Angebot nennt keine Trefferzahl. Nur Preis je Eintrag und Höchstbetrag nennen, keine Menge versprechen.
-- Will der Nutzer viele, daneben normal suchen und die Kampagne beurteilen lassen. Alte Websites sind selten: etwa jede fünfzehnte.
+- Will der Nutzer viele, daneben normal suchen und die Kampagne beurteilen lassen. Alte Websites sind selten.
 - Der Treffer ist ein technischer Hinweis, kein Baujahr. Den Grund zeigt nur `list_prospect_entries` (`legacy_layout_width`), nicht die Tabelle.
 
 ### 11. Signal-Suchen: Firmen mit aktuellem Anlass (ab MCP 4.69.0)

@@ -79,7 +79,7 @@ Eine Kampagne braucht Nachschub. Die nächste Liste entsteht, während die laufe
 - **Adresse:** Bevorzuge eine geschäftliche, namentlich zugeordnete Adresse auf der bestätigten Firmendomain. Fremde Domains und private Postfächer nicht übernehmen.
 - **Sammeladressen sind kein Ausschluss.** Für einen Firmen-Lead ohne persönliche Vorgabe kann ein ausdrücklich belegtes und geprüftes Geschäftspostfach manuell bestätigt werden. Nicht automatisch wählen. Wer dort liest, ist damit nicht belegt.
 - Funktionspostfächer für Bewerbungen, Datenschutz, Rechnungen oder Presse nicht ersatzweise als persönliche Adresse ausgeben.
-- **Geratene Adressen** (nur aus einem Namensmuster gebildet) belegen keine Zuordnung. Auch ein gültiges Postfach ist ohne Fundstelle nicht die Adresse dieser Person. In einer Messung war knapp die Hälfte der geratenen Adressen unzustellbar. An einen Lead schreibst du nur eine Adresse, die eine Quelle gefunden hat.
+- **Geratene Adressen** (nur aus einem Namensmuster gebildet) belegen keine Zuordnung. Auch ein gültiges Postfach ist ohne Fundstelle nicht die Adresse dieser Person. An einen Lead schreibst du nur eine Adresse, die eine Quelle gefunden hat.
 - **Das Urteil der Prüfung:** Nur `adresse_urteil: bestaetigt` zählt, für genau die geprüfte Adresse. Es sagt, dass das Postfach Mails annimmt, nicht, wem es gehört. Als persönliche Adresse gilt sie erst, wenn eine Quelle sie dieser Person bei dieser Firma zuordnet. `andere_domain`, `ungueltig`, `unbestaetigt` und `ungeprueft` nie als bestätigt melden. Eine Sammeladresse bleibt eine Sammeladresse.
 - **Ziel im Versand:** Bounce unter 3 Prozent, besser unter 1. Über 5 Prozent wertet ein Postfachanbieter als Spam-Signal.
 - **Keine alten Listen.** Was älter als sechs Monate ist, frisch beschaffen oder alle Adressen neu prüfen. Personen wechseln, Firmen schließen, Adressen verfallen.
@@ -148,8 +148,6 @@ Ein Lead braucht eine E-Mail, eine eigene Website oder eine Google-Place-ID. Zei
 5. **Abgleichen, jede Firma.** `found: true` heißt nur, dass irgendein Eintrag kam. Übernimm ihn, wenn Name **und** Ort passen, dazu Telefon oder Straße, falls die Datei sie nennt. Der Nachbarort zählt nur mit gleichem Namen und gleicher Branche. Eine Ladesäule, ein Wohnhaus oder eine andere Firma im selben Ort ist kein Treffer.
 6. **Passende übernehmen** mit `import_leads`: Name aus der Datei, „place_id“, Telefon und die eigene Website. Steht als Website nur „/url“, weglassen.
 7. **Unsicheres bleibt offen.** Zeig es als kurze Tabelle: Firma und Ort aus der Datei, gefundene Website oder Eintrag, was nicht passt. Der Nutzer entscheidet.
-
-Zwei Proben vom 25.12.2026, je eine Datei. Websuche: Bei 29 von 36 Firmen stand die richtige Website unter den ersten Treffern, mit „Impressum“ kamen 3 von 4 Nachzüglern dazu. Karte: 37 von 40 Firmen richtig, die drei falschen kamen ebenfalls mit `found: true`. Gebucht wurden 0,028 Credits je Firma, reserviert 0,35. Ein Hinweis, keine feste Quote.
 
 ### Wem die Werte aus der Datei gehören
 

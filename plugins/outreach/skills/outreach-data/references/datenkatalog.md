@@ -21,15 +21,15 @@ Fehlt `search_data_tools`, nimm „Leads finden“ und sag, was ohne Katalog feh
 
 ## In fünf Schritten
 
-**1. Quelle suchen.** Frag nach der Aufgabe in kurzen englischen Wörtern mit dem Namen der Plattform: „read a web page“, „instagram profile“, „job postings of a company“. Eine Aufgabe je Suche.
+**1. Quelle suchen.** Je Suche eine Aufgabe, auf Englisch mit Plattform, etwa „instagram profile“ oder „read a web page“.
 
 - `verdict: strong` passt. Bei `closest` den `hinweis_nur_aehnliches` erklären, vor Ersatz warten. Bei `none` anders fragen. `hinweis_nicht_lieferbar` nennen.
 - `hinweis_zuordnung` **vor dem Ergebnis** sagen, auch beim Nachladen. Zahlen und Beiträge erst nach Bestätigung oder Beleg durch Website und Profil der Firma zuordnen.
-- Kennungen mit `ds.` am Anfang sind Sammelwege: Sie fragen die passende Quelle und bei einem Fehltreffer die nächste. Für gängige Aufgaben zuerst nehmen.
+- Sammelwege (`ds.`) bevorzugen. Fehlt ein Treffer, fragen sie die nächste Quelle.
 - Einzelquelle nur für ein sonst fehlendes Feld oder einen Filter.
 - Nur aktuell angebotene Kennungen verwenden.
 
-**2. Preis lesen.** `get_data_tool` sagt, ob je Abruf, je Treffer oder je Zeile bezahlt wird. Bei „je Zeile“ bestimmt `limit` den Preis: immer selbst setzen.
+**2. Preis lesen.** `get_data_tool` nennt den Preis je Abruf, Treffer oder Zeile. Bei Zeilen `limit` selbst setzen.
 
 **3. Auftrag vorschlagen und Ja abwarten.**
 
@@ -47,9 +47,9 @@ Nenne dem Nutzer Zweck, `obergrenze_credits` und die Sätze aus `vor_dem_ja_sage
 - Eine Tabellensuche neben einem Auftrag ist ein eigener Schritt, ein zweiter Auftrag auch.
 - `approved_max_credits` ist genau `obergrenze_credits` dieses Auftrags, nicht der höhere Betrag aus dem Ja. Innerhalb des Auftrags fragst du nicht noch einmal.
 - Braucht es ein neues Ja, dann nie beide Aufrufe in derselben Antwort. Wer lieber klickt, kann auch über `freigabe_link` in der App zustimmen.
-- Der Höchstbetrag ist kein Ziel. Billigste taugliche Quelle zuerst.
+- Günstigste passende Quelle zuerst.
 
-**4. Abrufen, mehrere Fragen in einem Aufruf.**
+**4. Mehrere Fragen abrufen.** Fehlt die Kennung, im Katalog mit `search_data_tools` nach „organic search results“ suchen.
 
 ```json
 {"tool": "run_data_tool", "arguments": {"order_id": "<id>", "tool_id": "ds.google.serp.organic", "params": {"country": "de", "language": "de"}, "inputs": [{"q": "Hotel Oberstdorf familiengeführt"}, {"q": "Hotel Füssen inhabergeführt"}], "max_credits": 0.5}}
@@ -125,7 +125,7 @@ Firmen und Personen aus einer bezahlten Suche übernimmt der Server. Du trägst 
 
 ## Eine Adresse prüfen
 
-`ds.people.email.verify` prüft ein Postfach, das schon da ist. Es zählt nur `adresse_urteil`:
+`ds.people.email.verify` prüft ein Postfach. Fehlt die Kennung, im Katalog mit `search_data_tools` nach „verify email“ suchen. Es zählt nur `adresse_urteil`:
 
 - `bestaetigt`: Das Postfach nimmt Mails an. Wem es gehört, sagt das nicht.
 - `andere_domain`, `unbestaetigt`, `ungeprueft`, `ungueltig`: nicht als bestätigt melden.

@@ -1,6 +1,10 @@
 # Changelog
 
-## In Vorbereitung: outreach 0.24.3 · DS-1322 (Leads nur wie gezeigt löschen)
+## In Vorbereitung: outreach 0.24.5 · DS-630 (Suchwege im Datenkatalog)
+
+- Die Anleitungen erklären die Grenzen der Suche und wie du im Katalog ein passendes Werkzeug findest, wenn eine Kennung fehlt.
+
+## In Vorbereitung: DS-1322 (Leads nur wie gezeigt löschen)
 
 - Ab MCP 4.250.0 bestätigen beide Anleitungen das endgültige Löschen von Leads nur mit der Kennung der gezeigten Vorschau. Bei jeder neuen Vorschau ist ein neues Ja erforderlich. Das Löschen einer Liste bleibt davon getrennt.
 
@@ -37,14 +41,14 @@
 
 ## In Vorbereitung: DS-617 (Land je Kampagne)
 
-- **outreach 0.22.0** (0.21.0 trägt der offene PR #53): Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
+- **outreach 0.22.0**: Schreiben, Prüfen und Ändern folgen der Form der Mail einer Kampagne (ab MCP 4.100.0): Land der Empfänger (Regeln für deutsche Mails an DE, AT, CH, LI) und eigene Form der Kampagne. Die Skills lesen sie aus `get_campaign_part` Teil `settings` (`country`, `mail_form` mit `resolved`, `base`, `proposal`, `leads_in_instantly`) und aus `get_copy_rules` (`mail_form_rule`, ohne Kampagne mit `country`). Sie schreiben Komma, Kleinschreibung, ss oder ß und „Viele Grüße“ nicht mehr selbst vor. Komma, groß oder klein weiter, ss und Grußformel sind beim Prüfen nie ein Befund, die App setzt sie beim Versand.
 - `outreach-campaign` fragt nach dem Land der Empfänger und setzt `campaign.country` im Blueprint und in der Prüfung, `campaign.mailForm` nur auf Wunsch. `outreach-copy` gibt `country` an `get_copy_rules` weiter, das Beispiel-Blueprint schreibt im `hallo`-Prompt weder Komma noch ß vor.
 - `outreach-kampagne-aendern`: `update_campaign_setting` mit `country`, `greeting_word`, `greeting_comma`, `after_greeting`, `closing_du`, `closing_sie` und `mail_form_proposal` (`accept` oder `decline` mit `proposal_hash`), neuer Ablauf „Land umstellen“. Einen Vorschlag aus `update_ai_variable` (`mail_form_proposal`) zeigt der Skill der Person und übernimmt oder verwirft ihn nach ihrer Antwort in einem Aufruf. Neue Fehler `confirm_mail_form_instantly` (danach `confirm_instantly: true`), `setting_replaced` (`swiss_spelling` heißt jetzt `country` = `CH`) und `mail_form_no_proposal`.
 - Ersetzt den Stand von DS-615 aus PR #56 (nicht gemergt, Schalter „Schweiz“ über `swiss_spelling`). #56 nicht zusätzlich mergen.
 
 ## In Vorbereitung: Datenbeschaffung über DealSupply
 
-**outreach 0.23.1, datenbeschaffung 0.7.1, fulfillment 0.2.3**
+**outreach und fulfillment**
 
 **Neuer Skill `outreach-data`:** Er führt von der Zielgruppe zur fertigen Liste. Er übersetzt die Zielgruppe in Suchmerkmale, wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, baut die Liste und füllt Lücken. Ein eigenes Konto bei einem Datenanbieter ist nicht nötig.
 
@@ -60,9 +64,8 @@
 - **Bestimmte Rolle:** Kennt das Konto die Suche nach Rolle, füllt die Tabelle auch Einkauf, Marketing oder Vertrieb als Ansprechpartner.
 - **Marktplätze:** Händler auf Amazon, eBay oder Etsy bietet der Skill nur an, wenn der Datenkatalog dafür heute eine Quelle nennt.
 - **Klare Grenzen je Quelle:** Bei TikTok Shop, Etsy, Glassdoor, der Creator-Suche und G2 sagt die KI vor dem Preis, was die Quelle für deutsche Firmenlisten taugt. Ein Shopname wird nie ohne zweiten Beleg zur Firma.
-- **Plugin datenbeschaffung 0.7.1:** Der Einstieg weist auf `outreach-data` hin und gibt dorthin ab, wenn der Skill installiert ist und das Konto Credits hat. Alle bisherigen Wege bleiben.
 - **Angeschriebene Leads** dürfen ergänzt werden, etwa mit einer Telefonnummer. Kontaktstatus und Versandadresse bleiben unverändert, gesperrte Leads bleiben außen vor.
-- **Rezepte mit Messwerten** für 21 Zielgruppen, dazu Wege für Hotels, Amazon-Händler, Messeaussteller und Firmen mit offener Stelle, je an einer Liste gemessen. Für Shopify und WooCommerce gibt es eine Suche nach Kandidaten, keine vollständige Shop-Datenbank.
+- **Suchwege nach Zielgruppe:** Zu jeder Empfehlung stehen die Merkmale, die du vor der Übernahme prüfen solltest.
 - Im KI-Abo darf die Hauptsitzung öffentliche Belege für bestehende Kampagnenleads im Rahmen der Recherche-Stufe lesen, aber keine neuen Listen im Web beschaffen.
 - Geschenklisten nur aus bereitgestellten Informationen oder über Wege, die keine Leads anlegen.
 - Die übrigen Skills verweisen für Beschaffung, Proben, Anreicherung und Telefonlisten auf `outreach-data`.
@@ -75,7 +78,7 @@
 - **Prüfung vor dem Ergänzen:** Will der Nutzer eine Datei mit Ansprechpartner oder E-Mail, kommt das Angebot zur Prüfung zuerst. Ergänzt werden danach nur die passenden Firmen. Schon angeschriebene Firmen prüft der Lauf nicht, Zahl und Namen stehen als „nicht geprüft“ dabei.
 - **Ansprechpartner:** `contact_role` wird immer gesetzt, sonst sucht der Server die zuletzt gesuchte Rolle.
 - **Websites lesen:** erlaubt, um die richtige Firma zu finden oder eine bestellte Angabe zu holen, nicht um zu beurteilen, ob sie passt.
-- **Datenkatalog:** Der Hauptskill verlangt keinen Eintrag in `ping.features` mehr, den es nicht gibt. Ein Test vergleicht alle genannten Einträge mit dem Server.
+- **Datenkatalog:** Der Hauptskill verlangt keinen Eintrag in `ping.features` mehr, den es nicht gibt.
 - **E-Mail-Adressen zu einer Liste** führen zu `outreach-data`, nicht zur Personensuche.
 - **Prüfen in der Testphase:** Erlaubt das Konto nur eine Kampagne, fragt Claude, bevor die Prüfung den Platz belegt.
 - **Handynummern:** Claude sagt vor dem Preis, dass es nur die Nummer der Firma gibt.
@@ -83,7 +86,6 @@
 - **Dranbleiben:** Claude nennt die übliche Dauer und fragt den Stand ab, bis das Ergebnis da ist, statt den Nutzer „weiter“ schreiben zu lassen.
 - **Software nach Produktart:** OMR Reviews als Weg, je Kategorie die ersten rund 50 Produkte.
 - **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
-- **Prüfung gegen den Server:** `tests/vertrag_mcp.json` hält fest, welche Werkzeuge, Eingaben und Felder der Server kennt (4.181.0). Nennt `outreach-data` etwas anderes, schlägt der Test fehl. Neu erzeugen: `python3 scripts/vertrag-erzeugen.py <Antwort auf tools/list> --server <Version>`.
 
 Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
 
@@ -107,21 +109,18 @@ Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Pake
 ## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
 - Website-Fakten: Wurde eine Website gelesen und fehlen Tracking, Shop, System oder Karriereseite, heißt das in allen Skills nur „nicht erkannt“, nie „hat die Firma nicht“. Der Agent je Lead schreibt es nicht als fehlend in den Bericht, die Prüfung lehnt Texte ab, die es behaupten.
-**outreach 0.24.2, fulfillment 0.2.4, datenbeschaffung entfällt**
+**outreach und fulfillment, datenbeschaffung entfällt**
 
-Baut auf outreach 0.23.1 auf. Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
+Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
 
 - Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
 - Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
 - Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
 - Das Plugin `datenbeschaffung` ist entfernt: 23 Skills, Referenzen, Skripte und Tests. Ein Eintrag `renames` im Marketplace stellt bestehende Installationen in Claude Code beim nächsten Aktualisieren auf `outreach` um.
-- `docs/abloesung-datenbeschaffung.md` → was aus jedem der 23 alten Skills geworden ist (13 abgelöst, 7 eingeschränkt, 3 Ausnahmen), die Ausnahmen mit Begründung (vollständige Shop-Datenbank nach System, Verkäufer auf eBay, Etsy nur über einen Umweg, Konten mit eigenem KI-Schlüssel, fremde Dateien), was mit dem Plugin entfällt und was in der App nachzuziehen ist.
 - `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
 - `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
 - `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen.
 - fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
-
-**Reihenfolge:** Erst outreach 0.23.1 veröffentlichen und die App umstellen, dann diesen Stand, am selben Tag. Einzelheiten in `docs/abloesung-datenbeschaffung.md`.
 
 **Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
 
@@ -150,15 +149,12 @@ Abgleich aller Server-Versionen bis MCP 4.76.0 gegen die Skills, dazu die offene
 - `outreach` → alle zehn Gründe (`blocker`), aus denen ein Kauf gesperrt ist, sind erklärt, auch `free_plan` und `no_subscription`; bei einem Planlimit nennt der Skill den Credit-Link nicht als Lösung. `outreach-kampagne-aendern` folgt bei `credits_exhausted` derselben Regel.
 - `verify-agent` → kennt die englischen Blocknamen der Regeln (POSITIVE CLOSE, MUST, NEVER, OUTPUT, PRECEDENCE, SECOND PERSON, OPPORTUNITY ANGLE); in einer englischen Kampagne gelten die Regeln damit nicht mehr als fehlend.
 - Schwerpunkte: kein „fallen weg“ mehr, `set_offer_focus` je Lead bleibt wie im Wegweiser; `no_station` ist kein Wert von `unavailable_reason` und steht nicht mehr so da.
-- Interne Ticketnummern und Entscheidungsdaten stehen nicht mehr in den Skills; die Beschreibungen von `outreach-launch`, `outreach-kampagne-aendern` und `outreach-copy` liegen unter 1024 Zeichen.
 
 **fulfillment**
 - `demo-kampagne` → verweist auf die „Prüfung des Blueprints“ und die Prüflisten aus `get_copy_rules` statt auf die entfallene Selbstprüfung.
 
 **Copy-Kern**
 - Der Copy-Kern des Heartbeat-Skills (`copy-lehre.md`, `marketing-offer.md`, `beispiele.md`, `check_copy.py`) liegt jetzt in `kern/` an der Wurzel des Repos und nicht mehr im Skill `outreach-copy`. Das Plugin `outreach` liefert damit keine zweite Fassung der Copy-Regeln mehr aus; `outreach-copy` nutzt das Prüfskript nicht mehr. Der Export in den Heartbeat-Skill (`scripts/export-copy-kern.sh`) liest von dort.
-
-Offen: ein Prüflauf des `verify-agent` an einer englischen Kampagne gegen einen Server.
 
 ## 2026-12-11 – outreach 0.18.0 (Kauf-Link in Ablehnungen, Review-Alltag über den Server)
 
@@ -214,15 +210,12 @@ DS-270. Eine bestehende Kampagne ändert jetzt ein eigener Skill, Stück für St
 - `outreach-export` → Für Instantly erst `get_instantly_status`: Ist die Kampagne verknüpft, die Übertragung über `push_leads_to_instantly` anbieten; die Datei bleibt der Weg ohne Fähigkeit, ohne Verknüpfung oder auf Wunsch.
 - `outreach-pipeline` → `without_research` (ab MCP 4.54.0) im Neuschreib-Lauf: Wahl zeigen, `research_first` mit `research_first.quote_hash`, `write_anyway` mit `without_research_leads`; die Argumente aus `stale_leads.rewrite` übernehmen.
 - Verweise auf den neuen Skill in `outreach-launch` (Optimieren, Launch-Check), `outreach-setup`, `outreach-aehnliche-firmen`, `outreach-verify`, `outreach-copy` (Beschreibung und `references/fuer-erfahrene.md`) und der Beschreibung von `outreach-campaign`; README.
-- Offen außerhalb des Plugins: der Skill-Katalog der App (`skillCatalog.ts`, `mcp.skill.outreach-kampagne-aendern`).
 
 ## 2026-11-27 – datenbeschaffung 0.6.1 (DealSupply ist der Standardweg, externe Quellen die Ausnahme)
 
-DS-398, Ergänzung von Giuliano vom 26.11.2026: Die Skills lasen sich, als bräuchten Kunden standardmäßig einen Apify-Zugang.
-
 **datenbeschaffung**
 - `datenbeschaffung` beginnt mit einer Weiche (Phase 0): Mit verbundenem DealSupply, das in Credits rechnet, führt er zuerst zu `outreach-leads-finden` (lokale Betriebe in DACH über Maps), `outreach-personensuche` (Entscheider nach Rolle, auch in Software-Firmen) und `outreach-aehnliche-firmen`. Extern nur für Zielgruppen, die DealSupply nicht abdeckt (Onlineshops ohne Maps-Eintrag, B2C-Coaches auf Instagram, Händler auf Amazon, Etsy, eBay, Ziele außerhalb DACH, Vollerhebung aller SaaS einer Region, sehr große Mengen), wenn der Pilot in DealSupply schlecht liefert, bei Konten mit eigenem KI-Schlüssel (`byok`) oder Servern unter MCP 4.16.0. Ohne DealSupply-Konto bleibt der externe Weg bis zur Datei für Instantly.
-- `datenbeschaffung-setup` prüft zuerst die Verbindung zu DealSupply und die Abrechnung; Apify (mit der Preisfalle im kostenlosen Plan vorn) und Outscraper nur, wenn ein externer Weg gebraucht wird.
+- `datenbeschaffung-setup` prüft zuerst die Verbindung und Abrechnung. Ein zusätzliches Konto ist nur für externe Suchen nötig.
 - Beschreibung des Plugins (beide Manifeste, Marketplace, README) und die Beschreibungen von `datenbeschaffung` und `datenbeschaffung-setup` nennen DealSupply als Standard und externe Quellen als Ausnahme.
 
 ## 2026-11-26 – datenbeschaffung 0.6.0 (der ganze Weg ohne DealSupply bis Instantly, Wissen aus dem Kurshandbuch)
@@ -233,19 +226,19 @@ DS-398. Das Plugin „datenbeschaffung“ führt jetzt auch ohne DealSupply-Kont
 - Modus mit oder ohne DealSupply: Der Einstieg `datenbeschaffung` bestimmt ihn über `ping` bzw. eine Frage und gibt ihn an alle Skills weiter. Ohne DealSupply spricht kein Skill mehr von „der Recherche der Plattform“; jede Zeile braucht eine Adresse (`--uebergabe email`), `impressum-enrichment` ist Pflicht und übernimmt den Geschäftsführer, die Sperrliste kommt aus dem eigenen CRM, und am Ende steht eine Datei für Instantly mit Anleitung (Blocklist zuerst importieren, Zuordnung, Dubletten-Prüfung, „Verify leads“). Neue Referenz `ohne-dealsupply.md`.
 - Neue Skripte mit Tests (`tests/test_instantly.py`): `sperrliste.py` baut aus CRM-Exporten die Blocklist für Instantly (Spalte `Blocked`, Domain statt Firmenadresse, private Postfächer als Adresse, Kurshandbuch Kap. 9) und nimmt gesperrte Zeilen aus der Lead-Liste; `instantly_csv.py` übersetzt die fertige Liste in die Spaltennamen, die Instantly verlangt (Hilfe von Instantly, 26.11.2026), und macht aus dem Inhaber Vor- und Nachname, wo der Name eindeutig ist.
 - `listen-qualitaet`: ehrlich, was Handarbeit bleibt (20er-Stichprobe, CRM-Export); Sperrliste statt Bestandsabgleich ohne DealSupply; Prüfung der Adressen wahlweise in Instantly (0,25 Credits je Lead laut Instantly); keine Liste älter als sechs Monate (Kap. 2, FAQ); Kaskade 100 % → rund 55 % versandbereit (Kap. 9).
-- `enrichment-waterfall`: auch ohne DealSupply nutzbar, mit dem Namen aus dem Impressum; Reihenfolge des manuellen Waterfalls (Hunter, Apollo, Findymail) und Preise ab (Kap. 10).
+- `enrichment-waterfall`: auch ohne DealSupply nutzbar, mit dem Namen aus dem Impressum; Reihenfolge des manuellen Waterfalls für die Kontaktsuche und Preise ab (Kap. 10).
 - `weg-e-plattform`: falscher Satz „keine Kurs-Lektion“ gestrichen; EU-Marktplätze vor amazon.com, Qualitäts-Einschätzung je Seller (Aktivität, Reputation, Vollständigkeit), Kostentabelle je 100, 500 und 1.000 Seller, eigene Website über Social-Links oder den Seller-Namen (Kap. 8).
-- `weg-b-storeleads`, `weg-b-ecom-google`: Dropshipping und Print-on-Demand ausschließen, eigene Domain, UND/ODER im Advanced-Modus, Shop-Signale (Warenkorb, versandkostenfrei, Euro-Preise) in der Prüfliste, Kosten für 500 Shops mit Impressum (4 bis 5 $), Personalisierungs-Hebel (Kap. 5); weitere Nischen nach demselben Muster, als ungeprüft markiert.
+- Shopsuche nach System, `weg-b-ecom-google`: Dropshipping und Print-on-Demand ausschließen, eigene Domain, UND/ODER im Advanced-Modus, Shop-Signale (Warenkorb, versandkostenfrei, Euro-Preise) in der Prüfliste, Kosten für 500 Shops mit Impressum (4 bis 5 $), Personalisierungs-Hebel (Kap. 5); weitere Nischen nach demselben Muster, als ungeprüft markiert.
 - Weg D: Übersicht „welcher der fünf Coach-Wege für wen“ mit Kosten je 1.000 Leads und dem Hinweis, dass sich die Wege kaum überschneiden (Kap. 7), im Einstieg; die vier Coach-Skills verweisen darauf.
 - `impressum-enrichment`, `kontaktseiten-fallback`: Trefferquoten je Website-Typ, Qualitätsschwelle (60 bis 70 %, unter 50 % Ursache suchen), Batches von 200, Fallback bringt 5 bis 15 % mehr (Kap. 10); unter 20 Domains liest die KI Impressum und Kontaktseite selbst, kostenlos.
 - Außerhalb DACH: neue Referenz `ausserhalb-dach.md` (was belegt ist, was nicht, Ländercode und Städte des Ziellands, Grenzen je Werkzeug); `website_suche.py` nimmt `--land` und `--sprache`.
-- `datenbeschaffung-setup`: Preisfalle im kostenlosen Apify-Plan gleich zu Beginn, DealSupply-Verbindung optional, bezahlter Claude-Tarif und Python.
+- `datenbeschaffung-setup`: Vor einer externen Suche die Kosten auch bei einem kostenlosen Tarif prüfen.
 - Personalisierungs-Hebel je Weg (Kap. 2, 4 bis 6): neue Referenz `personalisierung.md`, Hinweis in jedem Weg-Skill und im Einstieg.
 - `kosten.md`: Abschnitt „Richtwerte aus dem Kurshandbuch“. Einstieg nennt das Plugin richtig (eigenes Plugin „datenbeschaffung“, `outreach` nur für die Verbindung).
 
 ## 2026-11-26 – outreach 0.14.0 (nutzt MCP 4.42.0 bis 4.46.0, die Copy-Regeln der App ab MCP 4.45.0)
 
-Passt zu DealSupply mit MCP 4.46.0 auf Prod (DS-349, dazu DS-265, DS-283, DS-271, DS-348, DS-294, DS-354, DS-113 und DS-394). Abgleich aller Skill-Stellen aus dem MCP-Durchgang des Handtests v4.22.0-rc.3 gegen den Server von heute; was 0.13.0 schon nachgezogen hatte, bleibt. Neues nutzen die Skills nur, wenn der Server es kennt; ältere Server arbeiten wie bisher.
+Kompatibel mit MCP 4.46.0.
 
 **outreach**
 - `outreach-copy` → neuer Abschnitt „Die Regeln der App zuerst“ (ab MCP 4.45.0, DS-265): Die Copy-Regeln kommen aus `get_copy_rules`. Klein ist nur der Betreff oder ein einzelner Satz einer Mail (Entscheidung vom 26.11.2026): dann nur der passende Teil mit Prüfliste; alles andere (eine ganze Mail, mehrere Sätze, ein Intro- oder anderer Variablen-Prompt, eine neue Kampagne, Anrede oder Sprache umstellen, die Prüfung einer Sequenz) holt die ganzen Regeln in zwei Aufrufen (`["intro"]`, `["mails"]`); die Werte eines Leads: nichts davon, `get_lead_data` trägt die Regeln schon in `systemPrompt`. Mit `campaign_id` gelten Sprache, Anrede und die festen Sätze der Kampagne, die jeder Regel vorgehen. Bei einem Widerspruch gilt die App; auf Servern ohne das Werkzeug gilt der Skill wie bisher. Der Wortlaut wird nicht abgeschrieben. `kern/README.md` sagt, dass der Kern für Kampagnen in DealSupply hinter der App zurücksteht und für den Heartbeat-Skill bleibt.
@@ -255,7 +248,7 @@ Passt zu DealSupply mit MCP 4.46.0 auf Prod (DS-349, dazu DS-265, DS-283, DS-271
 - `outreach-personensuche` → begonnene Personensuchen, auch Entwürfe aus der App, über `list_prospect_searches(kind="people")` (ab MCP 4.44.0); bei einer weiteren Übernahme die `list_id` des letzten Schritts mitgeben, sonst entsteht eine zweite gleichnamige Liste; `subscription_required` im Angebot der E-Mail-Suche vor der Zustimmung nennen und nicht starten.
 - `outreach-generate` → leere Warteschlange: `campaign_leads_total` und `hint` erklären, dass Qualifizierung oder Recherche fehlen (ab MCP 4.44.0).
 - `outreach-export` → Spalten `phone_number_e164`, `phone_type` und `profile_phone_types` (ab MCP 4.46.0, DS-113); ein Download-Link mit 404 trotz `ready` war ein Fehler vor MCP 4.42.1 (DS-348), dann der Export in der App.
-- `outreach-launch` → Kennzahlen nach Giulianos Richtwerten vom 17.11.2026 statt der alten Zielwerte (Zielband 4 bis 6 % Antwortrate, 1 bis 2 % positive Antworten): Antwortrate ab 5 % gut, Ziel 10 bis 20 %, hängt stark vom Angebot ab; positive Antworten mindestens 10 % der Antworten, Ziel 20 bis 30 %; Öffnungsrate keine gute Kennzahl mehr, wenn gemessen über 50 %, Ziel 80 bis 90 %. Bounce- und Beschwerdequote, Sofort-Stopp-Schwellen und die Grenzen zum Handeln bleiben unverändert. Phase 4 nennt die Richtwerte.
+- `outreach-launch` → Richtwerte: Antwortrate ab 5 % gut, Ziel 10 bis 20 %; das Ergebnis hängt stark vom Angebot ab. Positive Antworten getrennt ausweisen.
 - `outreach-import` → Leads ohne E-Mail kosten im Server-Lauf Credits nach dem Angebot von `quote_lead_run` statt „etwa 2 bis 3 Cent“.
 - `outreach` → Angebotsregel nennt die Übernahme ähnlicher Firmen, die Workspace-Regel `find_similar_companies`, die Übernahme zu Beispiel-Websites, `list_prospect_searches(kind="people")` und `list_prospect_area_postal_codes`; Wegweiser nennt `get_copy_rules` und dass nicht jedes Konto die ähnlichen Firmen hat.
 - `outreach-setup`, README → abgestimmt auf MCP 4.46.0 mit 82 Werkzeugen (statt „4.22.0“ im Setup); die Stände 4.42.0 bis 4.46.0. README, Abschnitt Pflege: Ein neuer oder umbenannter Skill zieht den Skill-Katalog der App mit (DS-394).
@@ -297,12 +290,12 @@ Passt zu DealSupply v4.21.0 mit MCP 4.37.0 (DS-267, DS-100, dazu DS-269, DS-124 
 - `outreach-generate`, `outreach-verify` → verweisen für den festen Text einer Mail auf `update_campaign_mail`.
 - `outreach` → Wegweiser für gezielte Änderungen und für Filter und Ansichten; `own_ai_key` bei Guthaben und Limits; Workspace-Regel nennt die Filter-Werkzeuge ohne Objekt-ID.
 - `outreach-setup`, README → nennen die Stände 4.26.0, 4.27.0, 4.31.0, 4.32.0 und 4.37.0 und den eigenen KI-Schlüssel beim Abrechnungsmodus.
-- Nachbesserung nach dem Test auf Staging (MCP 4.37.0, fünf Aufgaben):
+- Filter und Ansichten ab MCP 4.37.0:
   - `outreach` → neue Versions-Regel: `ping` einmal je Gespräch, ein neues Werkzeug zeigt die Tool-Liste, einen neuen Parameter an einem alten Werkzeug nur die Version. Der Einstieg prüft die Verbindung mit `ping`. Der Wegweiser nennt für Zählfragen zu einer Kampagne `place="campaign"` mit `campaign_id`.
   - `outreach-lists` → Facetten enden still bei den 50 häufigsten Werten je dynamischem Feld: nie als vollständig ausgeben, mit `value_search` nachfassen. In den Filter gehört der `key` der Facette, nicht das `label`. `"__none__"` gilt auch bei dynamischen Feldern. Welches Feld für „ohne E-Mail“ gilt (`lead.email`, `contact.sending_address`, `contact.email_state`, `contact.send_block`). Arbeitsvorräte nach `workQueue` aus der Antwort. `save_lead_view`: erst zählen und auf das Ja warten, bei 0 Treffern vorher sagen, danach mit `list_lead_views(with_counts=true)` bestätigen. Abläufe mit `place="campaign"`. Gleichstand bei „die meisten“: beide nennen.
   - `outreach-pipeline` → Das Angebot nennt `matched_total` und `requested_count` (ein Feld `selected` gibt es nicht); `reused_research_count`, `stage_credits` und `with_work_credits` gehören in die Preisnennung. Der `quote_hash` bindet den Preisstand, nicht die Auswahl: beim Start wörtlich denselben Filter übergeben. Die Vorprüfung liest ab MCP 4.27.0 `get_campaign_part` statt des ganzen Exports; für eine reine Preisfrage reicht das Angebot. `mail_queue` und `not_contacted` sind keine Arbeitsvorräte, `interest_shown` ist einer.
   - `outreach-campaign` → Für eine gezielte Änderung mit genannter ID ist nur `get_campaign_part` Pflicht, `list_campaigns` und der Export entfallen. Die Copy-Prüfung reicht bei einer Einzeländerung so weit wie die Änderung; ein ausdrücklicher Wunsch des Nutzers (etwa ein Betreff für Mail 2) wird mit seiner Folge genannt und ausgeführt. Neuer Ablauf „Anrede oder Sprache umstellen“: vorher und nachher Variablen und Mails lesen, alle Prompts mit fester Anrede nennen (auch `hallo` und `intro`), einen eigenen `routing`-Prompt nicht durch die App-Fassung ersetzen.
-- Nachbesserung nach dem zweiten Test auf Staging:
+- Weitere Änderungen an Filtern und Ansichten:
   - `outreach-pipeline` → `max_credits` ist je Lead die Summe der Preise seiner offenen Stufen, nicht Leads mal `credits_per_lead`; `reused_research_count` erklärt nur einen Teil. Die Zusammensetzung zeigt `count_leads` mit `facets=["run.open_work"]` auf demselben Filter. Aus den Zahlen des Servers herleiten ist erwünscht, als Preis gilt immer die Zahl des Angebots. Bei einer reinen Preisfrage entfallen `list_power_ups` und `list_lead_runs`.
   - `outreach-lists` → Rezept für die vollständige Werteliste: Restzahl über `not_in` auf die gesammelten `key` (blättert nicht), `value_search` mit Teiltexten, Abbruch bei Restzahl 0; ab 200 Leads Rest oder zehn Suchen der Export. `contact.status` `do_not_contact` als eigener Grund für „nicht anschreibbar“.
   - `outreach-campaign` → Anrede oder Sprache: Der Hinweis des Servers kommt pauschal, erst das Lesen entscheidet; passen alle Texte schon, ist es ein Aufruf ohne Liste und ohne zweites Ja. `list_workspaces` ist bei genannter Kampagnen-ID entbehrlich, wenn `ping` einen Workspace zeigt.
@@ -333,14 +326,12 @@ Passt zu DealSupply mit MCP 4.23.0 (DS-190). Hochgeladene, nie angeschriebene Le
 
 ## 2026-11-15 – outreach 0.10.2 (benötigt MCP 4.16.0 für Leads finden und die Personensuche)
 
-Nachbesserungen an den beiden Such-Skills nach einem Probelauf. Kein neues Werkzeug.
-
 **outreach**
 - `outreach-leads-finden` → Branchen mit mehreren Wortformen suchen (Tätigkeit, Beruf, englisch) und verwandte Branchen zusammen ins Angebot nehmen. Ob ein Budget für das ganze Gebiet reicht, sagt der Skill nach `limits.whole_areas` und den Zahlen, mit Budget nur als Schätzung. Hinweis `estimate_from_start_values`. Erste Statusabfrage nach etwa 10 Sekunden. `merged` erklärt: ein weiterer Standort derselben Firma ist berechnet, aber kein eigener Lead. Nach `cap_reached` Weitersuchen anbieten, ohne weitere Betriebe zu versprechen. Klarer: Stadt oder Postleitzahl, Parameter weglassen statt leer senden, `start_arguments` Feld für Feld übergeben.
 - `outreach-personensuche` → neuer Abschnitt, wie man sucht: breit anfangen, Branche oder Stichworte, für die Leitung alle fünf Führungsebenen statt eines Jobtitels, Jobtitel in beiden Sprachen. Vorgehen bei wenigen oder keinen Treffern: Zahlen aus `loosened` nennen, einen Lockerungsschritt vorschlagen, den Nutzer entscheiden lassen, das Gewerbe nie stillschweigend weglassen. Treffer vor dem Angebot auf Plausibilität ansehen. Bei `people.max` 0 kein Angebot zur Zustimmung und kein Start. Orte: nur den genau passenden Eintrag, `key` gehört nicht in den Filter, `exclude` ist nie Pflicht. `website_only` sortiert erst bei der Übernahme aus; `count` zählt in der Reihenfolge der Trefferliste.
-- `outreach-personensuche` (dritter Test) → Suchregeln als eine Folge: Start mit Ort und einem Filter für das Gewerbe; Branche statt Stichworte, nie dazu; das kurze Kernwort nur in kleinen Gebieten; Jobtitel als Alternative zu den Führungsebenen mit den zusammengesetzten Titeln der Branche; `exact_job_titles` für Funktionen. Lockern: `loosened` zuerst lesen und nur den Schritt vorschlagen, der mehr verspricht; Umland vor Bundesland, die Zahl erst nach dem Umstellen; bei fremden Gewerben zurück auf das engere Gebiet. Ausdrücklich genannte Rolle und Größe fallen nur mit Zustimmung. Jobtitel nur, wenn die Führungsebenen null oder fast nichts liefern; das Weiten des Orts zählt nicht zu den zwei Änderungen und geht vom Stand mit Rolle aus.
-- Nachtest Verify und Kampagne → `outreach-campaign`: Die Prüfung auf vorhandene Leads liest den ganzen Bestand im Listenmodus (Urteil unter `qualification.fitLevel`) und gilt auch beim Bearbeiten, sobald sich Zielgruppe oder Angebot ändern; „Für Erfahrene“ nur beim Anlegen und beim Füllen einer leeren Kampagne. `outreach-verify`: Berichte je Modus mit einer Zeile für `hinweis`, Einleitung und Hinweise an Schritt 4 angeglichen. `verify-agent`: liest `get_lead_data` immer (Kontaktstatus, Adress-Urteile, Website- und Firmenfakten), Routing-Fall A, B oder C ist kein Befund. `kern/check_copy.py --dealsupply`: unbekannte Platzhalter, eigene Unterschrift, fehlendes `{{ai.hallo}}`, `{{ai.intro}}` oder `{{ai.routing}}` und „Link“ in einer Frage sind Fehler; der Skill nennt, was das Skript prüft und was nur der Agent. Neu `references/beispiel-sequenz.md` als Beispiel in der Form von DealSupply.
-- `outreach-personensuche` (Nachtest) → Stufenfolge für die Rolle: Führungsebenen, dann Jobtitel statt Führungsebenen, erst dann ohne Rolle mit Auswahl von Hand über `deselected`; eine ausdrücklich verlangte Rolle wird nie stillschweigend aufgegeben. Ein Katalogtreffer für eine Branche heißt nicht, dass die Firmen dort einsortiert sind. `count` zählt nach dem Abwählen. Vor dem Angebot nach dem Ziel fragen. `outreach-leads-finden` → `start_arguments` gelten unverändert, auch mit Standardwerten; Faustregel für Wortformen; gleichnamige Orte bestätigen lassen.
+- `outreach-personensuche` → Suchregeln als eine Folge: Start mit Ort und einem Filter für das Gewerbe; Branche statt Stichworte, nie dazu; das kurze Kernwort nur in kleinen Gebieten; Jobtitel als Alternative zu den Führungsebenen mit den zusammengesetzten Titeln der Branche; `exact_job_titles` für Funktionen. Lockern: `loosened` zuerst lesen und nur den Schritt vorschlagen, der mehr verspricht; Umland vor Bundesland, die Zahl erst nach dem Umstellen; bei fremden Gewerben zurück auf das engere Gebiet. Ausdrücklich genannte Rolle und Größe fallen nur mit Zustimmung. Jobtitel nur, wenn die Führungsebenen null oder fast nichts liefern; das Weiten des Orts zählt nicht zu den zwei Änderungen und geht vom Stand mit Rolle aus.
+- `outreach-campaign`: Die Prüfung auf vorhandene Leads liest den ganzen Bestand im Listenmodus (Urteil unter `qualification.fitLevel`) und gilt auch beim Bearbeiten, sobald sich Zielgruppe oder Angebot ändern; „Für Erfahrene“ nur beim Anlegen und beim Füllen einer leeren Kampagne. `outreach-verify`: Berichte je Modus mit einer Zeile für `hinweis`, Einleitung und Hinweise an Schritt 4 angeglichen. `verify-agent`: liest `get_lead_data` immer (Kontaktstatus, Adress-Urteile, Website- und Firmenfakten), Routing-Fall A, B oder C ist kein Befund. `kern/check_copy.py --dealsupply`: unbekannte Platzhalter, eigene Unterschrift, fehlendes `{{ai.hallo}}`, `{{ai.intro}}` oder `{{ai.routing}}` und „Link“ in einer Frage sind Fehler; der Skill nennt, was das Skript prüft und was nur der Agent. Neu `references/beispiel-sequenz.md` als Beispiel in der Form von DealSupply.
+- `outreach-personensuche` → Stufenfolge für die Rolle: Führungsebenen, dann Jobtitel statt Führungsebenen, erst dann ohne Rolle mit Auswahl von Hand über `deselected`; eine ausdrücklich verlangte Rolle wird nie stillschweigend aufgegeben. Ein Katalogtreffer für eine Branche heißt nicht, dass die Firmen dort einsortiert sind. `count` zählt nach dem Abwählen. Vor dem Angebot nach dem Ziel fragen. `outreach-leads-finden` → `start_arguments` gelten unverändert, auch mit Standardwerten; Faustregel für Wortformen; gleichnamige Orte bestätigen lassen.
 - `get_lead_data` → Alle Blöcke liegen unter `lead` (`lead.emailGeneration`, `lead.researchGeneration`, `lead.qualificationGeneration`, `lead.research`); die Skills und Agenten schreiben die Pfade jetzt überall so. Immer mit `stage` abrufen; der Mail-Block ist groß, gezielt die benötigten Schlüssel lesen.
 - `outreach-verify`, `verify-agent` → Ein fehlender Schluss im Intro ist nie ein Befund. Im Modus „nur Urteil“ wird nichts geschrieben, auch nicht nachgebessert; nachgebessert wird erst nach Zustimmung des Nutzers. Die Sub-Agent-Vorlage folgt demselben Verfahren wie der `verify-agent` (drei Urteile, Schreiben nur im Modus „entscheiden“).
 - `outreach-campaign` → Leere Kampagne füllen: vorhandene Leads und ihre Urteile nennen, bevor für einen anderen Zielkunden eingerichtet wird. `setup_state` und `setup_path` können `null` sein. Routing-Prompt ohne MCP-Prompts aus `routing-baustein.md` (Stand v4.20.0). Schema: Werte für `tone`, `researchDepth`, `researchGoals`, `researchPriorities`.
@@ -452,7 +443,6 @@ Sammelstand auf ListM8 MCP 4.12.0 (Stand develop, nächster Release nach v4.18.4
 - `outreach-export` → Spalten für Person 2 und `rows_per_person`. `outreach-lists` → `check_leads_exist` trifft Person 2 (`matched_via: second_person`).
 - `outreach-setup`, README → Versionsliste von 4.0.0 bis 4.12.0, 46 Tools.
 - Power-ups gelten ab MCP 4.6.0 (die Zweige nannten 4.1.0 bzw. 4.4.0, so hat der Server sie nie ausgeliefert).
-- Live-Ansicht → die Tests zu Leads ohne E-Mail laufen über die Verbindung `dealsupply` (44 Tests grün).
 
 ### Bisher nur auf Zweigen: Intro-Varianten mit Tags und Verbindung `dealsupply` (MCP 4.10.0, PR #19)
 
@@ -461,7 +451,7 @@ Passt zu ListM8 MCP 4.10.0 (Sammelstand des Redesigns, DS-103). Die Verbindung z
 *outreach* (Verbindung `dealsupply`)
 - `.mcp.json`, `mcp.json` → Die mitgelieferte MCP-Verbindung heißt `dealsupply` und zeigt auf `https://app.dealsupply.ai/_mcp/v1`; die Verbindung `akquise` (`outreach.akquise.de`) entfällt. Nach dem Update `dealsupply` einmal anmelden (Claude Code `/mcp`, Claude App unter Connectors, Codex `codex mcp login dealsupply`); eine von Hand angelegte Verbindung `akquise` entfernen.
 - `outreach-setup`, README → Einrichtung mit `dealsupply`, Hinweis zum Umstieg von `akquise`, Kunden anderer Outreach-Apps lassen `dealsupply` unverbunden.
-- Live-Ansicht → Standard-Server `dealsupply`, Links in die App auf `app.dealsupply.ai`; Server mit anderem Namen (auch ein altes `akquise`) erkennt sie weiter an ihren Tools. Tests umgestellt.
+- Live-Ansicht → Standard-Server `dealsupply`, Links in die App auf `app.dealsupply.ai`; Server mit anderem Namen (auch ein altes `akquise`) erkennt sie weiter an ihren Tools.
 
 *outreach* (Intro-Varianten mit Tags, MCP 4.10.0)
 - `outreach-generate`, `lead-agent` → Intro-Variablen aus `emailGeneration.introVariables` in Rangfolge; Variante A ist das erste Element (meist `intro`, maßgeblich ist die Position, nicht der Name), dann `intro_b` …, jede mit eigenem Anker nach dem Block INTRO-VARIANTEN UND TAGS im `systemPrompt`. `expectedOutput` wörtlich übernehmen, also je Intro-Variable `<name>__anker` und `<name>__schluss` mitschicken. Eine weitere Variante ohne guten eigenen Anker ist ein Rückfall (`"<name>__anker": "rueckfall"`, leerer Wert); der Server speichert sie ohne eigenen Text, gesendet wird der aktuelle Text von Variante A. Eine wörtliche Kopie von A zählt ebenfalls als Rückfall. Zwei selbst geschriebene Varianten enden nie gleich, sonst `validation_failed`. `save_lead_variables`-Referenz mit `tags_written` und `fallbacks`.
@@ -497,12 +487,12 @@ Leads ohne E-Mail-Adresse (ListM8 MCP 4.0.0). Ein Lead braucht beim Import eine 
 - `outreach-pipeline`, `outreach-abo-lauf` → Bericht zählt „ohne Adresse“ aus den `skipReasons` des Laufs bzw. den Antwortzeilen der Agents.
 - `outreach-lists`, `outreach-launch` → Leads ohne E-Mail: im Dedup-Index ist `e` leer (nur über `d` bekannt), `check_leads_exist` findet sie nur über die Domain (Abgleich nach ganzen Labels; `match_kind: website_identity` = derselbe Lead, `company_known` = Firma bekannt; ohne `match_kind` eigener Host-Vergleich), `mark_leads_contacted` erreicht sie nur über `lead_ids`; Export und Push nehmen nie Leads ohne Versandadresse mit.
 - `outreach-setup` → nennt die Server-Version und was ab 4.0.0 gilt. `outreach-campaign` (Recherche-Referenz) → Hinweis, dass die Regeln zur Kontaktadresse vom Server kommen.
-- Live-Ansicht → Import zeigt abgelehnte Zeilen („470 importiert · 3 abgelehnt“); ein Lead, dessen Recherche keine Adresse fand, verlässt im Abo-Lauf die Mail-Phase; Leads ohne E-Mail erscheinen mit ihrer Website bzw. Versandadresse; ein kombinierter Schreibaufruf (Urteil plus Recherche) zählt beide Phasen. 4 neue Tests.
+- Live-Ansicht → Import zeigt abgelehnte Zeilen („470 importiert · 3 abgelehnt“); ein Lead, dessen Recherche keine Adresse fand, verlässt im Abo-Lauf die Mail-Phase; Leads ohne E-Mail erscheinen mit ihrer Website bzw. Versandadresse; ein kombinierter Schreibaufruf (Urteil plus Recherche) zählt beide Phasen.
 
 *datenbeschaffung*
 - `build_csv.py` → `--uebergabe kontakt` (E-Mail oder eigene Website, Standard für ListM8 ab 4.0.0) und `--uebergabe email` (alter Vertrag, `--require-email` bleibt als Alias); verworfene Zeilen mit Grund per `--verworfen` in eine eigene CSV; Hinweis `nur-plattform-url`; CSV als Eingabe, ein zweiter Durchlauf behält Inhaber, Zusatzspalten und frühere Hinweise. Neue Referenz `plattform-hosts.md` (Spiegel der Server-Liste: Profil-Plattformen, Marken mit Länderdomains, Baukästen).
-- `dedup.py` → Index-Zeilen ohne Adresse zählen über ihre Domain; Zeilen ohne E-Mail auf bekanntem Host fallen als derselbe Lead weg; Domains nach ganzen Labels wie `check_leads_exist` (ohne `www.`, Umlaut-Domains als Punycode, keine Teilstring-Treffer; derselbe Lead nur bei exakt gleichem Host, Eltern-Domain nur Warnung); `--drop-known-domains-ohne-email`. 9 neue Tests.
-- `datenbeschaffung`, `listen-qualitaet`, alle Wege, `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, `outscraper-bulk` → Die Kontaktlücke: vorab anreichern oder der ListM8-Recherche überlassen (Kosten- und Entscheidungstabelle in `datenumfang.md`); Anreicherung ist ab 4.0.0 optional. Bei ungültiger Adresse aus der Verifizierung bleibt die Zeile mit Website erhalten (Adresse raus, Hinweis `adresse-verworfen`).
+- `dedup.py` → Index-Zeilen ohne Adresse zählen über ihre Domain; Zeilen ohne E-Mail auf bekanntem Host fallen als derselbe Lead weg; Domains nach ganzen Labels wie `check_leads_exist` (ohne `www.`, Umlaut-Domains als Punycode, keine Teilstring-Treffer; derselbe Lead nur bei exakt gleichem Host, Eltern-Domain nur Warnung); `--drop-known-domains-ohne-email`.
+- `datenbeschaffung`, `listen-qualitaet`, alle Wege, `impressum-enrichment`, `kontaktseiten-fallback`, `enrichment-waterfall`, Kartensuche für große Mengen → Die Kontaktlücke: vorab anreichern oder der ListM8-Recherche überlassen (Kosten- und Entscheidungstabelle in `datenumfang.md`); Anreicherung ist ab 4.0.0 optional. Bei ungültiger Adresse aus der Verifizierung bleibt die Zeile mit Website erhalten (Adresse raus, Hinweis `adresse-verworfen`).
 - `listm8-mcp.md`, `csv-spalten.md`, `outreach-uebergabe.md`, `listen-und-icp.md`, `erfahrungswerte.md` → neuer Import-Vertrag, Antwortfelder, Dedup über die Website, Platzhalter für die Fundquote der Recherche.
 
 ### Bisher nur auf Zweigen: Mails im Review neu schreiben, Sperre je Lead (MCP 2.5.0, PR #9)
@@ -513,12 +503,10 @@ Leads ohne E-Mail-Adresse (ListM8 MCP 4.0.0). Ein Lead braucht beim Import eine 
 
 ## 2026-11-06 – outreach 0.5.9
 
-Befunde aus dem Nachtest des Endstands (DS-172).
-
 **outreach**
 - `outreach-generate` → Den Anker `geschichte` ehrlich melden: ListM8 setzt dahinter die feste Reaktion „das hab ich richtig gern gelesen“ selbst ein, wenn das Intro mit einer anderen bekannten Reaktion endet (nicht bei Kampagnen, deren Intro-Prompt den Schluss selbst regelt), und nennt den Tausch in `server_adjusted`. Ein Intro von Person 2 ist mit keinem Intro von Person 1 wortgleich, gleich welche Variante.
 - `verify-agent` → Die getauschte Geschichts-Reaktion und die vom Server gesetzte Sie-Begrüßung sind kein Befund.
-- `outreach-copy`, `outreach-generate`, `verify-agent` → Der Betreff von B wird über `emailGeneration.subjectVariables` (Rolle `subject_variant`) erkannt, nicht über den Namen `betreff_b`; der Rückfall-Schlüssel ist `<name>__rueckfall`. Der Rückfall auf den Betreff von A ist in ListM8 keine gespeicherte Kopie: Er bleibt ohne Text und wird beim Versand eingesetzt, auch für Person 2; `get_lead_variables` zeigt ihn mit `fallback: true` (Stand develop, Xeno bccd25e0c).
+- `outreach-copy`, `outreach-generate`, `verify-agent` → Der Betreff von B wird über `emailGeneration.subjectVariables` (Rolle `subject_variant`) erkannt, nicht über den Namen `betreff_b`; der Rückfall-Schlüssel ist `<name>__rueckfall`. Der Rückfall auf den Betreff von A ist in ListM8 keine gespeicherte Kopie: Er bleibt ohne Text und wird beim Versand eingesetzt, auch für Person 2; `get_lead_variables` zeigt ihn mit `fallback: true`.
 - `outreach-copy`, `outreach-generate`, `outreach-verify` → Sie-Form: nie „Guten Tag Herr/Frau Nachname,“; mit belegter Anrede „Hallo Herr/Frau Nachname,“ ohne Titel und Vornamen, ohne belegte Anrede „Guten Tag Vorname Nachname,“ (G18). Beide Personen einer Firma grüßen in derselben Form.
 
 ## 2026-11-06 – outreach 0.5.8
@@ -545,16 +533,12 @@ Entscheidungen vom 06.11.2026 (DS-167): Wort für die Sache für jede Kampagne, 
 
 ## 2026-11-06 – outreach 0.5.6
 
-Nacharbeit aus dem Gesamttest, Lauf 5 (DS-166): Schwerpunkte in den Folgemails, Schlussfrage von Mail 3, Betreff B.
-
 **outreach**
 - `outreach-copy` → Mail 2 bis 4 nennen mit Schwerpunkten nie einen Schwerpunkt beim Namen; ListM8 streicht einen Satz mit Schwerpunkt-Label. Mail 3 endet immer mit der Frage aus Mail 1, eine eigene Schlussfrage weicht ihr.
 - `outreach-copy` → Zweiter Satz und Routing folgen dem gewählten Schwerpunkt, nie dem Haupt-Offer, wenn ein anderer gewählt ist; Pilot-Satz am besten 15 bis 20 Wörter; Prüffragen am besten nach einer Sache mit fester Recherche-Zeile.
 - `outreach-copy`, `verify-agent`, `check_copy.py` → Betreff B unter 3 Wörtern ist ein Verstoß, ListM8 setzt den Rückfall.
 
 ## 2026-11-06 – outreach 0.5.5
-
-Nacharbeit aus Testlauf 4 (DS-165): Betreff B, Kleinschreibung nach der Anrede, Beleg wörtlich.
 
 **outreach**
 - `outreach-copy` → Betreff B: auch kein wertendes Wort zum Detail („Pragmatische Lösungen von Artd“), nur der Gegenstand des Intros ohne Zusatz; Rückfall „Frage zu {{Firma}}“ mit dem Kurznamen aus `firma`, „kurze Frage“ nur ohne sicheren Kurznamen. `save_lead_variables` ersetzt einen gebrochenen oder nackten Standard-Betreff entsprechend.
@@ -633,7 +617,7 @@ Passt zu ListM8 v4.18.0 (MCP 4.7.0). Fasst die bisher getrennten Stände Workspa
 - `outreach-setup` → neuer Schritt 2b: `list_workspaces` nach der Verbindungsprüfung. Ein Workspace wird nur genannt, bei mehreren fragt der Skill, in welchem gearbeitet wird; Betrachter erfahren, dass dort nur Lesen geht; offene Einladungen werden nur genannt.
 - `outreach-campaign`, `outreach-generate`, `outreach-import`, `outreach-launch`, `outreach-lists`, `outreach-pipeline`, `outreach-qualify`, `outreach-research`, `outreach-verify` → Verweis auf die Workspace-Regel. Dazu: `create_campaign` im gewählten Workspace, Import und Dubletten-Abgleich im selben Workspace, Liste und Kampagne nur aus einem Workspace, `list_campaigns` nimmt optional `workspace`, Sperren per `mark_leads_contacted(lead_ids=…)` statt E-Mail-Liste, Sperren gelten im ganzen Workspace.
 - `outreach-abo-lauf`, `lead-agent`, `verify-agent` → Aufrufe mit `campaign_id`/`lead_id` laufen im Workspace der Kampagne, nie `workspace` mitgeben; `workspace_read_only` beendet die Arbeit am Lead.
-- Live-Ansicht → Das Band fragt `list_lead_runs` im Workspace, den die Antworten eines Laufs nennen; Läufe ohne Workspace-Angabe wie bisher. Zwei Tests.
+- Live-Ansicht → Das Band fragt `list_lead_runs` im Workspace, den die Antworten eines Laufs nennen; Läufe ohne Workspace-Angabe wie bisher.
 - Ältere Server ohne `list_workspaces`: Die Skills fallen still auf den Standard-Workspace zurück und geben `workspace` nie mit.
 - `outreach-setup` → nach dem Wechsel in einen anderen Workspace Guthaben und Plätze mit `get_credit_balance(workspace=<uuid>)` neu lesen; Credits gehören zum Workspace.
 
@@ -736,7 +720,7 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 ## 2026-10-23 – outreach 0.3.41
 
 **outreach** (gleichauf mit dem ListM8-Server)
-- `outreach-research`, `lead-agent` → Quelle im Bericht ist die Seite oder Plattform (URL, Impressum, Google-Profil, Import), nie ein Arbeitsschritt wie „Vorqualifizierung“ oder „Recherche“. Grund: Im Gegencheck vom 23.10. nannte ein Modell in 10 von 15 Berichten „Vorqualifizierung“ als Quelle.
+- `outreach-research`, `lead-agent` → Quelle im Bericht ist die Seite oder Plattform (URL, Impressum, Google-Profil, Import), nie ein Arbeitsschritt wie „Vorqualifizierung“ oder „Recherche“.
 
 ## 2026-10-23 – outreach 0.3.40
 
@@ -746,14 +730,14 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 
 ## 2026-10-23 – outreach 0.3.39
 
-**outreach** (gleichauf mit dem ListM8-Server: Reaktionsliste nach Antwortdaten)
-- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent` → Die Reaktion im Intro-Schluss nutzt die fünf Formen mit den besten Antwortquoten im Prod-Dump vom 23.10.2026 (725 kontaktierte Intros): „das fand ich richtig schön“ (13,0 %), „das ist mir direkt hängen geblieben“ (9,6 %), „das hat mir gut gefallen“ (8,9 %), „das fand ich richtig sympathisch“ (8,2 %), „das hat mich angesprochen“ (6,1 %). „schöne Idee“ und „schöner Ansatz“ sind raus, ebenso die ungetesteten Formen. „richtig“ in einer Reaktion ist erlaubt, Übertreibung und Floskeln nicht.
+**outreach** (gleichauf mit dem ListM8-Server: Formulierungen für die Reaktion)
+- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent` → Für den Schluss des Intros gibt es mehrere kurze Reaktionen. Wähle die Formulierung passend zum genannten Detail.
 - `verify-agent` → Hinweis bei übertriebener Reaktion oder „sympathisch“/„schön“ hinter einer Bewertungszahl, nicht mehr bei „richtig“.
 
 ## 2026-10-23 – outreach 0.3.38
 
 **outreach** (gleichauf mit dem ListM8-Server: Reaktion vor Würdigung)
-- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-generate`, `outreach-verify` → Neue Rangfolge im Intro-Schluss: 1) kein Schluss, wenn das Detail selbst ein Lob ist (Kundenstimme, Auszeichnung, Bewertungslob) oder der feste Folgesatz lobt; 2) sonst eine kurze, schlichte Reaktion in der Vergangenheit am Detail („das ist mir direkt aufgefallen“, „das fand ich direkt spannend“), je Lead wechselnd; 3) eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem, nie im Gutachten-Ton und nie als „das zeigt, wie …“. Grund: In den Blindtests vom 23.10. geriet die Würdigung in 18 von 77 Mails zum Gutachten oder wiederholte das Detail, Reaktionen wurden kaum bemängelt.
+- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-generate`, `outreach-verify` → Neue Rangfolge im Intro-Schluss: 1) kein Schluss, wenn das Detail selbst ein Lob ist (Kundenstimme, Auszeichnung, Bewertungslob) oder der feste Folgesatz lobt; 2) sonst eine kurze, schlichte Reaktion in der Vergangenheit am Detail („das ist mir direkt aufgefallen“, „das fand ich direkt spannend“), je Lead wechselnd; 3) eine Würdigung nur ausnahmsweise mit etwas Neuem und Konkretem, nie im Gutachten-Ton und nie als „das zeigt, wie …“.
 - `verify-agent` → Ein fehlender Schluss ist kein Befund mehr; Folgerung im Gutachten-Ton ist einer, eine gesteigerte Reaktion ein Hinweis. Derselbe Reaktionssatz in fast allen Mails einer Kampagne ist ein systematischer Befund.
 - `copy-lehre` → Beispiele ohne Schluss oder mit Reaktion, Würdigung und Superlativ nur als Ausnahme, Gegenbeispiel mit dem Herrenstudio.
 
@@ -761,12 +745,12 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 
 **outreach** (gleichauf mit dem ListM8-Server: Kern-Passung vor dem offenen Vorfilter)
 - `lead-agent` → Ein Kerngeschäft außerhalb des Zielkunden ist `not_qualified`, auch ohne Disqualifier der Liste; eine einzelne Zusatzleistung oder thematische Nähe ist keine Überschneidung.
-- `outreach-campaign` (Referenz Qualifizierung) → Der „Passt, wenn …"-Satz nennt ein Merkmal der Zielbranche, nie eines, das jede Nachbarbranche erfüllt; „Ablehnung nur mit konkret benanntem Disqualifier" schützt nur Grenzfälle der Zielbranche. Grund: Im Blindtest vom 23.10. gingen 18 von 77 Mails an unpassende Leads (Massagepraxen, Hotels, Tantra-Massage, proktologische Praxis).
+- `outreach-campaign` (Referenz Qualifizierung) → Der „Passt, wenn …"-Satz nennt ein Merkmal der Zielbranche, nie eines, das jede Nachbarbranche erfüllt; „Ablehnung nur mit konkret benanntem Disqualifier" schützt nur Grenzfälle der Zielbranche.
 
 ## 2026-10-23 – outreach 0.3.36
 
 **outreach** (gleichauf mit dem ListM8-Server: Recherche-Bericht in Kundensprache)
-- `outreach-research`, `lead-agent` → Der Bericht enthält nur Ergebnisse über die Firma in Alltagssprache. Regeln aus `anchorRules`, `campaignFrame` und `researchTier` stehen weder mit Namen noch mit Inhalt darin: keine Schwellen, keine Abwägung, ob ein Anker trägt, keine Abhakliste der Ausschlussgründe (stattdessen die Tatsache über den Betrieb), kein Seitenbudget, keine Recherche-Stufe, keine Herkunft „aus der Vorqualifizierung“, kein Prüfstatus von Adressen, keine Suchvorlagen. Grund: Im Blindtest mit fünf Modellen stand Arbeitssprache in 49 von 80 Berichten.
+- `outreach-research`, `lead-agent` → Der Bericht enthält nur Ergebnisse über die Firma in Alltagssprache. Regeln aus `anchorRules`, `campaignFrame` und `researchTier` stehen weder mit Namen noch mit Inhalt darin: keine Schwellen, keine Abwägung, ob ein Anker trägt, keine Abhakliste der Ausschlussgründe (stattdessen die Tatsache über den Betrieb), kein Seitenbudget, keine Recherche-Stufe, keine Herkunft „aus der Vorqualifizierung“, kein Prüfstatus von Adressen, keine Suchvorlagen.
 
 ## 2026-10-23 – outreach 0.3.35
 
@@ -777,7 +761,7 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 
 ## 2026-10-23 – outreach 0.3.34
 
-**outreach** (gleichauf mit dem ListM8-Server, Blindvergleich vom 23.10.2026)
+**outreach**
 - `outreach-research`, `lead-agent` → Recherche-Bericht in Alltagssprache: keine Arbeitsbegriffe aus den Anker-Regeln (MINDESTSTÄRKE, Bedingung (a) bis (d), Austauschtest, Sperrliste, Ersatzsatz, PFLICHT-WEBSUCHE) und keine Feldnamen, denn der Bericht erscheint für Kunden in der Lead-Ansicht. Superlative und Vergleiche mit anderen Betrieben nur mit Beleg aus der Quelle.
 - `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-generate` → Intro zusammen höchstens 30 Wörter, EIN Detail statt gestapelter Lobpunkte; die Würdigung sagt etwas Neues statt das Detail umzuformulieren, Seltenheit nur als eigene Erfahrung am Detail, nie als Vergleich mit anderen Betrieben; im Zweifel Reaktion oder kein Schluss, nie zwei Schlussformen hintereinander.
 - `verify-agent` → umformuliertes Detail, Gutachten-Urteil, Vergleich ohne Beleg, zwei Schlussformen und gestapelte Lobpunkte sind Verstöße.
@@ -792,13 +776,13 @@ Passt zu ListM8 MCP 4.3.0 (Richtpreis mit Abrechnung nach Aufwand). Ältere Serv
 ## 2026-10-17 – outreach 0.3.32
 
 **outreach** (gleichauf mit dem ListM8-Server: der Schluss im Intro ist keine Pflicht mehr)
-- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-verify`, `outreach-generate` → Ein Lob aus Bewertungstexten trägt das Intro allein; ein Schluss, der das Lob nur wiederholt, fällt weg, und neben einem lobenden festen Folgesatz wird nie zweimal gelobt. Ein neutrales Faktum und eine Bewertungszahl bekommen weiter einen kurzen Schluss. Grund: Bei der einzigen Kampagne mit Antwortdaten kamen alle Interessenten aus Intros ohne Schluss.
+- `outreach-copy`, `copy-lehre`, `beispiel-blueprint`, `lead-agent`, `verify-agent`, `outreach-verify`, `outreach-generate` → Ein Lob aus Bewertungstexten trägt das Intro allein; ein Schluss, der das Lob nur wiederholt, fällt weg, und neben einem lobenden festen Folgesatz wird nie zweimal gelobt. Ein neutrales Faktum und eine Bewertungszahl bekommen weiter einen kurzen Schluss.
 - Die Reaktion aus dem Block `SCHLUSS DES OPENERS` ist ein Vorschlag, keine Vorgabe. `verify-agent`: fehlender Schluss hinter Kundenlob ist kein Befund, doppeltes Lob ein Hinweis.
 - `copy-lehre` → Beispiel zur Bewertungszahl schließt mit einer Reaktion statt mit einem Nutzen (Widerspruch zur Server-Regel behoben).
 
 ## 2026-10-15 – outreach 0.3.32
 
-**outreach** (Kundenfall 15.10.2026: Claude lehnte eine Prompt-Änderung über den MCP ab)
+**outreach**
 - `outreach-campaign` → Einen Variablen-Prompt ändert `update_ai_variable` (ListM8-MCP 2.4.0) ohne Export und Voll-Blueprint. Die Warnung, `edit_campaign` lösche alle erzeugten Werte, ist ersetzt: Der Server gleicht Variablen seit August 2026 per Name ab, Werte bleiben. Rückfrage bleibt Pflicht, bevor schon erzeugte Leads neu generiert werden.
 - `outreach-launch`, `outreach-generate`, `outreach-verify`, `outreach-copy` (Copy-Lehre) → nennen `update_ai_variable` für Prompt-Änderungen und korrigieren dieselbe Löschwarnung.
 
@@ -826,20 +810,19 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-14 – datenbeschaffung 0.4.0
 
-**datenbeschaffung** (neuer Weg F: SaaS- und Software-Firmen in DACH, Testreihe vom 14.10.2026)
-- `weg-f-saas` → neuer Weg für „alle SaaS in DACH“: OMR Reviews und Startbase kostenlos, dazu die LinkedIn-Firmensuche segmentiert nach Region und Größe, Einordnung SaaS gegen Agentur durch Claude, Details nur für SaaS, die noch keine Quelle kennt, Zusammenführen auf die Domain und Sitzprüfung im Impressum. Kernbefund aus der Vollerhebung Hamburg: LinkedIn 387, OMR 246, nur 62 in beiden; keine Quelle allein findet mehr als etwa ein Viertel (Startbase dazu: 135, mit LinkedIn nur 27 gemeinsam; geschätzt 1.500 bis 2.000 SaaS in Hamburg).
+**datenbeschaffung** (neuer Weg F: SaaS- und Software-Firmen in DACH)
+- `weg-f-saas` → neuer Weg für „alle SaaS in DACH“: OMR Reviews und Startbase kostenlos, dazu die LinkedIn-Firmensuche segmentiert nach Region und Größe, Einordnung SaaS gegen Agentur durch Claude, Details nur für SaaS, die noch keine Quelle kennt, Zusammenführen auf die Domain und Sitzprüfung im Impressum.
 - `datenbeschaffung` → Routing: Software- und SaaS-Firmen gehen an `weg-f-saas`, nicht mehr an `weg-a-b2b-google`.
-- Neue Skripte: `omr_products.py` (OMR-Schnittstelle, 14.023 Produkte in einer Minute), `startbase_saas.py` (Geschäftsmodell SaaS, Zielgruppe B2B), `linkedin_saas.py` (Segmente zusammenlegen, Sitzfilter, Tabelle zum Einordnen, Details-Input), `website_suche.py` (Website über Rechtsträger und Ort, 52 bis 58 % Treffer), `quellen_zusammenfuehren.py` (Domain-Abgleich, Herkunft in `quellen`), `sitz_check.py` (Sitz, PLZ, Impressum-Adresse und Produkt-Signale, kostenlos). 8 Tests.
-- `apify-actors.md` → LinkedIn-Firmendetails (`harvestapi/linkedin-company`), Trefferzahl je Segment über `totalResultCount`; Capterra-Actors ausgeschlossen bzw. nicht empfohlen; Impressum-Actor an JavaScript-Lücken schwach und langsam.
+- Neue Skripte: `omr_products.py` (OMR-Schnittstelle), `startbase_saas.py` (Geschäftsmodell SaaS, Zielgruppe B2B), `linkedin_saas.py` (Segmente zusammenlegen, Sitzfilter, Tabelle zum Einordnen, Details-Input), `website_suche.py` (Website über Rechtsträger und Ort), `quellen_zusammenfuehren.py` (Domain-Abgleich, Herkunft in `quellen`), `sitz_check.py` (Sitz, PLZ, Impressum-Adresse und Produkt-Signale, kostenlos).
+- Firmendetails und Trefferzahl je Segment prüfen. Dynamisch geladene Angaben können im Impressum fehlen.
 - `kosten.md`, `erfahrungswerte.md`, `datenumfang.md` → belegte Kosten und Trefferquoten der SaaS-Quellen, Spalten für OMR- und LinkedIn-Daten.
 
 ## 2026-10-13 – outreach 0.3.31
 
-**outreach** (gleichauf mit dem ListM8-Server, A/B-Vergleich App gegen MCP vom 13.10.2026)
+**outreach**
 - `outreach-copy`, `verify-agent`, `lead-agent`, `outreach-verify` → Positiver Schluss: Eine kurze Reaktion direkt hinter dem benannten Detail („…, das ist mir gleich ins Auge gefallen“) muss das Detail nicht wiederholen und ist kein Befund. Wiederholte Reaktionen über eine Kampagne sind erwartet (der Server gibt sie je Lead aus einer festen Liste vor); gleich lautende Nutzen-Schlüsse wie „Interessierte können sich vorab orientieren“ hinter Bewertungszahlen bleiben ein systematischer Befund.
 - `outreach-copy` → Bewertungszahlen erst, wenn weder Bewertungslob noch ein abhebendes Website-Detail besteht, Schluss dann mit der Reaktion; Wachstum oder Auszeichnungen eines Franchisegebers gehören nicht dem angeschriebenen Standort. Was der Standort selbst anbietet, bleibt ein Anker.
 - `verify-agent` → Eine Reaktion, die nicht zum Anker passt („Idee“ hinter einer Bewertungszahl) oder den Einstieg doppelt, ist ein Hinweis.
-
 
 ## 2026-10-12 – fulfillment 0.1.0, outreach 0.3.30
 
@@ -869,14 +852,13 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-11 – datenbeschaffung 0.3.0
 
-**datenbeschaffung** (Testreihe mit echten Läufen: Maps, B2B-Datenbanken, LinkedIn, Instagram, Impressum, Verifier)
-- `erfahrungswerte.md` → Messwerte vom 11.10.2026: Maps-Treffer, E-Mail-Quote und Rezensionen je Branche (Elektro, SHK, Agenturen, Dachdecker, Maschinenbau), B2B-Quellen im Vergleich, E-Mail-Lücke nach Maps, Coaches über LinkedIn und Instagram.
-- `weg-c-local-maps` → `reviewsStartDate: "18 months"` im Standard-Input (halb so viele bezahlte Rezensionen); Kategorie im Pilot prüfen statt der Übersetzung zu trauen (`roofing contractor` 12 % Treffer, `Dachdecker` 57 %, mit `categoryFilterWords` 86 %); Suchwörter für Agenturen und Maschinenbau.
-- `datenbeschaffung` → Industrie und Maschinenbau zuerst über Maps (85 % passend, 95 % mit Adresse), dann LinkedIn-Firmensuche plus Impressum, dann Datenbank.
-- `build_csv.py` → erkennt Branchenportale als Website und verwirft deren Adressen; Adresse der eigenen Domain vor Freemail vor fremder Domain (Umlaut-Domains und andere Endungen zählen als eigene); Impressum-Adressen nur von der eigenen Domain oder Freemail; Inhaber nur bei Inhaber, Geschäftsführung, Gründer; Platzhalter- und Umlaut-Adressen verworfen; versteht die Formen von B2B-Datenbanken, LinkedIn-Personen und -Firmen, Instagram-Profilen und Impressum-Actors; markiert geratene Adressen. 18 Tests.
-- `listen-qualitaet` → Entscheidungstabelle für das Verifier-Ergebnis; geratene Adressen nur „gut“; Preisfalle im kostenlosen Apify-Plan (0,10 $ je Adresse).
-- `apify-actors.md`, `zugriff.md` → Actors mit Vollzugriff auf das Apify-Konto ausgeschlossen (`code_crafter/leads-finder`); neue Abschnitte B2B-Datenbanken und LinkedIn-Firmen; Verifier-Preise je Stufe.
-- `kosten.md`, `datenumfang.md`, `impressum-enrichment`, `weg-a-apollo`, `weg-d-coaches-linkedin`, `weg-d-instagram-hashtag` → belegte Kosten je Quelle; Rezensions-Stichworte nur mit Ortsdetails; zweiter Impressum-Lauf nach Maps lohnt selten, bei LinkedIn-Firmen ist er der Normalfall; Angestellte bei LinkedIn-Coaches aussortieren; deutsche Hashtags.
+**datenbeschaffung**
+- `weg-c-local-maps` → `reviewsStartDate: "18 months"` im Standard-Input. Kategorie prüfen, statt sich auf die Übersetzung zu verlassen.
+- `datenbeschaffung` → Industrie und Maschinenbau zuerst über Maps, dann LinkedIn-Firmensuche plus Impressum, dann Datenbank.
+- `build_csv.py` → erkennt Branchenportale als Website und verwirft deren Adressen; Adresse der eigenen Domain vor Freemail vor fremder Domain (Umlaut-Domains und andere Endungen zählen als eigene); Impressum-Adressen nur von der eigenen Domain oder Freemail; Inhaber nur bei Inhaber, Geschäftsführung, Gründer; Platzhalter- und Umlaut-Adressen verworfen; versteht die Formen von B2B-Datenbanken, LinkedIn-Personen und -Firmen, Instagram-Profilen und Impressum-Actors; markiert geratene Adressen.
+- `listen-qualitaet` → Entscheidungstabelle für das Verifier-Ergebnis; geratene Adressen nur „gut“; Kosten vor der Prüfung beachten.
+- Keine Werkzeuge mit Vollzugriff auf das Konto verwenden. Preise für die Adressprüfung je Stufe vergleichen.
+- `kosten.md`, `datenumfang.md`, `impressum-enrichment`, Personensuche, `weg-d-coaches-linkedin`, `weg-d-instagram-hashtag` → belegte Kosten je Quelle; Rezensions-Stichworte nur mit Ortsdetails; zweiter Impressum-Lauf nach Maps lohnt selten, bei LinkedIn-Firmen ist er der Normalfall; Angestellte bei LinkedIn-Coaches aussortieren; deutsche Hashtags.
 - `noise-domains.md` → drei Branchenportale aus den Maps-Läufen.
 
 ## 2026-10-11 – datenbeschaffung 0.2.0
@@ -884,11 +866,11 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 **datenbeschaffung** (Nur beschaffen, was die Plattform nicht selbst findet)
 - `datenbeschaffung-referenzen` → neue Referenz `datenumfang.md`: was die Plattform je Lead selbst erledigt (Website, Impressum, Ansprechpartner, persönliche Adresse), was je Quelle mitkommen muss (Google-Bewertung und Rezensionen, LinkedIn-, Instagram-, Plattform- und Shopdaten), was nie hochgeladen wird, die E-Mail-Lücke und eine Empfehlung zur Recherche-Tiefe.
 - `build_csv.py` → reicht die Zusatzspalten jetzt durch. Bisher schrieb es nur elf feste Spalten; Google-Bewertung, Anzahl, Rezensionen und alle Plattformspalten der Wege (Follower, Bio, Headline, LinkedIn, Plattform, Umsatz) gingen vor dem Import verloren. Neu: `rating`, `reviews_count`, `place_id`, `reviews_tags`, `google_rezensionstexte` (5 neueste mit Text, ohne Namen der Verfasser), `inhaber`/`inhaber_rolle` aus dem Impressum des Maps-Scrapes, feste Namen für die Plattformspalten, `--keep` für weitere Rohfelder. Versandadresse: persönliche vor info@, nie bewerbung@ o. Ä., solange es eine andere gibt; Adresse aus dem Impressum, wenn der Scrape keine hat. Der Google-Maps-Link wird nie mehr als Website übernommen. Tests unter `plugins/datenbeschaffung/tests/`.
-- `weg-c-local-maps` → Rezensionen im Standard-Input (`maxReviews: 10`, neueste, ohne Personendaten), Kosten aus dem Testlauf vom 11.10.2026 (0,0036 $ je Place ohne, 0,0061 $ mit Rezensionen), E-Mail-Lücke nur noch für die Adresse.
-- `datenbeschaffung` → neuer Leitsatz und Phase 2b „Datenumfang festlegen“; Apify-Zugang erst nach der Wahl des Wegs prüfen; Maps-Weg auch für Agenturen und Kanzleien mit Maps-Eintrag; Empfehlung der Recherche-Tiefe bei der Übergabe.
-- `impressum-enrichment`, `enrichment-waterfall`, `weg-a-apollo`, `weg-b-storeleads`, `weg-d-coaches-google`, `weg-a-b2b-google` → keine Entscheider-, Register- oder Mobilnummern-Beschaffung vorab; Impressum nur für die Adresse mit dem günstigsten passenden Actor; Waterfall erst nach der Recherche; Apollo für schwer auffindbare Firmen, nicht wegen der Kontaktdaten.
+- `weg-c-local-maps` → Rezensionen im Standard-Input (`maxReviews: 10`, neueste, ohne Personendaten).
+- `datenbeschaffung` → neuer Leitsatz und Phase 2b „Datenumfang festlegen“; Zugang zur Datenquelle erst nach der Wahl des Wegs prüfen; Maps-Weg auch für Agenturen und Kanzleien mit Maps-Eintrag; Empfehlung der Recherche-Tiefe bei der Übergabe.
+- `impressum-enrichment`, `enrichment-waterfall`, Personensuche, Shopsuche nach System, `weg-d-coaches-google`, `weg-a-b2b-google` → keine Entscheider-, Register- oder Mobilnummern-Beschaffung vorab; Impressum nur für die Adresse mit dem günstigsten passenden Actor; Waterfall erst nach der Recherche; Firmensuche für schwer auffindbare Firmen, nicht wegen der Kontaktdaten.
 - `outreach-uebergabe.md`, `listm8-mcp.md`, `csv-spalten.md`, `listen-qualitaet` → Google-Spalten erkennt der Import selbst; empfohlene Attributnamen für alle übrigen Spalten; Prüfung vor dem Import, ob die Einstiegsdaten in der CSV stehen.
-- `kosten.md`, `apify-actors.md`, `zugriff.md` → Preise des Maps-Actors je Preisstufe, Mindestdeckel je Actor (Google Maps 0,50 $).
+- Kosten der Kartensuche und Mindestbetrag je Abruf beachten.
 
 ## 2026-10-10 – outreach 0.3.28
 
@@ -899,7 +881,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-10 – outreach 0.3.23
 
-**outreach** (Prod: Intro an einem geraden Anführungszeichen abgeschnitten)
+**outreach**
 - `outreach-copy` → Anführungszeichen nur als deutsches Paar „…“, geschlossen immer mit “, nie mit dem geraden Zeichen ("); neue harte Zeile in der Prüftabelle. Ein gerades Zeichen hinter „ beendet im JSON den String, das Objekt bleibt gültig und der Wert kommt abgeschnitten an.
 - `lead-agent` → dieselbe Regel beim Schreiben; meldet `save_lead_variables` `validation_failed: Unclosed quotation mark`, das Zitat schließen und den vollständigen Text neu speichern. Der Server lehnt solche Werte seit ListM8 vom 10.10.2026 ab.
 
@@ -918,21 +900,21 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-08 – outreach Arbeitsstand 0.3.27 (unveröffentlicht, ausgeliefert mit 0.3.28)
 
-**outreach** (Messrunde: die Reaktion im positiven Schluss wurde wörtlich aus den zwei Mustern kopiert, 7 von 17 Schlüssen „das hat mir gut gefallen“ / „das fand ich eine schöne Idee“)
+**outreach**
 - Die Reaktion kommt jetzt wörtlich aus dem Block `SCHLUSS DES OPENERS` im System-Prompt; der Server wählt je Lead eine von acht Formen über die Lead-ID (wie den Einstieg im Block `EINSTIEG DES OPENERS`). Bietet sich ein Nutzen an, bleibt der Nutzen vorn.
 - Fehlt der Block (älterer Server), variiert der Agent die Reaktion selbst und übernimmt die zwei bekannten Muster nicht wörtlich.
 - Angeglichen in `lead-agent` und `outreach-copy`.
 
 ## 2026-10-08 – outreach Arbeitsstand 0.3.26 (unveröffentlicht, ausgeliefert mit 0.3.28)
 
-**outreach** (Messrunde 30 Leads Dental: ein Drittel der neuen Schlüsse urteilte über die Qualität der Arbeit und klang wie die Begutachtung durch einen Fremden)
+**outreach**
 - Positiver Schluss mit Rangfolge: 1) Nutzen oder Wirkung, wenn sie sich aus dem Detail anbietet; 2) sonst eine kurze persönliche Reaktion, die am Detail hängt und es benennt, in der Vergangenheit erzählt („das fand ich eine schöne Idee“, „hat mir gut gefallen“), nie allein und nie als feste Wendung; 3) nie ein Prüfer-Urteil über die Qualität der Arbeit („das wirkt vertrauenswürdig“, „so einen Schnitt hält man nur, wenn die Arbeit stimmt“, „da machst du vieles richtig“ u. a.).
 - Inhaltsleere Formeln bleiben verboten, ergänzt um „hat man nicht alle Tage“. Abgrenzung: „finde ich stark“ ist eine Formel, die Reaktion am benannten Detail ist erlaubt.
 - Angeglichen in `copy-lehre.md` (Abschnitt „Positiver Schluss“, Beispiel mit Reaktion, Prompt-Vorlage, Prüftabelle, Checkliste), `outreach-copy`, `lead-agent`, `verify-agent`, `outreach-verify`, `outreach-generate` und `beispiel-blueprint.md`. `verify-agent` nennt eine Reaktion wörtlich in `grund`, damit der Bericht dieselbe Reaktion bei mehreren Leads als systematischen Befund meldet. Gleichstand mit den Server-Regeln.
 
 ## 2026-10-08 – outreach Arbeitsstand 0.3.25 (unveröffentlicht, ausgeliefert mit 0.3.28)
 
-**outreach** (Messrunde 30 Leads Dental: Sterne-Anker mit 9 bis 40 Bewertungen trugen nicht, sie bekamen nur Note 2 bis 3)
+**outreach**
 - Anzahl und Schnitt der Bewertungen sind als eigener Anker erst ab mindestens 30 Bewertungen UND einem Schnitt ab 4,5 erlaubt (vorher ohne Mindestanzahl, ab 4,5). Darunter gilt der nächste Anker bzw. der Fallback der Kampagne.
 - Angeglichen in `copy-lehre.md` (Rangfolge, Angle 3, Prompt-Vorlage, Prüftabelle, Checkliste), `outreach-copy`, `lead-agent` (Intro-Gegenprobe und Nachbesserung), `verify-agent` (Prüfblock Opener), `outreach-verify`, `outreach-generate`, `research.md` und `beispiel-blueprint.md`. Gleichstand mit den Server-Regeln.
 
@@ -949,7 +931,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-08 – outreach Arbeitsstand 0.3.22 (unveröffentlicht, ausgeliefert mit 0.3.28)
 
-**outreach** (Copy-Beratung zu Opener und Angle-Bibliothek nach den Haiku-Läufen Dental: viele Opener nannten Standardleistungen wie Angstpatienten oder Lachgas, Anzahl und Schnitt der Bewertungen blieben ungenutzt)
+**outreach**
 - `copy-lehre.md` → neuer Abschnitt „Abhebung und Austauschtest“ als zentrale Opener-Regel: Abhebungs-Typen, Austauschtest (passt der Satz auf zehn andere Betriebe derselben Branche in der Stadt, ist er kein Aufhänger; ein Nutzen rettet keine Standardleistung), Gegensatzpaare aus Dental und Handwerk, positiver Schluss mit Leitplanken, Rangfolge der Anker (Lob aus Bewertungstexten > abhebendes Website-Detail > Anzahl und Schnitt als eigener Anker ab 4,5 > Fallback), Einstiege nach der letzten Ziffer der Lead-ID und eine Sperrliste branchenüblicher Leistungen je Kampagne. „Anzahl und Sterne nie allein“ entfällt. Angle-Hierarchie, Prompt-Vorlage, Prüftabelle und Beispiele angeglichen; die Beispiele bestehen den Austauschtest und tragen bewusst verschiedene Schlüsse.
 - `outreach-copy` → Intro-Regeln und Pflichtinhalt des `intro`-Prompts auf Austauschtest, Sperrliste, positiven Schluss, Sterne-Regel und Einstiegswechsel umgestellt; „bewährte Einstiege dürfen gleich bleiben“ entfällt. Keine ausformulierten Schlüsse als Beispiel, weil schreibende Modelle sie kopieren.
 - `beispiel-blueprint.md` → Beispiel „Umgang mit Angstpatienten“ gestrichen, Sperrliste Dental in Research-Vorgaben und `intro`-Prompt, `intro`-Prompt nach der neuen Regel.
@@ -960,10 +942,10 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-07 – outreach Arbeitsstand 0.3.21 (unveröffentlicht, ausgeliefert mit 0.3.28)
 
-**outreach** (Messung 07.10.: 30 Leads im Abo-Lauf, Einzel-Agents gegen Workflow)
+**outreach**
 - Neuer Skill `outreach-abo-lauf`: Der Abo-Lauf läuft in Claude Code als ein Workflow. Je Lead baut der `lead-agent` (Haiku), eine Stichprobe prüft der `verify-agent` (Sonnet), Befunde zu Text, Recherche und Adresse werden in derselben Kette nachgebessert und gegengeprüft. Die Sitzung liest nur noch das Ergebnis statt jeder Agent-Meldung; die Steuerung kostete dadurch rund 90 % weniger. Dazu Fortsetzen nach Abbruch, `nur_pruefen` für bereits generierte Leads und Ausweichwege ohne Workflow bzw. ohne Subagents.
 - `outreach-pipeline` ist der gemeinsame Einstieg für Server-Lauf und Abo-Lauf: gleiche Vorprüfung, Lead- und Stufenwahl, gleicher Bericht und gleicher nächster Schritt; die Laufarten unterscheiden sich nur in Tempo (Server) und Kosten (Abo). Bei `run_not_startable`, `budget_exhausted` und `provider_exhausted` wird der Abo-Lauf als Ausweg angeboten.
-- `lead-agent` läuft standardmäßig auf Haiku (vorher Sonnet) und fragt nie zurück; ein Agent hatte im Workflow statt zu arbeiten nachgefragt.
+- `lead-agent` läuft standardmäßig auf Haiku (vorher Sonnet) und fragt nie zurück.
 - `outreach-verify`, `outreach-qualify`, `outreach-research`, `outreach-generate` und der Einstieg `outreach` verweisen für größere Mengen auf den Workflow aus `outreach-abo-lauf`.
 
 ## 2026-10-05 – outreach 0.3.20
@@ -975,35 +957,35 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-05 – outreach 0.3.19
 
-**outreach** (freigegebener Staging-Lead mit „die Preise sind fair“ im Opener)
+**outreach**
 - `outreach-copy` → Heikles ist nie Aufhänger, auch nicht als Teil eines Bewertungslobs: Preis, „günstig“, persönliche Merkmale oder Familie von Rezensierenden, Gesundheitsdetails, negative Zitatwörter. Die Regel stand schon im Server, fehlte aber im Plugin.
 - `outreach-copy` → Ein Bewertungsanker beginnt mit einem Einstieg, der die Quelle nennt („ich hab mir deine Bewertungen angeschaut, und …“), nicht mit einem nackten „jemand schreibt …“.
 - `verify-agent` → prüft beides und lehnt mit `art=text` ab.
 
 ## 2026-10-05 – outreach 0.3.18
 
-**outreach** (Agent-Reviews Runde 2; lag auf `fix/sprache-buchung-routing` und war als 0.3.11 vorgesehen, jetzt in `main`)
-- `outreach-campaign` → Qualifizierung: Der Ausschlussgrund „Online-Terminbuchung schon vorhanden“ ist jetzt prüfbar formuliert (eigene Website bindet ein oder verlinkt direkt; Verzeichnisprofil allein zählt nicht). Unprüfbare Zusätze wie „bei sonst modernem Auftritt“ entfallen; im Testfeld wurde der Grund dadurch je Lead gegensätzlich ausgelegt.
+**outreach**
+- `outreach-campaign` → Qualifizierung: Der Ausschlussgrund „Online-Terminbuchung schon vorhanden“ ist jetzt prüfbar formuliert (eigene Website bindet ein oder verlinkt direkt; Verzeichnisprofil allein zählt nicht). Unprüfbare Zusätze wie „bei sonst modernem Auftritt“ entfallen.
 - `outreach-campaign` → Qualifizierung: Neue Regel zur Sprache. Bei deutscher Mail und Schweizer Leads gehört „Website ausschließlich französisch- oder italienischsprachig“ in die Ausschlussgründe; „DACH“ allein schließt die Westschweiz nicht aus.
 - `routing-baustein.md`: Vermerkt die Recherche „Routing nicht sinnvoll“, gilt Fall C.
 - `beispiel-blueprint.md` an beide Regeln angeglichen.
 
 ## 2026-10-05 – outreach 0.3.17
 
-**outreach** (Gegenprüfung nach dem Nachbessern auf drei Staging-Kampagnen)
+**outreach**
 - `outreach-copy`, `verify-agent` → Zuschreibung einheitlich mit den Server-Regeln: Lob für eine andere Person ist erlaubt, wenn das Intro sie beim Namen nennt. Ein Fehler ist es, wenn es der angeschriebenen Person gilt oder eine Bewertung jemanden ohne Namen meint („die Zahnärztin“), obwohl der Betrieb mehrere hat; dann gilt das Lob dem Betrieb („in deiner Praxis“). Der `verify-agent` hatte vorher auch namentlich genanntes Lob abgelehnt.
 - `lead-agent` → Nachbessern bei schwacher Recherche: Meldet die Recherche „kein starker Anker“, liest er erst die Bewertungsquellen selbst und sucht ein konkretes Lob (zwei Bewertungen oder eine aktuelle), bevor er den Fallback nimmt. Im Lauf hatten drei nachgebesserte Intros einen schwachen Fund zum Lob gemacht und die Gegenprüfung nicht bestanden; die Nachrecherche in den Bewertungen fand dann wärmere, belegte Anker.
 
 ## 2026-10-05 – outreach 0.3.16
 
-**outreach** (Verify über 26 Leads auf drei Staging-Kampagnen: 18 frei, 7 Hinweise, 1 Ablehnung; sechs der acht Befunde waren ohne Nutzer behebbar)
+**outreach**
 - `outreach-verify` → neue Phase „Nachbessern“: Ablehnungen und Hinweise der Art `text`, `recherche` oder `adresse` gehen nicht mehr an den Nutzer, sondern an je einen `lead-agent` im Abo. Er schreibt eine neue Version, recherchiert die offene Frage gezielt nach oder stellt die Versandadresse auf die belegte um. Danach prüft ein neuer `verify-agent` gegen; wer schreibt, gibt nie selbst frei. Eine Runde je Lead, systematische Befunde (ab drei Leads) werden weiter an der Ursache behoben. An den Nutzer gehen nur `fit` und `recht` und was nach einer Runde offen bleibt.
 - `verify-agent` → jedes Urteil nennt die Art des Befunds (`art=text|recherche|adresse|fit|recht`), bei `recherche` die offene Frage, bei `adresse` die belegte bessere Adresse.
 - `lead-agent` → Auftrag „Nachbessern: art=…, Befund: …“ ändert nur die betroffenen Variablen, ergänzt die Recherche um einen Abschnitt „Nachrecherche“, ohne etwas zu streichen, und stellt die Versandadresse per `switch_primary_email` um. Neue Antwortzeilen `NACHGEBESSERT` und `UNVERÄNDERT`.
 
 ## 2026-10-04 – outreach 0.3.15
 
-**outreach** (Verify-Lauf über 49 Leads auf 1081)
+**outreach**
 - `outreach-verify` → Standard ist eine Stichprobe von 10 Leads (neue Kampagne, nach Änderungen, vor dem ersten Export) statt einer Vollprüfung. Systematische Funde werden an der Ursache behoben und die betroffenen Leads neu generiert; Vollprüfung nur auf ausdrücklichen Wunsch. Der Rest wird nach bestandener Stichprobe nur auf Bestätigung freigegeben (App oder `approve_lead_variables` ohne Prüf-Agenten). Im Lauf kamen rund 80 % der Funde aus zwei systematischen Ursachen.
 - `outreach-pipeline`, `outreach-generate`: empfehlen nach dem Generieren die Stichprobe statt einer Vollprüfung.
 - `verify-agent`: Routing-Abwägungen (Fall B oder C, eine Alternative weniger) sind kein Hinweis mehr, solange der Text zum gewählten Fall passt.
@@ -1022,8 +1004,8 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-04 – outreach 0.3.12
 
-**outreach** (Verify-Test auf Kampagne 1081, 19 Urteile)
-- `lead-agent` → Anrede: Der `hallo`-Prompt der Kampagne entscheidet auch, wer bei einer Sammeladresse angesprochen wird. Verlangt er dort eine Team-Anrede, gilt sie, selbst wenn der Entscheider bekannt ist; die eingebaute Regel „bei info@ der Entscheider“ greift nur, wenn der Prompt nichts dazu sagt. Im Test hatten sechs Mails einen Vornamen an einer Sammeladresse, obwohl die Kampagne Team-Anrede vorgibt.
+**outreach**
+- `lead-agent` → Anrede: Der `hallo`-Prompt der Kampagne entscheidet auch, wer bei einer Sammeladresse angesprochen wird. Verlangt er dort eine Team-Anrede, gilt sie, selbst wenn der Entscheider bekannt ist; die eingebaute Regel „bei info@ der Entscheider“ greift nur, wenn der Prompt nichts dazu sagt.
 - `verify-agent`: hält die gespeicherte `bestEmail` gegen die Adress-Hinweise der Recherche (ungültig markierte Adresse → `hinweis`); bei einer offenen Abwägung nie `freigeben`, sondern `hinweis`, gleiche Fälle bekommen das gleiche Urteil.
 
 ## 2026-10-04 – outreach 0.3.11
@@ -1035,19 +1017,19 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 ## 2026-10-04 – outreach 0.3.10
 
 **outreach**
-- `lead-agent` → Datenprüfung: Nach `get_lead_data` prüft der Agent, dass `lead.id` und `campaign.id` seinem Auftrag entsprechen. Claude Code legt große Antworten als Datei mit Millisekunden-Zeitstempel im gemeinsamen Sitzungsordner ab; zwei parallele Agents können sich diese Datei überschreiben (im 50er-Lauf auf 1081 einmal passiert, der Agent hat es bemerkt und nichts geschrieben). Bei falscher ID ruft er erneut ab und schreibt im Zweifel nichts.
+- `lead-agent` → Datenprüfung: Nach `get_lead_data` prüft der Agent, dass `lead.id` und `campaign.id` seinem Auftrag entsprechen. Claude Code legt große Antworten als Datei mit Millisekunden-Zeitstempel im gemeinsamen Sitzungsordner ab; zwei parallele Agents können sich diese Datei überschreiben. Bei falscher ID ruft er erneut ab und schreibt im Zweifel nichts.
 - `lead-agent` → Stufen: Ohne ausdrückliche Stufennennung laufen immer alle Stufen. Ein Hinweis zur Anrede („speichere alle drei Variablen“) hatte drei Agents dazu gebracht, die Qualifizierung zu überspringen.
 
 ## 2026-10-04 – outreach 0.3.9
 
-**outreach** (Agent-Reviews Runde 1)
-- `outreach-campaign` → Qualifizierung: Hat der Betrieb schon, was das Angebot liefert, gehört das in die Ausschlussgründe. Bei einem Angebot mit Online-Terminbuchung schließt „bereits eingebundene Online-Terminbuchung bei sonst modernem Auftritt“ aus; im Testfeld bekamen sonst fünf Betriebe mit funktionierender Buchung genau diese als Neuheit angeboten.
+**outreach**
+- `outreach-campaign` → Qualifizierung: Hat der Betrieb schon, was das Angebot liefert, gehört das in die Ausschlussgründe. Bei einem Angebot mit Online-Terminbuchung schließt „bereits eingebundene Online-Terminbuchung bei sonst modernem Auftritt“ aus.
 
 ## 2026-10-04 – outreach 0.3.8
 
 **outreach**
 - `outreach-pipeline`, `outreach-qualify`, `outreach-research`, `outreach-generate` → Abo-Lauf: Nach dem Bericht werden die angemeldeten Phasen immer mit `outreach_progress(action="end")` geschlossen. Leads ohne Schreibaufruf (Recherche schon vorhanden und Mail wegen Fremdadresse übersprungen) hielten das Band sonst als laufend.
-- `lead-agent` → Recherche: Vor Schritt 3 prüft der Agent `research.text` in `get_lead_data` (auch wenn die Antwort als Datei kommt). Steht dort schon ein Text, schreibt er weder Recherche noch `bestEmail`, `decisionMaker` oder `contactRecommendation`. Im 50er-Lauf auf Kampagne 2274 hatten zwei Agents eine vorhandene Recherche übersehen und überschrieben.
+- `lead-agent` → Recherche: Vor Schritt 3 prüft der Agent `research.text` in `get_lead_data` (auch wenn die Antwort als Datei kommt). Steht dort schon ein Text, schreibt er weder Recherche noch `bestEmail`, `decisionMaker` oder `contactRecommendation`.
 
 ## 2026-10-04 – outreach 0.3.7
 
@@ -1057,7 +1039,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-04 – outreach 0.3.6
 
-**outreach** (Kontrolllauf über 12 Testkampagnen)
+**outreach**
 - `marketing-offer.md` → Karte B: Begrenzte Plätze erzeugen Dringlichkeit nur, wenn die Plätze wirklich begrenzt sind; keine künstliche Knappheit.
 - `outreach-copy` → Anrede: Der feste Text nennt den Empfänger nur mit einer Bezeichnung, die auf jeden Lead der Liste passt. Mischt die Zielgruppe Firmen und Einzelpersonen (Agenturen und Freelancer), heißt es „dein Business“ oder „für dich“ statt „deine Agentur“.
 - `outreach-research`, `lead-agent`: Eine öffentlich belegte persönliche Adresse der empfohlenen Entscheidungsperson, auch Freemail, ersetzt eine allgemeine Importadresse (info@, kontakt@); die Importadresse bleibt Zweitadresse. Eine persönliche Importadresse bleibt Versandadresse.
@@ -1074,7 +1056,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 ## 2026-10-04 – outreach 0.3.4
 
-**outreach** (Copy-SOPs nach dem Testfeld korrigiert)
+**outreach**
 - `outreach-copy`: Betreff nur in Step 1, keine Ankündigung oder Ergebnisansage („Website für …“), Standard „kurze Frage“ (Buchungssystem als Kern: „Frage zur Terminbuchung“). Firmenname im Betreff nur über `{{ai.firma}}`, nie über das rohe `{{lead.company}}`; ohne `firma` „kurze Frage“. Follow-ups (Step 2-5) haben keinen Betreff und laufen im Thread. Betreff-Beispiele in `SKILL.md`, `copy-lehre.md`, `marketing-offer.md` und `beispiel-blueprint.md` angeglichen (Karte C hatte zwei verschiedene Betreffs).
 - `outreach-copy`: Opener. Einstiegsrahmen wie „ich hab mir … angeschaut“ sind erlaubt (Widerspruch zu „nie über den Absender“ aufgelöst); eine bloße Feststellung („du bietest X an“) ist kein Aufhänger, dann gilt der Fallback; Gründungsjahr mit Ereignis und Teamgröße sind keine verbotenen Selbstangaben-Zahlen.
 - `outreach-campaign`: Variable `firma` kürzt die Rechtsform ohne Wortrest, macht aus einer Domain die Marke, übernimmt einen neueren Namen aus Impressum oder Recherche, nimmt bei langen Namen den Markenkern und schreibt Versalien normal (Abkürzungen bis 4 Buchstaben bleiben). Neu: abgeleitete oder geklonte Kampagnen gegen das neue Offer prüfen (kein Offer-Rest im Prompt).
@@ -1115,7 +1097,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 
 **outreach** (Abo-Läufe: Leads im Claude- bzw. ChatGPT-Abo statt auf dem Server verarbeiten)
 - Neue Plugin-Agenten `qualifier`, `researcher`, `writer` (Sonnet, ein Lead pro Agent) – laufen überall, auch in Cowork.
-- In Claude Code meldet der Mod zusätzlich schlanke Varianten `qualifier-schlank`, `researcher-schlank`, `writer-schlank` an: nur die Outreach-Werkzeuge des verbundenen Servers (unter dem Namen, den der Kunde vergeben hat), Sonnet. Gemessen: weniger als halb so viel Kontext je Lead wie ein allgemeiner Agent.
+- In Claude Code meldet der Mod zusätzlich schlanke Varianten `qualifier-schlank`, `researcher-schlank`, `writer-schlank` an: nur die Outreach-Werkzeuge des verbundenen Servers (unter dem Namen, den der Kunde vergeben hat), Sonnet.
 - `outreach-qualify`, `outreach-research`, `outreach-generate`: Abschnitt „Abo-Lauf“ – ein Lead pro Agent (keine Sammel-Agenten, sonst Verwechslungen), Agent-Wahl schlank → Plugin-Agent → `general-purpose` mit Sonnet, höchstens 10 gleichzeitig, Anmeldung im Band über `outreach_progress`. Generate: der Orchestrator hängt die Copy-Regeln an, Subagents laden den Skill nicht selbst.
 - `outreach-pipeline` (Manuell-Modus): Kette je Lead (Qualifizierung → Recherche → Mail) als Workflow in Claude Code, sonst Phasen nacheinander.
 - Band: Abo-Phasen heißen „im Abo“; als nicht qualifiziert beurteilte Leads gelten in Recherche und Mail als aussortiert („4 fertig · 1 aussortiert“, grün); alle drei Phasen eines Laufs bleiben sichtbar; „Öffnen“ führt in die App des Servers, der geschrieben hat (vorher teils falsche Domain); Verbrauch am Wochen-Kontingent des Abos seit Phasenstart („+2,4 % Woche“).
@@ -1170,7 +1152,7 @@ Setzt ListM8 MCP 3.0.0 voraus (Credits zum festen Preis je Lead). Meldet `ping` 
 ## 2026-10-04 – datenbeschaffung 0.1.1, outreach 0.1.2
 
 **datenbeschaffung**
-- Neu: `datenbeschaffung-setup` (Outreach-Verbindung, Apify-Zugang mit kostenlosem Selbsttest, optional Outscraper, alte Kopien aufräumen) und `datenbeschaffung-update`.
+- Neu: `datenbeschaffung-setup` (Outreach-Verbindung, Zugang zur Datenquelle mit kostenlosem Selbsttest, optionale Kartensuche, alte Kopien aufräumen) und `datenbeschaffung-update`.
 
 **outreach**
 - `outreach-setup` verweist nach der Installation der Datenbeschaffung auf `datenbeschaffung-setup`.
@@ -1191,8 +1173,7 @@ Erste Fassung als Marketplace `outreach-plugins` (vorher Skills-Repo `listm8-ski
   `outreach-update`.
 - `outreach-copy`: Cold-Mail-Copy-Regeln aus der Cold-Mailing-SOP; `outreach-launch`:
   Versand-Vorbereitung und Optimierung.
-- Skills passen zum MCP mit 32 Tools; kein Scraping über den MCP, kein Probelauf.
+- Skills passen zum MCP mit 32 Tools; kein Scraping über den MCP, keine automatische Ausführung.
 
 **datenbeschaffung**
-- Plugin mit dem Einstieg `datenbeschaffung`, allen Beschaffungswegen (Apify/Outscraper im
-  eigenen Konto), Anreicherung, Listen-Qualität und den geteilten Referenzen.
+- Plugin mit dem Einstieg `datenbeschaffung`, allen Beschaffungswegen (eigene Konten für externe Suchen), Anreicherung, Listen-Qualität und den geteilten Referenzen.

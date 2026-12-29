@@ -1,4 +1,4 @@
-"""Funde der großen Prüfung vom 25.12.2026, je Fund ein Test."""
+"""Listenaufträge, Auswahl und Freigaben."""
 import json
 import re
 import subprocess
@@ -55,7 +55,6 @@ class GrossePruefung(unittest.TestCase):
         self.assertIn('die richtige Website einer Firma', lies('outreach-data/SKILL.md'))
 
     def test_liste_steht_vor_dem_ersten_kauf(self):
-        # Echter Lauf vom 25.12.2026: Die Liste kam erst nach dem Kauf.
         self.assertIn('**Zuerst die Liste, vor dem ersten Kauf:**', lies('outreach-data/SKILL.md'))
 
     def test_handynummern_werden_nicht_versprochen(self):
@@ -72,14 +71,12 @@ class GrossePruefung(unittest.TestCase):
         self.assertIn('dieselbe Kampagne', teil)
 
     def test_unlesbare_umlaute_werden_nie_geraten(self):
-        # Simuliertes Gespräch vom 25.12.2026: Claude ergänzte Umlaute „sinngemäß“ und nannte Kunden ohne Website nicht.
         kopf = lies('outreach-data/SKILL.md').split('## Schritt 2')[0]
         self.assertRegex(kopf, r'Unlesbare Umlaute nie raten.{0,60}Windows-1252')
         self.assertRegex(kopf, r'Kunden ohne Website.{0,60}(Zahl|nennen)')
         self.assertIn('Windows-1252', lies('outreach-import/SKILL.md'))
 
     def test_datei_zum_ergaenzen_loest_den_skill_aus(self):
-        # Simuliertes Gespräch vom 25.12.2026: „Ich hab hier 12 Firmen als CSV. Ergänze Telefon …“ lud den Skill nicht.
         text = beschreibung('outreach-data')
         self.assertRegex(text, r'CSV.{0,40}ergänze')
         self.assertNotIn('outreach-import für eine fertige Datei', text)
@@ -89,11 +86,9 @@ class GrossePruefung(unittest.TestCase):
         self.assertNotRegex(lies('outreach-research/SKILL.md'), r'write_lead_details\((research|decisionMaker|status)=')
 
     def test_frage_nach_welchen_firmen_loest_den_skill_aus(self):
-        # Echter Lauf vom 25.12.2026: „Welche Firmen haben … gekauft?“ lud den Skill nicht, die Antwort gab ungefragt Rechtshinweise.
         self.assertIn('„welche Firmen …?“', beschreibung('outreach-data'))
 
     def test_bleibt_dran_statt_um_weiter_zu_bitten(self):
-        # Echte Läufe vom 25.12.2026: Claude fragte dreimal in zehn Sekunden und ließ den Kunden dann „weiter“ schreiben.
         text = lies('outreach-data/SKILL.md')
         self.assertRegex(text, r'(?s)Dranbleiben.{0,260}bis es fertig ist')
         self.assertRegex(text, r'Nicht um „weiter“ bitten')
@@ -116,7 +111,6 @@ class GrossePruefung(unittest.TestCase):
             self.assertNotIn('sind zwei Schritte', text, datei)
             self.assertNotRegex(text, r'verbraucht vom Ja|verbraucht davon|noch nicht verbraucht', datei)
         self.assertIn('Ein Gesamtbetrag allein reicht nur für den ersten', lies('outreach-data/SKILL.md'))
-        # Echter Lauf vom 25.12.2026: Ersatzfirmen waren nötig, sie brauchen vorab einen eigenen Betrag.
         self.assertRegex(lies('outreach-data/SKILL.md').split('## Schritt 0')[0], r'Preis nennen:.{0,80}bis zu 3 Ersatzfirmen 1,5')
         self.assertIn('`vor_dem_ja_sagen` schon kennt', lies('outreach-data/references/datenkatalog.md'))
         for name in ('outreach-personensuche', 'outreach-leads-finden', 'outreach-aehnliche-firmen'):
@@ -133,13 +127,11 @@ class GrossePruefung(unittest.TestCase):
         self.assertIn('export_leads', lies('outreach-data/references/listenqualitaet.md').split('## Ausschließen')[1].split('\n## ')[0])
 
     def test_feldname_einer_quelle_wird_nie_geraten(self):
-        # Gespräch C am 25.12.: 24 Credits für fünf leere Zellen, weil der Weg zum Feld geraten war.
         teil = lies('outreach-data/references/tabellen.md').split('## Eine Angabe, für die es keine Suche gibt')[1].split('\n## ')[0]
         self.assertRegex(teil, r'`path` nie raten')
         self.assertLess(teil.index('`run_data_tool`'), teil.index('fünf testen'))
         self.assertIn('kostenlos nachlesen', teil)
         self.assertNotIn('"path": "followers"', teil)
-        # Im zweiten Durchgang hat Claude die Unterlage nicht geöffnet: Die Regel steht deshalb auch im Hauptteil.
         schritt6 = lies('outreach-data/SKILL.md').split('## Schritt 6')[1].split('## Schritt 7')[0]
         self.assertRegex(schritt6, r'zwei Schritte \(Schritt 4\)[^\n]*`path` nie raten')
         plan = next(z for z in lies('outreach-data/SKILL.md').splitlines() if z.startswith('| Spalte aus einer Datenquelle'))
