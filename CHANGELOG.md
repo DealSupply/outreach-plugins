@@ -60,7 +60,7 @@
 - **Software nach Produktart:** OMR Reviews als Weg, je Kategorie die ersten rund 50 Produkte.
 - **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
 
-Für die Umstellung: Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Vor seiner Entfernung den Download und die Einrichtung in der App auf `outreach` umstellen und prüfen. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
+Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
 
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
