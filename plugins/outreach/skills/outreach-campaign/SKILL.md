@@ -255,8 +255,6 @@ Keine Leads in die Kampagne (`add_leads_to_campaign`, `import_leads` mit Kampagn
    - Mit „Angebot je Lead“: `campaign.station.answers` trägt `offerPerLead: true`, die `salutation` der Kampagne und `offerCards`; Step 1 hat `{{ai.offer_text}}`, `{{ai.angebot_ausfuehrung}}` und `{{ai.offer_cta}}` je in einem eigenen Absatz, die drei Variablen haben keine `offerRole`, Step 3 endet neutral. Fehlt der Station-Block, war eine Pflichtantwort leer: nachreichen, bevor Leads kommen.
 2. Dem Nutzer das Ergebnis als kurze Tabelle nennen (Feld, gesetzt ja/nein, erste Worte). Fehlt etwas: ergänzen oder nachfragen, NICHT mit Leads weitermachen.
 
-Gemessen am 02.10.2026: Eine nach der alten Vorlage angelegte Kampagne zeigte in der Oberfläche Wunschkunde, Hinweise und Recherche als leer bzw. Standard, und Angebot und Passt-Kriterien fehlten wirklich.
-
 ## Fehlerbehandlung
 
 Fehler sind MCP-Tool-Results mit `isError: true`; der Text beginnt mit `<code>:`.

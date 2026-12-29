@@ -1,4 +1,4 @@
-"""Funde aus dem Live-Test vom 25.12.2026: Kundendatei mit Name und Ort, werbende Shops, wem Dateiwerte gehören."""
+"""Kundendatei mit Name und Ort, werbende Shops, wem Dateiwerte gehören."""
 import re
 import unittest
 

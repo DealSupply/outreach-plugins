@@ -125,7 +125,7 @@ Was DealSupply bis zur Übergabe leistet (Qualifizierung, Research, Variablen, R
 
 ## Kosten-Übersicht
 
-Zapmail geprüft am 26.10.2026, die übrigen Werte sind Richtwerte aus der Vorlage ohne Prüfdatum. Vor dem Kauf den aktuellen Preis beim Anbieter prüfen.
+Die Beträge sind Richtwerte. Vor dem Kauf den aktuellen Preis beim Anbieter prüfen.
 
 | Posten | Kosten |
 |:-------|:-------|
