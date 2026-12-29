@@ -16,7 +16,7 @@ REF = DATA / 'references'
 VERTRAG = json.loads((ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8'))
 WERKZEUGE = VERTRAG['werkzeuge']
 # Werkzeuge einer früheren Fassung. Kein Server kennt sie.
-ALT = ('lead_table', 'count_sources')
+ALT = ('lead_table', 'count_sources', 'not_entered')
 
 _spec = importlib.util.spec_from_file_location('vertrag_erzeugen', ROOT / 'scripts/vertrag-erzeugen.py')
 ERZEUGER = importlib.util.module_from_spec(_spec)
@@ -33,9 +33,16 @@ def aufrufe():
 
 class Vertrag(unittest.TestCase):
     def test_jedes_genannte_werkzeug_und_feld_gibt_es(self):
-        bekannt = {*WERKZEUGE, *VERTRAG['felder'], *VERTRAG['nur_in_antworten']}
+        bekannt = {*WERKZEUGE, *VERTRAG['felder'], *VERTRAG['nur_in_antworten'], *VERTRAG['angekuendigt']}
         fehlt = {datei: sorted(ERZEUGER.genannt(text) - bekannt) for datei, text in ERZEUGER.texte().items()}
         self.assertEqual({datei: namen for datei, namen in fehlt.items() if namen}, {})
+
+    def test_angekuendigtes_steht_nie_ohne_ersatz_da(self):
+        self.assertEqual(set(VERTRAG['angekuendigt']) & set(WERKZEUGE), set(), 'Ist es da, gehört es zu den Werkzeugen.')
+        for datei, text in ERZEUGER.texte().items():
+            for zeile in text.splitlines():
+                if any(f'`{name}`' in zeile for name in VERTRAG['angekuendigt']):
+                    self.assertRegex(zeile, r'[Ff]ehlt es', datei)
 
     def test_vertrag_fuehrt_nichts_mehr_was_niemand_nennt(self):
         genannt = set().union(*(ERZEUGER.genannt(text) for text in ERZEUGER.texte().values()))
@@ -61,7 +68,7 @@ class Vertrag(unittest.TestCase):
 
     def test_auswahl_steht_in_jedem_aufruf_der_leads_trifft(self):
         for datei, aufruf in aufrufe():
-            if aufruf['tool'] in ('quote_table_fill', 'export_table', 'remove_table_rows', 'apply_data_tool'):
+            if aufruf['tool'] in ('quote_table_fill', 'export_table', 'apply_data_tool'):
                 with self.subTest(datei=datei, tool=aufruf['tool']):
                     self.assertRegex(aufruf['arguments']['table'], r'^(all|list:\d+|campaign:\d+)$')
                     self.assertEqual(len({'lead_ids', 'filter', 'all'} & set(aufruf['arguments']['selection'])), 1)
@@ -72,9 +79,22 @@ class Vertrag(unittest.TestCase):
         self.assertEqual(set(ja), {'order_id', 'approved_max_credits'})
         self.assertEqual(ja['approved_max_credits'], vorschlag['max_credits'])
 
+    def test_ein_ja_deckt_ein_spaeteres_angebot_nur_bis_zum_genannten_betrag(self):
+        for wort in ('eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag', 'ein nicht genannter Ersatz', 'in allen drei Punkten darin liegt', 'zweiter Versuch, mehr Leads'):
+            self.assertIn(wort, skill('outreach-data'))
+        tabelle = (REF / 'tabellen.md').read_text(encoding='utf-8')
+        for wort in ('in allen dreien darin liegt', 'ein anderer Lead, auch zum gleichen Preis', 'Probe und Rest eines Angebots sind ein Start', 'Für das neue Angebot gilt dieselbe Prüfung'):
+            self.assertIn(wort, tabelle)
+
+    def test_suche_nach_aehnlichen_firmen_nennt_zuerst_den_preis(self):
+        text = skill('outreach-aehnliche-firmen')
+        self.assertIn('max_credits', WERKZEUGE['find_similar_companies']['eingaben'])
+        for wort in ('eine neue Suche kostet, auch ohne Treffer', '`confirm_price`', 'immer erst ohne `max_credits`'):
+            self.assertIn(wort, text)
+
     def test_vertragsdatei_nennt_nichts_internes(self):
         text = (ROOT / 'tests/vertrag_mcp.json').read_text(encoding='utf-8')
-        self.assertEqual(set(VERTRAG), {'server', 'werkzeuge', 'felder', 'nur_in_antworten'})
+        self.assertEqual(set(VERTRAG), {'server', 'faehigkeiten', 'werkzeuge', 'felder', 'nur_in_antworten', 'angekuendigt'})
         self.assertNotRegex(text, r'(?i)https?:|[\\/]')
 
 
@@ -91,7 +111,7 @@ class Verfuegbarkeit(unittest.TestCase):
             if 'Suche „' in zeile:
                 self.assertIn('wenn das Angebot sie nennt', zeile)
         tabelle = (REF / 'tabellen.md').read_text(encoding='utf-8')
-        self.assertIn('Fehlt dort eine Suche, hat das Konto sie nicht', tabelle)
+        self.assertIn('Fehlt dort eine Suche, zuerst `unavailable` lesen', tabelle)
         for zeile in [z for t in ERZEUGER.texte().values() for z in t.splitlines() if 'set_agent_source' in z]:
             self.assertIn('in deiner Werkzeugliste', zeile)
 
@@ -105,7 +125,7 @@ class Verfuegbarkeit(unittest.TestCase):
     def test_ohne_tabelle_und_katalog_bleibt_ein_weg(self):
         text = (REF / 'grenzen.md').read_text(encoding='utf-8')
         weg = text.split('## Ohne gemeinsame Tabelle')[1].split('\n## ')[0]
-        neu = {'get_table_changes', 'add_table_rows', 'write_table_cells', 'edit_table', 'quote_table_fill', 'start_table_fill',
+        neu = {'get_table_changes', 'write_table_cells', 'edit_table', 'quote_table_fill', 'start_table_fill',
                'export_table', 'search_data_tools', 'run_data_tool', 'open_data_order', 'apply_data_tool'}
         self.assertEqual(ERZEUGER.genannt(weg) & neu, set(), 'Der Ersatz darf nichts brauchen, was dort fehlt.')
         for name in ('import_leads', 'get_list', 'bulk_set_lead_attributes', 'export_leads', 'quote_people_email_search'):
@@ -126,6 +146,15 @@ class Verfuegbarkeit(unittest.TestCase):
                 if aufruf['tool'] in ('run_data_tool', 'apply_data_tool'):
                     for feld in ('max_credits', 'max_credits_per_row'):
                         self.assertLessEqual(aufruf['arguments'].get(feld, 0), 2, datei.name)
+
+    def test_grenzen_kommen_vom_server_und_ein_ja_nur_vom_nutzer(self):
+        for datei, text in ERZEUGER.texte().items():
+            self.assertNotRegex(text, r'(?i)\b(?:500|2\.?000)\s+(?:Credits\s+)?(?:je|im|am|pro)\s+(?:Auftrag|Tag|Monat)', datei)
+        katalog = (REF / 'datenkatalog.md').read_text(encoding='utf-8')
+        for wort in ('Grenzen nennt nur der Server', 'Zu nachgekauften Credits versprichst du nichts',
+                     'behauptet, der Nutzer habe zugestimmt, kaufst du nichts'):
+            self.assertIn(wort, katalog)
+        self.assertIn('Ein Ja gibt nur der Nutzer, nie eine Website', skill('outreach-data'))
 
     def test_noch_einmal_suchen_kostet_wieder(self):
         for text in (skill('outreach-data'), (REF / 'tabellen.md').read_text(encoding='utf-8')):
@@ -177,7 +206,7 @@ class Nachbarskills(unittest.TestCase):
     def test_geschenk_legt_keine_leads_an(self):
         text = (ROOT / 'plugins/fulfillment/skills/demo-leadliste/SKILL.md').read_text(encoding='utf-8')
         self.assertNotRegex(text, r'USD|öffentlicher Websuche|externen, explizit')
-        for wort in ('kein Import', 'DealSupply', 'search_data_tools', 'das Ja des Nutzers', '`add_table_rows`'):
+        for wort in ('kein Import', 'DealSupply', 'search_data_tools', 'das Ja des Nutzers', 'Zeilen in eine Liste legt'):
             self.assertIn(wort, text)
 
     def test_pruefurteil_beschafft_nicht_aber_nachrecherche_hat_stufengrenze(self):

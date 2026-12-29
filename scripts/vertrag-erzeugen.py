@@ -67,6 +67,7 @@ def main():
     eingabe = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     eingabe.add_argument('werkzeuge', type=Path)
     eingabe.add_argument('--server', required=True, help='Version aus ping')
+    eingabe.add_argument('--faehigkeiten', help='features aus ping, mit Komma. Ohne Angabe bleiben die bisherigen.')
     wahl = eingabe.parse_args()
     antwort = json.loads(wahl.werkzeuge.read_text(encoding='utf-8'))
     server = {w['name']: w for w in antwort.get('result', antwort)['tools']}
@@ -76,14 +77,17 @@ def main():
     alt = json.loads(VERTRAG.read_text(encoding='utf-8')) if VERTRAG.exists() else {}
     extra = set(alt.get('nur_in_antworten', []))
     namen = set().union(*(genannt(t) for t in texte().values()))
-    fehlt = sorted(namen - kennt - extra)
+    # Zugesagt, aber auf diesem Server noch nicht da: Der Skill nennt dazu immer den Ersatz.
+    kommt = set(alt.get('angekuendigt', [])) - kennt
+    fehlt = sorted(namen - kennt - extra - kommt)
     if fehlt:
         print('Der Skill nennt, was der Server nicht kennt:\n  ' + '\n  '.join(fehlt), file=sys.stderr)
         return 1
     werkzeuge = {n: {'eingaben': list(server[n].get('inputSchema', {}).get('properties', {})),
                      'pflicht': server[n].get('inputSchema', {}).get('required', [])} for n in sorted(namen & set(server))}
-    vertrag = {'server': wahl.server, 'werkzeuge': werkzeuge, 'felder': sorted((namen & kennt) - set(server)),
-               'nur_in_antworten': sorted(namen & extra - kennt)}
+    faehigkeiten = sorted(wahl.faehigkeiten.split(',')) if wahl.faehigkeiten else alt.get('faehigkeiten', [])
+    vertrag = {'server': wahl.server, 'faehigkeiten': faehigkeiten, 'werkzeuge': werkzeuge, 'felder': sorted((namen & kennt) - set(server)),
+               'nur_in_antworten': sorted(namen & extra - kennt), 'angekuendigt': sorted(namen & kommt)}
     zeilen = json.dumps(vertrag, ensure_ascii=False, indent=1)
     zeilen = re.sub(r'\[\s+([^\[\]{}]*?)\s+\]', lambda m: '[' + re.sub(r'\s*\n\s*', ' ', m.group(1)) + ']', zeilen)
     VERTRAG.write_text(zeilen + '\n', encoding='utf-8')

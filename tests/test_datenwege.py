@@ -13,8 +13,6 @@ REFERENZEN = ('verarbeitung.md', 'tabellen.md', 'rezepte.md', 'datenkatalog.md',
 # Dienste, bei denen ein Nutzer früher ein eigenes Konto brauchte. Die Beschaffung nennt sie nicht mehr.
 FREMDE_KONTEN = ('apify', 'outscraper', 'apollo', 'storeleads', 'store leads', 'phantombuster',
                  'fullenrich', 'bettercontact', 'findymail', 'sales navigator')
-# Eine Anleitung, die nicht in einem Zug gelesen wird, wird nicht befolgt. In den Testgesprächen las Claude nur
-# SKILL.md und keine Nachschlageseite: Was immer gilt, steht deshalb dort, auch wenn sie dadurch etwas länger ist.
 HOECHSTENS_ZEICHEN = {'SKILL.md': 13000, 'tabellen.md': 10000, 'datenkatalog.md': 12000}
 
 
@@ -57,7 +55,7 @@ class Skill(unittest.TestCase):
     def test_erste_seite_ist_ohne_vorwissen_lesbar(self):
         seite = skill('outreach-data').split('# Von der Zielgruppe')[1].split('## Schritt 0')[0]
         stellen = [seite.index(f'{n}. **{wort}') for n, wort in enumerate(
-            ('Ziel klären', 'Liste anlegen und Link geben', 'Probe mit fünf', 'Preis nennen', 'Ein Ja im Chat', 'Prüfen', 'Ergänzen', 'Übergeben'), 1)]
+            ('Ziel klären', 'Liste anlegen und Link geben', 'Probe mit fünf', 'Preis nennen', 'Ein Ja im Chat', 'Ergänzen', 'Übergeben'), 1)]
         self.assertEqual(stellen, sorted(stellen))
         # Kein Werkzeug und kein Feldname, nur Verweise auf andere Skills.
         self.assertEqual(re.findall(r'`([^`]+)`', seite), ['outreach', 'outreach-import'])
@@ -67,7 +65,7 @@ class Skill(unittest.TestCase):
         self.assertLess(wahl.index('Zuerst die Wege von „Leads finden“'), wahl.index('Der Datenkatalog kommt dazu'))
         for weg in ('Kartensuche', 'Personensuche', 'ähnliche Firmen', '`find_companies`', 'Signal-Suche', '`get_data_catalog_guide`'):
             self.assertIn(weg, wahl)
-        self.assertIn('gilt die App', wahl)
+        self.assertIn('Es gilt die App', wahl)
 
     def test_liste_und_link_kommen_vor_der_suche(self):
         bau = skill('outreach-data').split('## Schritt 5:')[1].split('## Schritt 6:')[0]
@@ -103,34 +101,91 @@ class Skill(unittest.TestCase):
         self.assertIn('Eine Störung kostet den Nutzer nichts', text)
         self.assertRegex(text, r'\| `unlesbar` \|[^|]+\| kostet nichts \|')
 
-    def test_rezepte_sind_beratung_mit_messwert(self):
+    def test_rezepte_nennen_einstieg_und_pruefkriterien(self):
         text = ref('rezepte.md')
         self.assertIn('keine Vorschrift', text)
         self.assertIn('Verbindlich sind das Angebot und die Preisangabe', text)
-        zeilen = [z for z in text.splitlines() if z.startswith('| ') and not z.startswith(('| Zielgruppe', '|---'))]
+        zeilen = [z for z in text.splitlines() if z.startswith('| ') and not z.startswith('| Zielgruppe')]
         self.assertEqual(len(zeilen), 21)
-        gesamt = [0, 0, 0, 0]
         for zeile in zeilen:
             felder = zeile.strip('|').split('|')
-            self.assertEqual(len(felder), 7, zeile)
-            werte = [int(n) for n in felder[4].split('/')]
-            self.assertEqual(sum(werte), 8, zeile)
-            gesamt = [a + b for a, b in zip(gesamt, werte)]
-            self.assertGreater(int(felder[5]), 0)
-        self.assertEqual(gesamt, [111, 26, 14, 17])
+            self.assertEqual(len(felder), 3, zeile)
+            self.assertTrue(all(feld.strip() for feld in felder), zeile)
 
-    def test_einmal_gemessene_wege_sagen_es(self):
-        neu = ref('rezepte.md').split('## Wege mit einer Messung vom 22.12.2026')[1].split('\n## ')[0]
-        for wort in ('ein Hinweis und keine feste Quote', 'fünf Zeilen', 'Marke und Händler sind zweierlei'):
+    def test_weitere_wege_nennen_den_ersatz(self):
+        neu = ref('rezepte.md').split('## Weitere Suchwege nach Aufgabe')[1].split('\n## ')[0]
+        for wort in ('Fehlt eine Kennung im Katalog', 'fünf Zeilen', 'Marke und Händler sind zweierlei'):
             self.assertIn(wort, neu)
         wege = {w.split('\n')[0]: w for w in neu.split('\n### ')[1:]}
-        self.assertEqual(list(wege), ['Firmen mit offener Stelle, über Bewerberportale', 'Hotels', 'Amazon-Händler', 'Aussteller einer Messe'])
+        self.assertEqual(list(wege), ['Software nach Produktart: OMR Reviews', 'Firmen mit offener Stelle, über eine Stellenquelle', 'Firmen mit offener Stelle, über Bewerberportale',
+                                      'Anrufgrund: Warum gerade die anrufen', 'Hotels', 'Amazon-Händler', 'Aussteller einer Messe'])
         for name, weg in wege.items():
-            self.assertRegex(weg, r'Messung', name)
+            self.assertRegex(weg, r'(?i)prüf|abgleich|beleg|impressum|bestätig|öffnen', name)
         self.assertIn('90 Tage', wege['Firmen mit offener Stelle, über Bewerberportale'])
 
+    def test_mehrere_gewerke_und_fremder_firmensitz_stehen_vor_dem_preis(self):
+        text = skill('outreach-leads-finden')
+        fragen = text.split('### 2. Branche und Gebiet')[0]
+        for satz in ('Mehrere Gewerke teilen sich ein Budget, und es wird nicht gleich verteilt', 'je Gewerk eine eigene Suche mit eigenem Budget', 'nacheinander'):
+            self.assertIn(satz, fragen)
+        signale = text.split('### 11. Signal-Suchen')[1]
+        self.assertLess(signale.index('Die Stadt muss nur in der Anzeige stehen'), signale.index('**Start:**'))
+        self.assertIn('Als Beleg für den Sitz taugt nur `address`', signale)
+
+    def test_stellenquelle_nennt_die_eingaben_und_prueft_ob_die_stelle_offen_ist(self):
+        weg = ref('rezepte.md').split('### Firmen mit offener Stelle, über eine Stellenquelle')[1].split('\n### ')[0]
+        beispiel = json.loads(re.search(r'```json\n(.*?)\n```', weg, re.S).group(1))
+        self.assertEqual(beispiel['company']['employee_count'], {'min': 20, 'max': 50})
+        self.assertEqual(beispiel['job']['location']['country_code'], {'include': ['DE']})
+        for wort in ('`blitzapi.jobs.search`', 'höchstens 30 Tage', 'ob die Stelle noch offen ist', 'vor den Ansprechpartnern', 'Handwerk'):
+            self.assertIn(wort, weg)
+
+    def test_anrufgrund_braucht_einen_beleg(self):
+        weg = ref('rezepte.md').split('### Anrufgrund: Warum gerade die anrufen')[1].split('\n### ')[0]
+        for wort in ('Fundseite', 'leer', 'nie erfinden', 'Reihenfolge', 'Ja', 'nicht, ob die Firma passt'):
+            self.assertIn(wort, weg)
+
+    def test_sterne_und_anzahl_senken_den_preis_ketten_nicht(self):
+        text = skill('outreach-leads-finden')
+        self.assertNotIn('Die Filter sortieren nach der Suche aus und senken den Preis nicht', text)
+        satz = next(z for z in text.splitlines() if z.startswith('- **Nur auf Wunsch:**'))
+        for feld in ('`min_rating`', '`max_rating`', '`min_reviews`', '`max_reviews`'):
+            self.assertIn(feld, satz)
+        self.assertRegex(satz, r'vor dem Berechnen')
+        self.assertRegex(satz, r'Ketten.*trotzdem bezahlt')
+
+    def test_je_gewerk_eine_suche_steht_ueberall_wo_branchen_empfohlen_werden(self):
+        for text in (skill('outreach-data'), ref('suchbegriffe.md'), ref('grenzen.md')):
+            zeile = next(z for z in text.splitlines() if re.search('(?i)drei bis fünf verwandte Branchen', z))
+            self.assertRegex(zeile, 'je Gewerk')
+
+    def test_alte_websites_mit_filter_und_ehrlicher_menge(self):
+        weg = skill('outreach-leads-finden').split('**Alte Websites')[1].split('\n### ')[0]
+        for wort in ('`website_filter`', '`outdated`', '`both`', 'Webdesign', 'Agenturen', 'kostet nichts', 'sehr eng', '`low_yield`', 'nicht zusammen mit `only_without_website`'):
+            self.assertIn(wort, weg)
+        zeile = next(z for z in ref('grenzen.md').splitlines() if z.startswith('| **Betriebe mit alter Website**'))
+        self.assertIn('Keine feste Menge versprechen', zeile)
+
+    def test_volle_adresse_kommt_aus_lead_website(self):
+        for datei in dateien():
+            self.assertNotRegex(datei.read_text(encoding='utf-8'), r'https?://\{\{lead\.domain', datei.name)
+        self.assertIn('`{{lead.website}}`', ref('tabellen.md'))
+
+    def test_onlineshops_zuerst_ueber_filter_ohne_satz(self):
+        zeile = next(z for z in skill('outreach-data').splitlines() if z.startswith('| Onlineshops'))
+        erster, ersatz = zeile.strip('| ').split(' | ')[1:]
+        for wort in ('`find_companies`', '`industries`', '`technologies`', '`countries`', 'ohne Satz'):
+            self.assertIn(wort, erster)
+        self.assertIn('Google-Suche', ersatz)
+        rezept = ref('rezepte.md').split('## Shop-System')[1].split('\n## ')[0]
+        self.assertLess(rezept.index('`find_companies`'), rezept.index('**Domains nach Technik und Land:'))
+        for wort in ('shopware', 'industries=["Furniture"]', 'ein Hinweis'):
+            self.assertIn(wort, rezept)
+        for text in (rezept, ref('grenzen.md')):
+            self.assertNotIn('Für Shopware liegt keine Probe vor', text)
+
     def test_shop_import_nutzt_den_domainpfad_in_beiden_schritten(self):
-        rezept = ref('rezepte.md').split('## Shop-System:')[1].split('**PredictLeads')[0]
+        rezept = ref('rezepte.md').split('## Shop-System:')[1].split('**Firmen nach genutzter Technik')[0]
         for wort in ('fünf Domains', 'zeilen: 5', 'ohne `mapping`', 'denselben `path`', 'kein neuer Kauf'):
             self.assertIn(wort, rezept)
         pfad = re.search(r'`path: ([a-z0-9.]+)`', rezept).group(1)
@@ -154,7 +209,7 @@ class Skill(unittest.TestCase):
              'limit': 5, 'order_by': ['last_visited,desc']} for system in systeme])
         self.assertEqual(beispiele(weltweit), [
             {'technology_id_or_fuzzy_name': system.lower(), 'limit': 5} for system in systeme])
-        for regel in ('kein Länderbeleg', '7 von 10', '`.de`'):
+        for regel in ('kein Länderbeleg', 'Firmensitz im Impressum', '`.de`'):
             self.assertIn(regel, weltweit)
 
     def test_preise_stehen_nur_in_credits(self):
@@ -186,7 +241,7 @@ class Skill(unittest.TestCase):
 
     def test_personensuche_nennt_kosten_vor_dem_zaehlen(self):
         self.assertIn('auch `quote_people_import`', skill('outreach-data'))
-        for feld in ('get_people_search', 'search_cost.per_call', 'max_per_search', 'account.free_slots'):
+        for feld in ('get_people_search', 'search_cost.max_per_search', 'account.free_slots'):
             self.assertIn(feld, skill('outreach-data'))
         for name in ('outreach', 'outreach-personensuche'):
             self.assertIn('vor der kostenpflichtigen Zählung', skill(name))
@@ -216,7 +271,6 @@ class Marktplaetze(unittest.TestCase):
 
 
     def test_ohne_quelle_keine_liste(self):
-        # In a test talk Claude knew the source was missing and still filled a list with other companies.
         text = skill('outreach-data')
         seite = text.split('## Schritt 0')[0]
         self.assertIn('**Keine Quelle, keine Liste.**', seite)
@@ -243,43 +297,57 @@ class Telefonieren(unittest.TestCase):
         self.assertIn('| `outreach-data`', zeile)
 
     def test_firmen_samt_ansprechpartner_gehoeren_nicht_der_personensuche(self):
-        # „7 Agenturen mit Geschäftsführer“ went to the people search, which checks no company.
         self.assertIn('Agenturen mit Geschäftsführer', skill('outreach-data').split('---', 2)[1])
         self.assertIn('zuerst outreach-data', skill('outreach-personensuche').split('---', 2)[1])
         self.assertIn('lade zuerst `outreach-data`', skill('outreach-personensuche').split('## Die eine Regel')[0])
 
-    def test_im_genannten_rahmen_laeuft_die_suche_ohne_neue_frage_weiter(self):
-        # Three test talks stopped after a pause and asked again, although the agreed maximum was far from used.
+    def test_haelt_die_suche_an_wird_mit_den_richtigen_zahlen_gefragt(self):
         kosten = skill('outreach-data').split('## Schritt 4:')[1].split('## Schritt 5:')[0]
-        for wort in ('**Pausiert die Kartensuche,** such im genannten Rahmen ohne Frage weiter', '**Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck',
-                     'E-Mail samt Prüfung'):
+        for wort in ('**Hält die Kartensuche an,** sofort Angebot holen und neu fragen', '**Nur abrufen, was genannt war,** und einen Auftrag nur für seinen Zweck', 'E-Mail samt Prüfung'):
             self.assertIn(wort, kosten)
-        self.assertIn('im schon zugesagten Höchstbetrag bleibt', skill('outreach-leads-finden'))
+        text = skill('outreach-leads-finden')
+        schritt = text.split('### 8. Weitersuchen')[1].split('### 9.')[0]
+        for wort in ('1,2 von 3 Credits sind verbraucht. Mit höchstens 1,8 weitermachen?', 'Ohne Ja startet nichts', '**Verbraucht ist `credits.spent` aus dem Suchstand,**', '**Der Höchstbetrag in der Frage ist `credits.max` aus diesem Angebot.** Rechne ihn nicht selbst aus', 'Hol sofort das Angebot', 'Nie `progress.credits_so_far` nehmen',
+                     'nie `credits.max` aus dem Suchstand', '`credits.reserved` 0', '2. Erst nach seiner Zustimmung'):
+            self.assertIn(wort, schritt)
+        self.assertNotRegex(text, r'(?i)ohne neue Frage')
+        self.assertNotIn('`progress.credits_so_far` (bisher berechnet)', text)
 
     def test_was_das_impressum_sagt_wird_nicht_noch_einmal_gekauft(self):
         luecken = skill('outreach-data').split('## Schritt 6:')[1].split('## Schritt 7:')[0]
         self.assertIn('**Nicht doppelt zahlen:**', luecken)
         self.assertLess(luecken.index('Impressum'), luecken.index('`quote_table_fill`'))
 
-    def test_jede_firma_wird_vorher_an_ihrer_website_geprueft(self):
+    def test_geprueft_wird_in_einer_kampagne_und_nie_durch_lesen_von_websites(self):
+        self.assertIn('**Keine Websites lesen, um zu beurteilen, ob eine Firma passt,** auch nicht kostenlos', skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0])
         text = skill('outreach-data').split('## Schritt 8:')[1]
-        for wort in ('**Vor jeder Übergabe prüfen**', 'zum Telefonieren und bis 50 Firmen jede', '`remove_table_rows`',
-                     'Ein Verdacht steht nie unter den Passenden', 'nach dem Prüfen den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`'):
+        for wort in ('noch nicht geprüft, die Kampagne sortiert aus', '**Als Export oder Datei:** Sag, dass nicht geprüft ist', 'Verschickt wird nichts',
+                     '`remove_table_rows`', 'nie `delete_leads`', 'gib ihm den „Export zum Telefonieren“', '`export_table` mit `purpose: calling`', 'Ungefragt keine Rechtshinweise'):
             self.assertIn(wort, text)
-        weg = ref('listenqualitaet.md').split('## Firmen an der Website prüfen')[1].split('\n## ')[0]
-        self.assertLess(weg.index('Kostenlos zuerst'), weg.index('Startseite lesen'))
+        weg = ref('listenqualitaet.md').split('## Prüfen lassen')[1].split('\n## ')[0]
+        for wort in ('Es wird nichts verschickt', 'create_campaign', 'Nur mit `name` startet kein Lauf', '`stages.qualification`', '`set_power_up`', 'Ja abwarten', '"stages": ["qualification"]'):
+            self.assertIn(wort, weg)
+        self.assertLess(weg.index('quote_lead_run'), weg.index('export_table'))
+
+    def test_bestandskunden_werden_einmal_erfragt_und_abgeglichen(self):
+        self.assertIn('**Hat der Nutzer nichts zu Bestandskunden gesagt, frag einmal,**', skill('outreach-data'))
+        teil = ref('listenqualitaet.md').split('## Ausschließen')[1].split('\n## ')[0]
+        for wort in ('Kunden aus dem CRM kennt es nicht', 'ausschluss.py', '**Nicht ungefragt sperren.**', 'bevor du Lücken füllst'):
+            self.assertIn(wort, teil)
+
+    def test_adressen_pruefen_laedt_nicht_die_pruefung_der_mailtexte(self):
+        kopf = lambda name: skill(name).split('---')[1]
+        self.assertNotIn('verify emails', kopf('outreach-verify'))
+        self.assertIn('Nicht für E-Mail-Adressen', kopf('outreach-verify'))
+        self.assertIn('„E-Mail-Adressen prüfen“', kopf('outreach-data'))
+        for ausloeser in ('Ansprechpartner finden', 'Geschäftsführer finden'):
+            self.assertIn(ausloeser, kopf('outreach-data'))
+            self.assertNotIn(ausloeser, kopf('outreach-personensuche'))
 
     def test_der_bericht_nennt_was_herausfiel(self):
-        # In two test talks the report kept quiet about profiles without a website.
         self.assertIn('Was herausfiel und warum, auch Funde, die nie in die Liste kamen', skill('outreach-data').split('**Bericht:**')[1])
 
-    def test_der_kostenlose_weg_wird_nicht_ueberschaetzt(self):
-        # The free check fills shop system, career page and profiles; it never sees that a business has closed.
-        probe = skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0]
-        self.assertIn('findet aber nur tote Websites', probe)
-
     def test_was_abweicht_geht_heraus_auch_wenn_die_zahl_fehlt(self):
-        # In a test talk a business of the next town filled up the wanted number.
         probe = skill('outreach-data').split('## Schritt 3:')[1].split('## Schritt 4:')[0]
         for wort in ('**Pflicht ist, was der Nutzer genannt hat:** Tätigkeit, Ort, Land, Größe, Rolle', 'Nie mit Unpassenden auffüllen',
                      'heißt „unbekannt“', 'auch wenn genug andere passen'):
@@ -287,9 +355,9 @@ class Telefonieren(unittest.TestCase):
 
     def test_keine_empfehlung_vor_der_pruefung_und_ein_ja_fuer_alles(self):
         text = skill('outreach-data')
-        self.assertIn('**Erst prüfen, dann empfehlen.**', text.split('## Schritt 0')[0])
+        self.assertIn('**Ungeprüft bleibt ungeprüft.**', text.split('## Schritt 0')[0])
         kosten = text.split('## Schritt 4:')[1].split('## Schritt 5:')[0]
-        for wort in ('**Ein Ja für alles:**', 'auch den Auftrag fürs Lesen', 'ohne noch einmal zu fragen', 'nur, wenn etwas dazukommt oder teurer wird', 'nennst du mit einem Höchstbetrag dazu'):
+        for wort in ('**Ein Ja deckt genau einen Start.**', 'ohne noch einmal zu fragen', 'Jeder weitere Start braucht ein eigenes Ja', '**Je Schritt eigener Zweck, höchstens wie viele Leads samt Ersatz, eigener Höchstbetrag,**'):
             self.assertIn(wort, kosten)
 
     def test_pausierte_suche_heisst_nicht_fertig(self):
@@ -348,10 +416,8 @@ class Abloesung(unittest.TestCase):
                 self.assertIn(datei.parent.name, ('outreach-setup', 'outreach-update'), str(datei.relative_to(ROOT)))
 
     def test_shop_ausnahme_betrifft_vollstaendigkeit_nicht_die_kandidatensuche(self):
-        doku = (ROOT / 'docs/abloesung-datenbeschaffung.md').read_text(encoding='utf-8')
-        zeile = next(z for z in doku.splitlines() if z.startswith('| `weg-b-storeleads`'))
-        self.assertEqual(zeile.split('|')[4].strip(), 'Ausnahme')
-        self.assertIn('vollständige Shop-Datenbank', zeile)
+        zeile = next(z for z in ref('rezepte.md').splitlines() if z.startswith('**Reicht das nicht, suche nach'))
+        self.assertIn('keine vollständige Shop-Datenbank', zeile)
         reise = (ROOT / 'tests/kundenreisen.md').read_text(encoding='utf-8').split('## 9.')[1].split('## 10.')[0]
         for text in (zeile, reise):
             for begriff in ('Shopify', 'WooCommerce', 'Kandidatensuche', 'DealSupply'):
@@ -359,18 +425,15 @@ class Abloesung(unittest.TestCase):
         self.assertIn('`last_visited` ist kein Wechseldatum', reise)
         self.assertIn('bleibt der Wechsel offen', reise)
 
-    def test_tabelle_nennt_alle_23_skills(self):
-        text = (ROOT / 'docs' / 'abloesung-datenbeschaffung.md').read_text(encoding='utf-8')
-        tabelle = text.split('## Alter Weg, neuer Weg')[1].split('## Ausnahmen')[0]
-        zeilen = [z for z in tabelle.splitlines() if z.startswith('| `')]
-        self.assertEqual(len(zeilen), 23)
-        stand = [z.split('|')[4].strip() for z in zeilen]
-        self.assertEqual(sum(s.startswith('abgelöst') for s in stand), 13)
-        self.assertEqual(sum(s.startswith('eingeschränkt') for s in stand), 7)
-        self.assertEqual(sum(s.startswith('Ausnahme') for s in stand), 3)
-        for abschnitt in ('## Ausnahmen', '## Was mit dem Plugin entfällt', '## Nachzuziehen außerhalb dieses Repos',
-                          '## Für Nutzer mit installiertem altem Plugin'):
-            self.assertIn(abschnitt, text)
+    def test_katalogbeispiele_nennen_eine_suche_nach_der_aufgabe(self):
+        kennung = re.compile(r'(?:`|"tool_id": ")[a-z0-9]+[.][a-z][a-z0-9_]*[.-][a-z0-9_.-]+[`"]')
+        for name in ('rezepte.md', 'grenzen.md', 'datenkatalog.md'):
+            zeilen = ref(name).splitlines()
+            for i, zeile in enumerate(zeilen):
+                if kennung.search(zeile):
+                    regel = ' '.join(zeilen[max(i-3, 0):i+1]) if '"tool_id"' in zeile else zeile
+                    self.assertIn('`search_data_tools`', regel, zeile)
+                    self.assertIn('Kennung', regel, zeile)
 
 
 if __name__ == '__main__':

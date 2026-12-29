@@ -42,7 +42,7 @@ Vor dem Workflow `ping` und `list_campaigns` mit dem Auftrag abgleichen. Allgeme
    |
 3. Hauptsitzung: Belege und nötige Freigaben je ID prüfen. Dann nur die Auswertung parallel vergeben.
    -> get_lead_data() -> Research-Vorgaben lesen -> zugeordnete Belege auswerten
-   -> write_lead_details(research=<Report>, decisionMaker, ..., status="researched")
+   -> write_lead_details(campaign_id, lead_id, fields={...}), die Felder stehen im Beispiel unten
    |
 4. Batch-Report -> nächster Batch (Queue idempotent: recherchierte Leads
    fallen aus research_status="pending" heraus)
