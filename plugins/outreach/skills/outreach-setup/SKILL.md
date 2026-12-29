@@ -186,7 +186,9 @@ zusätzlich zum Plugin und sind oft veraltet.
 2. Nur nachweislich alte Paketkopien zur Löschung vorschlagen. Persönliche `mo-*`-Skills und
    Ordner, die solche Skills enthalten, nie anfassen. Die konkreten Pfade zeigen und nachfragen.
 3. Erst nach Bestätigung löschen. Danach in Claude Code `/reload-plugins`.
-4. Das Plugin `datenbeschaffung` bleibt während der Umstellung verfügbar. Nicht entfernen. Für die Einrichtung gilt das Paket, das die App anzeigt. Der neue Skill `outreach-data` ist in `outreach` enthalten.
+4. Das frühere Plugin `datenbeschaffung` gibt es nicht mehr, seine Aufgaben trägt `outreach-data` im Plugin
+   `outreach`. Claude Code stellt beim Aktualisieren des Marketplace selbst um. Steht es in Codex noch da:
+   `codex plugin remove datenbeschaffung@outreach-plugins`, in der Claude App unter Customize → Plugins. Nur nach Bestätigung.
 
 In der Claude App bzw. claude.ai gibt es keine Kopien; dort entfällt der Schritt.
 

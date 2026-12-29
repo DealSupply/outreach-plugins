@@ -395,23 +395,22 @@ class Einbindung(unittest.TestCase):
 
 
 class Abloesung(unittest.TestCase):
-    def test_beide_pakete_sind_waehrend_der_umstellung_vollstaendig(self):
-        for plugin, skill_name in [('datenbeschaffung', 'datenbeschaffung'), ('outreach', 'outreach'), ('outreach', 'outreach-data')]:
-            entry = ROOT / 'plugins' / plugin / 'skills' / skill_name / 'SKILL.md'
-            self.assertTrue(entry.read_text(encoding='utf-8').strip(), str(entry))
+    """The plugin datenbeschaffung is gone; no remaining skill names an account at a data provider."""
+
+    def test_altes_plugin_ist_weg_und_leitet_um(self):
+        # Without renames Claude Code refuses to load an installed copy and says nothing about the new way.
+        self.assertFalse((ROOT / 'plugins' / 'datenbeschaffung').exists())
         claude, codex = (json.loads((ROOT / rel).read_text(encoding='utf-8'))
                          for rel in ('.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'))
         for verzeichnis in (claude, codex):
-            self.assertEqual([p['name'] for p in verzeichnis['plugins']], ['outreach', 'datenbeschaffung', 'fulfillment'])
-            self.assertNotIn('renames', verzeichnis)
+            self.assertEqual([p['name'] for p in verzeichnis['plugins']], ['outreach', 'fulfillment'])
+        self.assertEqual(claude['renames'], {'datenbeschaffung': 'outreach'})
 
     def test_vergleichsrechner_ist_umgezogen(self):
         self.assertTrue((DATA / 'scripts' / 'vergleich.py').is_file())
 
     def test_kein_verbleibender_skill_nennt_ein_fremdes_konto(self):
         for datei in (ROOT / 'plugins').rglob('*'):
-            if (ROOT / 'plugins' / 'datenbeschaffung') in datei.parents:
-                continue
             if datei.suffix not in ('.md', '.py', '.json', '.html') or not datei.is_file():
                 continue
             text = datei.read_text(encoding='utf-8').lower()
@@ -421,8 +420,6 @@ class Abloesung(unittest.TestCase):
     def test_alter_name_nur_zum_aufraeumen(self):
         # Lower case is the name of the old plugin; the German noun is capitalised.
         for datei in (ROOT / 'plugins').rglob('*.md'):
-            if (ROOT / 'plugins' / 'datenbeschaffung') in datei.parents:
-                continue
             if 'datenbeschaffung' in datei.read_text(encoding='utf-8'):
                 self.assertIn(datei.parent.name, ('outreach-setup', 'outreach-update'), str(datei.relative_to(ROOT)))
 
