@@ -32,8 +32,9 @@ von Hand:
    `claude plugin marketplace update outreach-plugins`). Immer mit dem Namen `outreach-plugins`.
 2. **Plugin aktualisieren, falls nötig:** Zeigt `/plugin` → Reiter „Installed“ bei `outreach` noch die
    alte Version, dort „Update now“ wählen, oder im Terminal
-   `claude plugin update outreach@outreach-plugins`. Ebenso `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Das Plugin
-   datenbeschaffung bleibt während der Umstellung verfügbar. Nicht entfernen. Der neue Skill `outreach-data` ist in `outreach` enthalten.
+   `claude plugin update outreach@outreach-plugins`. Ebenso `fulfillment@outreach-plugins`, soweit installiert und beauftragt. Das frühere Plugin
+   datenbeschaffung gibt es nicht mehr: Seine Aufgaben trägt `outreach-data` im Plugin `outreach`. Nach Schritt 1 stellt
+   Claude Code eine alte Installation selbst um. Seine alten Skills sind dann weg, das vor dem Update sagen.
    Liegt ein Plugin nur in einem Projekt
    (Projekt-Scope), den Befehl in diesem Projekt mit `--scope project` ausführen.
 3. **Laden:** `/reload-plugins` oder eine neue Sitzung starten.

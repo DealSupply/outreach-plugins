@@ -23,8 +23,6 @@ class Belegwege(unittest.TestCase):
             r'besuche die lead-website|direkt im google-profil|bewertungsportale selbst lesen|'
             r'websites besuchen|mit eigenen quellen|eigenes abruf|app\.rankm8\.com', re.I)
         for datei in PLUGINS.rglob('*'):
-            if (PLUGINS / 'datenbeschaffung') in datei.parents:
-                continue
             if datei.suffix not in {'.md', '.py', '.json', '.html'} or 'tests' in datei.parts:
                 continue
             for nr, zeile in enumerate(datei.read_text(encoding='utf-8').splitlines(), 1):

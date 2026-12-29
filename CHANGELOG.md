@@ -1,6 +1,6 @@
 # Changelog
 
-## In Vorbereitung: outreach 0.24.4 · DS-630 (Suchwege im Datenkatalog)
+## In Vorbereitung: outreach 0.24.5 · DS-630 (Suchwege im Datenkatalog)
 
 - Die Anleitungen erklären die Grenzen der Suche und wie du im Katalog ein passendes Werkzeug findest, wenn eine Kennung fehlt.
 
@@ -48,7 +48,7 @@
 
 ## In Vorbereitung: Datenbeschaffung über DealSupply
 
-**outreach 0.24.4, datenbeschaffung 0.7.0 (unverändert), fulfillment 0.2.4**
+**outreach und fulfillment**
 
 **Neuer Skill `outreach-data`:** Er führt von der Zielgruppe zur fertigen Liste. Er übersetzt die Zielgruppe in Suchmerkmale, wählt den Weg, probt an wenigen Zeilen, nennt jeden Preis vorher, baut die Liste und füllt Lücken. Ein eigenes Konto bei einem Datenanbieter ist nicht nötig.
 
@@ -64,7 +64,6 @@
 - **Bestimmte Rolle:** Kennt das Konto die Suche nach Rolle, füllt die Tabelle auch Einkauf, Marketing oder Vertrieb als Ansprechpartner.
 - **Marktplätze:** Händler auf Amazon, eBay oder Etsy bietet der Skill nur an, wenn der Datenkatalog dafür heute eine Quelle nennt.
 - **Klare Grenzen je Quelle:** Bei TikTok Shop, Etsy, Glassdoor, der Creator-Suche und G2 sagt die KI vor dem Preis, was die Quelle für deutsche Firmenlisten taugt. Ein Shopname wird nie ohne zweiten Beleg zur Firma.
-- **Bisheriges Plugin:** Während der Umstellung bleiben beide Pakete verfügbar.
 - **Angeschriebene Leads** dürfen ergänzt werden, etwa mit einer Telefonnummer. Kontaktstatus und Versandadresse bleiben unverändert, gesperrte Leads bleiben außen vor.
 - **Suchwege nach Zielgruppe:** Zu jeder Empfehlung stehen die Merkmale, die du vor der Übernahme prüfen solltest.
 - Im KI-Abo darf die Hauptsitzung öffentliche Belege für bestehende Kampagnenleads im Rahmen der Recherche-Stufe lesen, aber keine neuen Listen im Web beschaffen.
@@ -88,7 +87,7 @@
 - **Software nach Produktart:** OMR Reviews als Weg, je Kategorie die ersten rund 50 Produkte.
 - **Kundendatei aus Excel:** Der Abgleich liest auch Dateien mit Umlauten aus Excel unter Windows.
 
-Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar. Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
+Tabelle und Datenkatalog schaltet DealSupply getrennt frei.
 
 ## In Vorbereitung: DS-557 (Marketing-Offer und personalisierte Demo)
 
@@ -107,18 +106,20 @@ Das bisherige Plugin bleibt in dieser Version für den Paketdownload verfügbar.
 - Ein Ja genügt für die Firmensuche zum Festpreis und die kostenlose Übernahme bis zur bestellten Menge. Weitere Firmen und alles Kostenpflichtige brauchen ein eigenes Ja (DS-1187).
 - Berichtigt: Eine Kartensuche mit freiem Begriff gibt es im Katalog doch, meist teurer als „Leads finden“. Eine neue Suche nach ähnlichen Firmen kostet, auch ohne Treffer. Das Übernahme-Angebot der Personensuche (`quote_people_import`) ist kostenlos.
 
-## In Vorbereitung: DS-630 (Übergang zum neuen Paket)
+## In Vorbereitung: DS-630, zweiter Teil (Plugin datenbeschaffung abgelöst)
 
 - Website-Fakten: Wurde eine Website gelesen und fehlen Tracking, Shop, System oder Karriereseite, heißt das in allen Skills nur „nicht erkannt“, nie „hat die Firma nicht“. Der Agent je Lead schreibt es nicht als fehlend in den Bericht, die Prüfung lehnt Texte ab, die es behaupten.
+**outreach und fulfillment, datenbeschaffung entfällt**
 
-Die neue Datenbeschaffung über DealSupply ist in `outreach` enthalten.
+Die Datenbeschaffung läuft nur noch über DealSupply, geführt von `outreach-data`.
 
 - Fehlt der Adresscheck in DealSupply, bleibt die Prüfung offen. Die Hauptsitzung kann für einen Firmen-Lead nach gesonderter Zustimmung auch ein belegtes, bestätigtes Sammelpostfach als fehlende Versandadresse eintragen. Eine bestehende Auswahl bleibt erhalten. Die Prüfung bekannter Adressen ist auch mit dem E-Mail-Schalter nur für die Qualifizierung möglich.
 - Die Abo-Verarbeitung prüft zuerst vorhandene Belege. Nur die Hauptsitzung kann zusätzliche Daten über DealSupply im bestätigten Kostenrahmen beschaffen. Keine Käufe in parallelen Aufträgen, kein Abschluss bei fehlendem Pflichtbeleg. Mail-Erstellung und Gegenprüfung nutzen zugeordnete Quellen. Bei Bedarf kommt ein getrennt bestätigter Server-Lauf infrage.
 - Auch Demo- und SEO-Aufträge nutzen nur vorhandene Unterlagen oder ausdrücklich beauftragte DealSupply-Daten. Fehlende Messungen werden als Lücke ausgewiesen. Lokale Entwürfe, Exporte und die gesonderte Veröffentlichung bleiben möglich.
+- Das Plugin `datenbeschaffung` ist entfernt: 23 Skills, Referenzen, Skripte und Tests. Ein Eintrag `renames` im Marketplace stellt bestehende Installationen in Claude Code beim nächsten Aktualisieren auf `outreach` um.
 - `outreach-data` → der lokale Rechner für den Probenvergleich liegt jetzt unter `scripts/vergleich.py` (vorher im Plugin datenbeschaffung), Schritt 3 nennt ihn.
 - `outreach-import`, `outreach-lists` → nennen keine einzelnen Datenanbieter mehr. Der Import bleibt der Weg für Dateien, die der Nutzer mitbringt.
-- Einrichtung und Aktualisierung behalten bestehende Installationen bis zur Umstellung bei.
+- `outreach-setup`, `outreach-update` → nennen das frühere Plugin nur noch als alte Installation und schlagen vor, es zu entfernen.
 - fulfillment: `demo-leadliste` richtet seinen Geschenk-Modus am Ablauf von `outreach-data` aus. Zusätzliche Firmenzeilen kommen nur noch über DealSupply und nur auf Wegen, die keine Leads anlegen (`find_companies`, ein Abruf im Datenkatalog ohne Übernahme). `fulfillment-setup` und der Demo-Katalog nennen das alte Plugin nicht mehr.
 
 **Was entfällt:** der geführte Weg ohne DealSupply-Konto bis zur Datei für das Versandwerkzeug und die lokalen Skripte dazu.
